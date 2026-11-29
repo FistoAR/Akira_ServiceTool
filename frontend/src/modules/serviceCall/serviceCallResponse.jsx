@@ -1141,7 +1141,7 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
 
   if (view === "form") {
     return (
-      <div className="w-full h-full font-sans text-[0.9vw] flex flex-col flex-1 min-h-0 overflow-hidden">
+      <div className="w-full h-full font-sans text-[14px] flex flex-col flex-1 min-h-0 overflow-hidden">
         <ServiceCallForm
           initialData={editingCall || defaultFormData()}
           customerDb={customerDb}
@@ -1166,11 +1166,11 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
   }
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 w-full text-[0.9vw] bg-slate-100/70 overflow-hidden pb-[0.4vw]">
+    <div className="flex flex-col flex-1 min-h-0 w-full text-[14px] bg-slate-100/70 overflow-hidden pb-[6px]">
       {/* Top Header Toolbar with Sleek Pill Tabs & Action Controls */}
-      <div className="flex items-center gap-[0.8vw] mb-[0.6vw] sticky top-0 z-10 shrink-0">
+      <div className="flex items-center gap-[13px] mb-[10px] sticky top-0 z-10 shrink-0">
         {/* Sleek Pill Tab Container */}
-        <div className="flex-1 flex gap-[0.4vw] bg-white rounded-full p-[0.3vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 overflow-x-auto">
+        <div className="flex-1 flex gap-[6px] bg-white rounded-full p-[5px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 overflow-x-auto">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -1184,7 +1184,7 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                   });
                 }
               }}
-              className={`flex-1 flex items-center justify-center gap-[0.4vw] py-[0.45vw] px-[0.8vw] rounded-full text-[0.83vw] font-semibold transition-all duration-200 relative cursor-pointer whitespace-nowrap ${
+              className={`flex-1 flex items-center justify-center gap-[6px] py-[7px] px-[13px] rounded-full text-[13px] font-semibold transition-all duration-200 relative cursor-pointer whitespace-nowrap ${
                 activeTab === t.id
                   ? "bg-indigo-600 text-white shadow-sm"
                   : newActivityTabs[t.id]
@@ -1192,11 +1192,11 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
-              <t.icon className="w-[0.9vw] h-[0.9vw]" />
+              <t.icon className="w-[14px] h-[14px]" />
               <span>{t.label}</span>
               {t.count !== undefined && (
                 <span
-                  className={`text-[0.7vw] px-[0.45vw] py-[0.05vw] rounded-full font-bold transition-colors ${
+                  className={`text-[11px] px-[7px] py-[1px] rounded-full font-bold transition-colors ${
                     activeTab === t.id
                       ? "bg-white/20 text-white"
                       : newActivityTabs[t.id]
@@ -1212,14 +1212,14 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
         </div>
 
         {/* Action Controls: Refresh & Register Call */}
-        <div className="flex items-center gap-[0.4vw] bg-white rounded-full p-[0.3vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 shrink-0">
+        <div className="flex items-center gap-[6px] bg-white rounded-full p-[5px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 shrink-0">
           <button
             type="button"
             onClick={refreshData}
             title="Refresh Tasks"
-            className="p-[0.55vw] rounded-full text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+            className="p-[9px] rounded-full text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
           >
-            <RefreshCw className="w-[0.95vw] h-[0.95vw]" />
+            <RefreshCw className="w-[15px] h-[15px]" />
           </button>
 
           <button
@@ -1228,19 +1228,19 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
               setEditingCall(null);
               setView("form");
             }}
-            className="flex items-center gap-[0.35vw] px-[0.95vw] py-[0.45vw] bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold rounded-full shadow-xs hover:shadow transition-all duration-200 cursor-pointer text-[0.83vw]"
+            className="flex items-center gap-[6px] px-[15px] py-[7px] bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold rounded-full shadow-xs hover:shadow transition-all duration-200 cursor-pointer text-[13px]"
           >
-            <Plus className="w-[0.9vw] h-[0.9vw] stroke-[2.5]" />
+            <Plus className="w-[14px] h-[14px] stroke-[2.5]" />
             <span>Register Call</span>
           </button>
         </div>
       </div>
 
       {/* ── FILTER & SEARCH TOOLBAR (Matching Entry & Reports page) ── */}
-      <div className="flex items-center justify-between bg-white px-[0.7vw] py-[0.4vw] rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 gap-[0.7vw] shrink-0 mb-[0.6vw]">
+      <div className="flex items-center justify-between bg-white px-[11px] py-[6px] rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 gap-[11px] shrink-0 mb-[10px]">
         {/* Left side: Soft Pill Search Box */}
-        <div className="relative flex-1 max-w-[28vw]">
-          <Search className="absolute left-[0.9vw] top-1/2 -translate-y-1/2 text-slate-400 w-[0.9vw] h-[0.9vw]" />
+        <div className="relative flex-1 max-w-[448px]">
+          <Search className="absolute left-[14px] top-1/2 -translate-y-1/2 text-slate-400 w-[14px] h-[14px]" />
           <input
             type="text"
             placeholder="Search by customer, party code, call no, product, model..."
@@ -1249,23 +1249,23 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
               setSearchQuery(e.target.value);
               setSelfAssignedPage(1);
             }}
-            className="w-full pl-[2.4vw] pr-[2vw] h-[2.2vw] border-0 rounded-full text-[0.81vw] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+            className="w-full pl-[38px] pr-[32px] h-[35px] border-0 rounded-full text-[13px] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-[0.7vw] top-1/2 -translate-y-1/2 p-[0.15vw] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
+              className="absolute right-[11px] top-1/2 -translate-y-1/2 p-[2px] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
             >
-              <X className="w-[0.7vw] h-[0.7vw]" />
+              <X className="w-[11px] h-[11px]" />
             </button>
           )}
         </div>
 
         {/* Right side: Unified Capsule Date Range & Priority Filter */}
-        <div className="flex items-center gap-[0.6vw] flex-shrink-0">
+        <div className="flex items-center gap-[10px] flex-shrink-0">
           {/* Unified Date Range Capsule */}
-          <div className="flex items-center gap-[0.35vw] date-range-capsule border border-slate-300 rounded-full h-[2.2vw] px-[0.85vw] bg-white text-[0.8vw] shadow-2xs hover:border-slate-300 transition-all">
-            <span className="text-slate-500 font-medium text-[0.79vw]">From</span>
+          <div className="flex items-center gap-[6px] date-range-capsule border border-slate-300 rounded-full h-[35px] px-[14px] bg-white text-[13px] shadow-2xs hover:border-slate-300 transition-all">
+            <span className="text-slate-500 font-medium text-[13px]">From</span>
             <input
               ref={fromDateRef}
               type="date"
@@ -1274,7 +1274,7 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                 setFilterFromDate(e.target.value);
                 setSelfAssignedPage(1);
               }}
-              className="no-native-calendar text-[0.8vw] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
+              className="no-native-calendar text-[13px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
             />
             <button
               type="button"
@@ -1283,13 +1283,13 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                   try { fromDateRef.current.showPicker(); } catch { fromDateRef.current.focus(); }
                 }
               }}
-              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center mr-[0.15vw]"
+              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center mr-[2px]"
               title="Choose from date"
             >
-              <Calendar className="w-[0.85vw] h-[0.85vw] shrink-0 text-slate-500" />
+              <Calendar className="w-[14px] h-[14px] shrink-0 text-slate-500" />
             </button>
-            <span className="text-slate-400 mx-[0.15vw] text-[0.9vw]">→</span>
-            <span className="text-slate-500 font-medium text-[0.79vw]">To</span>
+            <span className="text-slate-400 mx-[2px] text-[14px]">→</span>
+            <span className="text-slate-500 font-medium text-[13px]">To</span>
             <input
               ref={toDateRef}
               type="date"
@@ -1299,7 +1299,7 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                 setFilterToDate(e.target.value);
                 setSelfAssignedPage(1);
               }}
-              className="no-native-calendar text-[0.8vw] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
+              className="no-native-calendar text-[13px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
             />
             <button
               type="button"
@@ -1308,10 +1308,10 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                   try { toDateRef.current.showPicker(); } catch { toDateRef.current.focus(); }
                 }
               }}
-              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center ml-[0.1vw]"
+              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center ml-[2px]"
               title="Choose to date"
             >
-              <Calendar className="w-[0.85vw] h-[0.85vw] shrink-0 text-slate-500" />
+              <Calendar className="w-[14px] h-[14px] shrink-0 text-slate-500" />
             </button>
           </div>
 
@@ -1323,16 +1323,16 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                 setFilterToDate("");
                 setSelfAssignedPage(1);
               }}
-              className="flex items-center gap-[0.3vw] h-[2.2vw] px-[0.8vw] rounded-full text-[0.79vw] font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-700 border-[1.5px] border-rose-400 transition-all cursor-pointer shadow-2xs"
+              className="flex items-center gap-[5px] h-[35px] px-[13px] rounded-full text-[13px] font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-700 border-[1.5px] border-rose-400 transition-all cursor-pointer shadow-2xs"
               title="Clear date filter"
             >
-              <RotateCcw className="w-[0.75vw] h-[0.75vw]" />
+              <RotateCcw className="w-[12px] h-[12px]" />
               <span>Clear</span>
             </button>
           )}
 
           {/* Priority Dropdown (Pill shaped) */}
-          <div className="w-[9.5vw]">
+          <div className="w-[152px]">
             <CustomDropdown
               size="sm"
               align="right"
@@ -1345,7 +1345,7 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
                 { value: "All", label: "All Priorities" },
                 ...PRIORITIES.map((p) => ({ value: p, label: p })),
               ]}
-              triggerClassName="h-[2.2vw] !rounded-full border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[0.8vw]"
+              triggerClassName="h-[35px] !rounded-full border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[13px]"
             />
           </div>
         </div>
@@ -1354,9 +1354,9 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
       <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
         
         {loading ? (
-          <div className="flex flex-col items-center justify-center h-full min-h-[60vh] bg-slate-100/70 p-[1.2vw] rounded-[1vw] border border-slate-400 shadow-inner">
-            <RefreshCw className="w-[3vw] h-[3vw] text-indigo-650 animate-spin mb-[1vw]" />
-            <span className="text-[1.05vw] font-bold text-slate-800">
+          <div className="flex flex-col items-center justify-center h-full min-h-[60vh] bg-slate-100/70 p-[19px] rounded-[16px] border border-slate-400 shadow-inner">
+            <RefreshCw className="w-[48px] h-[48px] text-indigo-650 animate-spin mb-[16px]" />
+            <span className="text-[17px] font-bold text-slate-800">
               Fetching latest tasks...
             </span>
           </div>
@@ -1488,32 +1488,32 @@ const [selectedSelfAssigned, setSelectedSelfAssigned] = useState(new Set());
       
       {/* Respond Modal for Product */}
       {activeModalProduct && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-[1vw]">
-          <div className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-200 w-full max-w-[48vw] max-h-[90vh] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-[16px]">
+          <div className="bg-white rounded-[13px] shadow-2xl border border-slate-200 w-full max-w-[768px] max-h-[90vh] flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between px-[1.2vw] py-[0.8vw] border-b border-slate-200 bg-slate-50/80 shrink-0">
+            <div className="flex items-center justify-between px-[19px] py-[13px] border-b border-slate-200 bg-slate-50/80 shrink-0">
               <div>
-                <h3 className="text-[0.95vw] font-medium text-slate-800 flex items-center gap-[0.4vw]">
+                <h3 className="text-[15px] font-medium text-slate-800 flex items-center gap-[6px]">
                   Respond to Product
-                  <span className="text-[0.81vw] font-medium font-mono text-indigo-600 bg-indigo-50 border border-indigo-200 px-[0.35vw] py-[0.05vw] rounded">
+                  <span className="text-[13px] font-medium font-mono text-indigo-600 bg-indigo-50 border border-indigo-200 px-[6px] py-[1px] rounded">
                     {activeModalProduct.entry?.callNumber}
                   </span>
                 </h3>
-                <p className="text-[0.77vw] text-slate-500 font-medium mt-[0.1vw]">
+                <p className="text-[12px] text-slate-500 font-medium mt-[2px]">
                   {activeModalProduct.prod?.productName || activeModalProduct.prod?.model || ('Product #' + ((activeModalProduct.pIdx ?? 0) + 1))}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveModalProduct(null)}
-                className="p-[0.35vw] text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-full transition-all cursor-pointer font-medium text-[0.9vw]"
+                className="p-[6px] text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-full transition-all cursor-pointer font-medium text-[14px]"
               >
                 ✕
               </button>
             </div>
 
             {/* Body */}
-            <div className="p-[1.2vw] overflow-y-auto flex-1 min-h-0 space-y-[0.8vw]">
+            <div className="p-[19px] overflow-y-auto flex-1 min-h-0 space-y-[13px]">
               <ProductClosurePanel
                 prod={activeModalProduct.prod}
                 prodIdx={activeModalProduct.pIdx}

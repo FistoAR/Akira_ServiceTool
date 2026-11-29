@@ -126,56 +126,56 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="w-full h-screen flex items-center justify-center relative overflow-hidden text-gray-700 bg-slate-100">
+    <div className="w-full h-full min-h-full flex items-center justify-center relative overflow-y-auto text-gray-700 bg-slate-100 py-4">
       {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${loginBg})` }}
       />
 
-      <div className="relative z-10 w-full max-w-[28%]">
+      <div className="relative z-10 w-full max-w-[440px] px-4 sm:px-0">
         <div className={`transition-all duration-1000 ${mounted ? "transform translate-y-0 opacity-100" : "transform translate-y-8 opacity-0"}`}>
-          <div className="bg-white bg-opacity-95 backdrop-blur-lg rounded-2xl shadow-2xl p-[1.5vw] border border-white border-opacity-20">
-            <div className="flex flex-col items-center text-center mb-[1vw]">
-              <img src={logo} alt="App Logo" className="mb-[0.8vw] w-[8vw]" />
-              <p className="text-gray-600 text-[1.05vw]">Welcome back! Please sign in to your account.</p>
+          <div className="bg-white bg-opacity-95 backdrop-blur-lg rounded-2xl shadow-2xl p-[24px] border border-white border-opacity-20">
+            <div className="flex flex-col items-center text-center mb-[16px]">
+              <img src={logo} alt="App Logo" className="mb-[13px] w-[128px]" />
+              <p className="text-gray-600 text-[17px]">Welcome back! Please sign in to your account.</p>
             </div>
 
             {error && (
-              <div className="mb-[0.8vw] px-[1vw] py-[0.5vw] bg-red-50 border border-red-300 rounded-lg flex items-center gap-[0.5vw]">
-                <div className="w-[0.5vw] h-[0.5vw] bg-red-500 rounded-full flex-shrink-0"></div>
-                <p className="text-red-600 text-[0.9vw]">{error}</p>
+              <div className="mb-[13px] px-[16px] py-[8px] bg-red-50 border border-red-300 rounded-lg flex items-center gap-[8px]">
+                <div className="w-[8px] h-[8px] bg-red-500 rounded-full flex-shrink-0"></div>
+                <p className="text-red-600 text-[14px]">{error}</p>
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="relative group">
-                <label className="block text-[0.95vw] font-medium text-gray-700 mb-[0.6vw]">Emp ID or Email *</label>
+                <label className="block text-[15px] font-medium text-gray-700 mb-[10px]">Emp ID or Email *</label>
                 <div className="relative">
-                  <User className="absolute z-1 top-1/2 -translate-y-1/2 left-3 text-gray-400 group-focus-within:text-blue-500 transition-colors" size={"1vw"} />
+                  <User className="absolute z-1 top-1/2 -translate-y-1/2 left-3 text-gray-400 group-focus-within:text-blue-500 transition-colors" size={"16px"} />
                   <input
                     type="text"
                     name="emailOrUsername"
                     disabled={isLoading}
                     value={formData.emailOrUsername}
                     onChange={handleInputChange}
-                    className="w-full pl-[2.2vw] text-[0.95vw] pr-[1vw] py-[0.6vw] border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white bg-opacity-50 backdrop-blur-sm hover:bg-opacity-70 focus:bg-opacity-90 placeholder:text-[0.9vw]"
+                    className="w-full pl-[35px] text-[15px] pr-[16px] py-[10px] border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white bg-opacity-50 backdrop-blur-sm hover:bg-opacity-70 focus:bg-opacity-90 placeholder:text-[14px]"
                     placeholder="Enter your Emp ID (e.g., Fisto1)"
                   />
                 </div>
               </div>
 
               <div className="relative group">
-                <label className="block text-[0.95vw] font-medium text-gray-700 mb-[0.6vw]">Password *</label>
+                <label className="block text-[15px] font-medium text-gray-700 mb-[10px]">Password *</label>
                 <div className="relative">
-                  <Shield className="absolute z-1 top-1/2 -translate-y-1/2 left-3 text-gray-400 group-focus-within:text-blue-500 transition-colors" size={"1vw"} />
+                  <Shield className="absolute z-1 top-1/2 -translate-y-1/2 left-3 text-gray-400 group-focus-within:text-blue-500 transition-colors" size={"16px"} />
                   <input
                     type={showPassword ? "text" : "password"}
                     name="password"
                     disabled={isLoading}
                     value={formData.password}
                     onChange={handleInputChange}
-                    className="w-full pl-[2.2vw] text-[0.95vw] pr-[1vw] py-[0.6vw] border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white bg-opacity-50 backdrop-blur-sm hover:bg-opacity-70 focus:bg-opacity-90 placeholder:text-[0.9vw]"
+                    className="w-full pl-[35px] text-[15px] pr-[16px] py-[10px] border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 bg-white bg-opacity-50 backdrop-blur-sm hover:bg-opacity-70 focus:bg-opacity-90 placeholder:text-[14px]"
                     placeholder="Enter your password"
                   />
                   <button
@@ -183,7 +183,7 @@ const LoginPage = () => {
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
                   >
-                    {showPassword ? <Eye size={"1vw"} /> : <EyeOff size={"1vw"} />}
+                    {showPassword ? <Eye size={"16px"} /> : <EyeOff size={"16px"} />}
                   </button>
                 </div>
               </div>
@@ -196,9 +196,9 @@ const LoginPage = () => {
                     disabled={isLoading}
                     checked={formData.rememberMe}
                     onChange={handleInputChange}
-                    className="w-[1.2vw] h-[1.2vw] text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                    className="w-[19px] h-[19px] text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                   />
-                  <span className="ml-[0.5vw] text-[0.95vw] text-gray-700">Remember me</span>
+                  <span className="ml-[8px] text-[15px] text-gray-700">Remember me</span>
                 </label>
                 
               </div>
@@ -207,11 +207,11 @@ const LoginPage = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="text-[1.05vw] w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-[0.6vw] px-[0.2vw] rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                className="text-[17px] w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-[10px] px-[3px] rounded-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-300 flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="mr-2 h-[1.2vw] w-[1.2vw] animate-spin" />
+                    <Loader2 className="mr-2 h-[19px] w-[19px] animate-spin" />
                     Logging in...
                   </>
                 ) : (
@@ -221,18 +221,18 @@ const LoginPage = () => {
             </form>
 
             {/* Demo Credentials Hint with 1-Click Quick Use Buttons */}
-            <div className="mt-[1vw] p-[0.8vw] bg-blue-50/70 rounded-lg border border-blue-200 space-y-[0.5vw]">
+            <div className="mt-[16px] p-[13px] bg-blue-50/70 rounded-lg border border-blue-200 space-y-[8px]">
               <div className="flex items-center justify-between">
-                <p className="text-[0.8vw] text-blue-700 font-semibold">Demo Credentials:</p>
-                <span className="text-[0.7vw] text-blue-500 font-medium bg-blue-100/70 px-[0.4vw] py-[0.1vw] rounded">
+                <p className="text-[13px] text-blue-700 font-semibold">Demo Credentials:</p>
+                <span className="text-[11px] text-blue-500 font-medium bg-blue-100/70 px-[6px] py-[2px] rounded">
                   Quick Login
                 </span>
               </div>
 
               {/* Admin Quick Login Row */}
-              <div className="flex items-center justify-between bg-white px-[0.6vw] py-[0.4vw] rounded border border-blue-100 shadow-2xs">
-                <div className="text-[0.75vw] text-gray-700">
-                  <span className="font-semibold text-purple-700 bg-purple-50 px-[0.35vw] py-[0.05vw] rounded border border-purple-200 mr-[0.3vw]">
+              <div className="flex items-center justify-between bg-white px-[10px] py-[6px] rounded border border-blue-100 shadow-2xs">
+                <div className="text-[12px] text-gray-700">
+                  <span className="font-semibold text-purple-700 bg-purple-50 px-[6px] py-[1px] rounded border border-purple-200 mr-[5px]">
                     Admin
                   </span>
                   ID: <span className="font-bold text-gray-900">ak12</span> &nbsp;|&nbsp; Pwd: <span className="font-bold text-gray-900">123456</span>
@@ -241,16 +241,16 @@ const LoginPage = () => {
                   type="button"
                   disabled={isLoading}
                   onClick={() => handleQuickLogin("ak12", "123456")}
-                  className="px-[0.65vw] py-[0.2vw] text-[0.75vw] font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  className="px-[10px] py-[3px] text-[12px] font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
                   Use & Login
                 </button>
               </div>
 
               {/* User Quick Login Row */}
-              <div className="flex items-center justify-between bg-white px-[0.6vw] py-[0.4vw] rounded border border-blue-100 shadow-2xs">
-                <div className="text-[0.75vw] text-gray-700">
-                  <span className="font-semibold text-blue-700 bg-blue-50 px-[0.35vw] py-[0.05vw] rounded border border-blue-200 mr-[0.3vw]">
+              <div className="flex items-center justify-between bg-white px-[10px] py-[6px] rounded border border-blue-100 shadow-2xs">
+                <div className="text-[12px] text-gray-700">
+                  <span className="font-semibold text-blue-700 bg-blue-50 px-[6px] py-[1px] rounded border border-blue-200 mr-[5px]">
                     User
                   </span>
                   ID: <span className="font-bold text-gray-900">AK1234</span> &nbsp;|&nbsp; Pwd: <span className="font-bold text-gray-900">123456</span>
@@ -259,7 +259,7 @@ const LoginPage = () => {
                   type="button"
                   disabled={isLoading}
                   onClick={() => handleQuickLogin("AK1234", "123456")}
-                  className="px-[0.65vw] py-[0.2vw] text-[0.75vw] font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  className="px-[10px] py-[3px] text-[12px] font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded shadow-xs transition-all cursor-pointer disabled:opacity-50"
                 >
                   Use & Login
                 </button>

@@ -120,26 +120,26 @@ const DuplicateModal = ({ onConfirm, onClose }) => {
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-400 p-[1.8vw] w-[22vw]"
+        className="bg-white rounded-[13px] shadow-2xl border border-slate-400 p-[29px] w-full max-w-[352px]"
       >
-        <div className="flex items-center gap-[0.6vw] mb-[1.2vw]">
-          <div className="w-[2.2vw] h-[2.2vw] rounded-full bg-blue-100 flex items-center justify-center">
-            <Copy className="w-[1.1vw] h-[1.1vw] text-blue-600" />
+        <div className="flex items-center gap-[10px] mb-[19px]">
+          <div className="w-[35px] h-[35px] rounded-full bg-blue-100 flex items-center justify-center">
+            <Copy className="w-[18px] h-[18px] text-blue-600" />
           </div>
           <div>
-            <div className="text-[0.95vw] font-semibold text-slate-800">
+            <div className="text-[15px] font-semibold text-slate-800">
               Duplicate Product Row
             </div>
-            <div className="text-[0.77vw] text-slate-500">
+            <div className="text-[12px] text-slate-500">
               How many copies do you need?
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-[0.8vw] mb-[1.4vw]">
+        <div className="flex items-center gap-[13px] mb-[22px]">
           <button
             type="button"
             onClick={() => setCount((c) => Math.max(1, c - 1))}
-            className="w-[2.4vw] h-[2.4vw] rounded-[0.5vw] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[1.15vw] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-[38px] h-[38px] rounded-[8px] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[18px] flex items-center justify-center cursor-pointer transition-colors"
           >
             −
           </button>
@@ -151,24 +151,24 @@ const DuplicateModal = ({ onConfirm, onClose }) => {
             onChange={(e) =>
               setCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))
             }
-            className="flex-1 border border-slate-400 rounded-[0.5vw] p-[0.5vw] text-center text-[1.05vw] font-medium outline-none focus:border-blue-500 shadow-none"
+            className="flex-1 border border-slate-400 rounded-[8px] p-[8px] text-center text-[17px] font-medium outline-none focus:border-blue-500 shadow-none"
           />
           <button
             type="button"
             onClick={() => setCount((c) => Math.min(50, c + 1))}
-            className="w-[2.4vw] h-[2.4vw] rounded-[0.5vw] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[1.15vw] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-[38px] h-[38px] rounded-[8px] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[18px] flex items-center justify-center cursor-pointer transition-colors"
           >
             +
           </button>
         </div>
-        <div className="text-[0.77vw] text-slate-600 mb-[1.2vw] bg-blue-50 rounded-[0.5vw] p-[0.6vw] border border-blue-200">
+        <div className="text-[12px] text-slate-600 mb-[19px] bg-blue-50 rounded-[8px] p-[10px] border border-blue-200">
           This will add <strong>{count}</strong> copy{count > 1 ? "ies" : ""} of this product row.
         </div>
-        <div className="flex gap-[0.6vw] justify-end">
+        <div className="flex gap-[10px] justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-[1.2vw] py-[0.5vw] border border-slate-400 rounded-[0.5vw] text-[0.83vw] text-slate-600 hover:bg-slate-50 cursor-pointer font-medium transition-colors"
+            className="px-[19px] py-[8px] border border-slate-400 rounded-[8px] text-[13px] text-slate-600 hover:bg-slate-50 cursor-pointer font-medium transition-colors"
           >
             Cancel
           </button>
@@ -178,9 +178,9 @@ const DuplicateModal = ({ onConfirm, onClose }) => {
               onConfirm(count);
               onClose();
             }}
-            className="px-[1.4vw] py-[0.5vw] bg-blue-600 hover:bg-blue-700 text-white rounded-[0.5vw] text-[0.83vw] font-semibold cursor-pointer flex items-center gap-[0.4vw] transition-colors"
+            className="px-[22px] py-[8px] bg-blue-600 hover:bg-blue-700 text-white rounded-[8px] text-[13px] font-semibold cursor-pointer flex items-center gap-[6px] transition-colors"
           >
-            <Copy className="w-[0.85vw] h-[0.85vw]" />
+            <Copy className="w-[14px] h-[14px]" />
             Add {count} {count > 1 ? "Copies" : "Copy"}
           </button>
         </div>
@@ -198,26 +198,26 @@ const AddRowsModal = ({ onConfirm, onClose }) => {
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-400 p-[1.8vw] w-[22vw]"
+        className="bg-white rounded-[13px] shadow-2xl border border-slate-400 p-[29px] w-full max-w-[352px]"
       >
-        <div className="flex items-center gap-[0.6vw] mb-[1.2vw]">
-          <div className="w-[2.2vw] h-[2.2vw] rounded-full bg-blue-100 flex items-center justify-center">
-            <Plus className="w-[1.1vw] h-[1.1vw] text-blue-600" />
+        <div className="flex items-center gap-[10px] mb-[19px]">
+          <div className="w-[35px] h-[35px] rounded-full bg-blue-100 flex items-center justify-center">
+            <Plus className="w-[18px] h-[18px] text-blue-600" />
           </div>
           <div>
-            <div className="text-[0.95vw] font-semibold text-slate-800">
+            <div className="text-[15px] font-semibold text-slate-800">
               Add Product Rows
             </div>
-            <div className="text-[0.77vw] text-slate-500">
+            <div className="text-[12px] text-slate-500">
               How many rows do you want to add?
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-[0.8vw] mb-[1.4vw]">
+        <div className="flex items-center gap-[13px] mb-[22px]">
           <button
             type="button"
             onClick={() => setCount((c) => Math.max(1, c - 1))}
-            className="w-[2.4vw] h-[2.4vw] rounded-[0.5vw] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[1.15vw] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-[38px] h-[38px] rounded-[8px] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[18px] flex items-center justify-center cursor-pointer transition-colors"
           >
             −
           </button>
@@ -229,24 +229,24 @@ const AddRowsModal = ({ onConfirm, onClose }) => {
             onChange={(e) =>
               setCount(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))
             }
-            className="flex-1 border border-slate-400 rounded-[0.5vw] p-[0.5vw] text-center text-[1.05vw] font-medium outline-none focus:border-blue-500 shadow-none"
+            className="flex-1 border border-slate-400 rounded-[8px] p-[8px] text-center text-[17px] font-medium outline-none focus:border-blue-500 shadow-none"
           />
           <button
             type="button"
             onClick={() => setCount((c) => Math.min(50, c + 1))}
-            className="w-[2.4vw] h-[2.4vw] rounded-[0.5vw] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[1.15vw] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-[38px] h-[38px] rounded-[8px] border border-slate-400 text-slate-700 hover:bg-slate-100 font-medium text-[18px] flex items-center justify-center cursor-pointer transition-colors"
           >
             +
           </button>
         </div>
-        <div className="text-[0.77vw] text-slate-600 mb-[1.2vw] bg-blue-50 rounded-[0.5vw] p-[0.6vw] border border-blue-200">
+        <div className="text-[12px] text-slate-600 mb-[19px] bg-blue-50 rounded-[8px] p-[10px] border border-blue-200">
           This will add <strong>{count}</strong> new empty product row{count > 1 ? "s" : ""}.
         </div>
-        <div className="flex gap-[0.6vw] justify-end">
+        <div className="flex gap-[10px] justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-[1.2vw] py-[0.5vw] border border-slate-400 rounded-[0.5vw] text-[0.83vw] text-slate-600 hover:bg-slate-50 cursor-pointer font-medium transition-colors"
+            className="px-[19px] py-[8px] border border-slate-400 rounded-[8px] text-[13px] text-slate-600 hover:bg-slate-50 cursor-pointer font-medium transition-colors"
           >
             Cancel
           </button>
@@ -256,9 +256,9 @@ const AddRowsModal = ({ onConfirm, onClose }) => {
               onConfirm(count);
               onClose();
             }}
-            className="px-[1.4vw] py-[0.5vw] bg-blue-600 hover:bg-blue-700 text-white rounded-[0.5vw] text-[0.83vw] font-semibold cursor-pointer flex items-center gap-[0.4vw] transition-colors"
+            className="px-[22px] py-[8px] bg-blue-600 hover:bg-blue-700 text-white rounded-[8px] text-[13px] font-semibold cursor-pointer flex items-center gap-[6px] transition-colors"
           >
-            <Plus className="w-[0.85vw] h-[0.85vw]" />
+            <Plus className="w-[14px] h-[14px]" />
             Add {count} Row{count > 1 ? "s" : ""}
           </button>
         </div>
@@ -275,34 +275,34 @@ const UnsavedChangesModal = ({ onConfirm, onClose }) => {
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
-        className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-400 p-[1.4vw] w-[21vw]"
+        className="bg-white rounded-[13px] shadow-2xl border border-slate-400 p-[22px] w-full max-w-[336px]"
       >
-        <div className="flex items-start gap-[0.7vw] mb-[1.2vw]">
-          <div className="w-[2vw] h-[2vw] rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0 mt-[0.1vw]">
-            <AlertCircle className="w-[1vw] h-[1vw] text-rose-600" />
+        <div className="flex items-start gap-[11px] mb-[19px]">
+          <div className="w-[32px] h-[32px] rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0 mt-[2px]">
+            <AlertCircle className="w-[16px] h-[16px] text-rose-600" />
           </div>
           <div className="flex-1">
-            <h4 className="text-[0.95vw] font-semibold text-slate-800 leading-tight">
+            <h4 className="text-[15px] font-semibold text-slate-800 leading-tight">
               Discard Changes?
             </h4>
-            <p className="text-[0.8vw] text-slate-500 mt-[0.3vw] leading-relaxed">
+            <p className="text-[13px] text-slate-500 mt-[5px] leading-relaxed">
               You have unsaved changes. Leaving now will discard them.
             </p>
           </div>
         </div>
 
-        <div className="flex gap-[0.6vw] justify-end">
+        <div className="flex gap-[10px] justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-[1vw] h-[2vw] border border-slate-400 rounded-[0.45vw] text-[0.81vw] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
+            className="px-[16px] h-[32px] border border-slate-400 rounded-[7px] text-[13px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer transition-colors"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="px-[1.1vw] h-[2vw] bg-rose-600 hover:bg-rose-700 active:scale-95 text-white rounded-[0.45vw] text-[0.81vw] font-medium cursor-pointer transition-all shadow-xs"
+            className="px-[18px] h-[32px] bg-rose-600 hover:bg-rose-700 active:scale-95 text-white rounded-[7px] text-[13px] font-medium cursor-pointer transition-all shadow-xs"
           >
             Discard
           </button>
@@ -964,7 +964,7 @@ const ServiceMaterialForm = ({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -30 }}
       transition={{ duration: 0.2 }}
-      className="w-full h-full flex flex-col font-sans flex-1 min-h-0 overflow-hidden pr-[0.3vw]"
+      className="w-full h-full flex flex-col font-sans flex-1 min-h-0 overflow-y-auto pr-[5px]"
     >
       <AnimatePresence>
         {dupeTarget && (
@@ -991,17 +991,17 @@ const ServiceMaterialForm = ({
       </AnimatePresence>
 
       {/* Top Header Card (Styled exactly like ServiceCallForm) */}
-      <div className="flex items-center justify-between bg-white px-[1.2vw] py-[0.7vw] rounded-[0.8vw] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] border-2 border-slate-300 mb-[0.6vw] shrink-0">
-        <div className="flex items-center gap-[0.9vw]">
+      <div className="flex items-center justify-between bg-white px-[19px] py-[11px] rounded-[13px] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] border-2 border-slate-300 mb-[10px] shrink-0">
+        <div className="flex items-center gap-[14px]">
           <button
             type="button"
             onClick={handleBackClick}
-            className="flex items-center gap-[0.4vw] text-slate-600 hover:text-slate-900 border border-slate-400 bg-slate-50 hover:bg-slate-100 px-[0.75vw] py-[0.35vw] rounded-[0.5vw] cursor-pointer text-[0.83vw] font-medium transition-colors"
+            className="flex items-center gap-[6px] text-slate-600 hover:text-slate-900 border border-slate-400 bg-slate-50 hover:bg-slate-100 px-[12px] py-[6px] rounded-[8px] cursor-pointer text-[13px] font-medium transition-colors"
           >
-            <ArrowLeft className="w-[0.9vw] h-[0.9vw]" />
+            <ArrowLeft className="w-[14px] h-[14px]" />
             <span>Back</span>
           </button>
-          <h2 className="text-[1.1vw] font-bold text-slate-800">
+          <h2 className="text-[18px] font-bold text-slate-800">
             {isReadOnly
               ? "View Inward Entry"
               : isEdit
@@ -1009,13 +1009,13 @@ const ServiceMaterialForm = ({
                 : "New Service Material Inward"}
           </h2>
           {isReadOnly && (
-            <span className="text-[0.79vw] bg-purple-50 text-purple-600 border border-purple-200 px-[0.6vw] py-[0.15vw] rounded-full flex items-center gap-[0.3vw] font-semibold">
-              <Eye className="w-[0.85vw] h-[0.85vw]" />
+            <span className="text-[13px] bg-purple-50 text-purple-600 border border-purple-200 px-[10px] py-[2px] rounded-full flex items-center gap-[5px] font-semibold">
+              <Eye className="w-[14px] h-[14px]" />
               Read Only Mode
             </span>
           )}
           {!isReadOnly && !isEdit && products.length > 1 && (
-            <span className="text-[0.79vw] bg-blue-50 text-blue-600 border border-blue-200 px-[0.6vw] py-[0.15vw] rounded-full font-semibold">
+            <span className="text-[13px] bg-blue-50 text-blue-600 border border-blue-200 px-[10px] py-[2px] rounded-full font-semibold">
               {products.length} products in this entry
             </span>
           )}
@@ -1024,37 +1024,37 @@ const ServiceMaterialForm = ({
 
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+      <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-y-auto">
         {/* Scrollable Middle Content */}
-        <div className="flex-1 min-h-0 overflow-y-auto pr-[0.4vw] flex flex-col gap-[0.9vw] pb-[0.8vw] custom-scrollbar">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-[6px] flex flex-col gap-[14px] pb-[13px] custom-scrollbar">
 
           {/* SECTION 1: Customer Information */}
-          <div className="bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-2 border-slate-300 p-[1.2vw]">
-            <div className="flex items-center gap-[0.45vw] mb-[0.9vw] pb-[0.6vw] border-b border-slate-100">
-              <span className="w-[0.25vw] h-[0.9vw] bg-blue-600 rounded-full inline-block" />
-              <User className="w-[1vw] h-[1vw] text-blue-600" />
-              <h3 className="text-[0.87vw] font-bold text-slate-800 uppercase tracking-wider">
+          <div className="bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-2 border-slate-300 p-[19px]">
+            <div className="flex items-center gap-[7px] mb-[14px] pb-[10px] border-b border-slate-100">
+              <span className="w-[4px] h-[14px] bg-blue-600 rounded-full inline-block" />
+              <User className="w-[16px] h-[16px] text-blue-600" />
+              <h3 className="text-[14px] font-bold text-slate-800 uppercase tracking-wider">
                 Customer Information
               </h3>
             </div>
 
-            <div className="grid grid-cols-4 gap-[1.2vw]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[19px]">
               {/* Row 1, Col 1: Date */}
-              <div className="flex flex-col gap-[0.35vw]">
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex items-center h-[1.3vw]">
+              <div className="flex flex-col gap-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 flex items-center h-[21px]">
                   Date
                 </label>
                 <input
                   readOnly
                   value={fmtDate(base.date)}
-                  className="bg-slate-100/70 border border-slate-400 rounded-[0.5vw] h-[2.3vw] px-[0.75vw] text-[0.85vw] text-slate-600 cursor-not-allowed font-medium outline-none"
+                  className="bg-slate-100/70 border border-slate-400 rounded-[8px] h-[37px] px-[12px] text-[14px] text-slate-600 cursor-not-allowed font-medium outline-none"
                   title="Auto date (read only)"
                 />
               </div>
 
               {/* Row 1, Col 2: Reference No (Customer) */}
-              <div className="flex flex-col gap-[0.35vw]">
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex items-center h-[1.3vw]">
+              <div className="flex flex-col gap-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 flex items-center h-[21px]">
                   Reference No <span className="text-slate-400 font-medium ml-1">(Customer)</span>
                 </label>
                 <input
@@ -1063,13 +1063,13 @@ const ServiceMaterialForm = ({
                   onChange={(e) => sb("refNoCustomer", e.target.value)}
                   disabled={isReadOnly}
                   placeholder="Enter customer ref no…"
-                  className="w-full border border-slate-400 rounded-[0.5vw] h-[2.3vw] px-[0.75vw] text-[0.85vw] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:bg-slate-100/70 disabled:cursor-not-allowed transition-all"
+                  className="w-full border border-slate-400 rounded-[8px] h-[37px] px-[12px] text-[14px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:bg-slate-100/70 disabled:cursor-not-allowed transition-all"
                 />
               </div>
 
               {/* Row 1, Col 3: Reference No (Internal) */}
-              <div className="flex flex-col gap-[0.35vw]">
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex items-center h-[1.3vw]">
+              <div className="flex flex-col gap-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 flex items-center h-[21px]">
                   Reference No <span className="text-slate-400 font-medium ml-1">(Internal)</span>
                 </label>
                 <input
@@ -1078,13 +1078,13 @@ const ServiceMaterialForm = ({
                   onChange={(e) => sb("refNoInternal", e.target.value)}
                   disabled={isReadOnly}
                   placeholder="Enter internal ref no…"
-                  className="w-full border border-slate-400 rounded-[0.5vw] h-[2.3vw] px-[0.75vw] text-[0.85vw] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:bg-slate-100/70 disabled:cursor-not-allowed transition-all"
+                  className="w-full border border-slate-400 rounded-[8px] h-[37px] px-[12px] text-[14px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:bg-slate-100/70 disabled:cursor-not-allowed transition-all"
                 />
               </div>
 
               {/* Row 1, Col 4: Category */}
-              <div className="flex flex-col gap-[0.35vw]">
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex items-center h-[1.3vw]">
+              <div className="flex flex-col gap-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 flex items-center h-[21px]">
                   Category
                 </label>
                 <CustomDropdown
@@ -1104,28 +1104,28 @@ const ServiceMaterialForm = ({
                       label: t.name,
                     })),
                   ]}
-                  triggerClassName="h-[2.3vw] !rounded-[0.5vw] border-slate-400 text-[0.85vw] text-slate-800 bg-white"
+                  triggerClassName="h-[37px] !rounded-[8px] border-slate-400 text-[14px] text-slate-800 bg-white"
                 />
               </div>
 
               {/* Row 2, Col 1-2: Customer Name (col-span-2) */}
-              <div className="col-span-2 flex flex-col gap-[0.35vw] relative" ref={custRef}>
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex justify-between items-center h-[1.3vw]">
+              <div className="col-span-2 flex flex-col gap-[6px] relative" ref={custRef}>
+                <label className="text-[13px] font-semibold text-slate-700 flex justify-between items-center h-[21px]">
                   <span>
                     Customer Name <span className="text-rose-500">*</span>
                     {base.customerCode && (
-                      <span className="ml-[0.5vw] text-[0.75vw] font-mono text-slate-400 font-medium">
+                      <span className="ml-[8px] text-[12px] font-mono text-slate-400 font-medium">
                         ({base.customerCode})
                       </span>
                     )}
                   </span>
-                  <span className="text-[0.77vw] text-slate-400 font-medium">
+                  <span className="text-[12px] text-slate-400 font-medium">
                     ({filteredCustomers.length} available)
                   </span>
                 </label>
-                <div className="flex gap-[0.5vw]">
+                <div className="flex gap-[8px]">
                   <div className="relative flex-1">
-                    <Search className="absolute left-[0.7vw] top-1/2 -translate-y-1/2 w-[0.95vw] h-[0.95vw] text-slate-400" />
+                    <Search className="absolute left-[11px] top-1/2 -translate-y-1/2 w-[15px] h-[15px] text-slate-400" />
                     <input
                       type="text"
                       value={custSearch}
@@ -1147,7 +1147,7 @@ const ServiceMaterialForm = ({
                       }}
                       disabled={isReadOnly}
                       placeholder="Search & select customer…"
-                      className="w-full border border-slate-400 rounded-[0.5vw] pl-[2.2vw] pr-[2vw] h-[2.3vw] bg-white text-[0.85vw] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:bg-slate-100/70 disabled:cursor-not-allowed transition-all"
+                      className="w-full border border-slate-400 rounded-[8px] pl-[35px] pr-[32px] h-[37px] bg-white text-[14px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 disabled:bg-slate-100/70 disabled:cursor-not-allowed transition-all"
                     />
                     {custSearch && !isReadOnly && (
                       <button
@@ -1159,10 +1159,10 @@ const ServiceMaterialForm = ({
                           setProducts([emptyProduct()]);
                           setShowCustDrop(false);
                         }}
-                        className="absolute right-[0.6vw] top-1/2 -translate-y-1/2 p-[0.15vw] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                        className="absolute right-[10px] top-1/2 -translate-y-1/2 p-[2px] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
                         title="Clear Customer"
                       >
-                        <X className="w-[0.85vw] h-[0.85vw]" />
+                        <X className="w-[14px] h-[14px]" />
                       </button>
                     )}
                   </div>
@@ -1187,35 +1187,35 @@ const ServiceMaterialForm = ({
                         });
                         setShowAddCustModal(true);
                       }}
-                      className="flex items-center gap-[0.35vw] bg-blue-600 hover:bg-blue-700 text-white px-[0.9vw] h-[2.3vw] rounded-[0.5vw] cursor-pointer text-[0.83vw] font-medium transition-colors shrink-0 shadow-xs"
+                      className="flex items-center gap-[6px] bg-blue-600 hover:bg-blue-700 text-white px-[14px] h-[37px] rounded-[8px] cursor-pointer text-[13px] font-medium transition-colors shrink-0 shadow-xs"
                     >
-                      <UserPlus className="w-[0.9vw] h-[0.9vw]" />
+                      <UserPlus className="w-[14px] h-[14px]" />
                       <span>New</span>
                     </button>
                   )}
                 </div>
 
                 {showCustDrop && !isReadOnly && (
-                  <div className="absolute top-full left-0 w-full bg-white border border-slate-400 shadow-xl rounded-[0.5vw] mt-[0.3vw] max-h-[14vw] overflow-y-auto z-30">
+                  <div className="absolute top-full left-0 w-full bg-white border border-slate-400 shadow-xl rounded-[8px] mt-[5px] max-h-[224px] overflow-y-auto z-30">
                     <div className="cust-drop-container">
                       {filteredCustomers.map((c, i) => (
                         <div
                           key={i}
                           onClick={() => selectCustomer(c)}
-                          className={`p-[0.65vw] cursor-pointer border-b border-slate-100 last:border-0 flex justify-between items-center transition-colors ${
+                          className={`p-[10px] cursor-pointer border-b border-slate-100 last:border-0 flex justify-between items-center transition-colors ${
                             i === custActiveIndex ? "bg-blue-100" : "hover:bg-blue-50/70"
                           }`}
                         >
                           <div>
-                            <div className="font-semibold text-slate-800 text-[0.85vw]">
+                            <div className="font-semibold text-slate-800 text-[14px]">
                               {c.name}
                             </div>
-                            <div className="text-[0.73vw] text-slate-400 font-mono">
+                            <div className="text-[12px] text-slate-400 font-mono">
                               {c.code}
                             </div>
                           </div>
                           <span
-                            className={`text-[0.73vw] px-[0.5vw] py-[0.15vw] rounded-full font-medium border ${getTypeColor(c.type, partyTypes)}`}
+                            className={`text-[12px] px-[8px] py-[2px] rounded-full font-medium border ${getTypeColor(c.type, partyTypes)}`}
                           >
                             {c.type}
                           </span>
@@ -1223,7 +1223,7 @@ const ServiceMaterialForm = ({
                       ))}
                     </div>
                     {filteredCustomers.length === 0 && (
-                      <div className="p-[1vw] text-slate-400 text-center text-[0.81vw]">
+                      <div className="p-[16px] text-slate-400 text-center text-[13px]">
                         No customers found
                       </div>
                     )}
@@ -1232,8 +1232,8 @@ const ServiceMaterialForm = ({
               </div>
 
               {/* Row 2, Col 3: Unit (comes before site) */}
-              <div className="col-span-1 flex flex-col gap-[0.35vw]">
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex items-center h-[1.3vw]">
+              <div className="col-span-1 flex flex-col gap-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 flex items-center h-[21px]">
                   Unit
                 </label>
                 <CustomDropdown
@@ -1248,13 +1248,13 @@ const ServiceMaterialForm = ({
                       label: u.name,
                     })),
                   ]}
-                  triggerClassName="h-[2.3vw] !rounded-[0.5vw] border-slate-400 text-[0.85vw] text-slate-800 bg-white"
+                  triggerClassName="h-[37px] !rounded-[8px] border-slate-400 text-[14px] text-slate-800 bg-white"
                 />
               </div>
 
               {/* Row 2, Col 4: Site (mandatory with *) */}
-              <div className="col-span-1 flex flex-col gap-[0.35vw]">
-                <label className="text-[0.81vw] font-semibold text-slate-700 flex items-center h-[1.3vw]">
+              <div className="col-span-1 flex flex-col gap-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 flex items-center h-[21px]">
                   Site <span className="text-rose-500">*</span>
                 </label>
                 <CustomDropdown
@@ -1269,23 +1269,23 @@ const ServiceMaterialForm = ({
                       label: s.name,
                     })),
                   ]}
-                  triggerClassName="h-[2.3vw] !rounded-[0.5vw] border-slate-400 text-[0.85vw] text-slate-800 bg-white"
+                  triggerClassName="h-[37px] !rounded-[8px] border-slate-400 text-[14px] text-slate-800 bg-white"
                 />
               </div>
             </div>
           </div>
 
           {/* SECTION 2: Product & Service Details */}
-          <div className="bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-2 border-slate-300 p-[1.2vw]">
-            <div className="flex items-center justify-between mb-[0.9vw] pb-[0.6vw] border-b border-slate-100">
-              <div className="flex items-center gap-[0.45vw]">
-                <span className="w-[0.25vw] h-[0.9vw] bg-indigo-600 rounded-full inline-block" />
-                <Package className="w-[1vw] h-[1vw] text-indigo-600" />
-                <h3 className="text-[0.87vw] font-bold text-slate-800 uppercase tracking-wider">
+          <div className="bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-2 border-slate-300 p-[19px]">
+            <div className="flex items-center justify-between mb-[14px] pb-[10px] border-b border-slate-100">
+              <div className="flex items-center gap-[7px]">
+                <span className="w-[4px] h-[14px] bg-indigo-600 rounded-full inline-block" />
+                <Package className="w-[16px] h-[16px] text-indigo-600" />
+                <h3 className="text-[14px] font-bold text-slate-800 uppercase tracking-wider">
                   Product &amp; Service Details
                 </h3>
                 {base.customerCode && (
-                  <span className="ml-[0.5vw] text-[0.75vw] bg-blue-50 text-blue-600 border border-blue-200 px-[0.5vw] py-[0.1vw] rounded-full font-semibold">
+                  <span className="ml-[8px] text-[12px] bg-blue-50 text-blue-600 border border-blue-200 px-[8px] py-[2px] rounded-full font-semibold">
                     {products.length} count{products.length > 1 ? "s" : ""}
                   </span>
                 )}
@@ -1294,22 +1294,22 @@ const ServiceMaterialForm = ({
                 <button
                   type="button"
                   onClick={() => setShowAddRowsModal(true)}
-                  className="flex items-center gap-[0.35vw] bg-blue-600 hover:bg-blue-700 text-white px-[0.9vw] h-[2.1vw] rounded-[0.5vw] text-[0.83vw] font-medium cursor-pointer transition-colors shadow-xs"
+                  className="flex items-center gap-[6px] bg-blue-600 hover:bg-blue-700 text-white px-[14px] h-[34px] rounded-[8px] text-[13px] font-medium cursor-pointer transition-colors shadow-xs"
                 >
-                  <PlusCircle className="w-[0.9vw] h-[0.9vw]" />
+                  <PlusCircle className="w-[14px] h-[14px]" />
                   <span>Add Product Row</span>
                 </button>
               )}
             </div>
 
             {!base.customerCode && !isReadOnly && (
-              <div className="text-[0.83vw] font-medium text-blue-700 bg-blue-50/70 border border-dashed border-blue-300 rounded-[0.6vw] p-[1.6vw] text-center mb-[0.4vw]">
+              <div className="text-[13px] font-medium text-blue-700 bg-blue-50/70 border border-dashed border-blue-300 rounded-[10px] p-[26px] text-center mb-[6px]">
                 Please search and select a Customer from the dropdown above to enable product entry.
               </div>
             )}
 
             {base.customerCode && (
-              <div className="mt-[0.6vw]">
+              <div className="mt-[10px]">
                 <EditableProductTable
                   products={products}
                   setProducts={setProducts}
@@ -1335,21 +1335,21 @@ const ServiceMaterialForm = ({
         </div>
 
         {/* Footer Action Bar (Exact ServiceCallForm Style) */}
-        <div className="flex justify-end gap-[0.8vw] bg-white border border-slate-400 py-[0.65vw] px-[1.2vw] rounded-[0.8vw] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] mt-[0.5vw] shrink-0">
+        <div className="flex justify-end gap-[13px] bg-white border border-slate-400 py-[10px] px-[19px] rounded-[13px] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] mt-[8px] shrink-0">
           <button
             type="button"
             onClick={handleBackClick}
-            className="px-[1.4vw] h-[2.2vw] border border-slate-400 bg-white hover:bg-slate-50 text-slate-700 rounded-[0.5vw] cursor-pointer flex items-center gap-[0.4vw] font-medium text-[0.83vw] transition-colors"
+            className="px-[22px] h-[35px] border border-slate-400 bg-white hover:bg-slate-50 text-slate-700 rounded-[8px] cursor-pointer flex items-center gap-[6px] font-medium text-[13px] transition-colors"
           >
-            <X className="w-[0.9vw] h-[0.9vw]" />
+            <X className="w-[14px] h-[14px]" />
             <span>{isReadOnly ? "Close" : "Cancel"}</span>
           </button>
           {!isReadOnly && (isEdit ? canUpdate : canWrite) && (
             <button
               type="submit"
-              className="px-[1.6vw] h-[2.2vw] bg-blue-600 hover:bg-blue-700 text-white rounded-[0.5vw] flex items-center gap-[0.4vw] cursor-pointer font-medium text-[0.83vw] shadow-sm hover:shadow transition-all"
+              className="px-[26px] h-[35px] bg-blue-600 hover:bg-blue-700 text-white rounded-[8px] flex items-center gap-[6px] cursor-pointer font-medium text-[13px] shadow-sm hover:shadow transition-all"
             >
-              <Save className="w-[0.9vw] h-[0.9vw]" />
+              <Save className="w-[14px] h-[14px]" />
               <span>{isEdit ? "Update Entry" : "Register Inward"}</span>
             </button>
           )}
@@ -1358,25 +1358,25 @@ const ServiceMaterialForm = ({
 
       {/* Add Customer Modal (Like ServiceCallForm) */}
       {showAddCustModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-[1vw]">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-[16px]">
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="bg-white w-[54vw] rounded-[1vw] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden max-h-[88vh] flex flex-col border border-gray-100"
+            className="bg-white w-full max-w-[864px] rounded-[16px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden max-h-[88vh] flex flex-col border border-gray-100"
           >
             {/* Modal Header */}
-            <div className="px-[1.2vw] py-[0.9vw] border-b border-gray-100 flex justify-between items-center bg-white">
-              <div className="flex items-center gap-[0.5vw]">
-                <div className="w-[2vw] h-[2vw] rounded-[0.5vw] bg-blue-50 flex items-center justify-center text-blue-600">
-                  <UserPlus className="w-[1vw] h-[1vw]" />
+            <div className="px-[19px] py-[14px] border-b border-gray-100 flex justify-between items-center bg-white">
+              <div className="flex items-center gap-[8px]">
+                <div className="w-[32px] h-[32px] rounded-[8px] bg-blue-50 flex items-center justify-center text-blue-600">
+                  <UserPlus className="w-[16px] h-[16px]" />
                 </div>
                 <div>
-                  <h2 className="text-[1.1vw] font-bold text-gray-900 leading-none">
+                  <h2 className="text-[18px] font-bold text-gray-900 leading-none">
                     Add Customer & Items
                   </h2>
-                  <p className="text-[0.73vw] text-gray-400 font-medium mt-[0.15vw]">
+                  <p className="text-[12px] text-gray-400 font-medium mt-[2px]">
                     Register a new party and catalog item details
                   </p>
                 </div>
@@ -1384,41 +1384,41 @@ const ServiceMaterialForm = ({
               <button
                 type="button"
                 onClick={() => setShowAddCustModal(false)}
-                className="w-[1.8vw] h-[1.8vw] rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-[29px] h-[29px] rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center transition-colors cursor-pointer"
               >
-                <X className="w-[1vw] h-[1vw]" />
+                <X className="w-[16px] h-[16px]" />
               </button>
             </div>
 
             {/* Form Content */}
             <form
               onSubmit={handleAddCustomerSubmit}
-              className="p-[1.2vw] flex flex-col gap-[1vw] overflow-y-auto"
+              className="p-[19px] flex flex-col gap-[16px] overflow-y-auto"
             >
               {/* Party Details Card */}
-              <div className="bg-slate-50/60 p-[1vw] rounded-[0.7vw] border border-slate-400/80">
-                <div className="flex items-center gap-[0.4vw] mb-[0.8vw]">
-                  <span className="w-[0.25vw] h-[0.8vw] bg-blue-600 rounded-full inline-block" />
-                  <h3 className="text-[0.87vw] font-bold text-gray-800 uppercase tracking-wider">
+              <div className="bg-slate-50/60 p-[16px] rounded-[11px] border border-slate-400/80">
+                <div className="flex items-center gap-[6px] mb-[13px]">
+                  <span className="w-[4px] h-[13px] bg-blue-600 rounded-full inline-block" />
+                  <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wider">
                     Party Details
                   </h3>
                 </div>
 
-                <div className="grid grid-cols-2 gap-[1vw] mb-[0.8vw]">
-                  <div className="flex flex-col gap-[0.3vw]">
-                    <label className="text-[0.79vw] font-semibold text-gray-700">
-                      Party Code <span className="text-slate-400 font-normal text-[0.7vw]">(Auto-generated if blank)</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] mb-[13px]">
+                  <div className="flex flex-col gap-[5px]">
+                    <label className="text-[13px] font-semibold text-gray-700">
+                      Party Code <span className="text-slate-400 font-normal text-[11px]">(Auto-generated if blank)</span>
                     </label>
                     <AutocompleteInput
                       value={newCustomer.partyCode}
                       onChange={handleAddPartyCodeChange}
                       suggestions={uniquePartyCodes}
                       placeholder="e.g. CUS-001"
-                      className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                      className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                     />
                   </div>
-                  <div className="flex flex-col gap-[0.3vw]">
-                    <label className="text-[0.79vw] font-semibold text-gray-700">
+                  <div className="flex flex-col gap-[5px]">
+                    <label className="text-[13px] font-semibold text-gray-700">
                       Party Type
                     </label>
                     <CustomDropdown
@@ -1431,8 +1431,8 @@ const ServiceMaterialForm = ({
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-[0.3vw] mb-[0.8vw]">
-                  <label className="text-[0.79vw] font-semibold text-gray-700">
+                <div className="flex flex-col gap-[5px] mb-[13px]">
+                  <label className="text-[13px] font-semibold text-gray-700">
                     Party Description <span className="text-rose-500">*</span>
                   </label>
                   <AutocompleteInput
@@ -1441,72 +1441,72 @@ const ServiceMaterialForm = ({
                     onChange={handleAddPartyDescChange}
                     suggestions={uniquePartyDescriptions}
                     placeholder="Company / Customer Name"
-                    className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-[1vw]">
-                  <div className="flex flex-col gap-[0.3vw]">
-                    <label className="text-[0.79vw] font-semibold text-gray-700">State</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+                  <div className="flex flex-col gap-[5px]">
+                    <label className="text-[13px] font-semibold text-gray-700">State</label>
                     <AutocompleteInput
                       value={newCustomer.state}
                       onChange={(val) => setNewCustomer({ ...newCustomer, state: val })}
                       suggestions={uniqueStates}
                       placeholder="e.g. Tamil Nadu"
-                      className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                      className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                     />
                   </div>
-                  <div className="flex flex-col gap-[0.3vw]">
-                    <label className="text-[0.79vw] font-semibold text-gray-700">District / City</label>
+                  <div className="flex flex-col gap-[5px]">
+                    <label className="text-[13px] font-semibold text-gray-700">District / City</label>
                     <AutocompleteInput
                       value={newCustomer.districtCity}
                       onChange={(val) => setNewCustomer({ ...newCustomer, districtCity: val })}
                       suggestions={addModalDistricts}
                       placeholder="e.g. Coimbatore"
-                      className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                      className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Items Section Card */}
-              <div className="bg-white border border-slate-400/90 rounded-[0.7vw] p-[1vw] shadow-2xs">
-                <div className="flex justify-between items-center mb-[0.6vw]">
-                  <div className="flex items-center gap-[0.4vw]">
-                    <span className="w-[0.25vw] h-[0.8vw] bg-indigo-600 rounded-full inline-block" />
-                    <h3 className="text-[0.87vw] font-bold text-gray-800 uppercase tracking-wider">
+              <div className="bg-white border border-slate-400/90 rounded-[11px] p-[16px] shadow-2xs">
+                <div className="flex justify-between items-center mb-[10px]">
+                  <div className="flex items-center gap-[6px]">
+                    <span className="w-[4px] h-[13px] bg-indigo-600 rounded-full inline-block" />
+                    <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wider">
                       Product Items
                     </h3>
                   </div>
                   <button
                     type="button"
                     onClick={handleAddCustItemRow}
-                    className="text-blue-600 hover:text-blue-700 text-[0.79vw] font-semibold flex items-center gap-[0.3vw] cursor-pointer hover:underline"
+                    className="text-blue-600 hover:text-blue-700 text-[13px] font-semibold flex items-center gap-[5px] cursor-pointer hover:underline"
                   >
-                    <PlusCircle className="w-[0.85vw] h-[0.85vw]" /> Add Item
+                    <PlusCircle className="w-[14px] h-[14px]" /> Add Item
                   </button>
                 </div>
 
-                <div className="space-y-[0.6vw]">
+                <div className="space-y-[10px]">
                   {newCustomer.items.map((item, idx) => {
                     const isExisting = item._existing;
                     return (
                       <div
                         key={idx}
-                        className={`flex gap-[0.5vw] items-center border-b border-gray-100 pb-[0.6vw] last:border-0 ${
-                          isExisting ? "bg-blue-50/40 rounded-[0.4vw] p-[0.4vw]" : ""
+                        className={`flex gap-[8px] items-center border-b border-gray-100 pb-[10px] last:border-0 ${
+                          isExisting ? "bg-blue-50/40 rounded-[6px] p-[6px]" : ""
                         }`}
                       >
                         {isExisting && (
                           <div className="flex flex-col justify-end shrink-0">
-                            <span className="text-[0.67vw] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                            <span className="text-[11px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
                               Existing
                             </span>
                           </div>
                         )}
-                        <div className="flex-1 flex flex-col gap-[0.2vw]">
+                        <div className="flex-1 flex flex-col gap-[3px]">
                           {idx === 0 && (
-                            <label className="text-[0.73vw] font-semibold text-gray-500">
+                            <label className="text-[12px] font-semibold text-gray-500">
                               Segment
                             </label>
                           )}
@@ -1515,12 +1515,12 @@ const ServiceMaterialForm = ({
                             onChange={(val) => handleCustItemChange(idx, "productSegment", val)}
                             suggestions={uniqueSegments}
                             placeholder="Segment"
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                           />
                         </div>
-                        <div className="flex-1 flex flex-col gap-[0.2vw]">
+                        <div className="flex-1 flex flex-col gap-[3px]">
                           {idx === 0 && (
-                            <label className="text-[0.73vw] font-semibold text-gray-500">
+                            <label className="text-[12px] font-semibold text-gray-500">
                               Item Code
                             </label>
                           )}
@@ -1528,15 +1528,15 @@ const ServiceMaterialForm = ({
                             value={item.itemCode}
                             readOnly={isExisting}
                             onChange={(e) => handleCustItemChange(idx, "itemCode", e.target.value)}
-                            className={`w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono transition-all ${
+                            className={`w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono transition-all ${
                               isExisting ? "bg-gray-100 text-gray-400 cursor-not-allowed" : ""
                             }`}
                             placeholder="Item Code"
                           />
                         </div>
-                        <div className="flex-[2] flex flex-col gap-[0.2vw]">
+                        <div className="flex-[2] flex flex-col gap-[3px]">
                           {idx === 0 && (
-                            <label className="text-[0.73vw] font-semibold text-gray-500">
+                            <label className="text-[12px] font-semibold text-gray-500">
                               Description
                             </label>
                           )}
@@ -1545,12 +1545,12 @@ const ServiceMaterialForm = ({
                             onChange={(val) => handleCustItemChange(idx, "itemDescription", val)}
                             suggestions={uniqueItemDescriptions}
                             placeholder="Item Description"
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                           />
                         </div>
-                        <div className="flex-[0.8] flex flex-col gap-[0.2vw]">
+                        <div className="flex-[0.8] flex flex-col gap-[3px]">
                           {idx === 0 && (
-                            <label className="text-[0.73vw] font-semibold text-gray-500">
+                            <label className="text-[12px] font-semibold text-gray-500">
                               Warranty (days)
                             </label>
                           )}
@@ -1561,7 +1561,7 @@ const ServiceMaterialForm = ({
                             onChange={(e) =>
                               handleCustItemChange(idx, "warrantyPeriodDays", e.target.value)
                             }
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all font-semibold"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all font-semibold"
                             placeholder="Days"
                           />
                         </div>
@@ -1571,11 +1571,11 @@ const ServiceMaterialForm = ({
                             type="button"
                             onClick={() => handleRemoveCustItemRow(idx)}
                             disabled={newCustomer.items.length === 1 && !isExisting}
-                            className={`p-[0.35vw] text-gray-400 hover:text-rose-600 disabled:opacity-20 cursor-pointer transition-colors ${
-                              idx === 0 ? "mt-[1.1vw]" : ""
+                            className={`p-[6px] text-gray-400 hover:text-rose-600 disabled:opacity-20 cursor-pointer transition-colors ${
+                              idx === 0 ? "mt-[18px]" : ""
                             }`}
                           >
-                            <MinusCircle className="w-[1vw] h-[1vw]" />
+                            <MinusCircle className="w-[16px] h-[16px]" />
                           </button>
                         </div>
                       </div>
@@ -1585,17 +1585,17 @@ const ServiceMaterialForm = ({
               </div>
 
               {/* Footer Buttons */}
-              <div className="flex justify-end gap-[0.6vw] pt-[0.4vw]">
+              <div className="flex justify-end gap-[10px] pt-[6px]">
                 <button
                   type="button"
                   onClick={() => setShowAddCustModal(false)}
-                  className="px-[1.2vw] h-[2.2vw] border border-slate-400 rounded-[0.45vw] text-gray-600 hover:bg-gray-50 text-[0.81vw] font-semibold transition-all cursor-pointer"
+                  className="px-[19px] h-[35px] border border-slate-400 rounded-[7px] text-gray-600 hover:bg-gray-50 text-[13px] font-semibold transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-[1.4vw] h-[2.2vw] bg-blue-600 text-white rounded-[0.45vw] hover:bg-blue-700 text-[0.81vw] font-semibold shadow-xs flex items-center gap-[0.4vw] transition-all cursor-pointer"
+                  className="px-[22px] h-[35px] bg-blue-600 text-white rounded-[7px] hover:bg-blue-700 text-[13px] font-semibold shadow-xs flex items-center gap-[6px] transition-all cursor-pointer"
                 >
                   Save All
                 </button>

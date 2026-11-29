@@ -383,7 +383,7 @@ export default function ServiceCallAssignment() {
   };
 
   return (
-    <div className="w-full h-full font-sans text-[0.87vw] flex flex-col flex-1 min-h-0 overflow-hidden">
+    <div className="w-full h-full font-sans text-[14px] flex flex-col flex-1 min-h-0 overflow-hidden">
       <AnimatePresence mode="wait">
         {selectedGroup ? (
           <motion.div
@@ -392,34 +392,34 @@ export default function ServiceCallAssignment() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -25 }}
             transition={{ duration: 0.2 }}
-            className="w-full h-full flex flex-col flex-1 min-h-0 overflow-hidden gap-[0.7vw]"
+            className="w-full h-full flex flex-col flex-1 min-h-0 overflow-hidden gap-[11px]"
           >
             {/* Top Navigation & Action Header */}
-            <div className="flex items-center justify-between bg-white px-[1.2vw] py-[0.7vw] rounded-[0.8vw] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] border-2 border-slate-300 shrink-0">
-              <div className="flex items-center gap-[0.8vw]">
+            <div className="flex items-center justify-between bg-white px-[19px] py-[11px] rounded-[13px] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.05)] border-2 border-slate-300 shrink-0">
+              <div className="flex items-center gap-[13px]">
                 <button
                   type="button"
                   onClick={handleCloseAssignView}
-                  className="flex items-center gap-[0.35vw] text-slate-700 hover:text-slate-900 border-[1.5px] border-slate-400 bg-white hover:bg-slate-50 px-[0.7vw] py-[0.35vw] rounded-[0.5vw] cursor-pointer text-[0.83vw] font-semibold transition-colors"
+                  className="flex items-center gap-[6px] text-slate-700 hover:text-slate-900 border-[1.5px] border-slate-400 bg-white hover:bg-slate-50 px-[11px] py-[6px] rounded-[8px] cursor-pointer text-[13px] font-semibold transition-colors"
                 >
-                  <ChevronLeft className="w-[0.9vw] h-[0.9vw]" />
+                  <ChevronLeft className="w-[14px] h-[14px]" />
                   <span>Back to Queue</span>
                 </button>
-                <div className="h-[1.6vw] w-[1px] bg-slate-300 mx-[0.2vw]" />
-                <div className="flex items-center gap-[0.6vw]">
-                  <div className="w-[2.2vw] h-[2.2vw] bg-[#1a73e8] rounded-[0.55vw] flex items-center justify-center text-white shadow-[0_2px_8px_-1px_rgba(26,115,232,0.4)]">
-                    <UserPlus className="w-[1.1vw] h-[1.1vw]" />
+                <div className="h-[26px] w-[1px] bg-slate-300 mx-[3px]" />
+                <div className="flex items-center gap-[10px]">
+                  <div className="w-[35px] h-[35px] bg-[#1a73e8] rounded-[9px] flex items-center justify-center text-white shadow-[0_2px_8px_-1px_rgba(26,115,232,0.4)]">
+                    <UserPlus className="w-[18px] h-[18px]" />
                   </div>
                   <div>
-                    <div className="flex items-center gap-[0.5vw]">
-                      <h2 className="text-[1.1vw] font-bold text-slate-900 leading-tight">
+                    <div className="flex items-center gap-[8px]">
+                      <h2 className="text-[18px] font-bold text-slate-900 leading-tight">
                         Allocate Field Engineer
                       </h2>
-                      <span className="text-[0.73vw] bg-blue-50 text-blue-700 px-[0.45vw] py-[0.1vw] rounded font-semibold border border-blue-200">
+                      <span className="text-[12px] bg-blue-50 text-blue-700 px-[7px] py-[2px] rounded font-semibold border border-blue-200">
                         {selectedGroup.callNumber}
                       </span>
                     </div>
-                    <div className="text-[0.77vw] text-slate-500 font-medium mt-[0.25vw]">
+                    <div className="text-[12px] text-slate-500 font-medium mt-[4px]">
                       Assign engineer and define initial SLA response window
                     </div>
                   </div>
@@ -429,119 +429,119 @@ export default function ServiceCallAssignment() {
 
             {/* SLA Warning Ribbon */}
             {!slaLoading && !slaIsConfigured && selectedGroup && (
-              <div className="flex items-center gap-[0.6vw] bg-amber-50 border border-amber-200/90 rounded-[0.6vw] px-[0.9vw] py-[0.45vw] shrink-0">
-                <AlertTriangle className="w-[0.9vw] h-[0.9vw] text-amber-600 shrink-0" />
-                <span className="text-[0.77vw] text-amber-800 font-medium">
+              <div className="flex items-center gap-[10px] bg-amber-50 border border-amber-200/90 rounded-[10px] px-[14px] py-[7px] shrink-0">
+                <AlertTriangle className="w-[14px] h-[14px] text-amber-600 shrink-0" />
+                <span className="text-[12px] text-amber-800 font-medium">
                   No custom SLA registered for {selectedGroup.customerType} / {selectedGroup.segment} — using standard Level-1 flow default.
                 </span>
               </div>
             )}
 
             {/* Call Details Summary Ribbon */}
-            <div className="bg-white rounded-[0.8vw] border-2 border-slate-300 px-[1.2vw] py-[0.85vw] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] grid grid-cols-5 divide-x-2 divide-slate-200 shrink-0">
-              <div className="flex flex-col items-center justify-center pr-[1vw]">
+            <div className="bg-white rounded-[13px] border-2 border-slate-300 px-[19px] py-[14px] shadow-[0_2px_10px_-2px_rgba(0,0,0,0.04)] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 divide-x-2 divide-slate-200 shrink-0">
+              <div className="flex flex-col items-center justify-center pr-[16px]">
                 <div className="flex flex-col items-start text-left max-w-full">
-                  <span className="text-[0.79vw] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[0.3vw]">
-                    <User className="w-[0.78vw] h-[0.78vw] text-[#530000]" /> Customer
+                  <span className="text-[13px] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[5px]">
+                    <User className="w-[12px] h-[12px] text-[#530000]" /> Customer
                   </span>
-                  <span className="text-[0.83vw] text-slate-800 font-medium truncate mt-[0.2vw] max-w-full" title={selectedGroup.customerName}>
+                  <span className="text-[13px] text-slate-800 font-medium truncate mt-[3px] max-w-full" title={selectedGroup.customerName}>
                     {selectedGroup.customerName}
                   </span>
-                  <span className="text-[0.71vw] text-slate-600 font-mono font-medium">{selectedGroup.partyCode}</span>
+                  <span className="text-[11px] text-slate-600 font-mono font-medium">{selectedGroup.partyCode}</span>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center px-[1vw]">
+              <div className="flex flex-col items-center justify-center px-[16px]">
                 <div className="flex flex-col items-start text-left max-w-full">
-                  <span className="text-[0.79vw] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[0.3vw]">
-                    <MapPin className="w-[0.78vw] h-[0.78vw] text-[#530000]" /> Location &amp; Site
+                  <span className="text-[13px] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[5px]">
+                    <MapPin className="w-[12px] h-[12px] text-[#530000]" /> Location &amp; Site
                   </span>
-                  <span className="text-[0.83vw] text-slate-800 font-medium truncate mt-[0.2vw] max-w-full" title={`${selectedGroup.site ? selectedGroup.site + " • " : ""}${selectedGroup.location || "—"}`}>
+                  <span className="text-[13px] text-slate-800 font-medium truncate mt-[3px] max-w-full" title={`${selectedGroup.site ? selectedGroup.site + " • " : ""}${selectedGroup.location || "—"}`}>
                     {selectedGroup.location || "—"}
                   </span>
-                  <span className="text-[0.71vw] text-slate-600 font-medium">
+                  <span className="text-[11px] text-slate-600 font-medium">
                     Site: {selectedGroup.site || "—"}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center px-[1vw]">
+              <div className="flex flex-col items-center justify-center px-[16px]">
                 <div className="flex flex-col items-start text-left max-w-full">
-                  <span className="text-[0.79vw] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[0.3vw]">
-                    <Phone className="w-[0.78vw] h-[0.78vw] text-[#530000]" /> Contact
+                  <span className="text-[13px] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[5px]">
+                    <Phone className="w-[12px] h-[12px] text-[#530000]" /> Contact
                   </span>
-                  <span className="text-[0.83vw] text-slate-800 font-medium truncate mt-[0.2vw] max-w-full" title={selectedGroup.contactPerson || "—"}>
+                  <span className="text-[13px] text-slate-800 font-medium truncate mt-[3px] max-w-full" title={selectedGroup.contactPerson || "—"}>
                     {selectedGroup.contactPerson || "—"}
                   </span>
-                  <span className="text-[0.71vw] text-slate-600 font-mono font-medium">
+                  <span className="text-[11px] text-slate-600 font-mono font-medium">
                     {selectedGroup.contactNumber || "—"}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center px-[1vw]">
+              <div className="flex flex-col items-center justify-center px-[16px]">
                 <div className="flex flex-col items-start text-left max-w-full">
-                  <span className="text-[0.79vw] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[0.3vw]">
-                    <Tag className="w-[0.78vw] h-[0.78vw] text-[#530000]" /> Segment
+                  <span className="text-[13px] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[5px]">
+                    <Tag className="w-[12px] h-[12px] text-[#530000]" /> Segment
                   </span>
-                  <span className="text-[0.83vw] text-slate-800 font-medium truncate mt-[0.2vw] max-w-full">
+                  <span className="text-[13px] text-slate-800 font-medium truncate mt-[3px] max-w-full">
                     {selectedGroup.segment}
                   </span>
-                  <span className="text-[0.71vw] text-slate-600 font-medium">
+                  <span className="text-[11px] text-slate-600 font-medium">
                     Type: {selectedGroup.customerType}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center justify-center pl-[1vw]">
+              <div className="flex flex-col items-center justify-center pl-[16px]">
                 <div className="flex flex-col items-start text-left max-w-full">
-                  <span className="text-[0.79vw] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[0.3vw]">
-                    <AlertCircle className="w-[0.78vw] h-[0.78vw] text-[#530000]" /> Priority Level
+                  <span className="text-[13px] font-bold text-[#530000] uppercase tracking-wider flex items-center gap-[5px]">
+                    <AlertCircle className="w-[12px] h-[12px] text-[#530000]" /> Priority Level
                   </span>
-                  <span className="text-[0.83vw] text-slate-800 font-medium truncate mt-[0.2vw] max-w-full">
+                  <span className="text-[13px] text-slate-800 font-medium truncate mt-[3px] max-w-full">
                     {selectedGroup.priority}
                   </span>
-                  <span className="text-[0.71vw] text-slate-600 font-medium">{selectedGroup.products.length} product(s)</span>
+                  <span className="text-[11px] text-slate-600 font-medium">{selectedGroup.products.length} product(s)</span>
                 </div>
               </div>
             </div>
 
             {/* Split Workspace View: Eligible Engineers & Assignment Review */}
-            <div className="flex-1 min-h-0 bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-2 border-slate-300 flex overflow-hidden">
+            <div className="flex-1 min-h-0 bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-2 border-slate-300 flex overflow-hidden">
               {/* Left Column: Eligible Engineer Roster */}
               <div className="w-[40%] flex flex-col border-r-2 border-slate-300 overflow-hidden bg-slate-50/50">
-                <div className="p-[0.9vw] border-b-2 border-slate-200 bg-white">
+                <div className="p-[14px] border-b-2 border-slate-200 bg-white">
                   <div className="relative">
-                    <Search className="absolute left-[0.7vw] top-1/2 -translate-y-1/2 w-[0.85vw] h-[0.85vw] text-slate-500" />
+                    <Search className="absolute left-[11px] top-1/2 -translate-y-1/2 w-[14px] h-[14px] text-slate-500" />
                     <input 
                       type="text" 
                       placeholder="Search qualified engineers..." 
                       value={engSearch} 
                       onChange={e => setEngSearch(e.target.value)} 
-                      className="w-full pl-[2vw] pr-[2vw] h-[2.2vw] bg-white border-[1.5px] border-slate-400 rounded-[0.5vw] outline-none focus:border-blue-500 text-[0.81vw] text-slate-800 font-medium transition-all" 
+                      className="w-full pl-[32px] pr-[32px] h-[35px] bg-white border-[1.5px] border-slate-400 rounded-[8px] outline-none focus:border-blue-500 text-[13px] text-slate-800 font-medium transition-all" 
                     />
                     {engSearch && (
                       <button 
                         onClick={() => setEngSearch("")} 
-                        className="absolute right-[0.6vw] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                        className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
                       >
-                        <X className="w-[0.8vw] h-[0.8vw]" />
+                        <X className="w-[13px] h-[13px]" />
                       </button>
                     )}
                   </div>
                 </div>
 
-                <div className="flex-1 overflow-y-auto custom-scrollbar p-[0.9vw] space-y-[0.55vw]">
+                <div className="flex-1 overflow-y-auto custom-scrollbar p-[14px] space-y-[9px]">
                   {employeeListLoading ? (
-                    <div className="h-full flex flex-col items-center justify-center gap-[0.8vw] text-center py-[6vh]">
-                      <Loader2 className="w-[2vw] h-[2vw] animate-spin text-blue-600" />
-                      <div className="text-[0.87vw] font-semibold text-slate-700">Checking SLA eligible engineers...</div>
-                      <div className="text-[0.73vw] text-slate-500 font-medium max-w-[15vw]">
+                    <div className="h-full flex flex-col items-center justify-center gap-[13px] text-center py-[60px]">
+                      <Loader2 className="w-[32px] h-[32px] animate-spin text-blue-600" />
+                      <div className="text-[14px] font-semibold text-slate-700">Checking SLA eligible engineers...</div>
+                      <div className="text-[12px] text-slate-500 font-medium max-w-[240px]">
                         Matching against department requirements &amp; current active queue.
                       </div>
                     </div>
                   ) : filteredEmployees.length === 0 ? (
-                    <div className="text-center py-[6vh] text-slate-500 font-medium text-[0.81vw]">
+                    <div className="text-center py-[60px] text-slate-500 font-medium text-[13px]">
                       No eligible engineers found matching query.
                     </div>
                   ) : (
@@ -551,27 +551,27 @@ export default function ServiceCallAssignment() {
                         <div 
                           key={emp.userId} 
                           onClick={() => setSelectedEngineer(emp)} 
-                          className={`flex items-center gap-[0.75vw] p-[0.75vw] rounded-[0.6vw] border-2 transition-all cursor-pointer ${
+                          className={`flex items-center gap-[12px] p-[12px] rounded-[10px] border-2 transition-all cursor-pointer ${
                             isSelected
                               ? 'bg-[#1a73e8] border-[#1a73e8] text-white shadow-md' 
                               : 'bg-white border-slate-300 hover:border-blue-400 hover:bg-blue-50/40 shadow-2xs'
                           }`}
                         >
-                          <div className={`w-[2.4vw] h-[2.4vw] rounded-full flex items-center justify-center font-bold text-[0.9vw] bg-gradient-to-br ${
+                          <div className={`w-[38px] h-[38px] rounded-full flex items-center justify-center font-bold text-[14px] bg-gradient-to-br ${
                             isSelected ? 'from-white/30 to-white/10' : avatarColor(emp.name)
                           } text-white shadow-2xs shrink-0`}>
                             {initials(emp.name)}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className={`font-semibold text-[0.89vw] leading-tight truncate ${isSelected ? 'text-white' : 'text-slate-900'}`}>
+                            <div className={`font-semibold text-[14px] leading-tight truncate ${isSelected ? 'text-white' : 'text-slate-900'}`}>
                               {emp.name}
                             </div>
-                            <div className="flex items-center gap-[0.35vw] mt-[0.2vw]">
-                              <span className={`text-[0.73vw] font-medium ${isSelected ? 'text-blue-100' : 'text-slate-600'}`}>
+                            <div className="flex items-center gap-[6px] mt-[3px]">
+                              <span className={`text-[12px] font-medium ${isSelected ? 'text-blue-100' : 'text-slate-600'}`}>
                                 {emp.department || "Engineer"}
                               </span>
                               {emp.activeTasks > 0 ? (
-                                <span className={`px-[0.4vw] py-[0.06vw] rounded-full text-[0.65vw] font-medium border ${
+                                <span className={`px-[6px] py-[1px] rounded-full text-[11px] font-medium border ${
                                   isSelected 
                                     ? 'bg-amber-400/25 text-amber-100 border-amber-300/40' 
                                     : 'bg-amber-50 text-amber-800 border-amber-300'
@@ -579,7 +579,7 @@ export default function ServiceCallAssignment() {
                                   {emp.activeTasks} Active
                                 </span>
                               ) : (
-                                <span className={`px-[0.4vw] py-[0.06vw] rounded-full text-[0.65vw] font-medium border ${
+                                <span className={`px-[6px] py-[1px] rounded-full text-[11px] font-medium border ${
                                   isSelected 
                                     ? 'bg-emerald-400/25 text-emerald-100 border-emerald-300/40' 
                                     : 'bg-emerald-50 text-emerald-800 border-emerald-300'
@@ -590,7 +590,7 @@ export default function ServiceCallAssignment() {
                             </div>
                           </div>
                           {isSelected && (
-                            <CheckCircle className="w-[1.1vw] h-[1.1vw] text-white shrink-0" />
+                            <CheckCircle className="w-[18px] h-[18px] text-white shrink-0" />
                           )}
                         </div>
                       );
@@ -602,24 +602,24 @@ export default function ServiceCallAssignment() {
               {/* Right Column: Selected Engineer & Allocation Config */}
               <div className="flex-1 bg-white flex flex-col overflow-hidden">
                 {selectedEngineer ? (
-                  <div className="p-[1.4vw] flex flex-col h-full overflow-y-auto custom-scrollbar justify-between">
-                    <div className="space-y-[1.2vw]">
+                  <div className="p-[22px] flex flex-col h-full overflow-y-auto custom-scrollbar justify-between">
+                    <div className="space-y-[19px]">
                       {/* Selected Engineer Banner */}
-                      <div className="bg-slate-50/80 rounded-[0.7vw] p-[1vw] border-2 border-slate-300 flex items-center justify-between">
-                        <div className="flex items-center gap-[0.85vw]">
-                          <div className={`w-[2.8vw] h-[2.8vw] rounded-full flex items-center justify-center text-[1vw] font-bold text-white bg-gradient-to-br ${avatarColor(selectedEngineer.name)} shadow-sm`}>
+                      <div className="bg-slate-50/80 rounded-[11px] p-[16px] border-2 border-slate-300 flex items-center justify-between">
+                        <div className="flex items-center gap-[14px]">
+                          <div className={`w-[45px] h-[45px] rounded-full flex items-center justify-center text-[16px] font-bold text-white bg-gradient-to-br ${avatarColor(selectedEngineer.name)} shadow-sm`}>
                             {initials(selectedEngineer.name)}
                           </div>
                           <div>
-                            <div className="text-[1.1vw] font-bold text-slate-900 leading-tight">
+                            <div className="text-[18px] font-bold text-slate-900 leading-tight">
                               {selectedEngineer.name}
                             </div>
-                            <div className="text-[0.79vw] text-slate-600 font-medium mt-[0.15vw]">
+                            <div className="text-[13px] text-slate-600 font-medium mt-[2px]">
                               {selectedEngineer.department} &bull; {selectedEngineer.role || "Specialist"}
                             </div>
                           </div>
                         </div>
-                        <span className={`px-[0.7vw] py-[0.2vw] rounded-full text-[0.73vw] font-semibold border ${
+                        <span className={`px-[11px] py-[3px] rounded-full text-[12px] font-semibold border ${
                           selectedEngineer.activeTasks > 0 
                             ? 'bg-amber-50 text-amber-800 border-amber-300' 
                             : 'bg-emerald-50 text-emerald-800 border-emerald-300'
@@ -630,20 +630,20 @@ export default function ServiceCallAssignment() {
 
                       {/* Allocated Products List */}
                       <div>
-                        <div className="flex items-center gap-[0.4vw] text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider mb-[0.55vw]">
-                          <Package className="w-[0.9vw] h-[0.9vw] text-blue-600" />
+                        <div className="flex items-center gap-[6px] text-[11px] font-semibold text-[#530000] uppercase tracking-wider mb-[9px]">
+                          <Package className="w-[14px] h-[14px] text-blue-600" />
                           <span>Allocated Products ({selectedGroup.products.length})</span>
                         </div>
-                        <div className="space-y-[0.4vw] max-h-[14vw] overflow-y-auto custom-scrollbar pr-[0.3vw]">
+                        <div className="space-y-[6px] max-h-[224px] overflow-y-auto custom-scrollbar pr-[5px]">
                           {selectedGroup.products.map(({ p, productIdx }) => (
-                            <div key={productIdx} className="bg-slate-50/80 p-[0.75vw] rounded-[0.5vw] border-2 border-slate-200 flex items-center justify-between text-[0.83vw]">
+                            <div key={productIdx} className="bg-slate-50/80 p-[12px] rounded-[8px] border-2 border-slate-200 flex items-center justify-between text-[13px]">
                               <div>
                                 <div className="text-slate-900 font-semibold">{p.productModel || p.itemCode}</div>
                                 {p.errorCode && (
-                                  <div className="text-[0.71vw] text-rose-600 font-medium">Issue Code: {p.errorCode}</div>
+                                  <div className="text-[11px] text-rose-600 font-medium">Issue Code: {p.errorCode}</div>
                                 )}
                               </div>
-                              <span className="text-slate-700 font-mono text-[0.77vw] bg-white px-[0.5vw] py-[0.15vw] rounded border-2 border-slate-300 font-semibold">
+                              <span className="text-slate-700 font-mono text-[12px] bg-white px-[8px] py-[2px] rounded border-2 border-slate-300 font-semibold">
                                 SN: {p.serialNumber || "—"}
                               </span>
                             </div>
@@ -653,36 +653,36 @@ export default function ServiceCallAssignment() {
 
                       {/* SLA Delivery Window */}
                       <div>
-                        <div className="flex items-center gap-[0.4vw] text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider mb-[0.55vw]">
-                          <Clock className="w-[0.9vw] h-[0.9vw] text-blue-600" />
+                        <div className="flex items-center gap-[6px] text-[11px] font-semibold text-[#530000] uppercase tracking-wider mb-[9px]">
+                          <Clock className="w-[14px] h-[14px] text-blue-600" />
                           <span>SLA Delivery Window</span>
                         </div>
-                        <div className="grid grid-cols-2 gap-[1vw]">
-                          <div className="flex flex-col gap-[0.25vw]">
-                            <span className="text-[0.71vw] font-semibold text-slate-700 uppercase">Target Hours</span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+                          <div className="flex flex-col gap-[4px]">
+                            <span className="text-[11px] font-semibold text-slate-700 uppercase">Target Hours</span>
                             <input 
                               type="number" 
                               min="0"
                               value={resHours} 
                               onChange={e => setResHours(e.target.value)} 
-                              className="w-full px-[0.8vw] h-[2.3vw] bg-white border-[1.5px] border-slate-400 rounded-[0.5vw] outline-none focus:border-blue-500 text-[0.93vw] font-bold text-slate-900 transition-all" 
+                              className="w-full px-[13px] h-[37px] bg-white border-[1.5px] border-slate-400 rounded-[8px] outline-none focus:border-blue-500 text-[15px] font-bold text-slate-900 transition-all" 
                             />
                           </div>
-                          <div className="flex flex-col gap-[0.25vw]">
-                            <span className="text-[0.71vw] font-semibold text-slate-700 uppercase">Target Minutes</span>
+                          <div className="flex flex-col gap-[4px]">
+                            <span className="text-[11px] font-semibold text-slate-700 uppercase">Target Minutes</span>
                             <input 
                               type="number" 
                               min="0" 
                               max="59"
                               value={resMins} 
                               onChange={e => setResMins(e.target.value)} 
-                              className="w-full px-[0.8vw] h-[2.3vw] bg-white border-[1.5px] border-slate-400 rounded-[0.5vw] outline-none focus:border-blue-500 text-[0.93vw] font-bold text-slate-900 transition-all" 
+                              className="w-full px-[13px] h-[37px] bg-white border-[1.5px] border-slate-400 rounded-[8px] outline-none focus:border-blue-500 text-[15px] font-bold text-slate-900 transition-all" 
                             />
                           </div>
                         </div>
-                        <div className="flex items-center gap-[0.45vw] p-[0.7vw] bg-blue-50/70 rounded-[0.5vw] border-2 border-blue-200/60 mt-[0.7vw]">
-                          <Info className="w-[0.85vw] h-[0.85vw] text-blue-600 shrink-0" />
-                          <span className="text-[0.75vw] text-blue-900 font-medium">
+                        <div className="flex items-center gap-[7px] p-[11px] bg-blue-50/70 rounded-[8px] border-2 border-blue-200/60 mt-[11px]">
+                          <Info className="w-[14px] h-[14px] text-blue-600 shrink-0" />
+                          <span className="text-[12px] text-blue-900 font-medium">
                             Resolution target starts counting upon assignment confirmation.
                           </span>
                         </div>
@@ -690,40 +690,40 @@ export default function ServiceCallAssignment() {
                     </div>
 
                     {/* Bottom Action Footer */}
-                    <div className="pt-[1.2vw] border-t-2 border-slate-200 flex justify-end gap-[0.6vw] mt-[1.2vw]">
+                    <div className="pt-[19px] border-t-2 border-slate-200 flex justify-end gap-[10px] mt-[19px]">
                       <button
                         type="button"
                         onClick={() => setSelectedEngineer(null)}
-                        className="form-cancel-btn px-[1.1vw] h-[2.3vw] border-[1.5px] border-slate-400 hover:bg-slate-50 text-slate-700 rounded-[0.5vw] font-semibold text-[0.83vw] cursor-pointer transition-colors"
+                        className="form-cancel-btn px-[18px] h-[37px] border-[1.5px] border-slate-400 hover:bg-slate-50 text-slate-700 rounded-[8px] font-semibold text-[13px] cursor-pointer transition-colors"
                       >
                         Change Engineer
                       </button>
                       <button 
                         onClick={handleAssign}
                         disabled={isAssigning}
-                        className="px-[1.4vw] h-[2.3vw] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-[0.5vw] font-semibold text-[0.83vw] active:scale-[0.98] transition-all flex items-center justify-center gap-[0.5vw] shadow-[0_2px_8px_-1px_rgba(26,115,232,0.4)] cursor-pointer disabled:opacity-60"
+                        className="px-[22px] h-[37px] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-[8px] font-semibold text-[13px] active:scale-[0.98] transition-all flex items-center justify-center gap-[8px] shadow-[0_2px_8px_-1px_rgba(26,115,232,0.4)] cursor-pointer disabled:opacity-60"
                       >
                         {isAssigning ? (
                           <>
-                            <Loader2 className="w-[0.9vw] h-[0.9vw] animate-spin" />
+                            <Loader2 className="w-[14px] h-[14px] animate-spin" />
                             <span>Allocating...</span>
                           </>
                         ) : (
                           <>
                             <span>Confirm Assignment</span>
-                            <ArrowRight className="w-[0.9vw] h-[0.9vw]" />
+                            <ArrowRight className="w-[14px] h-[14px]" />
                           </>
                         )}
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex-1 flex flex-col items-center justify-center text-center p-[2vw]">
-                    <div className="w-[4.2vw] h-[4.2vw] bg-blue-50 rounded-full flex items-center justify-center mb-[0.9vw] text-blue-500">
-                      <UserPlus className="w-[2vw] h-[2vw]" />
+                  <div className="flex-1 flex flex-col items-center justify-center text-center p-[32px]">
+                    <div className="w-[67px] h-[67px] bg-blue-50 rounded-full flex items-center justify-center mb-[14px] text-blue-500">
+                      <UserPlus className="w-[32px] h-[32px]" />
                     </div>
-                    <div className="text-[1.1vw] font-semibold text-slate-700">Select an Eligible Engineer</div>
-                    <div className="text-[0.81vw] text-slate-500 max-w-[22vw] mt-[0.35vw]">
+                    <div className="text-[18px] font-semibold text-slate-700">Select an Eligible Engineer</div>
+                    <div className="text-[13px] text-slate-500 max-w-[352px] mt-[6px]">
                       Pick a qualified engineer from the list on the left to set SLA deadlines and confirm allocation.
                     </div>
                   </div>
@@ -738,41 +738,41 @@ export default function ServiceCallAssignment() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
             transition={{ duration: 0.2 }}
-            className="w-full h-full flex flex-col gap-[0.7vw] flex-1 min-h-0 overflow-hidden"
+            className="w-full h-full flex flex-col gap-[11px] flex-1 min-h-0 overflow-hidden"
           >
             {/* ── FILTER & SEARCH TOOLBAR ── */}
-      <div className="flex items-center justify-between bg-white px-[0.7vw] py-[0.4vw] rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 gap-[0.7vw] shrink-0">
+      <div className="flex items-center justify-between bg-white px-[11px] py-[6px] rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-200/90 gap-[11px] shrink-0">
         {/* Left side: Soft Pill Search Box */}
-        <div className="relative w-[18vw]">
-          <Search className="absolute left-[0.9vw] top-1/2 -translate-y-1/2 text-slate-400 w-[0.9vw] h-[0.9vw]" />
+        <div className="relative w-[288px]">
+          <Search className="absolute left-[14px] top-1/2 -translate-y-1/2 text-slate-400 w-[14px] h-[14px]" />
           <input
             type="text"
             placeholder="Search customer, call no, engineer..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-[2.4vw] pr-[2vw] h-[2.2vw] border-0 rounded-full text-[0.81vw] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+            className="w-full pl-[38px] pr-[32px] h-[35px] border-0 rounded-full text-[13px] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm("")}
-              className="absolute right-[0.7vw] top-1/2 -translate-y-1/2 p-[0.15vw] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
+              className="absolute right-[11px] top-1/2 -translate-y-1/2 p-[2px] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
             >
-              <X className="w-[0.7vw] h-[0.7vw]" />
+              <X className="w-[11px] h-[11px]" />
             </button>
           )}
         </div>
 
         {/* Right cluster: Date Range, Clear, Count & Priority */}
-        <div className="flex items-center gap-[0.6vw] flex-shrink-0">
+        <div className="flex items-center gap-[10px] flex-shrink-0">
           {/* Unified Date Range Capsule */}
-          <div className="flex items-center gap-[0.35vw] date-range-capsule border border-slate-300 rounded-full h-[2.2vw] px-[0.85vw] bg-white text-[0.8vw] shadow-2xs hover:border-slate-300 transition-all">
-            <span className="text-slate-500 font-medium text-[0.79vw]">From</span>
+          <div className="flex items-center gap-[6px] date-range-capsule border border-slate-300 rounded-full h-[35px] px-[14px] bg-white text-[13px] shadow-2xs hover:border-slate-300 transition-all">
+            <span className="text-slate-500 font-medium text-[13px]">From</span>
             <input
               ref={fromDateRef}
               type="date"
               value={filterFromDate || ""}
               onChange={(e) => setFilterFromDate(e.target.value)}
-              className="no-native-calendar text-[0.8vw] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
+              className="no-native-calendar text-[13px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
             />
             <button
               type="button"
@@ -781,20 +781,20 @@ export default function ServiceCallAssignment() {
                   try { fromDateRef.current.showPicker(); } catch { fromDateRef.current.focus(); }
                 }
               }}
-              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center mr-[0.15vw]"
+              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center mr-[2px]"
               title="Choose from date"
             >
-              <Calendar className="w-[0.85vw] h-[0.85vw] shrink-0 text-slate-500" />
+              <Calendar className="w-[14px] h-[14px] shrink-0 text-slate-500" />
             </button>
-            <span className="text-slate-400 mx-[0.15vw] text-[0.9vw]">→</span>
-            <span className="text-slate-500 font-medium text-[0.79vw]">To</span>
+            <span className="text-slate-400 mx-[2px] text-[14px]">→</span>
+            <span className="text-slate-500 font-medium text-[13px]">To</span>
             <input
               ref={toDateRef}
               type="date"
               value={filterToDate || ""}
               min={filterFromDate || undefined}
               onChange={(e) => setFilterToDate(e.target.value)}
-              className="no-native-calendar text-[0.8vw] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
+              className="no-native-calendar text-[13px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
             />
             <button
               type="button"
@@ -803,10 +803,10 @@ export default function ServiceCallAssignment() {
                   try { toDateRef.current.showPicker(); } catch { toDateRef.current.focus(); }
                 }
               }}
-              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center ml-[0.1vw]"
+              className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center ml-[2px]"
               title="Choose to date"
             >
-              <Calendar className="w-[0.85vw] h-[0.85vw] shrink-0 text-slate-500" />
+              <Calendar className="w-[14px] h-[14px] shrink-0 text-slate-500" />
             </button>
           </div>
 
@@ -817,16 +817,16 @@ export default function ServiceCallAssignment() {
                 setFilterFromDate("");
                 setFilterToDate("");
               }}
-              className="flex items-center gap-[0.3vw] h-[2.2vw] px-[0.8vw] rounded-full text-[0.79vw] font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-700 border-[1.5px] border-rose-400 transition-all cursor-pointer shadow-2xs"
+              className="flex items-center gap-[5px] h-[35px] px-[13px] rounded-full text-[13px] font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-700 border-[1.5px] border-rose-400 transition-all cursor-pointer shadow-2xs"
               title="Clear date filter"
             >
-              <RotateCcw className="w-[0.75vw] h-[0.75vw]" />
+              <RotateCcw className="w-[12px] h-[12px]" />
               <span>Clear</span>
             </button>
           )}
 
           {/* Customer Type Dropdown */}
-          <div className="w-[9.5vw]">
+          <div className="w-[152px]">
             <CustomDropdown
               size="sm"
               align="right"
@@ -836,12 +836,12 @@ export default function ServiceCallAssignment() {
                 { value: "All", label: "All Types" },
                 ...availableCustomerTypes.map((t) => ({ value: t, label: t })),
               ]}
-              triggerClassName="h-[2.2vw] !rounded-full border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[0.8vw]"
+              triggerClassName="h-[35px] !rounded-full border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[13px]"
             />
           </div>
 
           {/* Priority Dropdown (Pill shaped) */}
-          <div className="w-[9.5vw]">
+          <div className="w-[152px]">
             <CustomDropdown
               size="sm"
               align="right"
@@ -854,7 +854,7 @@ export default function ServiceCallAssignment() {
                 { value: "Medium", label: "Medium Priority" },
                 { value: "Low", label: "Low Priority" },
               ]}
-              triggerClassName="h-[2.2vw] !rounded-full border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[0.8vw]"
+              triggerClassName="h-[35px] !rounded-full border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[13px]"
             />
           </div>
 
@@ -863,62 +863,62 @@ export default function ServiceCallAssignment() {
             type="button"
             onClick={fetchData}
             disabled={isLoading}
-            className="flex items-center gap-[0.35vw] h-[2.2vw] px-[0.85vw] rounded-full text-[0.8vw] font-bold text-slate-700 bg-white hover:bg-slate-50 hover:text-blue-600 border border-slate-200 transition-all cursor-pointer shadow-2xs shrink-0 disabled:opacity-50"
+            className="flex items-center gap-[6px] h-[35px] px-[14px] rounded-full text-[13px] font-bold text-slate-700 bg-white hover:bg-slate-50 hover:text-blue-600 border border-slate-200 transition-all cursor-pointer shadow-2xs shrink-0 disabled:opacity-50"
             title="Refresh pending calls"
           >
-            <RefreshCw className={`w-[0.8vw] h-[0.8vw] text-slate-500 ${isLoading ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`w-[13px] h-[13px] text-slate-500 ${isLoading ? "animate-spin text-blue-600" : ""}`} />
             <span>Refresh</span>
           </button>
         </div>
       </div>
       {/* ── TABLE CARD ── */}
-      <div className="bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-gray-200/80 flex flex-col flex-1 min-h-0 w-full overflow-hidden">
+      <div className="bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-gray-200/80 flex flex-col flex-1 min-h-0 w-full overflow-hidden">
         <div className="overflow-x-auto overflow-y-auto flex-1 min-h-0 w-full custom-scrollbar">
           <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 bg-[#E9EDF7] z-20 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider">
+            <thead className="sticky top-0 bg-[#E9EDF7] z-20 border-b border-slate-300 text-slate-700 font-bold text-[13px] uppercase tracking-wider">
               <tr>
-                <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[4%] whitespace-nowrap">
+                <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[4%] whitespace-nowrap">
                   S.No
                 </th>
-                <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 whitespace-nowrap min-w-[11vw]">
+                <th className="py-[11px] px-[11px] border-r border-slate-300 whitespace-nowrap min-w-[176px]">
                   Call Ref & Date
                 </th>
-                <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 min-w-[18vw] whitespace-nowrap">
+                <th className="py-[11px] px-[11px] border-r border-slate-300 min-w-[288px] whitespace-nowrap">
                   Customer & Site
                 </th>
-                <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center whitespace-nowrap min-w-[8vw]">
+                <th className="py-[11px] px-[11px] border-r border-slate-300 text-center whitespace-nowrap min-w-[128px]">
                   Customer Type
                 </th>
-                <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 min-w-[17vw] whitespace-nowrap">
+                <th className="py-[11px] px-[11px] border-r border-slate-300 min-w-[272px] whitespace-nowrap">
                   Product & Segment
                 </th>
-                <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center whitespace-nowrap min-w-[7vw]">
+                <th className="py-[11px] px-[11px] border-r border-slate-300 text-center whitespace-nowrap min-w-[112px]">
                   Priority
                 </th>
-                <th className="py-[0.7vw] px-[0.7vw] text-center sticky top-0 right-0 bg-[#E9EDF7] z-30 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap min-w-[8vw]">
+                <th className="py-[11px] px-[11px] text-center sticky top-0 right-0 bg-[#E9EDF7] z-30 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.08)] whitespace-nowrap min-w-[128px]">
                   Action
                 </th>
               </tr>
             </thead>
-            <tbody className="text-[0.85vw]">
+            <tbody className="text-[14px]">
               {isLoading ? (
                 <tr>
-                  <td colSpan={7} className="py-[12vh] text-center border-b border-slate-300">
-                    <div className="flex flex-col items-center justify-center gap-[0.8vw]">
-                      <Loader2 className="w-[2.4vw] h-[2.4vw] animate-spin text-[#1a73e8]" />
-                      <span className="text-[0.9vw] font-medium text-slate-700">Loading assignments queue...</span>
+                  <td colSpan={7} className="py-[120px] text-center border-b border-slate-300">
+                    <div className="flex flex-col items-center justify-center gap-[13px]">
+                      <Loader2 className="w-[38px] h-[38px] animate-spin text-[#1a73e8]" />
+                      <span className="text-[14px] font-medium text-slate-700">Loading assignments queue...</span>
                     </div>
                   </td>
                 </tr>
               ) : paginatedGroups.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-[12vh] text-center border-b border-slate-300">
-                    <div className="flex flex-col items-center justify-center gap-[0.6vw]">
-                      <div className="w-[3.5vw] h-[3.5vw] rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
-                        <CheckCircle2 className="w-[1.8vw] h-[1.8vw] text-emerald-500" />
+                  <td colSpan={7} className="py-[120px] text-center border-b border-slate-300">
+                    <div className="flex flex-col items-center justify-center gap-[10px]">
+                      <div className="w-[56px] h-[56px] rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                        <CheckCircle2 className="w-[29px] h-[29px] text-emerald-500" />
                       </div>
-                      <div className="text-[1vw] font-medium text-slate-700">All Calls Assigned!</div>
-                      <div className="text-[0.79vw] text-slate-400 max-w-[20vw]">
+                      <div className="text-[16px] font-medium text-slate-700">All Calls Assigned!</div>
+                      <div className="text-[13px] text-slate-400 max-w-[320px]">
                         There are no pending service calls requiring allocation right now.
                       </div>
                     </div>
@@ -939,20 +939,20 @@ export default function ServiceCallAssignment() {
                       {pIdx === 0 && (
                         <>
                           {/* 1. S.No */}
-                          <td rowSpan={rowCount} className="py-[0.7vw] px-[0.7vw] text-center align-middle text-black font-medium text-[0.81vw] border-r border-b border-slate-300 bg-white whitespace-nowrap">
+                          <td rowSpan={rowCount} className="py-[11px] px-[11px] text-center align-middle text-black font-medium text-[13px] border-r border-b border-slate-300 bg-white whitespace-nowrap">
                             {(currentPage - 1) * ITEMS_PER_PAGE + idx + 1}
                           </td>
 
                           {/* 2. Call Ref & Date */}
-                          <td rowSpan={rowCount} className="py-[0.7vw] px-[0.7vw] align-middle border-r border-b border-slate-300 bg-white whitespace-nowrap">
+                          <td rowSpan={rowCount} className="py-[11px] px-[11px] align-middle border-r border-b border-slate-300 bg-white whitespace-nowrap">
                             <button
                               onClick={() => setSelectedInfoCall(g.rawCall || g)}
-                              className="font-mono text-left text-[0.87vw] font-medium text-black hover:text-blue-600 block leading-tight cursor-pointer"
+                              className="font-mono text-left text-[14px] font-medium text-black hover:text-blue-600 block leading-tight cursor-pointer"
                               title="View Call Details"
                             >
                               {g.callNumber}
                             </button>
-                            <div className="flex items-center gap-[0.35vw] text-[0.78vw] text-[#4a2810] font-medium leading-normal mt-[0.2vw]">
+                            <div className="flex items-center gap-[6px] text-[12px] text-[#4a2810] font-medium leading-normal mt-[3px]">
                               {(() => {
                                 try {
                                   const d = new Date(g.timestamp || g.dateTime);
@@ -982,25 +982,25 @@ export default function ServiceCallAssignment() {
                           </td>
 
                           {/* 3. Customer & Site */}
-                          <td rowSpan={rowCount} className="py-[0.7vw] px-[0.7vw] align-middle border-r border-b border-slate-300 bg-white max-w-[18vw]">
+                          <td rowSpan={rowCount} className="py-[11px] px-[11px] align-middle border-r border-b border-slate-300 bg-white max-w-[288px]">
                             <CustomerInfoCell
                               customerName={g.customerName}
                               contactNumber={g.contactNumber}
                               partyCode={g.partyCode}
                             />
                             {(g.location || g.site) && (
-                              <div className="text-[0.73vw] text-slate-600 font-medium flex items-center gap-[0.2vw] mt-[0.15vw] truncate max-w-[17vw]" title={`${g.site ? g.site + " • " : ""}${g.location || ""}`}>
-                                <MapPin className="w-[0.65vw] h-[0.65vw] text-slate-400 shrink-0" />
+                              <div className="text-[12px] text-slate-600 font-medium flex items-center gap-[3px] mt-[2px] truncate max-w-[272px]" title={`${g.site ? g.site + " • " : ""}${g.location || ""}`}>
+                                <MapPin className="w-[10px] h-[10px] text-slate-400 shrink-0" />
                                 <span className="truncate font-medium text-slate-700">{g.site ? `${g.site} • ` : ""}{g.location}</span>
                               </div>
                             )}
                           </td>
 
                           {/* 4. Customer Type */}
-                          <td rowSpan={rowCount} className="py-[0.7vw] px-[0.7vw] text-center align-middle border-r border-b border-slate-300 bg-white whitespace-nowrap text-[0.83vw] font-medium">
+                          <td rowSpan={rowCount} className="py-[11px] px-[11px] text-center align-middle border-r border-b border-slate-300 bg-white whitespace-nowrap text-[13px] font-medium">
                             {g.customerType && g.customerType !== "All" ? (
                               <span
-                                className={`inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium border shadow-2xs whitespace-nowrap ${
+                                className={`inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium border shadow-2xs whitespace-nowrap ${
                                   g.customerType === "OEM"
                                     ? "bg-blue-50 text-blue-700 border-blue-200"
                                     : g.customerType === "End Customer"
@@ -1022,51 +1022,51 @@ export default function ServiceCallAssignment() {
                       )}
 
                       {/* 4. Product & Segment */}
-                      <td className="py-[0.7vw] px-[0.7vw] align-middle border-r border-b border-slate-300 max-w-[17vw]">
+                      <td className="py-[11px] px-[11px] align-middle border-r border-b border-slate-300 max-w-[272px]">
                         <CustomTooltip
                           position="top-start"
                           className="max-w-full"
                           content={
-                            <div className="flex flex-col gap-[0.15vw] text-left py-[0.05vw]">
+                            <div className="flex flex-col gap-[2px] text-left py-[1px]">
                               <div className="font-medium text-slate-200">
                                 {item.p.productModel || item.p.itemCode || "—"}
                               </div>
                               {item.p.serialNumber && (
-                                <div className="text-[0.69vw] text-sky-300 font-mono border-t border-slate-700/80 pt-[0.15vw] mt-[0.05vw]">
+                                <div className="text-[11px] text-sky-300 font-mono border-t border-slate-700/80 pt-[2px] mt-[1px]">
                                   <span className="text-slate-400 font-sans">SN: </span>
                                   <span>{item.p.serialNumber}</span>
                                 </div>
                               )}
                               {item.p.errorCode && (
-                                <div className="text-[0.69vw] text-rose-300 font-mono border-t border-slate-700/80 pt-[0.15vw] mt-[0.05vw]">
+                                <div className="text-[11px] text-rose-300 font-mono border-t border-slate-700/80 pt-[2px] mt-[1px]">
                                   <span>Error: {item.p.errorCode}</span>
                                 </div>
                               )}
                             </div>
                           }
                         >
-                          <div className="font-medium text-black text-[0.85vw] truncate cursor-default">
+                          <div className="font-medium text-black text-[14px] truncate cursor-default">
                             {item.p.productModel || item.p.itemCode}
                           </div>
                         </CustomTooltip>
-                        <div className="flex items-center gap-[0.3vw] mt-[0.15vw] flex-wrap">
+                        <div className="flex items-center gap-[5px] mt-[2px] flex-wrap">
                           {g.segment && g.segment !== "—" && (
-                            <span className="bg-indigo-50 text-indigo-700 border border-indigo-200/80 px-[0.35vw] py-[0.05vw] rounded text-[0.69vw] font-medium">
+                            <span className="bg-indigo-50 text-indigo-700 border border-indigo-200/80 px-[6px] py-[1px] rounded text-[11px] font-medium">
                               {g.segment}
                             </span>
                           )}
                           {item.p.serialNumber && (
-                            <span className="text-[0.71vw] text-slate-700 font-medium font-mono">
+                            <span className="text-[11px] text-slate-700 font-medium font-mono">
                               SN: {item.p.serialNumber}
                             </span>
                           )}
                           {item.p.errorCode && (
-                            <span className="text-[0.71vw] text-rose-700 font-medium font-mono">
+                            <span className="text-[11px] text-rose-700 font-medium font-mono">
                               Err: {item.p.errorCode}
                             </span>
                           )}
                           {g.products.length > 1 && (
-                            <span className="text-[0.69vw] font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-[0.35vw] py-[0.05vw] rounded-full">
+                            <span className="text-[11px] font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-[6px] py-[1px] rounded-full">
                               +{g.products.length - 1} more
                             </span>
                           )}
@@ -1076,7 +1076,7 @@ export default function ServiceCallAssignment() {
                       {pIdx === 0 && (
                         <>
                           {/* 5. Priority */}
-                          <td rowSpan={rowCount} className="py-[0.7vw] px-[0.7vw] text-center align-middle border-r border-b border-slate-300 bg-white whitespace-nowrap">
+                          <td rowSpan={rowCount} className="py-[11px] px-[11px] text-center align-middle border-r border-b border-slate-300 bg-white whitespace-nowrap">
                             {(() => {
                               const p = g.priority || "Medium";
                               let badgeStyle = "bg-amber-50 text-amber-700 border border-amber-200";
@@ -1084,7 +1084,7 @@ export default function ServiceCallAssignment() {
                               else if (p === "High") badgeStyle = "bg-orange-50 text-orange-700 border border-orange-200";
                               else if (p === "Low") badgeStyle = "bg-emerald-50 text-emerald-700 border border-emerald-200";
                               return (
-                                <span className={`inline-flex items-center justify-center px-[0.55vw] py-[0.1vw] rounded-full text-[0.75vw] font-medium border shadow-2xs whitespace-nowrap ${badgeStyle}`}>
+                                <span className={`inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium border shadow-2xs whitespace-nowrap ${badgeStyle}`}>
                                   {p}
                                 </span>
                               );
@@ -1092,27 +1092,27 @@ export default function ServiceCallAssignment() {
                           </td>
 
                           {/* 6. Action */}
-                          <td rowSpan={rowCount} className="py-[0.7vw] px-[0.7vw] text-center align-middle sticky right-0 bg-white z-10 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.08)] border-b border-r border-slate-300 whitespace-nowrap">
-                            <div className="flex items-center justify-center gap-[0.4vw]">
+                          <td rowSpan={rowCount} className="py-[11px] px-[11px] text-center align-middle sticky right-0 bg-white z-10 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.08)] border-b border-r border-slate-300 whitespace-nowrap">
+                            <div className="flex items-center justify-center gap-[6px]">
                               {/* Direct 1-Click Info Modal Button */}
                               <button
                                 onClick={() => setSelectedInfoCall(g.rawCall || g)}
-                                className="p-[0.35vw] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
+                                className="p-[6px] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
                                 title="View Call Details"
                               >
-                                <Eye className="w-[0.9vw] h-[0.9vw]" />
+                                <Eye className="w-[14px] h-[14px]" />
                               </button>
 
                               {canAssign ? (
                                 <button
                                   onClick={() => setSelectedGroup(g)}
-                                  className="cursor-pointer inline-flex items-center gap-[0.25vw] bg-[#1a73e8] hover:bg-[#1557b0] text-white px-[0.75vw] py-[0.3vw] rounded-full font-medium text-[0.75vw] transition-all shadow-xs"
+                                  className="cursor-pointer inline-flex items-center gap-[4px] bg-[#1a73e8] hover:bg-[#1557b0] text-white px-[12px] py-[5px] rounded-full font-medium text-[12px] transition-all shadow-xs"
                                 >
                                   <span>Assign</span>
-                                  <ArrowRight className="w-[0.7vw] h-[0.7vw]" />
+                                  <ArrowRight className="w-[11px] h-[11px]" />
                                 </button>
                               ) : (
-                                <span className="text-[0.73vw] text-slate-600 italic font-medium px-[0.5vw] py-[0.15vw] bg-slate-50 border border-slate-200 rounded-full">
+                                <span className="text-[12px] text-slate-600 italic font-medium px-[8px] py-[2px] bg-slate-50 border border-slate-200 rounded-full">
                                   View Only
                                 </span>
                               )}
@@ -1129,24 +1129,24 @@ export default function ServiceCallAssignment() {
         </div>
 
         {/* ── PAGINATION CONTROLS ── */}
-        <div className="py-[0.6vw] px-[1vw] border-t border-slate-300 bg-white flex items-center justify-between shrink-0">
-          <p className="text-[0.8vw] text-slate-600 font-medium">
+        <div className="py-[10px] px-[16px] border-t border-slate-300 bg-white flex items-center justify-between shrink-0">
+          <p className="text-[13px] text-slate-600 font-medium">
             Showing <span className="font-semibold text-slate-800">{filteredGroups.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1}</span> to <span className="font-semibold text-slate-800">{Math.min(currentPage * ITEMS_PER_PAGE, filteredGroups.length)}</span> of <span className="font-semibold text-slate-800">{filteredGroups.length}</span> records
           </p>
-          <div className="flex items-center gap-[0.5vw]">
+          <div className="flex items-center gap-[8px]">
             <button
               onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
-              className="p-[0.35vw] border border-slate-300 rounded-[0.4vw] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
+              className="p-[6px] border border-slate-300 rounded-[6px] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
             >
-              <ChevronLeft className="w-[0.9vw] h-[0.9vw]" />
+              <ChevronLeft className="w-[14px] h-[14px]" />
             </button>
-            <div className="flex gap-[0.3vw]">
+            <div className="flex gap-[5px]">
               {Array.from({ length: totalPages || 1 }, (_, i) => i + 1).map(p => (
                 <button
                   key={p}
                   onClick={() => setCurrentPage(p)}
-                  className={`w-[1.7vw] h-[1.7vw] flex items-center justify-center rounded-[0.4vw] text-[0.8vw] font-medium transition-all cursor-pointer ${
+                  className={`w-[27px] h-[27px] flex items-center justify-center rounded-[6px] text-[13px] font-medium transition-all cursor-pointer ${
                     currentPage === p
                       ? "bg-[#1a73e8] text-white shadow-2xs"
                       : "bg-white border border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50"
@@ -1159,9 +1159,9 @@ export default function ServiceCallAssignment() {
             <button
               onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
               disabled={currentPage >= totalPages || totalPages === 0}
-              className="p-[0.35vw] border border-slate-300 rounded-[0.4vw] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
+              className="p-[6px] border border-slate-300 rounded-[6px] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
             >
-              <ChevronRight className="w-[0.9vw] h-[0.9vw]" />
+              <ChevronRight className="w-[14px] h-[14px]" />
             </button>
           </div>
         </div>

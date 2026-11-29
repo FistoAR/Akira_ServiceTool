@@ -101,9 +101,9 @@ const Badge = ({ label, color = "gray", size = "sm" }) => {
     purple: "bg-purple-50 text-purple-700 border-purple-200",
   };
   const sizeMap = {
-    xs: "text-[0.63vw] px-[0.35vw] py-[0.08vw]",
-    sm: "text-[0.7vw] px-[0.45vw] py-[0.12vw]",
-    md: "text-[0.77vw] px-[0.55vw] py-[0.15vw]",
+    xs: "text-[11px] px-[6px] py-[1px]",
+    sm: "text-[11px] px-[7px] py-[2px]",
+    md: "text-[12px] px-[9px] py-[2px]",
   };
   return (
     <span
@@ -163,13 +163,13 @@ const STATUS_CONFIG = {
 // ── Read-only Input Field ─────────────────────────────────────────────────────
 const RefInput = ({ label, value, icon: Icon, span = 1 }) => (
   <div
-    className={`flex flex-col gap-[0.25vw] ${span === 2 ? "col-span-2" : span === 3 ? "col-span-3" : span === 4 ? "col-span-4" : ""}`}
+    className={`flex flex-col gap-[4px] ${span === 2 ? "col-span-2" : span === 3 ? "col-span-3" : span === 4 ? "col-span-4" : ""}`}
   >
-    <label className="text-[0.8vw] font-semibold text-black flex items-start gap-[0.25vw] text-black">
-      {/* {Icon && <Icon className="w-[0.8vw] h-[0.8vw]" />} */}
+    <label className="text-[13px] font-semibold text-black flex items-start gap-[4px] text-black">
+      {/* {Icon && <Icon className="w-[13px] h-[13px]" />} */}
       {label}
     </label>
-    <div className="bg-white border-r border-b border-slate-300 rounded-[0.4vw] py-[0.45vw] px-[0.6vw] text-[0.85vw] text-gray-900 break-words whitespace-normal overflow-hidden">
+    <div className="bg-white border-r border-b border-slate-300 rounded-[6px] py-[7px] px-[10px] text-[14px] text-gray-900 break-words whitespace-normal overflow-hidden">
       {value || "—"}
     </div>
   </div>
@@ -202,9 +202,9 @@ const StatsBar = ({
   totalClaimed,
 }) => {
   return (
-    <div className="flex items-center justify-between gap-[1vw] w-full flex-wrap">
+    <div className="flex items-center justify-between gap-[16px] w-full flex-wrap">
       {/* Sleek Connected Segmented Track for Status Tabs */}
-      <div className="inline-flex items-center p-[0.2vw] bg-slate-100 rounded-full border-[1.5px] border-slate-400 status-pills-track gap-[0.15vw] max-w-full overflow-x-auto">
+      <div className="inline-flex items-center p-[3px] bg-slate-100 rounded-full border-[1.5px] border-slate-400 status-pills-track gap-[2px] max-w-full overflow-x-auto">
         {STATUS_CHIPS.map(({ label, dot }) => {
           const isActive = activeFilter === label;
           const count = counts[label] ?? 0;
@@ -214,7 +214,7 @@ const StatsBar = ({
               key={label}
               type="button"
               onClick={() => onFilterChange(label)}
-              className={`flex items-center gap-[0.35vw] px-[0.65vw] py-[0.25vw] rounded-full text-[0.78vw] font-medium cursor-pointer transition-all whitespace-nowrap ${
+              className={`flex items-center gap-[6px] px-[10px] py-[4px] rounded-full text-[12px] font-medium cursor-pointer transition-all whitespace-nowrap ${
                 isActive
                   ? "bg-blue-600 text-white shadow-xs font-semibold"
                   : "text-slate-700 hover:text-slate-900 hover:bg-white/80"
@@ -225,9 +225,9 @@ const StatsBar = ({
                 {label}
               </span>
               <span
-                className={`text-[0.72vw] font-medium ml-[0.1vw] transition-all ${
+                className={`text-[12px] font-medium ml-[2px] transition-all ${
                   isActive
-                    ? "bg-white/20 text-white px-[0.35vw] py-[0.02vw] rounded-full"
+                    ? "bg-white/20 text-white px-[6px] py-[1px] rounded-full"
                     : "text-slate-400"
                 }`}
               >
@@ -238,8 +238,8 @@ const StatsBar = ({
         })}
       </div>
 
-      <div className="flex items-center gap-[1.2vw]">
-        <div className="text-[0.77vw] text-blue-700 font-semibold bg-blue-50 border border-blue-200 px-[0.8vw] py-[0.38vw] rounded-full shadow-sm">
+      <div className="flex items-center gap-[19px]">
+        <div className="text-[12px] text-blue-700 font-semibold bg-blue-50 border border-blue-200 px-[13px] py-[6px] rounded-full shadow-sm">
           Total Claimed: {totalClaimed}
         </div>
       </div>
@@ -252,15 +252,15 @@ const EmptyState = () => (
   <motion.div
     initial={{ opacity: 0, scale: 0.95 }}
     animate={{ opacity: 1, scale: 1 }}
-    className="flex flex-col items-center justify-center py-[6vw] bg-white rounded-[0.6vw] border-r border-b border-slate-300"
+    className="flex flex-col items-center justify-center py-[96px] bg-white rounded-[10px] border-r border-b border-slate-300"
   >
-    <div className="w-[4vw] h-[4vw] rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-[1vw]">
-      <Package className="w-[2vw] h-[2vw] text-gray-800" />
+    <div className="w-[64px] h-[64px] rounded-full bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center mb-[16px]">
+      <Package className="w-[32px] h-[32px] text-gray-800" />
     </div>
-    <h3 className="text-[1.05vw] font-semibold text-gray-700 mb-[0.3vw]">
+    <h3 className="text-[17px] font-semibold text-gray-700 mb-[5px]">
       No Products Assigned
     </h3>
-    <p className="text-[0.8vw] text-gray-800 text-center max-w-[18vw]">
+    <p className="text-[13px] text-gray-800 text-center max-w-[288px]">
       You don't have any inward products assigned to you at the moment.
     </p>
   </motion.div>
@@ -269,9 +269,9 @@ const EmptyState = () => (
 const ClaimButton = ({ onClaim }) => (
   <button
     onClick={onClaim}
-    className="inline-flex items-center gap-[0.25vw] px-[0.7vw] py-[0.35vw] rounded-[0.35vw] text-[0.9vw] font-semibold cursor-pointer transition-all bg-emerald-600 text-white shadow-md shadow-emerald-900/10 hover:bg-emerald-700 hover:scale-105 active:scale-95"
+    className="inline-flex items-center gap-[4px] px-[11px] py-[6px] rounded-[6px] text-[14px] font-semibold cursor-pointer transition-all bg-emerald-600 text-white shadow-md shadow-emerald-900/10 hover:bg-emerald-700 hover:scale-105 active:scale-95"
   >
-    <Plus className="w-[0.75vw] h-[0.75vw]" />
+    <Plus className="w-[12px] h-[12px]" />
     Claim Item
   </button>
 );
@@ -1415,173 +1415,173 @@ export default function ServiceMaterialInwardResponse({
 
   const columns = [
     { key: "sno", label: "S. No", align: "text-center" },
-    { key: "date", label: "Date", align: "text-left", minW: "min-w-[7vw]" },
-    { key: "ref", label: "Ref No", align: "text-left", minW: "min-w-[7vw]" },
+    { key: "date", label: "Date", align: "text-left", minW: "min-w-[112px]" },
+    { key: "ref", label: "Ref No", align: "text-left", minW: "min-w-[112px]" },
     {
       key: "product",
       label: "Product",
       align: "text-left",
-      minW: "min-w-[12vw]",
+      minW: "min-w-[192px]",
     },
     {
       key: "board",
       label: "Board Type",
       align: "text-left",
-      minW: "min-w-[8vw]",
+      minW: "min-w-[128px]",
     },
     {
       key: "serial",
       label: "Serial No",
       align: "text-left",
-      minW: "min-w-[8vw]",
+      minW: "min-w-[128px]",
     },
     {
       key: "testedBy",
       label: "Tested By",
       align: "text-left",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "fqaBy",
       label: "FQA By",
       align: "text-left",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "fourM",
       label: (
         <span>
-          4M Category <span className="text-red-500 font-black ml-[0.1vw]">*</span>
+          4M Category <span className="text-red-500 font-black ml-[2px]">*</span>
         </span>
       ),
       align: "text-left",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "errorCode",
       label: "Error Code",
       align: "text-left",
-      minW: "min-w-[8vw]",
+      minW: "min-w-[128px]",
     },
     {
       key: "problemDesc",
       label: (
         <span>
-          Problem Desc <span className="text-red-500 font-black ml-[0.1vw]">*</span>
+          Problem Desc <span className="text-red-500 font-black ml-[2px]">*</span>
         </span>
       ),
       align: "text-left",
-      minW: "min-w-[12vw]",
+      minW: "min-w-[192px]",
     },
     {
       key: "pv",
       label: "PV",
       align: "text-left",
-      minW: "min-w-[7vw]",
+      minW: "min-w-[112px]",
     },
     {
       key: "cv",
       label: "CV",
       align: "text-left",
-      minW: "min-w-[7vw]",
+      minW: "min-w-[112px]",
     },
     {
       key: "designators",
       label: "Designators",
       align: "text-left",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "rootCause",
       label: (
         <span>
-          Root Cause <span className="text-red-500 font-black ml-[0.1vw]">*</span>
+          Root Cause <span className="text-red-500 font-black ml-[2px]">*</span>
         </span>
       ),
       align: "text-left",
-      minW: "min-w-[12vw]",
+      minW: "min-w-[192px]",
     },
     {
       key: "faultParts",
       label: "Fault Parts",
       align: "text-left",
-      minW: "min-w-[11vw]",
+      minW: "min-w-[176px]",
     },
     {
       key: "partsReplaced",
       label: "Parts Replaced",
       align: "text-left",
-      minW: "min-w-[12vw]",
+      minW: "min-w-[192px]",
     },
     {
       key: "correctiveAction",
       label: (
         <span>
-          Corrective Action <span className="text-red-500 font-black ml-[0.1vw]">*</span>
+          Corrective Action <span className="text-red-500 font-black ml-[2px]">*</span>
         </span>
       ),
       align: "text-left",
-      minW: "min-w-[12vw]",
+      minW: "min-w-[192px]",
     },
     {
       key: "timeInHours",
       label: "Time (Hrs)",
       align: "text-center",
-      minW: "min-w-[7vw]",
+      minW: "min-w-[112px]",
     },
     {
       key: "materialCost",
       label: "Material Cost",
       align: "text-right",
-      minW: "min-w-[8vw]",
+      minW: "min-w-[128px]",
     },
     {
       key: "manpowerCost",
       label: "Man Power Cost",
       align: "text-right",
-      minW: "min-w-[9vw]",
+      minW: "min-w-[144px]",
     },
     {
       key: "disposition",
       label: "Disposition",
       align: "text-left",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "status",
       label: (
         <span>
-          Status <span className="text-red-500 font-black ml-[0.1vw]">*</span>
+          Status <span className="text-red-500 font-black ml-[2px]">*</span>
         </span>
       ),
       align: "text-center",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "completionDate",
       label: "Completion Date",
       align: "text-left",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
     {
       key: "remarks",
       label: "Action Remark",
       align: "text-center",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
-    { key: "image", label: "Image", align: "text-center", minW: "min-w-[6vw]" },
+    { key: "image", label: "Image", align: "text-center", minW: "min-w-[96px]" },
     { key: "info", label: "Info", align: "text-center" },
     {
       key: "history",
       label: "History",
       align: "text-center",
-      minW: "min-w-[6vw]",
+      minW: "min-w-[96px]",
     },
     {
       key: "action",
       label: "Action",
       align: "text-center",
-      minW: "min-w-[10vw]",
+      minW: "min-w-[160px]",
     },
   ];
 
@@ -1692,7 +1692,7 @@ export default function ServiceMaterialInwardResponse({
   }, [isFilling, selection, paginatedItems, drafts]);
 
   const getCellClass = (rowIndex, colKey) => {
-    let cls = "py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300 relative ";
+    let cls = "py-[10px] px-[11px] border-r border-b border-slate-300 relative ";
     if (!selection || selection.colKey !== colKey) return cls;
     const { startRow, endRow } = selection;
     const minR = Math.min(startRow, endRow);
@@ -1731,7 +1731,7 @@ export default function ServiceMaterialInwardResponse({
   };
 
   return (
-    <div className="w-full flex-1 min-h-0 flex flex-col font-sans overflow-hidden pb-[0.4vw]">
+    <div className="w-full flex-1 min-h-0 flex flex-col font-sans overflow-hidden pb-[6px]">
       <datalist id="errorCodeList">
         {errorCodeHistory?.map((opt, i) => (
           <option key={i} value={opt} />
@@ -1743,26 +1743,26 @@ export default function ServiceMaterialInwardResponse({
         ))}
       </datalist>
       {/* ── Search & Filter Controls Toolbar ────────────────────────────────────── */}
-      <div className="bg-white rounded-full border-[1.5px] border-slate-400 status-pills-track shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] mb-[0.6vw] px-[0.7vw] py-[0.4vw] flex-shrink-0 transition-all">
-        <div className="flex items-center justify-between gap-[0.6vw] flex-nowrap w-full text-[0.75vw]">
+      <div className="bg-white rounded-full border-[1.5px] border-slate-400 status-pills-track shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] mb-[10px] px-[11px] py-[6px] flex-shrink-0 transition-all">
+        <div className="flex items-center justify-between gap-[10px] flex-nowrap w-full text-[12px]">
           {/* Left Controls: Search, Serials & More Filters Toggle */}
-          <div className="flex items-center gap-[0.5vw] flex-1 min-w-0">
+          <div className="flex items-center gap-[8px] flex-1 min-w-0">
             {/* Search Input */}
-            <div className="relative w-[18vw] min-w-[13vw] flex-shrink-0">
-              <Search className="absolute left-[0.9vw] top-1/2 -translate-y-1/2 text-slate-400 w-[0.9vw] h-[0.9vw]" />
+            <div className="relative w-[288px] min-w-[208px] flex-shrink-0">
+              <Search className="absolute left-[14px] top-1/2 -translate-y-1/2 text-slate-400 w-[14px] h-[14px]" />
               <input
                 type="text"
                 placeholder="Search product, customer, ref no…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-[2.4vw] pr-[2vw] h-[2.2vw] border-0 rounded-full text-[0.81vw] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                className="w-full pl-[38px] pr-[32px] h-[35px] border-0 rounded-full text-[13px] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
               />
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-[0.7vw] top-1/2 -translate-y-1/2 p-[0.15vw] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors cursor-pointer"
+                  className="absolute right-[11px] top-1/2 -translate-y-1/2 p-[2px] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors cursor-pointer"
                 >
-                  <X className="w-[0.65vw] h-[0.65vw]" />
+                  <X className="w-[10px] h-[10px]" />
                 </button>
               )}
             </div>
@@ -1772,22 +1772,22 @@ export default function ServiceMaterialInwardResponse({
               <button
                 type="button"
                 onClick={openSerialModal}
-                className={`flex items-center gap-[0.4vw] px-[0.65vw] py-[0.38vw] rounded-[0.4vw] border text-[0.77vw] font-semibold cursor-pointer transition-all shadow-sm ${
+                className={`flex items-center gap-[6px] px-[10px] py-[6px] rounded-[6px] border text-[12px] font-semibold cursor-pointer transition-all shadow-sm ${
                   activeSerials.length > 0 || showSerialFilterModal
                     ? "bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-100"
                     : "bg-white border-indigo-200 text-indigo-700 hover:bg-indigo-50/60 hover:border-indigo-300"
                 }`}
                 title="Filter by multiple serial numbers"
               >
-                <ListFilter className="w-[0.85vw] h-[0.85vw]" />
+                <ListFilter className="w-[14px] h-[14px]" />
                 <span>Filter Serials</span>
                 {activeSerials.length > 0 && (
-                  <span className="px-[0.35vw] py-[0.05vw] rounded-full text-[0.65vw] font-bold bg-white text-indigo-700 shadow-xs">
+                  <span className="px-[6px] py-[1px] rounded-full text-[11px] font-bold bg-white text-indigo-700 shadow-xs">
                     {activeSerials.length}
                   </span>
                 )}
                 <ChevronDown
-                  className={`w-[0.7vw] h-[0.7vw] transition-transform duration-200 ${
+                  className={`w-[11px] h-[11px] transition-transform duration-200 ${
                     showSerialFilterModal ? "rotate-180" : ""
                   }`}
                 />
@@ -1795,14 +1795,14 @@ export default function ServiceMaterialInwardResponse({
 
               {/* Anchored Popover directly below the button */}
               {showSerialFilterModal && (
-                <div className="absolute left-0 top-full mt-[0.4vw] w-[19vw] bg-white border border-slate-300 rounded-[0.55vw] shadow-xl z-50 p-[0.85vw] flex flex-col gap-[0.6vw] animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute left-0 top-full mt-[6px] w-[304px] bg-white border border-slate-300 rounded-[9px] shadow-xl z-50 p-[14px] flex flex-col gap-[10px] animate-in fade-in zoom-in-95 duration-100">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-[0.3vw]">
-                        <span className="text-[0.77vw] font-bold text-slate-800">
+                      <div className="flex items-center gap-[5px]">
+                        <span className="text-[12px] font-bold text-slate-800">
                           Filter Serial Numbers
                         </span>
                         {tempSerialInput.trim() && (
-                          <span className="text-[0.67vw] font-semibold text-indigo-600 bg-indigo-50 px-[0.35vw] py-[0.05vw] rounded">
+                          <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-[6px] py-[1px] rounded">
                             {
                               tempSerialInput
                                 .split(/[,\s\n]+/)
@@ -1816,9 +1816,9 @@ export default function ServiceMaterialInwardResponse({
                       <button
                         type="button"
                         onClick={() => setShowSerialFilterModal(false)}
-                        className="p-[0.15vw] text-slate-400 hover:text-slate-600 cursor-pointer"
+                        className="p-[2px] text-slate-400 hover:text-slate-600 cursor-pointer"
                       >
-                        <X className="w-[0.75vw] h-[0.75vw]" />
+                        <X className="w-[12px] h-[12px]" />
                       </button>
                     </div>
 
@@ -1827,11 +1827,11 @@ export default function ServiceMaterialInwardResponse({
                       value={tempSerialInput}
                       onChange={(e) => setTempSerialInput(e.target.value)}
                       placeholder="Paste serial numbers (one per line, comma or space separated)"
-                      className="w-full p-[0.6vw] border border-slate-300 rounded-[0.4vw] text-[0.77vw] font-mono text-slate-800 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-100 resize-none shadow-2xs placeholder:font-sans placeholder:text-slate-400"
+                      className="w-full p-[10px] border border-slate-300 rounded-[6px] text-[12px] font-mono text-slate-800 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-100 resize-none shadow-2xs placeholder:font-sans placeholder:text-slate-400"
                       autoFocus
                     />
 
-                    <div className="flex items-center justify-between pt-[0.2vw] text-[0.73vw]">
+                    <div className="flex items-center justify-between pt-[3px] text-[12px]">
                       <button
                         type="button"
                         onClick={() => {
@@ -1842,18 +1842,18 @@ export default function ServiceMaterialInwardResponse({
                       >
                         Clear All
                       </button>
-                      <div className="flex items-center gap-[0.4vw]">
+                      <div className="flex items-center gap-[6px]">
                         <button
                           type="button"
                           onClick={() => setShowSerialFilterModal(false)}
-                          className="px-[0.65vw] py-[0.25vw] bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-[0.3vw] cursor-pointer"
+                          className="px-[10px] py-[4px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-[5px] cursor-pointer"
                         >
                           Cancel
                         </button>
                         <button
                           type="button"
                           onClick={applySerialModal}
-                          className="px-[0.8vw] py-[0.25vw] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-[0.3vw] cursor-pointer shadow-2xs"
+                          className="px-[13px] py-[4px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-[5px] cursor-pointer shadow-2xs"
                         >
                           Apply
                         </button>
@@ -1870,20 +1870,20 @@ export default function ServiceMaterialInwardResponse({
               <button
                 type="button"
                 onClick={() => setShowFiltersPanel((p) => !p)}
-                className={`flex items-center gap-[0.4vw] px-[0.7vw] py-[0.38vw] rounded-[0.4vw] border text-[0.77vw] font-semibold cursor-pointer transition-all shadow-sm ${
+                className={`flex items-center gap-[6px] px-[11px] py-[6px] rounded-[6px] border text-[12px] font-semibold cursor-pointer transition-all shadow-sm ${
                   showFiltersPanel || (dateFrom || dateTo || showOnlyUnclaimed || showOnlyUnsaved)
                     ? "bg-blue-50 border-blue-300 text-blue-700 shadow-blue-50"
                     : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300"
                 }`}
                 title="Filter by date range and status"
               >
-                <Filter className="w-[0.8vw] h-[0.8vw] text-blue-600" />
+                <Filter className="w-[13px] h-[13px] text-blue-600" />
                 <span>Filters</span>
                 {(dateFrom || dateTo || showOnlyUnclaimed || showOnlyUnsaved) && (
-                  <span className="w-[0.42vw] h-[0.42vw] rounded-full bg-blue-600 animate-pulse" />
+                  <span className="w-[7px] h-[7px] rounded-full bg-blue-600 animate-pulse" />
                 )}
                 <ChevronDown
-                  className={`w-[0.75vw] h-[0.75vw] text-slate-400 transition-transform duration-200 ${
+                  className={`w-[12px] h-[12px] text-slate-400 transition-transform duration-200 ${
                     showFiltersPanel ? "rotate-180 text-blue-600" : ""
                   }`}
                 />
@@ -1896,20 +1896,20 @@ export default function ServiceMaterialInwardResponse({
                     className="fixed inset-0 z-40"
                     onClick={() => setShowFiltersPanel(false)}
                   />
-                  <div className="absolute left-0 top-full mt-[0.4vw] w-[18vw] bg-white border border-slate-300 rounded-[0.55vw] shadow-xl z-50 p-[0.85vw] flex flex-col gap-[0.7vw] animate-in fade-in zoom-in-95 duration-100">
+                  <div className="absolute left-0 top-full mt-[6px] w-[288px] bg-white border border-slate-300 rounded-[9px] shadow-xl z-50 p-[14px] flex flex-col gap-[11px] animate-in fade-in zoom-in-95 duration-100">
                     {/* Date Range */}
                     <div>
-                      <label className="block text-[0.75vw] text-slate-700 font-semibold mb-[0.25vw]">
+                      <label className="block text-[12px] text-slate-700 font-semibold mb-[4px]">
                         Date Range
                       </label>
-                      <div className="flex items-center justify-between bg-white border border-slate-300 rounded-[0.35vw] h-[2vw] px-[0.5vw] text-[0.75vw] hover:border-slate-400 transition-colors">
+                      <div className="flex items-center justify-between bg-white border border-slate-300 rounded-[6px] h-[32px] px-[8px] text-[12px] hover:border-slate-400 transition-colors">
                         <input
                           type="date"
                           value={dateFrom}
                           onChange={(e) => setDateFrom(e.target.value)}
                           className="bg-transparent text-slate-700 font-medium outline-none cursor-pointer flex-1 min-w-0"
                         />
-                        <span className="text-slate-400 mx-[0.25vw] shrink-0">—</span>
+                        <span className="text-slate-400 mx-[4px] shrink-0">—</span>
                         <input
                           type="date"
                           value={dateTo}
@@ -1922,25 +1922,25 @@ export default function ServiceMaterialInwardResponse({
 
                     {/* Quick Views */}
                     <div>
-                      <label className="block text-[0.75vw] text-slate-700 font-semibold mb-[0.3vw]">
+                      <label className="block text-[12px] text-slate-700 font-semibold mb-[5px]">
                         Quick Views
                       </label>
                       {filterStatus === "All" ? (
-                        <div className="flex flex-col gap-[0.4vw]">
+                        <div className="flex flex-col gap-[6px]">
                           <button
                             type="button"
                             onClick={() => {
                               setShowOnlyUnclaimed((prev) => !prev);
                               if (!showOnlyUnclaimed) setShowOnlyUnsaved(false);
                             }}
-                            className={`flex items-center gap-[0.4vw] px-[0.65vw] py-[0.4vw] rounded-[0.35vw] border text-[0.77vw] font-semibold cursor-pointer transition-all ${
+                            className={`flex items-center gap-[6px] px-[10px] py-[6px] rounded-[6px] border text-[12px] font-semibold cursor-pointer transition-all ${
                               showOnlyUnclaimed
                                 ? "bg-blue-600 border-blue-600 text-white shadow-xs"
                                 : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-slate-100"
                             }`}
                           >
                             <div
-                              className={`w-[0.45vw] h-[0.45vw] rounded-full ${
+                              className={`w-[7px] h-[7px] rounded-full ${
                                 showOnlyUnclaimed ? "bg-white animate-pulse" : "bg-slate-400"
                               }`}
                             />
@@ -1953,14 +1953,14 @@ export default function ServiceMaterialInwardResponse({
                               setShowOnlyUnsaved((prev) => !prev);
                               if (!showOnlyUnsaved) setShowOnlyUnclaimed(false);
                             }}
-                            className={`flex items-center gap-[0.4vw] px-[0.65vw] py-[0.4vw] rounded-[0.35vw] border text-[0.77vw] font-semibold cursor-pointer transition-all ${
+                            className={`flex items-center gap-[6px] px-[10px] py-[6px] rounded-[6px] border text-[12px] font-semibold cursor-pointer transition-all ${
                               showOnlyUnsaved
                                 ? "bg-blue-600 border-blue-600 text-white shadow-xs"
                                 : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-slate-100"
                             }`}
                           >
                             <div
-                              className={`w-[0.45vw] h-[0.45vw] rounded-full ${
+                              className={`w-[7px] h-[7px] rounded-full ${
                                 showOnlyUnsaved ? "bg-white animate-pulse" : "bg-slate-400"
                               }`}
                             />
@@ -1968,7 +1968,7 @@ export default function ServiceMaterialInwardResponse({
                           </button>
                         </div>
                       ) : (
-                        <div className="text-[0.73vw] text-slate-400 italic bg-slate-50 p-[0.4vw] rounded-[0.3vw] border border-slate-200">
+                        <div className="text-[12px] text-slate-400 italic bg-slate-50 p-[6px] rounded-[5px] border border-slate-200">
                           Quick views available on 'All' tab
                         </div>
                       )}
@@ -1976,7 +1976,7 @@ export default function ServiceMaterialInwardResponse({
 
                     {/* Reset All Filters Button */}
                     {(dateFrom || dateTo || showOnlyUnclaimed || showOnlyUnsaved) && (
-                      <div className="pt-[0.4vw] border-t border-slate-100 flex items-center justify-between">
+                      <div className="pt-[6px] border-t border-slate-100 flex items-center justify-between">
                         <button
                           type="button"
                           onClick={() => {
@@ -1985,15 +1985,15 @@ export default function ServiceMaterialInwardResponse({
                             setShowOnlyUnclaimed(false);
                             setShowOnlyUnsaved(false);
                           }}
-                          className="inline-flex items-center gap-[0.25vw] text-[0.75vw] font-semibold text-rose-600 hover:text-rose-700 transition-colors cursor-pointer py-[0.1vw]"
+                          className="inline-flex items-center gap-[4px] text-[12px] font-semibold text-rose-600 hover:text-rose-700 transition-colors cursor-pointer py-[2px]"
                         >
-                          <X className="w-[0.7vw] h-[0.7vw]" />
+                          <X className="w-[11px] h-[11px]" />
                           <span>Reset Filters</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setShowFiltersPanel(false)}
-                          className="px-[0.65vw] py-[0.25vw] bg-blue-600 hover:bg-blue-700 text-white font-bold text-[0.75vw] rounded-[0.3vw] cursor-pointer shadow-2xs"
+                          className="px-[10px] py-[4px] bg-blue-600 hover:bg-blue-700 text-white font-bold text-[12px] rounded-[5px] cursor-pointer shadow-2xs"
                         >
                           Done
                         </button>
@@ -2010,7 +2010,7 @@ export default function ServiceMaterialInwardResponse({
       </div>
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-[0.6vw] gap-[1vw] flex-shrink-0">
+      <div className="flex items-center justify-between mb-[10px] gap-[16px] flex-shrink-0">
         {/* Left — Status Filter Chips */}
         <div className="flex-1 min-w-0">
           {myItems.length >= 0 && (
@@ -2028,17 +2028,17 @@ export default function ServiceMaterialInwardResponse({
 
       {/* Content */}
       {initialLoading ? (
-        <div className="bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-300 flex flex-col flex-1 min-h-0 overflow-hidden">
+        <div className="bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-300 flex flex-col flex-1 min-h-0 overflow-hidden">
           <div ref={tableContainerRef} className="overflow-auto flex-1 min-h-0">
             <table className="w-full min-w-max border-collapse">
-              <thead className="bg-[#E9EDF7] sticky top-0 z-30 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider">
+              <thead className="bg-[#E9EDF7] sticky top-0 z-30 border-b border-slate-300 text-slate-700 font-bold text-[13px] uppercase tracking-wider">
                 <tr className="bg-[#E9EDF7]">
                   {columns.map((col) => {
                     const isAction = col.key === "action";
                     return (
                       <th
                         key={col.key}
-                        className={`${col.width || col.minW || ""} ${col.align} py-[0.7vw] px-[0.7vw] font-bold text-slate-700 uppercase tracking-wider text-[0.79vw] whitespace-nowrap border-r border-slate-300 sticky ${isAction ? "right-0 z-40 bg-[#E9EDF7] shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]" : "top-0 z-30 bg-[#E9EDF7]"}`}
+                        className={`${col.width || col.minW || ""} ${col.align} py-[11px] px-[11px] font-bold text-slate-700 uppercase tracking-wider text-[13px] whitespace-nowrap border-r border-slate-300 sticky ${isAction ? "right-0 z-40 bg-[#E9EDF7] shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]" : "top-0 z-30 bg-[#E9EDF7]"}`}
                       >
                         {col.label}
                       </th>
@@ -2048,10 +2048,10 @@ export default function ServiceMaterialInwardResponse({
               </thead>
               <tbody>
                 <tr>
-                  <td colSpan={columns.length} className="text-center py-[6vw]">
-                    <div className="flex flex-col items-center gap-[0.7vw]">
-                      <Loader2 className="w-[1.8vw] h-[1.8vw] text-blue-600 animate-spin" />
-                      <span className="text-[0.87vw] font-semibold text-gray-500">
+                  <td colSpan={columns.length} className="text-center py-[96px]">
+                    <div className="flex flex-col items-center gap-[11px]">
+                      <Loader2 className="w-[29px] h-[29px] text-blue-600 animate-spin" />
+                      <span className="text-[14px] font-semibold text-gray-500">
                         Loading service material data…
                       </span>
                     </div>
@@ -2064,19 +2064,19 @@ export default function ServiceMaterialInwardResponse({
       ) : myItems.length === 0 ? (
         <EmptyState />
       ) : (
-        <div className="bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-300 flex flex-col flex-1 min-h-0 overflow-hidden">
+        <div className="bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-300 flex flex-col flex-1 min-h-0 overflow-hidden">
           {/* Table Container with Internal Scroll */}
           <div ref={tableContainerRef} className="overflow-auto flex-1 min-h-0">
             <table className="w-full min-w-max border-collapse">
               {/* Table Header */}
-              <thead className="bg-[#E9EDF7] sticky top-0 z-30 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider">
+              <thead className="bg-[#E9EDF7] sticky top-0 z-30 border-b border-slate-300 text-slate-700 font-bold text-[13px] uppercase tracking-wider">
                 <tr className="bg-[#E9EDF7]">
                   {columns.map((col) => {
                     const isAction = col.key === "action";
                     return (
                       <th
                         key={col.key}
-                        className={`${col.width || col.minW || ""} ${col.align} py-[0.7vw] px-[0.7vw] font-bold text-slate-700 uppercase tracking-wider text-[0.79vw] whitespace-nowrap border-r border-slate-300 sticky ${isAction ? "right-0 z-40 bg-[#E9EDF7] shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]" : "top-0 z-30 bg-[#E9EDF7]"}`}
+                        className={`${col.width || col.minW || ""} ${col.align} py-[11px] px-[11px] font-bold text-slate-700 uppercase tracking-wider text-[13px] whitespace-nowrap border-r border-slate-300 sticky ${isAction ? "right-0 z-40 bg-[#E9EDF7] shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]" : "top-0 z-30 bg-[#E9EDF7]"}`}
                       >
                         {col.label}
                       </th>
@@ -2161,11 +2161,11 @@ export default function ServiceMaterialInwardResponse({
                           <tr className="bg-slate-50/80 border-y border-slate-300">
                             <td
                               colSpan={columns.length}
-                              className="p-0 border-b border-slate-300 bg-slate-50/90 sticky top-[2.4vw] z-20 shadow-2xs"
+                              className="p-0 border-b border-slate-300 bg-slate-50/90 sticky top-[38px] z-20 shadow-2xs"
                             >
-                              <div className="flex items-center gap-[0.6vw] sticky left-0 w-fit px-[1vw] py-[0.5vw] bg-slate-50 z-10">
-                                <div className="w-[0.35vw] h-[1.1vw] bg-slate-400 rounded-full" />
-                                <span className="font-semibold text-slate-800 text-[0.87vw] tracking-wide">
+                              <div className="flex items-center gap-[10px] sticky left-0 w-fit px-[16px] py-[8px] bg-slate-50 z-10">
+                                <div className="w-[6px] h-[18px] bg-slate-400 rounded-full" />
+                                <span className="font-semibold text-slate-800 text-[14px] tracking-wide">
                                   {entry.customerName}
                                 </span>
 
@@ -2174,48 +2174,48 @@ export default function ServiceMaterialInwardResponse({
                                   type="button"
                                   onClick={(e) => toggleCustomerDetails(entry.customerName, e)}
                                   title={expandedCustomerDetails[entry.customerName] ? "Collapse customer details" : "Expand customer details"}
-                                  className="px-[0.35vw] py-[0.12vw] bg-white hover:bg-blue-50 text-slate-500 hover:text-blue-600 border border-slate-300 hover:border-blue-300 rounded-[0.25vw] transition-all cursor-pointer flex items-center justify-center shrink-0 ml-[0.2vw] shadow-2xs"
+                                  className="px-[6px] py-[2px] bg-white hover:bg-blue-50 text-slate-500 hover:text-blue-600 border border-slate-300 hover:border-blue-300 rounded-[4px] transition-all cursor-pointer flex items-center justify-center shrink-0 ml-[3px] shadow-2xs"
                                 >
                                   <Icon
                                     icon={expandedCustomerDetails[entry.customerName] ? "solar:alt-arrow-left-linear" : "solar:alt-arrow-right-linear"}
-                                    className="w-[0.75vw] h-[0.75vw]"
+                                    className="w-[12px] h-[12px]"
                                   />
                                 </button>
 
                                 {/* Customer metadata badges: hidden by default, revealed on clicking chevron */}
                                 {expandedCustomerDetails[entry.customerName] && (
-                                  <div className="flex items-center gap-[0.4vw] flex-wrap animate-in fade-in duration-200">
+                                  <div className="flex items-center gap-[6px] flex-wrap animate-in fade-in duration-200">
                                     {/* Customer Code */}
                                     {entry.customerCode && (
-                                      <span className="text-[0.7vw] text-slate-500 font-medium ml-[0.3vw]">
+                                      <span className="text-[11px] text-slate-500 font-medium ml-[5px]">
                                         Code: {entry.customerCode}
                                       </span>
                                     )}
 
                                     {/* Ref No (Customer) */}
                                     {entry.refNoCustomer && (
-                                      <span className="text-[0.75vw] font-medium bg-purple-50 text-purple-600 border border-purple-200 px-[0.6vw] py-[0.1vw] rounded-[0.3vw] whitespace-nowrap ml-[0.3vw]">
+                                      <span className="text-[12px] font-medium bg-purple-50 text-purple-600 border border-purple-200 px-[10px] py-[2px] rounded-[5px] whitespace-nowrap ml-[5px]">
                                         Cust Ref: {entry.refNoCustomer}
                                       </span>
                                     )}
 
                                     {/* Ref No (Internal) */}
                                     {entry.refNoInternal && (
-                                      <span className="text-[0.75vw] font-medium bg-blue-50 text-blue-600 border border-blue-200 px-[0.6vw] py-[0.1vw] rounded-[0.3vw] whitespace-nowrap ml-[0.3vw]">
+                                      <span className="text-[12px] font-medium bg-blue-50 text-blue-600 border border-blue-200 px-[10px] py-[2px] rounded-[5px] whitespace-nowrap ml-[5px]">
                                         Int Ref: {entry.refNoInternal}
                                       </span>
                                     )}
 
                                     {/* Category (Cus Type) */}
                                     {entry.category && (
-                                      <span className="text-[0.75vw] font-medium text-slate-700 bg-slate-50 border border-slate-300 px-[0.6vw] py-[0.1vw] rounded-[0.3vw] whitespace-nowrap ml-[0.3vw]">
+                                      <span className="text-[12px] font-medium text-slate-700 bg-slate-50 border border-slate-300 px-[10px] py-[2px] rounded-[5px] whitespace-nowrap ml-[5px]">
                                         Type: {entry.category}
                                       </span>
                                     )}
 
                                     {/* Unit */}
                                     {entry.unit && (
-                                      <span className="text-[0.75vw] font-medium text-teal-700 bg-teal-50 border border-teal-200 px-[0.6vw] py-[0.1vw] rounded-[0.3vw] whitespace-nowrap ml-[0.3vw]">
+                                      <span className="text-[12px] font-medium text-teal-700 bg-teal-50 border border-teal-200 px-[10px] py-[2px] rounded-[5px] whitespace-nowrap ml-[5px]">
                                         Unit: {entry.unit}
                                       </span>
                                     )}
@@ -2232,14 +2232,14 @@ export default function ServiceMaterialInwardResponse({
                                 colSpan={columns.length}
                                 className="p-0 border-b border-amber-300 bg-amber-50"
                               >
-                                <div className="flex items-center gap-[1.2vw] flex-wrap sticky left-0 w-fit px-[1vw] py-[0.55vw] bg-amber-50 z-10">
-                                  <div className="flex items-center gap-[0.45vw]">
-                                    <span className="inline-flex items-center gap-[0.35vw] px-[0.65vw] py-[0.2vw] rounded-full bg-amber-100 border border-amber-400 text-amber-800 text-[0.79vw] font-semibold shadow-2xs">
-                                      <Icon icon="solar:danger-triangle-linear" className="w-[0.9vw] h-[0.9vw] text-amber-700" />
+                                <div className="flex items-center gap-[19px] flex-wrap sticky left-0 w-fit px-[16px] py-[9px] bg-amber-50 z-10">
+                                  <div className="flex items-center gap-[7px]">
+                                    <span className="inline-flex items-center gap-[6px] px-[10px] py-[3px] rounded-full bg-amber-100 border border-amber-400 text-amber-800 text-[13px] font-semibold shadow-2xs">
+                                      <Icon icon="solar:danger-triangle-linear" className="w-[14px] h-[14px] text-amber-700" />
                                       Admin Returned / Declined
                                     </span>
                                     <span
-                                      className={`inline-flex items-center px-[0.55vw] py-[0.18vw] rounded-full border text-[0.75vw] font-medium ${
+                                      className={`inline-flex items-center px-[9px] py-[3px] rounded-full border text-[12px] font-medium ${
                                         product.finalStatus === "Hold"
                                           ? "bg-rose-100 text-rose-800 border-rose-300"
                                           : product.finalStatus ===
@@ -2260,8 +2260,8 @@ export default function ServiceMaterialInwardResponse({
                                     if (!rawTimestamp) return null;
 
                                     return (
-                                      <span className="inline-flex items-center gap-[0.35vw] text-[0.79vw] text-slate-700 font-medium bg-white border border-amber-200 px-[0.6vw] py-[0.2vw] rounded shadow-2xs">
-                                        <Icon icon="solar:calendar-linear" className="w-[0.9vw] h-[0.9vw] text-slate-600" />
+                                      <span className="inline-flex items-center gap-[6px] text-[13px] text-slate-700 font-medium bg-white border border-amber-200 px-[10px] py-[3px] rounded shadow-2xs">
+                                        <Icon icon="solar:calendar-linear" className="w-[14px] h-[14px] text-slate-600" />
                                         {(() => {
                                           const dt = new Date(rawTimestamp);
                                           if (Number.isNaN(dt.getTime())) return rawTimestamp;
@@ -2278,12 +2278,12 @@ export default function ServiceMaterialInwardResponse({
                                     );
                                   })()}
                                   {product.finalStatusRemarks && (
-                                    <span className="inline-flex items-center gap-[0.35vw] text-[0.79vw] text-slate-800 font-medium bg-white border border-amber-200 px-[0.65vw] py-[0.2vw] rounded-[0.3vw] shadow-2xs">
-                                      <Icon icon="solar:chat-round-dots-linear" className="w-[0.9vw] h-[0.9vw] text-slate-600" />
+                                    <span className="inline-flex items-center gap-[6px] text-[13px] text-slate-800 font-medium bg-white border border-amber-200 px-[10px] py-[3px] rounded-[5px] shadow-2xs">
+                                      <Icon icon="solar:chat-round-dots-linear" className="w-[14px] h-[14px] text-slate-600" />
                                       <span className="font-medium text-slate-900">Admin Reason:</span> {product.finalStatusRemarks}
                                     </span>
                                   )}
-                                  <span className="text-[0.77vw] text-amber-900 font-medium ml-auto">
+                                  <span className="text-[12px] text-amber-900 font-medium ml-auto">
                                     Please edit and click Re-Submit to return to Admin
                                   </span>
                                 </div>
@@ -2299,67 +2299,67 @@ export default function ServiceMaterialInwardResponse({
                           className={`transition-all duration-150 ${isHovered ? "bg-blue-50/30" : "bg-white"}`}
                         >
                           {/* S.No */}
-                          <td className="py-[0.65vw] px-[0.7vw] text-center border-r border-b border-slate-300 bg-white sticky left-0 z-10 shadow-[4px_0_6px_-1px_rgba(0,0,0,0.05)]">
-                            <span className="inline-flex items-center justify-center w-[1.5vw] h-[1.5vw] rounded-full bg-gray-100 text-[0.73vw] font-semibold text-gray-600">
+                          <td className="py-[10px] px-[11px] text-center border-r border-b border-slate-300 bg-white sticky left-0 z-10 shadow-[4px_0_6px_-1px_rgba(0,0,0,0.05)]">
+                            <span className="inline-flex items-center justify-center w-[24px] h-[24px] rounded-full bg-gray-100 text-[12px] font-semibold text-gray-600">
                               {(currentPage - 1) * itemsPerPage + idx + 1}
                             </span>
                           </td>
 
                           {/* Date */}
-                          <td className="py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300">
-                            <div className="flex items-center gap-[0.3vw]">
-                              <span className="text-[0.83vw] font-medium text-slate-800 whitespace-nowrap">
+                          <td className="py-[10px] px-[11px] border-r border-b border-slate-300">
+                            <div className="flex items-center gap-[5px]">
+                              <span className="text-[13px] font-medium text-slate-800 whitespace-nowrap">
                                 {entry.date ? fmtDate(entry.date) : "—"}
                               </span>
                             </div>
                           </td>
 
                           {/* Ref No */}
-                          <td className="py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300">
-                            <span className="text-[0.83vw] font-medium text-black whitespace-nowrap">
+                          <td className="py-[10px] px-[11px] border-r border-b border-slate-300">
+                            <span className="text-[13px] font-medium text-black whitespace-nowrap">
                               {entry.refNoCustomer || entry.refNo || "—"}
                             </span>
                           </td>
 
                           {/* Product */}
-                          <td className="py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300">
-                            <div className="min-w-[10vw]">
+                          <td className="py-[10px] px-[11px] border-r border-b border-slate-300">
+                            <div className="min-w-[160px]">
                               <div
-                                className="text-[0.83vw] font-medium text-black break-words whitespace-normal"
+                                className="text-[13px] font-medium text-black break-words whitespace-normal"
                                 title={product.productDescription}
                               >
                                 {product.productDescription}
                               </div>
-                              <div className="text-[0.71vw] text-slate-700 mt-[.2vw] font-medium">
+                              <div className="text-[11px] text-slate-700 mt-[.32px] font-medium">
                                 {product.productCode || "—"}
                               </div>
                             </div>
                           </td>
 
                           {/* Board Type */}
-                          <td className="py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300">
-                            <span className="text-[0.83vw] font-medium text-black whitespace-nowrap">
+                          <td className="py-[10px] px-[11px] border-r border-b border-slate-300">
+                            <span className="text-[13px] font-medium text-black whitespace-nowrap">
                               {product.boardType || "—"}
                             </span>
                           </td>
 
                           {/* Serial No */}
-                          <td className="py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300">
-                            <div className="flex items-center justify-between gap-[0.35vw] whitespace-nowrap group/sn w-full">
-                              <span className="text-[0.83vw] font-medium text-black truncate">
+                          <td className="py-[10px] px-[11px] border-r border-b border-slate-300">
+                            <div className="flex items-center justify-between gap-[6px] whitespace-nowrap group/sn w-full">
+                              <span className="text-[13px] font-medium text-black truncate">
                                 {product.serialNumber || "—"}
                               </span>
                               {product.serialNumber && (
                                 <button
                                   type="button"
                                   onClick={() => handleCopySerial(product.serialNumber)}
-                                  className="p-[0.2vw] text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-[0.2vw] transition-all cursor-pointer shrink-0 opacity-70 group-hover/sn:opacity-100 ml-auto"
+                                  className="p-[3px] text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-[3px] transition-all cursor-pointer shrink-0 opacity-70 group-hover/sn:opacity-100 ml-auto"
                                   title="Copy Serial Number"
                                 >
                                   {copiedSerial === product.serialNumber ? (
-                                    <Icon icon="solar:check-read-bold" className="w-[0.85vw] h-[0.85vw] text-emerald-600" />
+                                    <Icon icon="solar:check-read-bold" className="w-[14px] h-[14px] text-emerald-600" />
                                   ) : (
-                                    <Icon icon="solar:copy-linear" className="w-[0.85vw] h-[0.85vw]" />
+                                    <Icon icon="solar:copy-linear" className="w-[14px] h-[14px]" />
                                   )}
                                 </button>
                               )}
@@ -2373,7 +2373,7 @@ export default function ServiceMaterialInwardResponse({
                             onMouseEnter={() => handleCellMouseEnter(idx, "testedBy")}
                           >
                             {draft ? (
-                              <div className="min-w-[8vw]">
+                              <div className="min-w-[128px]">
                                 <CustomDropdown
                                   size="sm"
                                   usePortal={true}
@@ -2385,11 +2385,11 @@ export default function ServiceMaterialInwardResponse({
                                   options={employees
                                     .filter((emp) => emp.role === "User")
                                     .map((e) => ({ value: e.name, label: e.name }))}
-                                  triggerClassName="!h-[1.9vw] !text-[0.79vw] !py-[0.18vw] !px-[0.5vw] !rounded-[0.3vw] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
+                                  triggerClassName="!h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
                                 />
                               </div>
                             ) : (
-                              <span className="text-[0.8vw] whitespace-nowrap">
+                              <span className="text-[13px] whitespace-nowrap">
                                 {product.report?.testedBy || "—"}
                               </span>
                             )}
@@ -2403,7 +2403,7 @@ export default function ServiceMaterialInwardResponse({
                             onMouseEnter={() => handleCellMouseEnter(idx, "fqaBy")}
                           >
                             {draft ? (
-                              <div className="min-w-[8vw]">
+                              <div className="min-w-[128px]">
                                 <CustomDropdown
                                   size="sm"
                                   usePortal={true}
@@ -2415,11 +2415,11 @@ export default function ServiceMaterialInwardResponse({
                                   options={employees
                                     .filter((emp) => emp.role === "User")
                                     .map((e) => ({ value: e.name, label: e.name }))}
-                                  triggerClassName="!h-[1.9vw] !text-[0.79vw] !py-[0.18vw] !px-[0.5vw] !rounded-[0.3vw] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
+                                  triggerClassName="!h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
                                 />
                               </div>
                             ) : (
-                              <span className="text-[0.8vw] whitespace-nowrap">
+                              <span className="text-[13px] whitespace-nowrap">
                                 {product.report?.fqaBy || "—"}
                               </span>
                             )}
@@ -2433,7 +2433,7 @@ export default function ServiceMaterialInwardResponse({
                             onMouseEnter={() => handleCellMouseEnter(idx, "fourM")}
                           >
                             {draft ? (
-                              <div className="min-w-[8vw]">
+                              <div className="min-w-[128px]">
                                 <CustomDropdown
                                   size="sm"
                                   usePortal={true}
@@ -2444,11 +2444,11 @@ export default function ServiceMaterialInwardResponse({
                                     value: opt.name,
                                     label: opt.name,
                                   }))}
-                                  triggerClassName="!h-[1.9vw] !text-[0.79vw] !py-[0.18vw] !px-[0.5vw] !rounded-[0.3vw] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
+                                  triggerClassName="!h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
                                 />
                               </div>
                             ) : (
-                              <span className="text-[0.8vw] whitespace-nowrap font-medium text-slate-800">
+                              <span className="text-[13px] whitespace-nowrap font-medium text-slate-800">
                                 {product.report?.fourMCategory || "—"}
                               </span>
                             )}
@@ -2469,11 +2469,11 @@ export default function ServiceMaterialInwardResponse({
                                 onChange={(e) =>
                                   hc("errorCode", e.target.value)
                                 }
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[6vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[96px]"
                                 placeholder="Code..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] whitespace-nowrap font-medium text-slate-800">
+                              <span className="text-[13px] whitespace-nowrap font-medium text-slate-800">
                                 {product.report?.errorCode || "—"}
                               </span>
                             )}
@@ -2494,11 +2494,11 @@ export default function ServiceMaterialInwardResponse({
                                 onChange={(e) =>
                                   hc("problemDescription", e.target.value)
                                 }
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[10vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[160px]"
                                 placeholder="Problem..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.problemDescription || "—"}
                               </span>
                             )}
@@ -2516,11 +2516,11 @@ export default function ServiceMaterialInwardResponse({
                                 type="text"
                                 value={draft.pv !== undefined ? draft.pv : (draft.pvCv ? draft.pvCv.split(',')[0]?.trim() : "")}
                                 onChange={(e) => hc("pv", e.target.value)}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[6vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[96px]"
                                 placeholder="PV..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.pv || (product.report?.pvCv ? product.report.pvCv.split(',')[0]?.trim() : "—")}
                               </span>
                             )}
@@ -2538,11 +2538,11 @@ export default function ServiceMaterialInwardResponse({
                                 type="text"
                                 value={draft.cv !== undefined ? draft.cv : (draft.pvCv ? draft.pvCv.split(',')[1]?.trim() : "")}
                                 onChange={(e) => hc("cv", e.target.value)}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[6vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[96px]"
                                 placeholder="CV..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.cv || (product.report?.pvCv ? product.report.pvCv.split(',')[1]?.trim() : "—")}
                               </span>
                             )}
@@ -2562,11 +2562,11 @@ export default function ServiceMaterialInwardResponse({
                                 onChange={(e) =>
                                   hc("designators", e.target.value)
                                 }
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[8vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[128px]"
                                 placeholder="Designator..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.designators || "—"}
                               </span>
                             )}
@@ -2586,11 +2586,11 @@ export default function ServiceMaterialInwardResponse({
                                   hc("rootCause", e.target.value)
                                 }
                                 rows={1}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[10vw] resize-y min-h-[1.5vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[160px] resize-y min-h-[24px]"
                                 placeholder="Root Cause..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.rootCause || "—"}
                               </span>
                             )}
@@ -2608,11 +2608,11 @@ export default function ServiceMaterialInwardResponse({
                                 type="text"
                                 value={draft.faultParts || ""}
                                 onChange={(e) => hc("faultParts", e.target.value)}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[9vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[144px]"
                                 placeholder="Fault Parts..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.faultParts || "—"}
                               </span>
                             )}
@@ -2632,11 +2632,11 @@ export default function ServiceMaterialInwardResponse({
                                   hc("partsReplacement", e.target.value)
                                 }
                                 rows={1}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[10vw] resize-y min-h-[1.5vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[160px] resize-y min-h-[24px]"
                                 placeholder="Parts..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.partsReplacement || "—"}
                               </span>
                             )}
@@ -2656,11 +2656,11 @@ export default function ServiceMaterialInwardResponse({
                                   hc("correctiveAction", e.target.value)
                                 }
                                 rows={1}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[10vw] resize-y min-h-[1.5vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[160px] resize-y min-h-[24px]"
                                 placeholder="Action..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.correctiveAction || "—"}
                               </span>
                             )}
@@ -2678,11 +2678,11 @@ export default function ServiceMaterialInwardResponse({
                                 type="text"
                                 value={draft.timeInHours || ""}
                                 onChange={(e) => hc("timeInHours", e.target.value)}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs text-center min-w-[5vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs text-center min-w-[80px]"
                                 placeholder="Hrs e.g. 2.5"
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800 whitespace-nowrap">
+                              <span className="text-[13px] font-medium text-slate-800 whitespace-nowrap">
                                 {product.report?.timeInHours ? `${product.report.timeInHours} hrs` : "—"}
                               </span>
                             )}
@@ -2700,11 +2700,11 @@ export default function ServiceMaterialInwardResponse({
                                 type="text"
                                 value={draft.materialCost || ""}
                                 onChange={(e) => hc("materialCost", e.target.value)}
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs text-right min-w-[6vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs text-right min-w-[96px]"
                                 placeholder="Cost e.g. 1500"
                               />
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800 whitespace-nowrap">
+                              <span className="text-[13px] font-medium text-slate-800 whitespace-nowrap">
                                 {product.report?.materialCost ? `₹${product.report.materialCost}` : "—"}
                               </span>
                             )}
@@ -2712,8 +2712,8 @@ export default function ServiceMaterialInwardResponse({
                           </td>
 
                           {/* Man Power Cost */}
-                          <td className="py-[0.65vw] px-[0.7vw] text-right border-r border-b border-slate-300">
-                            <span className="text-[0.8vw] font-medium text-emerald-800 whitespace-nowrap">
+                          <td className="py-[10px] px-[11px] text-right border-r border-b border-slate-300">
+                            <span className="text-[13px] font-medium text-emerald-800 whitespace-nowrap">
                               {draft && draft.manpowerCost != null && draft.manpowerCost !== ""
                                 ? `₹${Number(draft.manpowerCost).toFixed(2)}`
                                 : product.report?.manpowerCost != null
@@ -2729,7 +2729,7 @@ export default function ServiceMaterialInwardResponse({
                             onMouseEnter={() => handleCellMouseEnter(idx, "disposition")}
                           >
                             {draft ? (
-                              <div className="min-w-[8vw]">
+                              <div className="min-w-[128px]">
                                 <CustomDropdown
                                   size="sm"
                                   usePortal={true}
@@ -2740,11 +2740,11 @@ export default function ServiceMaterialInwardResponse({
                                     value: opt,
                                     label: opt,
                                   }))}
-                                  triggerClassName="!h-[1.9vw] !text-[0.79vw] !py-[0.18vw] !px-[0.5vw] !rounded-[0.3vw] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
+                                  triggerClassName="!h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
                                 />
                               </div>
                             ) : (
-                              <span className="text-[0.8vw] font-medium text-slate-800">
+                              <span className="text-[13px] font-medium text-slate-800">
                                 {product.report?.disposition || "—"}
                               </span>
                             )}
@@ -2758,7 +2758,7 @@ export default function ServiceMaterialInwardResponse({
                             onMouseEnter={() => handleCellMouseEnter(idx, "status")}
                           >
                             {draft ? (
-                              <div className="min-w-[9vw]">
+                              <div className="min-w-[144px]">
                                 <CustomDropdown
                                   size="sm"
                                   usePortal={true}
@@ -2769,14 +2769,14 @@ export default function ServiceMaterialInwardResponse({
                                     value: opt,
                                     label: opt,
                                   }))}
-                                  triggerClassName="!h-[1.9vw] !text-[0.79vw] !py-[0.18vw] !px-[0.5vw] !rounded-[0.3vw] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-semibold"
+                                  triggerClassName="!h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-semibold"
                                 />
                               </div>
                             ) : (
                               <span
-                                className={`inline-flex items-center gap-[0.3vw] px-[0.6vw] py-[0.25vw] rounded-full border text-[0.73vw] font-semibold whitespace-nowrap ${statusCfg.bg} ${statusCfg.border} ${statusCfg.text}`}
+                                className={`inline-flex items-center gap-[5px] px-[10px] py-[4px] rounded-full border text-[12px] font-semibold whitespace-nowrap ${statusCfg.bg} ${statusCfg.border} ${statusCfg.text}`}
                               >
-                                <StatusIcon className="w-[0.8vw] h-[0.8vw]" />
+                                <StatusIcon className="w-[13px] h-[13px]" />
                                 {pStatus}
                               </span>
                             )}
@@ -2797,17 +2797,17 @@ export default function ServiceMaterialInwardResponse({
                                   onChange={(e) =>
                                     hc("completedDate", e.target.value)
                                   }
-                                  className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[8vw]"
+                                  className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[128px]"
                                 />
                               ) : (
-                                <span className="text-[0.8vw] whitespace-nowrap font-medium text-slate-800">
+                                <span className="text-[13px] whitespace-nowrap font-medium text-slate-800">
                                   {product.report?.completedDate
                                     ? fmtDate(product.report.completedDate)
                                     : "—"}
                                 </span>
                               )
                             ) : (
-                              <span className="text-slate-400 text-[0.8vw] select-none">—</span>
+                              <span className="text-slate-400 text-[13px] select-none">—</span>
                             )}
                             {renderFillHandle(idx, "completionDate")}
                           </td>
@@ -2825,11 +2825,11 @@ export default function ServiceMaterialInwardResponse({
                                 onChange={(e) =>
                                   hc("currentRemark", e.target.value)
                                 }
-                                className="w-full text-[0.8vw] bg-white border border-slate-300 rounded-[0.3vw] px-[0.5vw] py-[0.25vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[8vw]"
+                                className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs min-w-[128px]"
                                 placeholder="Remark..."
                               />
                             ) : (
-                              <span className="text-[0.8vw] text-slate-800 font-medium">
+                              <span className="text-[13px] text-slate-800 font-medium">
                                 {pRemark}
                               </span>
                             )}
@@ -2837,7 +2837,7 @@ export default function ServiceMaterialInwardResponse({
                           </td>
 
                           <td
-                            className={`py-[0.65vw] px-[0.7vw] border-r border-b border-slate-300 text-center min-w-[8vw] transition-colors ${
+                            className={`py-[10px] px-[11px] border-r border-b border-slate-300 text-center min-w-[128px] transition-colors ${
                               dragOverPid === product._pid ? "bg-blue-100/60 ring-2 ring-blue-500 ring-inset" : ""
                             }`}
                             onDragOver={(e) => {
@@ -2875,7 +2875,7 @@ export default function ServiceMaterialInwardResponse({
                             }}
                           >
                             {draft ? (
-                              <div className="flex items-center justify-center gap-[0.5vw]">
+                              <div className="flex items-center justify-center gap-[8px]">
                                 <input
                                   type="file"
                                   id={`file-${product._pid}`}
@@ -2887,18 +2887,18 @@ export default function ServiceMaterialInwardResponse({
                                 />
                                 <label
                                   htmlFor={`file-${product._pid}`}
-                                  className={`flex items-center gap-[0.3vw] px-[0.6vw] py-[0.35vw] rounded-[0.4vw] cursor-pointer transition-all shadow-sm text-[0.75vw] font-medium border ${
+                                  className={`flex items-center gap-[5px] px-[10px] py-[6px] rounded-[6px] cursor-pointer transition-all shadow-sm text-[12px] font-medium border ${
                                     dragOverPid === product._pid
                                       ? "bg-blue-600 text-white border-blue-600 ring-2 ring-blue-300 animate-pulse"
                                       : "bg-blue-50 border-blue-200 text-blue-600 hover:bg-blue-600 hover:text-white"
                                   }`}
                                   title="Click to Upload or Drag & Drop Image/PDF here"
                                 >
-                                  <Upload className="w-[0.8vw] h-[0.8vw]" />
+                                  <Upload className="w-[13px] h-[13px]" />
                                   <span>{dragOverPid === product._pid ? "Drop here" : "Upload"}</span>
                                 </label>
                                 {(draft.imagePreview || draft.imageFile || draft.image) && (
-                                  <div className="w-[2.2vw] h-[2.2vw] rounded-[0.4vw] border border-slate-300 flex-shrink-0 relative group shadow-sm flex items-center justify-center bg-white overflow-hidden">
+                                  <div className="w-[35px] h-[35px] rounded-[6px] border border-slate-300 flex-shrink-0 relative group shadow-sm flex items-center justify-center bg-white overflow-hidden">
                                     {draft.isPdf || (draft.image && draft.image.toLowerCase().endsWith(".pdf")) ? (
                                       <button
                                         type="button"
@@ -2917,8 +2917,8 @@ export default function ServiceMaterialInwardResponse({
                                         className="w-full h-full flex flex-col items-center justify-center bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer border-0"
                                         title={draft.fileName || "PDF Document"}
                                       >
-                                        <FileText className="w-[1.1vw] h-[1.1vw]" />
-                                        <span className="text-[0.5vw] font-medium">PDF</span>
+                                        <FileText className="w-[18px] h-[18px]" />
+                                        <span className="text-[11px] font-medium">PDF</span>
                                       </button>
                                     ) : (
                                       <>
@@ -2930,7 +2930,7 @@ export default function ServiceMaterialInwardResponse({
                                               : `${API_URL?.replace(/\/$/, "") || ""}${draft.image.startsWith("/") ? "" : "/"}${draft.image}`)
                                           }
                                           alt="preview"
-                                          className="w-full h-full object-cover rounded-[0.4vw] cursor-pointer"
+                                          className="w-full h-full object-cover rounded-[6px] cursor-pointer"
                                           onClick={() => {
                                             const url = draft.imagePreview ||
                                               (draft.image.startsWith("http")
@@ -2945,7 +2945,7 @@ export default function ServiceMaterialInwardResponse({
                                         />
 
                                         {/* Hover Preview Tooltip */}
-                                        <div className="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5vw)] z-50 bg-white border border-slate-300 rounded-[0.6vw] shadow-xl p-[0.4vw] w-[12vw] pointer-events-none">
+                                        <div className="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+8px)] z-50 bg-white border border-slate-300 rounded-[10px] shadow-xl p-[6px] w-[192px] pointer-events-none">
                                           <img
                                             src={
                                               draft.imagePreview ||
@@ -2954,7 +2954,7 @@ export default function ServiceMaterialInwardResponse({
                                                 : `${API_URL?.replace(/\/$/, "") || ""}${draft.image.startsWith("/") ? "" : "/"}${draft.image}`)
                                             }
                                             alt="hover-preview"
-                                            className="w-full h-auto rounded-[0.4vw] object-contain max-h-[12vw]"
+                                            className="w-full h-auto rounded-[6px] object-contain max-h-[192px]"
                                           />
                                         </div>
                                       </>
@@ -2963,7 +2963,7 @@ export default function ServiceMaterialInwardResponse({
                                 )}
                               </div>
                             ) : product.report?.image ? (
-                              <div className="w-[2.2vw] h-[2.2vw] rounded-[0.4vw] border border-slate-300 relative group shadow-sm mx-auto flex items-center justify-center bg-white overflow-hidden">
+                              <div className="w-[35px] h-[35px] rounded-[6px] border border-slate-300 relative group shadow-sm mx-auto flex items-center justify-center bg-white overflow-hidden">
                                 {product.report.image.toLowerCase().endsWith(".pdf") ? (
                                   <button
                                     type="button"
@@ -2980,8 +2980,8 @@ export default function ServiceMaterialInwardResponse({
                                     className="w-full h-full flex flex-col items-center justify-center bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer border-0"
                                     title="View PDF"
                                   >
-                                    <FileText className="w-[1.1vw] h-[1.1vw]" />
-                                    <span className="text-[0.5vw] font-medium">PDF</span>
+                                    <FileText className="w-[18px] h-[18px]" />
+                                    <span className="text-[11px] font-medium">PDF</span>
                                   </button>
                                 ) : (
                                   <>
@@ -2992,7 +2992,7 @@ export default function ServiceMaterialInwardResponse({
                                           : `${API_URL?.replace(/\/$/, "") || ""}${product.report.image.startsWith("/") ? "" : "/"}${product.report.image}`
                                       }
                                       alt="preview"
-                                      className="w-full h-full object-cover rounded-[0.4vw] cursor-pointer"
+                                      className="w-full h-full object-cover rounded-[6px] cursor-pointer"
                                       onClick={() => {
                                         const url = product.report.image.startsWith("http")
                                           ? product.report.image
@@ -3006,7 +3006,7 @@ export default function ServiceMaterialInwardResponse({
                                     />
 
                                     {/* Hover Preview Tooltip */}
-                                    <div className="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+0.5vw)] z-50 bg-white border border-slate-300 rounded-[0.6vw] shadow-xl p-[0.4vw] w-[12vw] pointer-events-none">
+                                    <div className="hidden group-hover:block absolute left-1/2 -translate-x-1/2 top-[calc(100%+8px)] z-50 bg-white border border-slate-300 rounded-[10px] shadow-xl p-[6px] w-[192px] pointer-events-none">
                                       <img
                                         src={
                                           product.report.image.startsWith("http")
@@ -3014,57 +3014,57 @@ export default function ServiceMaterialInwardResponse({
                                             : `${API_URL?.replace(/\/$/, "") || ""}${product.report.image.startsWith("/") ? "" : "/"}${product.report.image}`
                                         }
                                         alt="hover-preview"
-                                        className="w-full h-auto rounded-[0.4vw] object-contain max-h-[12vw]"
+                                        className="w-full h-auto rounded-[6px] object-contain max-h-[192px]"
                                       />
                                     </div>
                                   </>
                                 )}
                               </div>
                             ) : (
-                              <span className="text-[0.8vw] text-gray-400">
+                              <span className="text-[13px] text-gray-400">
                                 —
                               </span>
                             )}
                           </td>
 
                           {/* Info */}
-                          <td className="py-[0.65vw] px-[0.7vw] text-center border-r border-b border-slate-300">
+                          <td className="py-[10px] px-[11px] text-center border-r border-b border-slate-300">
                             <button
                               type="button"
                               onClick={() =>
                                 setInfoSelected({ entry, product })
                               }
-                              className="inline-flex items-center justify-center gap-[0.25vw] px-[0.65vw] py-[0.22vw] rounded-[0.35vw] text-[0.75vw] font-medium bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300 shadow-2xs transition-all cursor-pointer active:scale-95"
+                              className="inline-flex items-center justify-center gap-[4px] px-[10px] py-[4px] rounded-[6px] text-[12px] font-medium bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300 shadow-2xs transition-all cursor-pointer active:scale-95"
                               title="View Details"
                             >
-                              <Info className="w-[0.75vw] h-[0.75vw] text-slate-500 group-hover:text-blue-600" />
+                              <Info className="w-[12px] h-[12px] text-slate-500 group-hover:text-blue-600" />
                               <span>View</span>
                             </button>
                           </td>
 
                           {/* History */}
-                          <td className="py-[0.65vw] px-[0.7vw] text-center border-r border-b border-slate-300">
+                          <td className="py-[10px] px-[11px] text-center border-r border-b border-slate-300">
                             {product.report?.history && product.report.history.length > 0 ? (
                               <button
                                 type="button"
                                 onClick={() =>
                                   setHistorySelected({ entry, product })
                                 }
-                                className="inline-flex items-center justify-center gap-[0.25vw] px-[0.65vw] py-[0.22vw] rounded-[0.35vw] text-[0.75vw] font-medium bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300 shadow-2xs transition-all cursor-pointer active:scale-95"
+                                className="inline-flex items-center justify-center gap-[4px] px-[10px] py-[4px] rounded-[6px] text-[12px] font-medium bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300 shadow-2xs transition-all cursor-pointer active:scale-95"
                                 title="View History"
                               >
-                                <Clock className="w-[0.75vw] h-[0.75vw] text-slate-500 group-hover:text-blue-600" />
+                                <Clock className="w-[12px] h-[12px] text-slate-500 group-hover:text-blue-600" />
                                 <span>View</span>
                               </button>
                             ) : (
-                              <span className="text-[0.8vw] text-slate-400 select-none">
+                              <span className="text-[13px] text-slate-400 select-none">
                                 —
                               </span>
                             )}
                           </td>
 
                           {/* Action — Save button per record */}
-                          <td className="py-[0.65vw] px-[0.7vw] text-center border-r border-b border-slate-300 bg-white sticky right-0 z-10 shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]">
+                          <td className="py-[10px] px-[11px] text-center border-r border-b border-slate-300 bg-white sticky right-0 z-10 shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]">
                             {isResubmitting ? (
                               <button
                                 onClick={async () => {
@@ -3095,7 +3095,7 @@ export default function ServiceMaterialInwardResponse({
                                   !draft?.hasChanges ||
                                   savingStates[product._pid]
                                 }
-                                className={`inline-flex items-center gap-[0.25vw] px-[0.7vw] py-[0.35vw] rounded-[0.35vw] text-[0.8vw] font-semibold transition-all ${
+                                className={`inline-flex items-center gap-[4px] px-[11px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all ${
                                   savingStates[product._pid]
                                     ? "bg-amber-400 text-white cursor-not-allowed"
                                     : draft?.hasChanges
@@ -3105,18 +3105,18 @@ export default function ServiceMaterialInwardResponse({
                               >
                                 {savingStates[product._pid] ? (
                                   <>
-                                    <Loader2 className="w-[0.75vw] h-[0.75vw] animate-spin" />
+                                    <Loader2 className="w-[12px] h-[12px] animate-spin" />
                                     Saving...
                                   </>
                                 ) : (
                                   <>
-                                    <Save className="w-[0.75vw] h-[0.75vw]" />
+                                    <Save className="w-[12px] h-[12px]" />
                                     Re-Submit
                                   </>
                                 )}
                               </button>
                             ) : isClaimedByMe && draft ? (
-                              <div className="flex items-center justify-center gap-[0.35vw]">
+                              <div className="flex items-center justify-center gap-[6px]">
                                 <button
                                   onClick={async () => {
                                     const saved = await saveRow(entry, product, draft);
@@ -3132,7 +3132,7 @@ export default function ServiceMaterialInwardResponse({
                                     !draft?.hasChanges ||
                                     savingStates[product._pid]
                                   }
-                                  className={`inline-flex items-center gap-[0.25vw] px-[0.7vw] py-[0.35vw] rounded-[0.35vw] text-[0.8vw] font-semibold transition-all ${
+                                  className={`inline-flex items-center gap-[4px] px-[11px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all ${
                                     savingStates[product._pid]
                                       ? "bg-blue-400 text-white cursor-not-allowed"
                                       : draft?.hasChanges
@@ -3142,12 +3142,12 @@ export default function ServiceMaterialInwardResponse({
                                 >
                                   {savingStates[product._pid] ? (
                                     <>
-                                      <Loader2 className="w-[0.75vw] h-[0.75vw] animate-spin" />
+                                      <Loader2 className="w-[12px] h-[12px] animate-spin" />
                                       Saving...
                                     </>
                                   ) : (
                                     <>
-                                      <Save className="w-[0.75vw] h-[0.75vw]" />
+                                      <Save className="w-[12px] h-[12px]" />
                                       Save
                                     </>
                                   )}
@@ -3167,10 +3167,10 @@ export default function ServiceMaterialInwardResponse({
                                         return next;
                                       });
                                     }}
-                                    className="flex items-center gap-[0.2vw] px-[0.45vw] py-[0.35vw] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-[0.35vw] text-[0.77vw] font-semibold transition-all cursor-pointer shadow-2xs"
+                                    className="flex items-center gap-[3px] px-[7px] py-[6px] bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-[6px] text-[12px] font-semibold transition-all cursor-pointer shadow-2xs"
                                     title="Cancel Edit"
                                   >
-                                    <X className="w-[0.65vw] h-[0.65vw]" />
+                                    <X className="w-[10px] h-[10px]" />
                                     <span>Cancel</span>
                                   </button>
                                 )}
@@ -3186,33 +3186,33 @@ export default function ServiceMaterialInwardResponse({
                                       })
                                     }
                                     disabled={unclaimingStates[product._pid]}
-                                    className="flex items-center gap-[0.2vw] px-[0.45vw] py-[0.35vw] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 hover:border-rose-300 rounded-[0.35vw] text-[0.77vw] font-medium transition-all shadow-sm cursor-pointer"
+                                    className="flex items-center gap-[3px] px-[7px] py-[6px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 hover:border-rose-300 rounded-[6px] text-[12px] font-medium transition-all shadow-sm cursor-pointer"
                                     title="Unclaim item and return to open queue"
                                   >
                                     {unclaimingStates[product._pid] ? (
-                                      <Loader2 className="w-[0.65vw] h-[0.65vw] animate-spin text-rose-600" />
+                                      <Loader2 className="w-[10px] h-[10px] animate-spin text-rose-600" />
                                     ) : (
-                                      <Undo2 className="w-[0.65vw] h-[0.65vw]" />
+                                      <Undo2 className="w-[10px] h-[10px]" />
                                     )}
                                     <span>Unclaim</span>
                                   </button>
                                 )}
                               </div>
                             ) : isClaimedByMe && isProductCompleted ? (
-                              <div className="flex items-center justify-center gap-[0.4vw]">
+                              <div className="flex items-center justify-center gap-[6px]">
                                 {isAdminReturnedProduct ? (
                                   <span
-                                    className="inline-flex items-center gap-[0.25vw] px-[0.5vw] py-[0.18vw] rounded-full text-[0.7vw] font-bold border bg-rose-100 text-rose-800 border-rose-300 shadow-2xs"
+                                    className="inline-flex items-center gap-[4px] px-[8px] py-[3px] rounded-full text-[11px] font-bold border bg-rose-100 text-rose-800 border-rose-300 shadow-2xs"
                                     title={`Admin Declined: ${product.finalStatusRemarks || "Needs correction"}`}
                                   >
-                                    <AlertTriangle className="w-[0.65vw] h-[0.65vw] text-rose-600" />
+                                    <AlertTriangle className="w-[10px] h-[10px] text-rose-600" />
                                     Denied / Returned
                                   </span>
                                 ) : (
                                   <span
-                                    className={`inline-flex items-center gap-[0.3vw] px-[0.5vw] py-[0.18vw] rounded-full text-[0.7vw] font-bold border ${statusCfg.badge || "bg-emerald-100 text-emerald-800 border-emerald-300"}`}
+                                    className={`inline-flex items-center gap-[5px] px-[8px] py-[3px] rounded-full text-[11px] font-bold border ${statusCfg.badge || "bg-emerald-100 text-emerald-800 border-emerald-300"}`}
                                   >
-                                    <StatusIcon className="w-[0.65vw] h-[0.65vw]" />
+                                    <StatusIcon className="w-[10px] h-[10px]" />
                                     {pStatus}
                                   </span>
                                 )}
@@ -3223,14 +3223,14 @@ export default function ServiceMaterialInwardResponse({
                                       [product._pid]: true,
                                     }));
                                   }}
-                                  className={`flex items-center gap-[0.2vw] px-[0.5vw] py-[0.25vw] rounded-[0.3vw] text-[0.73vw] font-semibold transition-all shadow-sm cursor-pointer ${
+                                  className={`flex items-center gap-[3px] px-[8px] py-[4px] rounded-[5px] text-[12px] font-semibold transition-all shadow-sm cursor-pointer ${
                                     isAdminReturnedProduct
                                       ? "bg-amber-500 hover:bg-amber-600 text-white"
                                       : "bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300"
                                   }`}
                                   title={isAdminReturnedProduct ? "Fix and re-submit this returned report" : "Edit Completed Row Directly"}
                                 >
-                                  <Edit3 className="w-[0.65vw] h-[0.65vw]" />
+                                  <Edit3 className="w-[10px] h-[10px]" />
                                   <span>{isAdminReturnedProduct ? "Fix & Re-Submit" : "Edit"}</span>
                                 </button>
                               </div>
@@ -3241,11 +3241,11 @@ export default function ServiceMaterialInwardResponse({
                                 }
                               />
                             ) : (
-                              <div className="flex items-center justify-center gap-[0.4vw]">
+                              <div className="flex items-center justify-center gap-[6px]">
                                 <span
-                                  className={`inline-flex items-center gap-[0.3vw] px-[0.5vw] py-[0.18vw] rounded-full text-[0.7vw] font-bold border ${statusCfg.badge || "bg-gray-100 text-gray-700"}`}
+                                  className={`inline-flex items-center gap-[5px] px-[8px] py-[3px] rounded-full text-[11px] font-bold border ${statusCfg.badge || "bg-gray-100 text-gray-700"}`}
                                 >
-                                  <StatusIcon className="w-[0.65vw] h-[0.65vw]" />
+                                  <StatusIcon className="w-[10px] h-[10px]" />
                                   {pStatus}
                                 </span>
                                 {(product.report || pStatus !== "Open") && (
@@ -3258,10 +3258,10 @@ export default function ServiceMaterialInwardResponse({
                                       });
                                       setEditReason("");
                                     }}
-                                    className="flex items-center gap-[0.2vw] px-[0.5vw] py-[0.25vw] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300 rounded-[0.3vw] text-[0.73vw] font-semibold transition-all shadow-sm cursor-pointer"
+                                    className="flex items-center gap-[3px] px-[8px] py-[4px] bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-300 hover:border-blue-300 rounded-[5px] text-[12px] font-semibold transition-all shadow-sm cursor-pointer"
                                     title="Edit Report"
                                   >
-                                    <Edit3 className="w-[0.65vw] h-[0.65vw]" />
+                                    <Edit3 className="w-[10px] h-[10px]" />
                                     <span>Edit</span>
                                   </button>
                                 )}
@@ -3278,9 +3278,9 @@ export default function ServiceMaterialInwardResponse({
           </div>
 
           {/* Table Footer */}
-          <div className="bg-gray-50 border-t border-slate-300 px-[1.2vw] py-[0.6vw] flex items-center justify-between flex-shrink-0">
-            <div className="flex items-center gap-[1.5vw]">
-              <span className="text-[0.8vw] text-slate-600 font-medium">
+          <div className="bg-gray-50 border-t border-slate-300 px-[19px] py-[10px] flex items-center justify-between flex-shrink-0">
+            <div className="flex items-center gap-[24px]">
+              <span className="text-[13px] text-slate-600 font-medium">
                 Showing{" "}
                 <span className="font-semibold text-slate-800">
                   {myItems.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}
@@ -3297,24 +3297,24 @@ export default function ServiceMaterialInwardResponse({
               </span>
 
               {/* Pagination Controls */}
-              <div className="flex items-center gap-[0.6vw] border-l border-gray-400 pl-[1.5vw]">
+              <div className="flex items-center gap-[10px] border-l border-gray-400 pl-[24px]">
                 <button
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="p-[0.3vw] rounded-[0.4vw] bg-white border-r border-b border-slate-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm group cursor-pointer"
+                  className="p-[5px] rounded-[6px] bg-white border-r border-b border-slate-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm group cursor-pointer"
                   title="Previous Page"
                 >
-                  <ChevronLeft className="w-[1vw] h-[1vw] text-gray-600 group-hover:text-blue-600" />
+                  <ChevronLeft className="w-[16px] h-[16px] text-gray-600 group-hover:text-blue-600" />
                 </button>
 
-                <div className="flex items-center gap-[0.4vw] px-[0.6vw] py-[0.15vw] bg-blue-50 border border-blue-100 rounded-[0.3vw]">
-                  <span className="text-[0.77vw] font-semibold text-blue-700">
+                <div className="flex items-center gap-[6px] px-[10px] py-[2px] bg-blue-50 border border-blue-100 rounded-[5px]">
+                  <span className="text-[12px] font-semibold text-blue-700">
                     {currentPage}
                   </span>
-                  <span className="text-[0.7vw] font-medium text-blue-300">
+                  <span className="text-[11px] font-medium text-blue-300">
                     /
                   </span>
-                  <span className="text-[0.77vw] font-semibold text-gray-600">
+                  <span className="text-[12px] font-semibold text-gray-600">
                     {totalPages || 1}
                   </span>
                 </div>
@@ -3324,10 +3324,10 @@ export default function ServiceMaterialInwardResponse({
                   onClick={() =>
                     setCurrentPage((p) => Math.min(totalPages, p + 1))
                   }
-                  className="p-[0.3vw] rounded-[0.4vw] bg-white border-r border-b border-slate-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm group cursor-pointer"
+                  className="p-[5px] rounded-[6px] bg-white border-r border-b border-slate-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm group cursor-pointer"
                   title="Next Page"
                 >
-                  <ChevronRight className="w-[1vw] h-[1vw] text-gray-600 group-hover:text-blue-600" />
+                  <ChevronRight className="w-[16px] h-[16px] text-gray-600 group-hover:text-blue-600" />
                 </button>
               </div>
             </div>
@@ -3336,7 +3336,7 @@ export default function ServiceMaterialInwardResponse({
               <button
                 onClick={handleBulkSave}
                 disabled={isBulkSaving || !hasAnyDraftChanges}
-                className={`flex items-center gap-[0.5vw] px-[1vw] py-[0.4vw] rounded-[0.4vw] text-[0.8vw] font-semibold transition-all ml-[1vw] ${
+                className={`flex items-center gap-[8px] px-[16px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all ml-[16px] ${
                   isBulkSaving
                     ? "bg-emerald-400 text-white cursor-not-allowed"
                     : hasAnyDraftChanges
@@ -3346,15 +3346,15 @@ export default function ServiceMaterialInwardResponse({
               >
                 {isBulkSaving ? (
                   <>
-                    <Loader2 className="w-[0.9vw] h-[0.9vw] animate-spin" />
+                    <Loader2 className="w-[14px] h-[14px] animate-spin" />
                     Saving...
                   </>
                 ) : (
                   <>
-                    <Send className="w-[0.9vw] h-[0.9vw]" />
+                    <Send className="w-[14px] h-[14px]" />
                     Bulk Save
                     {hasAnyDraftChanges && (
-                      <span className="ml-[0.2vw] px-[0.35vw] py-[0.05vw] bg-white/20 text-white rounded-full text-[0.7vw] font-bold">
+                      <span className="ml-[3px] px-[6px] py-[1px] bg-white/20 text-white rounded-full text-[11px] font-bold">
                         {
                           Object.values(drafts).filter((d) => d && d.hasChanges)
                             .length
@@ -3395,35 +3395,35 @@ export default function ServiceMaterialInwardResponse({
       {/* History Modal */}
       <AnimatePresence>
         {historySelected && (
-          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-[2vw]">
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-[32px]">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-[1vw] shadow-2xl border border-slate-200 w-[42vw] max-h-[85vh] flex flex-col overflow-hidden"
+              className="bg-white rounded-[16px] shadow-2xl border border-slate-200 w-full max-w-[672px] max-h-[85vh] flex flex-col overflow-hidden"
             >
               {/* Header */}
-              <div className="px-[1.4vw] py-[1.1vw] border-b border-slate-200 bg-white flex items-center justify-between">
+              <div className="px-[22px] py-[18px] border-b border-slate-200 bg-white flex items-center justify-between">
                 <div>
-                  <h3 className="text-[1.1vw] font-semibold text-slate-800 flex items-center gap-[0.45vw]">
-                    <Clock className="w-[1.2vw] h-[1.2vw] text-indigo-600" />
+                  <h3 className="text-[18px] font-semibold text-slate-800 flex items-center gap-[7px]">
+                    <Clock className="w-[19px] h-[19px] text-indigo-600" />
                     Status & Edit History
                   </h3>
-                  <p className="text-[0.79vw] text-slate-600 font-medium mt-[0.15vw]">
+                  <p className="text-[13px] text-slate-600 font-medium mt-[2px]">
                     {historySelected.product.productDescription} (
                     <span className="font-mono font-medium text-slate-800">{historySelected.product.serialNumber}</span>)
                   </p>
                 </div>
                 <button
                   onClick={() => setHistorySelected(null)}
-                  className="p-[0.4vw] rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+                  className="p-[6px] rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
                 >
-                  <X className="w-[1.05vw] h-[1.05vw]" />
+                  <X className="w-[17px] h-[17px]" />
                 </button>
               </div>
 
               {/* Timeline Area */}
-              <div className="flex-1 overflow-y-auto p-[1.5vw] space-y-[1.2vw] bg-[#f8fafd]">
+              <div className="flex-1 overflow-y-auto p-[24px] space-y-[19px] bg-[#f8fafd]">
                 {(() => {
                   const empHistory =
                     historySelected.product.report?.history || [];
@@ -3502,17 +3502,17 @@ export default function ServiceMaterialInwardResponse({
 
                   if (timeline.length === 0) {
                     return (
-                      <div className="flex flex-col items-center justify-center py-[2.5vw] text-slate-500">
-                        <Info className="w-[1.8vw] h-[1.8vw] mb-[0.5vw] text-slate-400" />
-                        <span className="text-[0.87vw] font-semibold text-slate-700">No status history recorded yet.</span>
+                      <div className="flex flex-col items-center justify-center py-[40px] text-slate-500">
+                        <Info className="w-[29px] h-[29px] mb-[8px] text-slate-400" />
+                        <span className="text-[14px] font-semibold text-slate-700">No status history recorded yet.</span>
                       </div>
                     );
                   }
 
                   return (
-                    <div className="relative pl-[1.8vw] space-y-[0.85vw]">
+                    <div className="relative pl-[29px] space-y-[14px]">
                       {/* Vertical timeline line precisely positioned */}
-                      <div className="absolute left-[0.6vw] -translate-x-1/2 top-[0.5vw] bottom-[0.5vw] w-[2px] bg-slate-200 pointer-events-none" />
+                      <div className="absolute left-[10px] -translate-x-1/2 top-[8px] bottom-[8px] w-[2px] bg-slate-200 pointer-events-none" />
 
                       {timeline.map((item, index) => {
                         let label = item.status;
@@ -3551,18 +3551,18 @@ export default function ServiceMaterialInwardResponse({
                           <div key={index} className="relative group">
                             {/* Dot precisely in the timeline line */}
                             <div
-                              className={`absolute -left-[1.8vw] top-[0.6vw] w-[0.55vw] h-[0.55vw] rounded-full ${dotColor} ring-4 ring-white shadow-2xs z-10 -translate-x-1/2`}
+                              className={`absolute -left-[29px] top-[10px] w-[9px] h-[9px] rounded-full ${dotColor} ring-4 ring-white shadow-2xs z-10 -translate-x-1/2`}
                             />
 
                                 {/* Timeline Row */}
-                                <div className="py-[0.5vw] border-b border-slate-200/80 last:border-b-0">
-                                  <div className="flex items-center justify-between gap-[0.5vw]">
+                                <div className="py-[8px] border-b border-slate-200/80 last:border-b-0">
+                                  <div className="flex items-center justify-between gap-[8px]">
                                     <span
-                                      className={`px-[0.55vw] py-[0.12vw] rounded-full text-[0.75vw] font-medium tracking-normal border ${pillClass}`}
+                                      className={`px-[9px] py-[2px] rounded-full text-[12px] font-medium tracking-normal border ${pillClass}`}
                                     >
                                       {label}
                                     </span>
-                                    <span className="text-[0.73vw] text-slate-500 font-mono font-medium whitespace-nowrap">
+                                    <span className="text-[12px] text-slate-500 font-mono font-medium whitespace-nowrap">
                                       {(() => {
                                         const dt = new Date(item.timestamp);
                                         if (isNaN(dt.getTime())) return item.timestamp || "—";
@@ -3580,8 +3580,8 @@ export default function ServiceMaterialInwardResponse({
                                   </div>
 
                                   {remarkText && (
-                                    <div className="mt-[0.35vw] text-[0.81vw] text-slate-700 leading-relaxed font-medium">
-                                      <span className="font-medium text-slate-500 mr-[0.35vw]">
+                                    <div className="mt-[6px] text-[13px] text-slate-700 leading-relaxed font-medium">
+                                      <span className="font-medium text-slate-500 mr-[6px]">
                                         Remark:
                                       </span>
                                       {remarkText}
@@ -3589,51 +3589,51 @@ export default function ServiceMaterialInwardResponse({
                                   )}
 
                                   {item.diffs && item.diffs.length > 0 && (
-                                    <div className="mt-[0.5vw] bg-purple-50/30 rounded-[0.4vw] border border-purple-200/60 p-[0.45vw] space-y-[0.35vw]">
-                                      <div className="flex items-center justify-between text-[0.77vw]">
-                                        <span className="font-semibold text-purple-800 flex items-center gap-[0.35vw]">
-                                          <span className="w-[0.4vw] h-[0.4vw] rounded-full bg-purple-500" />
+                                    <div className="mt-[8px] bg-purple-50/30 rounded-[6px] border border-purple-200/60 p-[7px] space-y-[6px]">
+                                      <div className="flex items-center justify-between text-[12px]">
+                                        <span className="font-semibold text-purple-800 flex items-center gap-[6px]">
+                                          <span className="w-[6px] h-[6px] rounded-full bg-purple-500" />
                                           Changed Fields ({item.diffs.length})
                                         </span>
                                         {item.remark && (
-                                          <span className="font-medium text-slate-500 text-[0.73vw]">
+                                          <span className="font-medium text-slate-500 text-[12px]">
                                             Reason: <span className="text-slate-700 font-medium">{item.remark}</span>
                                           </span>
                                         )}
                                       </div>
 
-                                      <div className="space-y-[0.3vw] pt-[0.2vw]">
+                                      <div className="space-y-[5px] pt-[3px]">
                                         {item.diffs.map((d, di) => (
                                           <div
                                             key={di}
-                                            className="text-[0.79vw] bg-white rounded-[0.3vw] p-[0.4vw] border border-slate-200"
+                                            className="text-[13px] bg-white rounded-[5px] p-[6px] border border-slate-200"
                                           >
-                                            <div className="font-medium text-slate-700 text-[0.75vw] mb-[0.2vw]">
+                                            <div className="font-medium text-slate-700 text-[12px] mb-[3px]">
                                               {d.field}
                                             </div>
 
-                                            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-[0.45vw]">
+                                            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-[7px]">
                                               {/* Previous Value */}
-                                              <div className="bg-rose-50/40 rounded-[0.25vw] px-[0.4vw] py-[0.25vw] border border-rose-200/80">
-                                                <div className="text-[0.65vw] font-semibold text-rose-600 uppercase tracking-wider mb-[0.05vw]">
+                                              <div className="bg-rose-50/40 rounded-[4px] px-[6px] py-[4px] border border-rose-200/80">
+                                                <div className="text-[11px] font-semibold text-rose-600 uppercase tracking-wider mb-[1px]">
                                                   Previous
                                                 </div>
-                                                <div className="text-rose-700 font-medium text-[0.77vw] break-words">
+                                                <div className="text-rose-700 font-medium text-[12px] break-words">
                                                   {d.originalValue || "—"}
                                                 </div>
                                               </div>
 
                                               {/* Arrow Indicator */}
-                                              <div className="text-slate-400 font-medium text-[0.8vw] px-[0.1vw]">
+                                              <div className="text-slate-400 font-medium text-[13px] px-[2px]">
                                                 →
                                               </div>
 
                                               {/* Updated Value */}
-                                              <div className="bg-emerald-50/40 rounded-[0.25vw] px-[0.4vw] py-[0.25vw] border border-emerald-200/80">
-                                                <div className="text-[0.65vw] font-semibold text-emerald-700 uppercase tracking-wider mb-[0.05vw]">
+                                              <div className="bg-emerald-50/40 rounded-[4px] px-[6px] py-[4px] border border-emerald-200/80">
+                                                <div className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-[1px]">
                                                   Updated
                                                 </div>
-                                                <div className="text-emerald-900 font-medium text-[0.77vw] break-words">
+                                                <div className="text-emerald-900 font-medium text-[12px] break-words">
                                                   {d.editedValue || "—"}
                                                 </div>
                                               </div>
@@ -3653,11 +3653,11 @@ export default function ServiceMaterialInwardResponse({
               </div>
 
               {/* Footer */}
-              <div className="px-[1.4vw] py-[0.8vw] border-t border-slate-200 bg-white flex items-center justify-end shrink-0">
+              <div className="px-[22px] py-[13px] border-t border-slate-200 bg-white flex items-center justify-end shrink-0">
                 <button
                   type="button"
                   onClick={() => setHistorySelected(null)}
-                  className="px-[1.3vw] h-[2vw] text-[0.79vw] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full transition-all cursor-pointer shadow-2xs active:scale-95"
+                  className="px-[21px] h-[32px] text-[13px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full transition-all cursor-pointer shadow-2xs active:scale-95"
                 >
                   Close
                 </button>
@@ -3670,35 +3670,35 @@ export default function ServiceMaterialInwardResponse({
       {/* Edit Report Modal */}
       <AnimatePresence>
         {editReportModal && (
-          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[250] p-[2vw]">
+          <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[250] p-[32px]">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-200 w-[55vw] max-h-[90vh] flex flex-col overflow-hidden"
+              className="bg-white rounded-[13px] shadow-2xl border border-slate-200 w-full max-w-[880px] max-h-[90vh] flex flex-col overflow-hidden"
             >
-              <div className="px-[1.5vw] py-[1vw] border-b border-slate-200 bg-white flex items-center justify-between">
+              <div className="px-[24px] py-[16px] border-b border-slate-200 bg-white flex items-center justify-between">
                 <div>
-                  <h3 className="text-[1.15vw] font-bold text-slate-900 flex items-center gap-[0.5vw]">
-                    <Edit3 className="w-[1.1vw] h-[1.1vw] text-blue-600" />
+                  <h3 className="text-[18px] font-bold text-slate-900 flex items-center gap-[8px]">
+                    <Edit3 className="w-[18px] h-[18px] text-blue-600" />
                     Edit Submitted Report
                   </h3>
-                  <p className="text-[0.79vw] text-slate-700 font-medium">
+                  <p className="text-[13px] text-slate-700 font-medium">
                     {editReportModal.product.productDescription} (<span className="font-mono font-semibold text-slate-900">{editReportModal.product.serialNumber}</span>)
                   </p>
                 </div>
                 <button
                   onClick={() => setEditReportModal(null)}
-                  className="p-[0.4vw] rounded-full hover:bg-slate-100 text-slate-700 hover:text-slate-950 transition-all cursor-pointer"
+                  className="p-[6px] rounded-full hover:bg-slate-100 text-slate-700 hover:text-slate-950 transition-all cursor-pointer"
                 >
-                  <X className="w-[1.1vw] h-[1.1vw]" />
+                  <X className="w-[18px] h-[18px]" />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-[1.5vw] space-y-[1.2vw] bg-white divide-y divide-slate-200">
-                <div className="grid grid-cols-3 gap-[0.8vw] pb-[1vw]">
+              <div className="flex-1 overflow-y-auto p-[24px] space-y-[19px] bg-white divide-y divide-slate-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[13px] pb-[16px]">
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Status</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Status</label>
                     <CustomDropdown
                       size="sm"
                       placeholder="Select Status"
@@ -3708,11 +3708,11 @@ export default function ServiceMaterialInwardResponse({
                         draft: { ...prev.draft, status: val }
                       }))}
                       options={STATUS_OPTIONS.map((opt) => ({ value: opt, label: opt }))}
-                      triggerClassName="!h-[2vw] !text-[0.8vw] !rounded-[0.3vw] font-semibold text-slate-800"
+                      triggerClassName="!h-[32px] !text-[13px] !rounded-[5px] font-semibold text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Tested By</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Tested By</label>
                     <CustomDropdown
                       size="sm"
                       searchable={true}
@@ -3726,11 +3726,11 @@ export default function ServiceMaterialInwardResponse({
                       options={employees
                         .filter((emp) => emp.role === "User")
                         .map((e) => ({ value: e.name, label: e.name }))}
-                      triggerClassName="!h-[2vw] !text-[0.8vw] !rounded-[0.3vw] !border-slate-300 !bg-white text-slate-800 font-medium"
+                      triggerClassName="!h-[32px] !text-[13px] !rounded-[5px] !border-slate-300 !bg-white text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">FQA By</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">FQA By</label>
                     <CustomDropdown
                       size="sm"
                       searchable={true}
@@ -3744,11 +3744,11 @@ export default function ServiceMaterialInwardResponse({
                       options={employees
                         .filter((emp) => emp.role === "User")
                         .map((e) => ({ value: e.name, label: e.name }))}
-                      triggerClassName="!h-[2vw] !text-[0.8vw] !rounded-[0.3vw] !border-slate-300 !bg-white text-slate-800 font-medium"
+                      triggerClassName="!h-[32px] !text-[13px] !rounded-[5px] !border-slate-300 !bg-white text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">4M Category</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">4M Category</label>
                     <CustomDropdown
                       size="sm"
                       placeholder="Select 4M Category"
@@ -3758,11 +3758,11 @@ export default function ServiceMaterialInwardResponse({
                         draft: { ...prev.draft, fourMCategory: val }
                       }))}
                       options={(fourMCategories || []).map((opt) => ({ value: opt.name, label: opt.name }))}
-                      triggerClassName="!h-[2vw] !text-[0.8vw] !rounded-[0.3vw] text-slate-800"
+                      triggerClassName="!h-[32px] !text-[13px] !rounded-[5px] text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Error Code</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Error Code</label>
                     <input
                       type="text"
                       value={editReportModal.draft.errorCode || ""}
@@ -3770,11 +3770,11 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, errorCode: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">PV</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">PV</label>
                     <input
                       type="text"
                       value={editReportModal.draft.pv !== undefined ? editReportModal.draft.pv : (editReportModal.draft.pvCv ? editReportModal.draft.pvCv.split(',')[0]?.trim() : "")}
@@ -3782,11 +3782,11 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, pv: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">CV</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">CV</label>
                     <input
                       type="text"
                       value={editReportModal.draft.cv !== undefined ? editReportModal.draft.cv : (editReportModal.draft.pvCv ? editReportModal.draft.pvCv.split(',')[1]?.trim() : "")}
@@ -3794,14 +3794,14 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, cv: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-[0.8vw] pt-[1vw] pb-[1vw]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-[13px] pt-[16px] pb-[16px]">
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Problem Description</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Problem Description</label>
                     <textarea
                       rows={2}
                       value={editReportModal.draft.problemDescription || ""}
@@ -3809,11 +3809,11 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, problemDescription: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Root Cause</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Root Cause</label>
                     <textarea
                       rows={2}
                       value={editReportModal.draft.rootCause || ""}
@@ -3821,11 +3821,11 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, rootCause: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Fault Parts</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Fault Parts</label>
                     <input
                       type="text"
                       value={editReportModal.draft.faultParts || ""}
@@ -3833,11 +3833,11 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, faultParts: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Parts Replaced</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Parts Replaced</label>
                     <textarea
                       rows={2}
                       value={editReportModal.draft.partsReplacement || ""}
@@ -3845,11 +3845,11 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, partsReplacement: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div className="col-span-2">
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Corrective Action</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Corrective Action</label>
                     <textarea
                       rows={2}
                       value={editReportModal.draft.correctiveAction || ""}
@@ -3857,14 +3857,14 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, correctiveAction: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-[0.8vw] pt-[1vw] pb-[1vw]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[13px] pt-[16px] pb-[16px]">
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Time (Hours)</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Time (Hours)</label>
                     <input
                       type="text"
                       value={editReportModal.draft.timeInHours || ""}
@@ -3885,11 +3885,11 @@ export default function ServiceMaterialInwardResponse({
                           }
                         }));
                       }}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Material Cost (₹)</label>
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Material Cost (₹)</label>
                     <input
                       type="text"
                       value={editReportModal.draft.materialCost || ""}
@@ -3897,20 +3897,20 @@ export default function ServiceMaterialInwardResponse({
                         ...prev,
                         draft: { ...prev.draft, materialCost: e.target.value }
                       }))}
-                      className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.35vw] outline-none focus:border-blue-500 text-slate-800 font-medium"
+                      className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[6px] outline-none focus:border-blue-500 text-slate-800 font-medium"
                     />
                   </div>
                   <div>
-                    <label className="text-[0.79vw] font-bold text-slate-800 mb-[0.2vw] block">Man Power Cost (₹)</label>
-                    <div className="w-full text-[0.8vw] bg-slate-50 border border-slate-300 rounded-[0.3vw] p-[0.35vw] font-bold text-emerald-800">
+                    <label className="text-[13px] font-bold text-slate-800 mb-[3px] block">Man Power Cost (₹)</label>
+                    <div className="w-full text-[13px] bg-slate-50 border border-slate-300 rounded-[5px] p-[6px] font-bold text-emerald-800">
                       ₹{Number(editReportModal.draft.manpowerCost || 0).toFixed(2)}
                     </div>
                   </div>
                 </div>
 
                 {/* Edit Reason input */}
-                <div className="pt-[1vw]">
-                  <label className="text-[0.8vw] font-bold text-slate-900 mb-[0.25vw] block">
+                <div className="pt-[16px]">
+                  <label className="text-[13px] font-bold text-slate-900 mb-[4px] block">
                     Reason for Editing <span className="text-rose-600">*</span>
                   </label>
                   <input
@@ -3918,16 +3918,16 @@ export default function ServiceMaterialInwardResponse({
                     placeholder="Enter reason for modifying this technical report..."
                     value={editReason}
                     onChange={(e) => setEditReason(e.target.value)}
-                    className="w-full text-[0.8vw] border border-slate-300 rounded-[0.3vw] p-[0.45vw] bg-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-200 text-slate-800 font-medium"
+                    className="w-full text-[13px] border border-slate-300 rounded-[5px] p-[7px] bg-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-200 text-slate-800 font-medium"
                   />
                 </div>
               </div>
 
-              <div className="px-[1.5vw] py-[0.8vw] border-t border-slate-200 bg-white flex items-center justify-end gap-[0.8vw]">
+              <div className="px-[24px] py-[13px] border-t border-slate-200 bg-white flex items-center justify-end gap-[13px]">
                 <button
                   type="button"
                   onClick={() => setEditReportModal(null)}
-                  className="px-[1.2vw] py-[0.45vw] bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full font-bold text-[0.8vw] cursor-pointer transition-all border-0"
+                  className="px-[19px] py-[7px] bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full font-bold text-[13px] cursor-pointer transition-all border-0"
                 >
                   Cancel
                 </button>
@@ -3960,16 +3960,16 @@ export default function ServiceMaterialInwardResponse({
                       setIsSubmittingEdit(false);
                     }
                   }}
-                  className="flex items-center gap-[0.4vw] px-[1.5vw] py-[0.45vw] bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold text-[0.8vw] cursor-pointer transition-all shadow-md border-0"
+                  className="flex items-center gap-[6px] px-[24px] py-[7px] bg-blue-600 hover:bg-blue-700 text-white rounded-full font-bold text-[13px] cursor-pointer transition-all shadow-md border-0"
                 >
                   {isSubmittingEdit ? (
                     <>
-                      <Loader2 className="w-[0.8vw] h-[0.8vw] animate-spin" />
+                      <Loader2 className="w-[13px] h-[13px] animate-spin" />
                       Saving...
                     </>
                   ) : (
                     <>
-                      <Save className="w-[0.8vw] h-[0.8vw]" />
+                      <Save className="w-[13px] h-[13px]" />
                       Save Modifications
                     </>
                   )}
@@ -3984,7 +3984,7 @@ export default function ServiceMaterialInwardResponse({
       <AnimatePresence>
         {docPreviewModal && (
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[110] p-[1.5vw]"
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[110] p-[24px]"
             onClick={() => setDocPreviewModal(null)}
           >
             <motion.div
@@ -3992,70 +3992,70 @@ export default function ServiceMaterialInwardResponse({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-[1vw] shadow-2xl border border-slate-200 w-[75vw] max-w-[1100px] h-[85vh] flex flex-col overflow-hidden"
+              className="bg-white rounded-[16px] shadow-2xl border border-slate-200 w-full max-w-[1200px] max-w-[1100px] h-[85vh] flex flex-col overflow-hidden"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between px-[1.4vw] py-[0.9vw] border-b border-slate-200 bg-white">
-                <div className="flex items-center gap-[0.7vw]">
+              <div className="flex items-center justify-between px-[22px] py-[14px] border-b border-slate-200 bg-white">
+                <div className="flex items-center gap-[11px]">
                   <div
-                    className={`w-[2.2vw] h-[2.2vw] rounded-[0.5vw] flex items-center justify-center shadow-xs shrink-0 ${
+                    className={`w-[35px] h-[35px] rounded-[8px] flex items-center justify-center shadow-xs shrink-0 ${
                       docPreviewModal.isPdf
                         ? "bg-rose-50 text-rose-600 border border-rose-200"
                         : "bg-blue-50 text-blue-600 border border-blue-200"
                     }`}
                   >
                     {docPreviewModal.isPdf ? (
-                      <FileText className="w-[1.1vw] h-[1.1vw]" />
+                      <FileText className="w-[18px] h-[18px]" />
                     ) : (
-                      <Eye className="w-[1.1vw] h-[1.1vw]" />
+                      <Eye className="w-[18px] h-[18px]" />
                     )}
                   </div>
                   <div>
-                    <h3 className="text-[1vw] font-bold text-slate-900 leading-tight">
+                    <h3 className="text-[16px] font-bold text-slate-900 leading-tight">
                       {docPreviewModal.title || (docPreviewModal.isPdf ? "PDF Document Preview" : "Image Preview")}
                     </h3>
-                    <p className="text-[0.75vw] text-slate-500 font-medium">
+                    <p className="text-[12px] text-slate-500 font-medium">
                       {docPreviewModal.isPdf ? "PDF technical document" : "Technical image attachment"}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-[0.6vw]">
+                <div className="flex items-center gap-[10px]">
                   <a
                     href={docPreviewModal.url}
                     download
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[0.79vw] font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-[0.35vw] px-[0.85vw] py-[0.35vw] rounded-full bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer border border-slate-200/80"
+                    className="text-[13px] font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-[6px] px-[14px] py-[6px] rounded-full bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer border border-slate-200/80"
                   >
-                    <Download className="w-[0.8vw] h-[0.8vw] text-slate-600" />
+                    <Download className="w-[13px] h-[13px] text-slate-600" />
                     <span>Download</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => setDocPreviewModal(null)}
-                    className="p-[0.4vw] rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer border-0 bg-transparent"
+                    className="p-[6px] rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer border-0 bg-transparent"
                     title="Close preview"
                   >
-                    <X className="w-[1.1vw] h-[1.1vw]" />
+                    <X className="w-[18px] h-[18px]" />
                   </button>
                 </div>
               </div>
 
               {/* Modal Content */}
-              <div className="flex-1 bg-[#f8fafd] flex items-center justify-center overflow-hidden p-[1.2vw]">
+              <div className="flex-1 bg-[#f8fafd] flex items-center justify-center overflow-hidden p-[19px]">
                 {docPreviewModal.isPdf ? (
                   <iframe
                     src={`${docPreviewModal.url}#toolbar=1&navpanes=0`}
                     title="PDF Document"
-                    className="w-full h-full rounded-[0.5vw] border border-slate-200 bg-white shadow-sm"
+                    className="w-full h-full rounded-[8px] border border-slate-200 bg-white shadow-sm"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center overflow-auto p-[0.8vw]">
+                  <div className="w-full h-full flex items-center justify-center overflow-auto p-[13px]">
                     <img
                       src={docPreviewModal.url}
                       alt="Attachment Preview"
-                      className="max-h-full max-w-full object-contain rounded-[0.5vw] shadow-md border border-slate-200 bg-white"
+                      className="max-h-full max-w-full object-contain rounded-[8px] shadow-md border border-slate-200 bg-white"
                     />
                   </div>
                 )}
@@ -4068,7 +4068,7 @@ export default function ServiceMaterialInwardResponse({
       {/* Custom Confirmation Modal for Unclaiming Product */}
       <AnimatePresence>
         {unclaimConfirmModal && (
-          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-[1vw]">
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center p-[16px]">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -4092,18 +4092,18 @@ export default function ServiceMaterialInwardResponse({
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[26vw] min-w-[340px] bg-white rounded-[0.9vw] shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col font-sans"
+              className="relative w-full max-w-[416px] min-w-[340px] bg-white rounded-[14px] shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col font-sans"
             >
               {/* Header Banner */}
-              <div className="p-[1.2vw] pb-[0.8vw] flex items-start gap-[0.8vw]">
-                <div className="w-[2.4vw] h-[2.4vw] rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 shadow-2xs">
-                  <AlertCircle className="w-[1.2vw] h-[1.2vw] text-amber-600" />
+              <div className="p-[19px] pb-[13px] flex items-start gap-[13px]">
+                <div className="w-[38px] h-[38px] rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 shadow-2xs">
+                  <AlertCircle className="w-[19px] h-[19px] text-amber-600" />
                 </div>
-                <div className="flex-1 min-w-0 pr-[0.4vw]">
-                  <h3 className="text-[1vw] font-semibold text-slate-800 leading-snug">
+                <div className="flex-1 min-w-0 pr-[6px]">
+                  <h3 className="text-[16px] font-semibold text-slate-800 leading-snug">
                     Unclaim Product
                   </h3>
-                  <p className="text-[0.79vw] text-slate-500 mt-[0.2vw] leading-relaxed font-medium">
+                  <p className="text-[13px] text-slate-500 mt-[3px] leading-relaxed font-medium">
                     Are you sure you want to unclaim this product? It will be released back to the Open queue.
                   </p>
                 </div>
@@ -4111,20 +4111,20 @@ export default function ServiceMaterialInwardResponse({
                   type="button"
                   onClick={() => setUnclaimConfirmModal(null)}
                   disabled={unclaimingStates[unclaimConfirmModal.productId]}
-                  className="p-[0.3vw] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="p-[5px] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
                 >
-                  <X className="w-[1vw] h-[1vw]" />
+                  <X className="w-[16px] h-[16px]" />
                 </button>
               </div>
 
               {/* Product Info Box */}
               {(unclaimConfirmModal.productDescription || unclaimConfirmModal.serialNumber) && (
-                <div className="mx-[1.2vw] p-[0.6vw] bg-slate-50 rounded-[0.5vw] border border-slate-200 text-[0.77vw]">
+                <div className="mx-[19px] p-[10px] bg-slate-50 rounded-[8px] border border-slate-200 text-[12px]">
                   <div className="text-slate-700 font-medium truncate">
                     {unclaimConfirmModal.productDescription || "Product"}
                   </div>
                   {unclaimConfirmModal.serialNumber && (
-                    <div className="text-slate-500 font-mono text-[0.73vw] mt-[0.1vw]">
+                    <div className="text-slate-500 font-mono text-[12px] mt-[2px]">
                       S/N: {unclaimConfirmModal.serialNumber}
                     </div>
                   )}
@@ -4132,12 +4132,12 @@ export default function ServiceMaterialInwardResponse({
               )}
 
               {/* Action Buttons */}
-              <div className="p-[1vw] bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-[0.6vw] mt-[0.8vw]">
+              <div className="p-[16px] bg-slate-50/70 border-t border-slate-100 flex items-center justify-end gap-[10px] mt-[13px]">
                 <button
                   type="button"
                   onClick={() => setUnclaimConfirmModal(null)}
                   disabled={unclaimingStates[unclaimConfirmModal.productId]}
-                  className="px-[0.9vw] py-[0.4vw] text-[0.79vw] font-medium text-slate-600 hover:text-slate-800 bg-white border border-slate-300 hover:border-slate-400 rounded-[0.4vw] shadow-2xs transition-all cursor-pointer"
+                  className="px-[14px] py-[6px] text-[13px] font-medium text-slate-600 hover:text-slate-800 bg-white border border-slate-300 hover:border-slate-400 rounded-[6px] shadow-2xs transition-all cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -4145,16 +4145,16 @@ export default function ServiceMaterialInwardResponse({
                   type="button"
                   onClick={() => unclaimProduct(unclaimConfirmModal.id, unclaimConfirmModal.productId)}
                   disabled={unclaimingStates[unclaimConfirmModal.productId]}
-                  className="inline-flex items-center gap-[0.35vw] px-[0.95vw] py-[0.4vw] text-[0.79vw] font-medium text-white bg-rose-600 hover:bg-rose-700 border border-rose-600 rounded-[0.4vw] shadow-xs transition-all cursor-pointer active:scale-98 disabled:opacity-50"
+                  className="inline-flex items-center gap-[6px] px-[15px] py-[6px] text-[13px] font-medium text-white bg-rose-600 hover:bg-rose-700 border border-rose-600 rounded-[6px] shadow-xs transition-all cursor-pointer active:scale-98 disabled:opacity-50"
                 >
                   {unclaimingStates[unclaimConfirmModal.productId] ? (
                     <>
-                      <Loader2 className="w-[0.75vw] h-[0.75vw] animate-spin" />
+                      <Loader2 className="w-[12px] h-[12px] animate-spin" />
                       <span>Unclaiming...</span>
                     </>
                   ) : (
                     <>
-                      <Undo2 className="w-[0.75vw] h-[0.75vw]" />
+                      <Undo2 className="w-[12px] h-[12px]" />
                       <span>Unclaim</span>
                     </>
                   )}

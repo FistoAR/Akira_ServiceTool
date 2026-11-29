@@ -530,69 +530,69 @@ const ProductionMaster = () => {
   }, [zones]);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4.2vw)] bg-[#F8FAFC] overflow-hidden">
+    <div className="flex flex-col flex-1 min-h-0 h-full bg-[#F8FAFC] overflow-hidden">
       {/* ── TOP HEADER BAR ── */}
-      <div className="bg-white border-b border-slate-200 px-[1.5vw] py-[0.8vw] flex items-center justify-between shadow-2xs">
-        <div className="flex items-center gap-[0.8vw]">
-          <div className="w-[2.4vw] h-[2.4vw] rounded-[0.5vw] bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-2xs">
-            <Layers className="w-[1.2vw] h-[1.2vw]" />
+      <div className="bg-white border-b border-slate-200 px-[24px] py-[13px] flex items-center justify-between shadow-2xs">
+        <div className="flex items-center gap-[13px]">
+          <div className="w-[38px] h-[38px] rounded-[8px] bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 shadow-2xs">
+            <Layers className="w-[19px] h-[19px]" />
           </div>
           <div>
-            <h1 className="text-[1.15vw] font-bold text-slate-800 tracking-tight flex items-center gap-[0.5vw]">
+            <h1 className="text-[18px] font-bold text-slate-800 tracking-tight flex items-center gap-[8px]">
               Production Master
             </h1>
           </div>
         </div>
 
-        <div className="flex items-center gap-[0.8vw]">
+        <div className="flex items-center gap-[13px]">
           <ProductionHelpButton defaultTab="master" />
           {/* Main Navigation Tabs */}
-          <div className="flex items-center bg-slate-100 p-[0.25vw] rounded-[0.5vw] border border-slate-200 shadow-inner">
+          <div className="flex items-center bg-slate-100 p-[4px] rounded-[8px] border border-slate-200 shadow-inner">
             <button
               onClick={() => setActiveTab("zones")}
-              className={`flex items-center gap-[0.4vw] px-[0.9vw] py-[0.4vw] rounded-[0.4vw] text-[0.81vw] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                 activeTab === "zones"
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
               }`}
             >
-              <MapPin className="w-[0.9vw] h-[0.9vw]" />
+              <MapPin className="w-[14px] h-[14px]" />
               Zones ({zones.length})
             </button>
 
             <button
               onClick={() => setActiveTab("roles")}
-              className={`flex items-center gap-[0.4vw] px-[0.9vw] py-[0.4vw] rounded-[0.4vw] text-[0.81vw] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                 activeTab === "roles"
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
               }`}
             >
-              <Briefcase className="w-[0.9vw] h-[0.9vw]" />
+              <Briefcase className="w-[14px] h-[14px]" />
               Roles per Zone
             </button>
 
             <button
               onClick={() => setActiveTab("assign")}
-              className={`flex items-center gap-[0.4vw] px-[0.9vw] py-[0.4vw] rounded-[0.4vw] text-[0.81vw] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                 activeTab === "assign"
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
               }`}
             >
-              <Users className="w-[0.9vw] h-[0.9vw]" />
+              <Users className="w-[14px] h-[14px]" />
               Assign Employees ({zoneMappings.length})
             </button>
           </div>
 
-          <div className="h-[1.8vw] w-[1px] bg-slate-200" />
+          <div className="h-[29px] w-[1px] bg-slate-200" />
 
           <button
             onClick={fetchData}
             title="Refresh list"
-            className="p-[0.45vw] rounded-[0.45vw] bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 shadow-2xs transition-all cursor-pointer"
+            className="p-[7px] rounded-[7px] bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 shadow-2xs transition-all cursor-pointer"
           >
-            <RefreshCw className={`w-[0.95vw] h-[0.95vw] ${isLoading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-[15px] h-[15px] ${isLoading ? "animate-spin" : ""}`} />
           </button>
         </div>
       </div>
@@ -601,68 +601,68 @@ const ProductionMaster = () => {
       {/* TAB 1: ZONE CREATE, UPDATE, DELETE                         */}
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "zones" && (
-        <div className="flex-1 p-[1.5vw] flex flex-col gap-[1vw] overflow-hidden">
-          <div className="bg-white border border-slate-200 rounded-[0.6vw] p-[0.9vw] shadow-2xs flex items-center justify-between gap-[1vw]">
-            <div className="flex items-center gap-[0.8vw] flex-1">
-              <div className="relative w-[20vw]">
-                <Search className="w-[0.9vw] h-[0.9vw] absolute left-[0.7vw] top-1/2 -translate-y-1/2 text-slate-400" />
+        <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
+          <div className="bg-white border border-slate-200 rounded-[10px] p-[14px] shadow-2xs flex items-center justify-between gap-[16px]">
+            <div className="flex items-center gap-[13px] flex-1">
+              <div className="relative w-full max-w-[320px]">
+                <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search zone by name or description..."
                   value={zoneSearch}
                   onChange={(e) => setZoneSearch(e.target.value)}
-                  className="w-full pl-[2.2vw] pr-[0.8vw] py-[0.4vw] bg-slate-50 border border-slate-200 rounded-[0.4vw] text-[0.81vw] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
+                  className="w-full pl-[35px] pr-[13px] py-[6px] bg-slate-50 border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
                 {zoneSearch && (
-                  <button onClick={() => setZoneSearch("")} className="absolute right-[0.6vw] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                    <X className="w-[0.8vw] h-[0.8vw]" />
+                  <button onClick={() => setZoneSearch("")} className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                    <X className="w-[13px] h-[13px]" />
                   </button>
                 )}
               </div>
             </div>
 
-            <div className="flex items-center gap-[1vw]">
+            <div className="flex items-center gap-[16px]">
               <div className="text-right">
-                <div className="text-[0.7vw] font-semibold uppercase text-slate-400">Total Zones</div>
-                <div className="text-[1.05vw] font-bold text-slate-800">{zones.length}</div>
+                <div className="text-[11px] font-semibold uppercase text-slate-400">Total Zones</div>
+                <div className="text-[17px] font-bold text-slate-800">{zones.length}</div>
               </div>
-              <div className="h-[2vw] w-[1px] bg-slate-200" />
+              <div className="h-[32px] w-[1px] bg-slate-200" />
               <button
                 onClick={openAddZoneModal}
-                className="flex items-center gap-[0.35vw] px-[1vw] py-[0.45vw] bg-blue-600 hover:bg-blue-700 text-white rounded-[0.4vw] text-[0.81vw] font-semibold transition-all shadow-xs cursor-pointer active:scale-95"
+                className="flex items-center gap-[6px] px-[16px] py-[7px] bg-blue-600 hover:bg-blue-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer active:scale-95"
               >
-                <Plus className="w-[0.9vw] h-[0.9vw]" />
+                <Plus className="w-[14px] h-[14px]" />
                 Add New Zone
               </button>
             </div>
           </div>
 
           {/* Zones Table */}
-          <div className="flex-1 bg-white border border-slate-200 rounded-[0.6vw] shadow-2xs overflow-hidden flex flex-col">
+          <div className="flex-1 bg-white border border-slate-200 rounded-[10px] shadow-2xs overflow-hidden flex flex-col">
             <div className="flex-1 overflow-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="bg-[#E9EDF7] border-b border-slate-300 sticky top-0 z-10">
-                    <th className="py-[0.6vw] px-[1vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[4vw] text-center border-r border-slate-300">#</th>
-                    <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[16vw] border-r border-slate-300">Zone Name</th>
-                    <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider border-r border-slate-300">Allocated Employees</th>
-                    <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[15vw] border-r border-slate-300">Custom Stations / Roles</th>
-                    <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[14vw] border-r border-slate-300">Default Intake Role</th>
-                    <th className="py-[0.6vw] px-[1vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[10vw] text-center">Actions</th>
+                    <th className="py-[10px] px-[16px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[64px] text-center border-r border-slate-300">#</th>
+                    <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[256px] border-r border-slate-300">Zone Name</th>
+                    <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider border-r border-slate-300">Allocated Employees</th>
+                    <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[240px] border-r border-slate-300">Custom Stations / Roles</th>
+                    <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[224px] border-r border-slate-300">Default Intake Role</th>
+                    <th className="py-[10px] px-[16px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[160px] text-center">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
                   {isLoading ? (
                     <tr>
-                      <td colSpan={6} className="py-[4vw] text-center text-slate-400 text-[0.85vw]">
-                        <RefreshCw className="w-[1.4vw] h-[1.4vw] animate-spin mx-auto mb-[0.5vw] text-blue-500" />
+                      <td colSpan={6} className="py-[64px] text-center text-slate-400 text-[14px]">
+                        <RefreshCw className="w-[22px] h-[22px] animate-spin mx-auto mb-[8px] text-blue-500" />
                         Loading zones...
                       </td>
                     </tr>
                   ) : filteredZones.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-[4vw] text-center text-slate-400 text-[0.85vw]">
-                        <AlertCircle className="w-[1.6vw] h-[1.6vw] mx-auto mb-[0.4vw] text-slate-300" />
+                      <td colSpan={6} className="py-[64px] text-center text-slate-400 text-[14px]">
+                        <AlertCircle className="w-[26px] h-[26px] mx-auto mb-[6px] text-slate-300" />
                         No zones found. Click <span className="font-semibold text-blue-600 cursor-pointer" onClick={openAddZoneModal}>"Add New Zone"</span> to create your first production zone.
                       </td>
                     </tr>
@@ -671,22 +671,22 @@ const ProductionMaster = () => {
                       const zoneRoleList = zone.roles && zone.roles.length > 0 ? zone.roles : DEFAULT_STATION_ROLES;
                       return (
                         <tr key={zone._id} className="hover:bg-blue-50/40 transition-colors group">
-                          <td className="py-[0.65vw] px-[1vw] text-center text-[0.81vw] font-medium text-slate-500 border-r border-slate-200">
+                          <td className="py-[10px] px-[16px] text-center text-[13px] font-medium text-slate-500 border-r border-slate-200">
                             {idx + 1}
                           </td>
-                          <td className="py-[0.65vw] px-[1.2vw] border-r border-slate-200">
-                            <div className="flex items-center gap-[0.4vw]">
-                              <span className="text-[0.85vw] font-bold text-slate-800">{zone.name}</span>
+                          <td className="py-[10px] px-[19px] border-r border-slate-200">
+                            <div className="flex items-center gap-[6px]">
+                              <span className="text-[14px] font-bold text-slate-800">{zone.name}</span>
                               <span className="relative group/ztip inline-flex items-center shrink-0">
-                                <AlertCircle className="w-[0.9vw] h-[0.9vw] text-slate-400 hover:text-blue-600 transition-colors" />
-                                <span className="pointer-events-none opacity-0 invisible group-hover/ztip:opacity-100 group-hover/ztip:visible transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-[0.35vw] px-[0.6vw] py-[0.3vw] rounded-[0.35vw] bg-slate-900 text-white text-[0.74vw] whitespace-nowrap shadow-md z-50">
+                                <AlertCircle className="w-[14px] h-[14px] text-slate-400 hover:text-blue-600 transition-colors" />
+                                <span className="pointer-events-none opacity-0 invisible group-hover/ztip:opacity-100 group-hover/ztip:visible transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-[6px] px-[10px] py-[5px] rounded-[6px] bg-slate-900 text-white text-[12px] whitespace-nowrap shadow-md z-50">
                                   {zone.description || "No description"}
                                   <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
                                 </span>
                               </span>
                             </div>
                           </td>
-                          <td className="py-[0.65vw] px-[1.2vw] border-r border-slate-200">
+                          <td className="py-[10px] px-[19px] border-r border-slate-200">
                             {(() => {
                               const empCount = zoneMappings.filter(m => m.zone === zone.name).length;
                               return (
@@ -697,47 +697,47 @@ const ProductionMaster = () => {
                                     setAssignSubTab("view");
                                     setActiveTab("assign");
                                   }}
-                                  className="inline-flex items-center gap-[0.35vw] text-[0.76vw] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-[0.6vw] py-[0.15vw] rounded border border-indigo-200 transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-[6px] text-[12px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-[10px] py-[2px] rounded border border-indigo-200 transition-colors cursor-pointer"
                                 >
                                   <span>{empCount} {empCount === 1 ? "Employee" : "Employees"}</span>
-                                  <ChevronRight className="w-[0.7vw] h-[0.7vw]" />
+                                  <ChevronRight className="w-[11px] h-[11px]" />
                                 </button>
                               );
                             })()}
                           </td>
-                          <td className="py-[0.65vw] px-[1.2vw] border-r border-slate-200">
+                          <td className="py-[10px] px-[19px] border-r border-slate-200">
                             <button
                               onClick={() => {
                                 setSelectedZoneForRoles(zone.name);
                                 setActiveTab("roles");
                               }}
-                              className="inline-flex items-center gap-[0.35vw] text-[0.76vw] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-[0.6vw] py-[0.15vw] rounded border border-blue-200 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-[6px] text-[12px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-[10px] py-[2px] rounded border border-blue-200 transition-colors cursor-pointer"
                             >
                               <span>{zoneRoleList.length} Station Roles</span>
-                              <ChevronRight className="w-[0.7vw] h-[0.7vw]" />
+                              <ChevronRight className="w-[11px] h-[11px]" />
                             </button>
                           </td>
-                          <td className="py-[0.65vw] px-[1.2vw] border-r border-slate-200">
-                            <span className="inline-flex items-center gap-[0.3vw] px-[0.6vw] py-[0.15vw] rounded-full text-[0.76vw] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <Star className="w-[0.7vw] h-[0.7vw] fill-emerald-600" />
+                          <td className="py-[10px] px-[19px] border-r border-slate-200">
+                            <span className="inline-flex items-center gap-[5px] px-[10px] py-[2px] rounded-full text-[12px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              <Star className="w-[11px] h-[11px] fill-emerald-600" />
                               {zone.defaultReceiverRole || "Manual Testing"}
                             </span>
                           </td>
-                          <td className="py-[0.65vw] px-[1vw] text-center">
-                            <div className="flex items-center justify-center gap-[0.4vw]">
+                          <td className="py-[10px] px-[16px] text-center">
+                            <div className="flex items-center justify-center gap-[6px]">
                               <button
                                 onClick={() => openEditZoneModal(zone)}
-                                className="p-[0.35vw] text-blue-600 hover:bg-blue-100 rounded-[0.3vw] transition-all cursor-pointer"
+                                className="p-[6px] text-blue-600 hover:bg-blue-100 rounded-[5px] transition-all cursor-pointer"
                                 title="Edit Zone"
                               >
-                                <Edit3 className="w-[0.9vw] h-[0.9vw]" />
+                                <Edit3 className="w-[14px] h-[14px]" />
                               </button>
                               <button
                                 onClick={() => handleDeleteZone(zone)}
-                                className="p-[0.35vw] text-rose-600 hover:bg-rose-100 rounded-[0.3vw] transition-all cursor-pointer"
+                                className="p-[6px] text-rose-600 hover:bg-rose-100 rounded-[5px] transition-all cursor-pointer"
                                 title="Delete Zone"
                               >
-                                <Trash2 className="w-[0.9vw] h-[0.9vw]" />
+                                <Trash2 className="w-[14px] h-[14px]" />
                               </button>
                             </div>
                           </td>
@@ -749,7 +749,7 @@ const ProductionMaster = () => {
               </table>
             </div>
 
-            <div className="bg-slate-50 border-t border-slate-200 px-[1.2vw] py-[0.55vw] flex items-center justify-between text-[0.78vw] text-slate-500 font-medium">
+            <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex items-center justify-between text-[12px] text-slate-500 font-medium">
               <span>Showing {filteredZones.length} of {zones.length} zone(s)</span>
               <span>Click "Station Roles" on any zone to customize roles specific to that zone</span>
             </div>
@@ -761,27 +761,27 @@ const ProductionMaster = () => {
       {/* TAB: PER-ZONE ROLES CUSTOMIZATION                          */}
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "roles" && (
-        <div className="flex-1 p-[1.5vw] flex gap-[1.2vw] overflow-hidden">
+        <div className="flex-1 p-[16px] lg:p-[24px] flex flex-col lg:flex-row gap-[19px] overflow-y-auto">
           {/* Left Panel: Zone Selection & Add Role */}
-          <div className="w-[25vw] bg-white border border-slate-200 rounded-[0.6vw] shadow-2xs p-[1.2vw] flex flex-col justify-between">
-            <div className="space-y-[1.2vw]">
+          <div className="w-full max-w-[400px] bg-white border border-slate-200 rounded-[10px] shadow-2xs p-[19px] flex flex-col justify-between">
+            <div className="space-y-[19px]">
               <div>
-                <h3 className="text-[1vw] font-bold text-slate-800 flex items-center gap-[0.4vw]">
-                  <Briefcase className="w-[1vw] h-[1vw] text-blue-600" />
+                <h3 className="text-[16px] font-bold text-slate-800 flex items-center gap-[6px]">
+                  <Briefcase className="w-[16px] h-[16px] text-blue-600" />
                   Customize Zone Roles
                 </h3>
-                <p className="text-[0.77vw] text-slate-500 font-medium mt-[0.2vw]">
+                <p className="text-[12px] text-slate-500 font-medium mt-[3px]">
                   Configure unique stations & roles independently for each zone.
                 </p>
               </div>
 
               {/* Select Active Zone */}
-              <div className="space-y-[0.35vw]">
-                <label className="text-[0.8vw] font-semibold text-slate-700 uppercase tracking-wider">
+              <div className="space-y-[6px]">
+                <label className="text-[13px] font-semibold text-slate-700 uppercase tracking-wider">
                   Select Zone to Configure <span className="text-red-500">*</span>
                 </label>
                 {zones.length === 0 ? (
-                  <div className="p-[0.6vw] bg-amber-50 border border-amber-200 rounded-[0.4vw] text-[0.78vw] text-amber-800">
+                  <div className="p-[10px] bg-amber-50 border border-amber-200 rounded-[6px] text-[12px] text-amber-800">
                     No zones found. Please create a zone first in the <strong>Zones</strong> tab.
                   </div>
                 ) : (
@@ -794,32 +794,32 @@ const ProductionMaster = () => {
                     options={zoneDropdownOptions}
                     placeholder="Choose Zone..."
                     usePortal={true}
-                    maxHeight="14vw"
-                    triggerClassName="!py-[0.45vw] !h-[2.3vw] !rounded-[0.45vw] text-[0.83vw] font-bold text-blue-800 bg-blue-50/50 border-blue-200"
+                    maxHeight="224px"
+                    triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-bold text-blue-800 bg-blue-50/50 border-blue-200"
                   />
                 )}
               </div>
 
               {/* Add New Station/Role to this Zone */}
               {activeZoneObjForRoles && (
-                <form onSubmit={handleAddRoleToZone} className="space-y-[0.6vw] pt-[0.4vw] border-t border-slate-200">
-                  <label className="text-[0.8vw] font-semibold text-slate-700 uppercase tracking-wider">
+                <form onSubmit={handleAddRoleToZone} className="space-y-[10px] pt-[6px] border-t border-slate-200">
+                  <label className="text-[13px] font-semibold text-slate-700 uppercase tracking-wider">
                     Add Station / Role to {activeZoneObjForRoles.name}
                   </label>
-                  <div className="flex gap-[0.4vw]">
+                  <div className="flex gap-[6px]">
                     <input
                       type="text"
                       placeholder="e.g. Wave Soldering, SMD Inspection..."
                       value={newRoleInput}
                       onChange={(e) => setNewRoleInput(e.target.value)}
-                      className="flex-1 px-[0.7vw] py-[0.4vw] bg-slate-50 border border-slate-300 rounded-[0.4vw] text-[0.81vw] outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
+                      className="flex-1 px-[11px] py-[6px] bg-slate-50 border border-slate-300 rounded-[6px] text-[13px] outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
                     />
                     <button
                       type="submit"
                       disabled={isUpdatingZoneRoles || !newRoleInput.trim()}
-                      className="px-[0.9vw] py-[0.4vw] bg-blue-600 hover:bg-blue-700 text-white rounded-[0.4vw] text-[0.8vw] font-semibold transition-all disabled:opacity-50 cursor-pointer flex items-center gap-[0.2vw]"
+                      className="px-[14px] py-[6px] bg-blue-600 hover:bg-blue-700 text-white rounded-[6px] text-[13px] font-semibold transition-all disabled:opacity-50 cursor-pointer flex items-center gap-[3px]"
                     >
-                      <Plus className="w-[0.8vw] h-[0.8vw]" />
+                      <Plus className="w-[13px] h-[13px]" />
                       Add
                     </button>
                   </div>
@@ -828,9 +828,9 @@ const ProductionMaster = () => {
 
               {/* Info Card */}
               {activeZoneObjForRoles && (
-                <div className="bg-slate-50 border border-slate-200 rounded-[0.5vw] p-[0.65vw] flex items-center justify-between text-[0.78vw]">
+                <div className="bg-slate-50 border border-slate-200 rounded-[8px] p-[10px] flex items-center justify-between text-[12px]">
                   <span className="font-semibold text-slate-600">Default Intake:</span>
-                  <span className="font-bold text-emerald-700 bg-emerald-50 px-[0.5vw] py-[0.1vw] rounded border border-emerald-200">
+                  <span className="font-bold text-emerald-700 bg-emerald-50 px-[8px] py-[2px] rounded border border-emerald-200">
                     {activeZoneObjForRoles.defaultReceiverRole || "Manual Testing"}
                   </span>
                 </div>
@@ -843,37 +843,37 @@ const ProductionMaster = () => {
                 setSelectedZone(selectedZoneForRoles);
                 setActiveTab("assign");
               }}
-              className="w-full py-[0.45vw] rounded-[0.45vw] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[0.81vw] font-medium transition-all"
+              className="w-full py-[7px] rounded-[7px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[13px] font-medium transition-all"
             >
               Assign Employees to {selectedZoneForRoles || "Zone"} →
             </button>
           </div>
 
           {/* Right Panel: Role List for Selected Zone */}
-          <div className="flex-1 bg-white border border-slate-200 rounded-[0.6vw] shadow-2xs overflow-hidden flex flex-col">
-            <div className="p-[0.9vw] border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
+          <div className="flex-1 bg-white border border-slate-200 rounded-[10px] shadow-2xs overflow-hidden flex flex-col">
+            <div className="p-[14px] border-b border-slate-200 bg-slate-50/70 flex items-center justify-between">
               <div>
-                <h4 className="text-[0.9vw] font-bold text-slate-800 flex items-center gap-[0.4vw]">
-                  <MapPin className="w-[0.9vw] h-[0.9vw] text-blue-600" />
+                <h4 className="text-[14px] font-bold text-slate-800 flex items-center gap-[6px]">
+                  <MapPin className="w-[14px] h-[14px] text-blue-600" />
                   Stations / Roles for: <span className="text-blue-700">{activeZoneObjForRoles?.name || "None Selected"}</span>
                 </h4>
-                <p className="text-[0.74vw] text-slate-500">
+                <p className="text-[12px] text-slate-500">
                   Total {(activeZoneObjForRoles?.roles || DEFAULT_STATION_ROLES).length} station roles configured for this zone
                 </p>
               </div>
 
-              <div className="text-[0.75vw] text-slate-500 font-medium">
+              <div className="text-[12px] text-slate-500 font-medium">
                 ★ = Default Intake Role for Cross-Zone Tickets
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto divide-y divide-slate-100 p-[0.6vw]">
+            <div className="flex-1 overflow-auto divide-y divide-slate-100 p-[10px]">
               {!activeZoneObjForRoles ? (
-                <div className="py-[4vw] text-center text-slate-400 text-[0.85vw]">
+                <div className="py-[64px] text-center text-slate-400 text-[14px]">
                   Please select a zone to view and customize its roles.
                 </div>
               ) : (
-                <div className="space-y-[0.4vw]">
+                <div className="space-y-[6px]">
                   {(activeZoneObjForRoles.roles || DEFAULT_STATION_ROLES).map((role, idx) => {
                     const isDefault = activeZoneObjForRoles.defaultReceiverRole === role;
                     const assignedStaffCount = zoneMappings.filter(m => m.zone === activeZoneObjForRoles.name && (m.roleInZone || "").trim() === role).length;
@@ -882,12 +882,12 @@ const ProductionMaster = () => {
                     return (
                       <div
                         key={`${role}-${idx}`}
-                        className={`p-[0.75vw] rounded-[0.45vw] border flex items-center justify-between transition-all ${
+                        className={`p-[12px] rounded-[7px] border flex items-center justify-between transition-all ${
                           isDefault ? "bg-emerald-50/40 border-emerald-200" : "bg-white border-slate-200 hover:bg-slate-50/70"
                         }`}
                       >
                         {isEditingThis ? (
-                          <div className="flex items-center gap-[0.4vw] flex-1 mr-[0.8vw]">
+                          <div className="flex items-center gap-[6px] flex-1 mr-[13px]">
                             <input
                               type="text"
                               value={editingRoleVal}
@@ -897,36 +897,36 @@ const ProductionMaster = () => {
                                 if (e.key === "Escape") setEditingRoleIdx(null);
                               }}
                               autoFocus
-                              className="flex-1 px-[0.6vw] py-[0.25vw] bg-white border border-blue-400 rounded-[0.3vw] text-[0.81vw] outline-none font-medium"
+                              className="flex-1 px-[10px] py-[4px] bg-white border border-blue-400 rounded-[5px] text-[13px] outline-none font-medium"
                             />
                             <button
                               onClick={() => handleUpdateRoleInZone(role, editingRoleVal)}
-                              className="px-[0.6vw] py-[0.25vw] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[0.3vw] text-[0.75vw] font-semibold"
+                              className="px-[10px] py-[4px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[5px] text-[12px] font-semibold"
                             >
                               Save
                             </button>
                             <button
                               onClick={() => setEditingRoleIdx(null)}
-                              className="px-[0.5vw] py-[0.25vw] text-slate-500 hover:bg-slate-200 rounded-[0.3vw] text-[0.75vw]"
+                              className="px-[8px] py-[4px] text-slate-500 hover:bg-slate-200 rounded-[5px] text-[12px]"
                             >
                               Cancel
                             </button>
                           </div>
                         ) : (
-                          <div className="flex items-center gap-[0.6vw]">
-                            <div className="w-[1.8vw] h-[1.8vw] rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[0.75vw]">
+                          <div className="flex items-center gap-[10px]">
+                            <div className="w-[29px] h-[29px] rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[12px]">
                               {idx + 1}
                             </div>
                             <div>
-                              <div className="text-[0.83vw] font-bold text-slate-800 flex items-center gap-[0.4vw]">
+                              <div className="text-[13px] font-bold text-slate-800 flex items-center gap-[6px]">
                                 {role}
                                 {isDefault && (
-                                  <span className="px-[0.4vw] py-[0.05vw] rounded bg-emerald-100 text-emerald-800 text-[0.68vw] font-bold border border-emerald-300">
+                                  <span className="px-[6px] py-[1px] rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold border border-emerald-300">
                                     ★ Default Intake
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[0.72vw] text-slate-500 font-mono">
+                              <div className="text-[12px] text-slate-500 font-mono">
                                 {assignedStaffCount} staff assigned in {activeZoneObjForRoles.name}
                               </div>
                             </div>
@@ -934,11 +934,11 @@ const ProductionMaster = () => {
                         )}
 
                         {!isEditingThis && (
-                          <div className="flex items-center gap-[0.4vw]">
+                          <div className="flex items-center gap-[6px]">
                             {!isDefault && (
                               <button
                                 onClick={() => handleSetDefaultReceiverRole(role)}
-                                className="px-[0.6vw] py-[0.25vw] rounded bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-[0.72vw] font-semibold transition-all cursor-pointer"
+                                className="px-[10px] py-[4px] rounded bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-[12px] font-semibold transition-all cursor-pointer"
                                 title="Set as Default Intake Role for Cross-Zone tickets"
                               >
                                 Set as Intake Lead ★
@@ -949,17 +949,17 @@ const ProductionMaster = () => {
                                 setEditingRoleIdx(idx);
                                 setEditingRoleVal(role);
                               }}
-                              className="p-[0.3vw] text-blue-600 hover:bg-blue-50 rounded-[0.3vw] transition-colors cursor-pointer"
+                              className="p-[5px] text-blue-600 hover:bg-blue-50 rounded-[5px] transition-colors cursor-pointer"
                               title="Edit Role Name"
                             >
-                              <Edit3 className="w-[0.85vw] h-[0.85vw]" />
+                              <Edit3 className="w-[14px] h-[14px]" />
                             </button>
                             <button
                               onClick={() => handleDeleteRoleFromZone(role)}
-                              className="p-[0.3vw] text-rose-600 hover:bg-rose-50 rounded-[0.3vw] transition-colors cursor-pointer"
+                              className="p-[5px] text-rose-600 hover:bg-rose-50 rounded-[5px] transition-colors cursor-pointer"
                               title="Delete Role"
                             >
-                              <Trash2 className="w-[0.85vw] h-[0.85vw]" />
+                              <Trash2 className="w-[14px] h-[14px]" />
                             </button>
                           </div>
                         )}
@@ -970,7 +970,7 @@ const ProductionMaster = () => {
               )}
             </div>
 
-            <div className="bg-slate-50 border-t border-slate-200 px-[1.2vw] py-[0.55vw] flex items-center justify-between text-[0.78vw] text-slate-500 font-medium">
+            <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex items-center justify-between text-[12px] text-slate-500 font-medium">
               <span>Roles defined here will appear in the "Station / Role" dropdown when assigning staff to {activeZoneObjForRoles?.name || "this zone"}</span>
             </div>
           </div>
@@ -981,62 +981,62 @@ const ProductionMaster = () => {
       {/* TAB 2: ASSIGN EMPLOYEES TO SPECIFIC ZONES & ROLES         */}
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "assign" && (
-        <div className="flex-1 flex flex-col overflow-hidden">
+        <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
           {/* Sub Navigation Bar for Assign Tab */}
-          <div className="bg-white border-b border-slate-200 px-[1.5vw] py-[0.6vw] flex items-center justify-between">
-            <div className="flex items-center gap-[0.5vw]">
+          <div className="bg-white border-b border-slate-200 px-[24px] py-[10px] flex items-center justify-between">
+            <div className="flex items-center gap-[8px]">
               <button
                 onClick={() => setAssignSubTab("assign")}
-                className={`flex items-center gap-[0.35vw] px-[0.9vw] py-[0.35vw] rounded-[0.4vw] text-[0.8vw] font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                   assignSubTab === "assign"
                     ? "bg-blue-600 text-white shadow-2xs"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
-                <UserPlus className="w-[0.85vw] h-[0.85vw]" />
+                <UserPlus className="w-[14px] h-[14px]" />
                 Assign Employees to Zone & Role
               </button>
               <button
                 onClick={() => setAssignSubTab("view")}
-                className={`flex items-center gap-[0.35vw] px-[0.9vw] py-[0.35vw] rounded-[0.4vw] text-[0.8vw] font-semibold transition-all cursor-pointer ${
+                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                   assignSubTab === "view"
                     ? "bg-blue-600 text-white shadow-2xs"
                     : "text-slate-600 hover:bg-slate-100"
                 }`}
               >
-                <Users className="w-[0.85vw] h-[0.85vw]" />
+                <Users className="w-[14px] h-[14px]" />
                 View Assigned Staff ({zoneMappings.length})
               </button>
             </div>
 
-            <span className="text-[0.75vw] text-slate-500 font-medium">
+            <span className="text-[12px] text-slate-500 font-medium">
               Rule: <strong>1 Employee = 1 Zone + Station Role</strong> (Controls cross-zone pickup)
             </span>
           </div>
 
           {/* Sub Tab: ASSIGN FORM */}
           {assignSubTab === "assign" && (
-            <div className="flex-1 p-[1.5vw] flex gap-[1.2vw] overflow-hidden">
+            <div className="flex-1 p-[16px] lg:p-[24px] flex flex-col lg:flex-row gap-[19px] overflow-y-auto">
               {/* Left Panel: Target Zone & Role Selection */}
-              <div className="w-[25vw] bg-white border border-slate-200 rounded-[0.6vw] shadow-2xs p-[1.2vw] flex flex-col justify-between">
-                <div className="space-y-[1.1vw]">
+              <div className="w-full max-w-[400px] bg-white border border-slate-200 rounded-[10px] shadow-2xs p-[19px] flex flex-col justify-between">
+                <div className="space-y-[18px]">
                   <div>
-                    <h3 className="text-[1vw] font-bold text-slate-800 flex items-center gap-[0.4vw]">
-                      <MapPin className="w-[1vw] h-[1vw] text-blue-600" />
+                    <h3 className="text-[16px] font-bold text-slate-800 flex items-center gap-[6px]">
+                      <MapPin className="w-[16px] h-[16px] text-blue-600" />
                       Zone & Role Assignment
                     </h3>
-                    <p className="text-[0.77vw] text-slate-500 font-medium mt-[0.2vw]">
+                    <p className="text-[12px] text-slate-500 font-medium mt-[3px]">
                       Select target zone and specific station role for employees.
                     </p>
                   </div>
 
                   {/* Target Zone Dropdown */}
-                  <div className="space-y-[0.3vw]">
-                    <label className="text-[0.8vw] font-semibold text-slate-700 uppercase tracking-wider">
+                  <div className="space-y-[5px]">
+                    <label className="text-[13px] font-semibold text-slate-700 uppercase tracking-wider">
                       Target Zone <span className="text-red-500">*</span>
                     </label>
                     {zones.length === 0 ? (
-                      <div className="p-[0.6vw] bg-amber-50 border border-amber-200 rounded-[0.4vw] text-[0.78vw] text-amber-800">
+                      <div className="p-[10px] bg-amber-50 border border-amber-200 rounded-[6px] text-[12px] text-amber-800">
                         No zones exist yet. Please create a zone first in the <strong>Zones</strong> tab.
                       </div>
                     ) : (
@@ -1046,16 +1046,16 @@ const ProductionMaster = () => {
                         options={zoneDropdownOptions}
                         placeholder="Select Zone..."
                         usePortal={true}
-                        maxHeight="14vw"
-                        triggerClassName="!py-[0.45vw] !h-[2.3vw] !rounded-[0.45vw] text-[0.83vw] font-semibold text-slate-800 bg-slate-50 border-slate-300"
+                        maxHeight="224px"
+                        triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-semibold text-slate-800 bg-slate-50 border-slate-300"
                       />
                     )}
                   </div>
 
                   {/* Station / Role In Zone Dropdown (STRICTLY POPULATED FOR THIS ZONE) */}
-                  <div className="space-y-[0.3vw]">
+                  <div className="space-y-[5px]">
                     <div className="flex items-center justify-between">
-                      <label className="text-[0.8vw] font-semibold text-slate-700 uppercase tracking-wider">
+                      <label className="text-[13px] font-semibold text-slate-700 uppercase tracking-wider">
                         Station / Role inside {selectedZone || "Zone"} <span className="text-red-500">*</span>
                       </label>
                       <button 
@@ -1064,9 +1064,9 @@ const ProductionMaster = () => {
                           setSelectedZoneForRoles(selectedZone);
                           setActiveTab("roles");
                         }} 
-                        className="text-[0.72vw] text-blue-600 hover:underline font-semibold flex items-center gap-[0.2vw]"
+                        className="text-[12px] text-blue-600 hover:underline font-semibold flex items-center gap-[3px]"
                       >
-                        <Settings className="w-[0.7vw] h-[0.7vw]" />
+                        <Settings className="w-[11px] h-[11px]" />
                         Customize {selectedZone} Roles
                       </button>
                     </div>
@@ -1076,37 +1076,37 @@ const ProductionMaster = () => {
                       options={rolesForAssignZone.map(r => ({ value: r, label: r }))}
                       placeholder="Select Role..."
                       usePortal={true}
-                      maxHeight="14vw"
-                      triggerClassName="!py-[0.45vw] !h-[2.3vw] !rounded-[0.45vw] text-[0.83vw] font-semibold text-slate-800 bg-slate-50 border-slate-300"
+                      maxHeight="224px"
+                      triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-semibold text-slate-800 bg-slate-50 border-slate-300"
                     />
                   </div>
 
                   {/* Default Receiver Checkbox */}
-                  <div className="bg-slate-50 border border-slate-200 rounded-[0.45vw] p-[0.7vw] flex items-start gap-[0.5vw]">
+                  <div className="bg-slate-50 border border-slate-200 rounded-[7px] p-[11px] flex items-start gap-[8px]">
                     <input
                       type="checkbox"
                       id="defaultReceiverCheck"
                       checked={isDefaultReceiverCheck}
                       onChange={(e) => setIsDefaultReceiverCheck(e.target.checked)}
-                      className="mt-[0.15vw] w-[0.9vw] h-[0.9vw] text-blue-600 rounded cursor-pointer"
+                      className="mt-[2px] w-[14px] h-[14px] text-blue-600 rounded cursor-pointer"
                     />
-                    <label htmlFor="defaultReceiverCheck" className="text-[0.77vw] text-slate-700 cursor-pointer">
+                    <label htmlFor="defaultReceiverCheck" className="text-[12px] text-slate-700 cursor-pointer">
                       <strong>Designated Intake Contact:</strong> Set this employee as primary receiver when cross-zone tickets are sent to <strong>{selectedZone || "this zone"}</strong>.
                     </label>
                   </div>
 
                   {/* Selected Info Card */}
-                  <div className="bg-blue-50/70 border border-blue-200 rounded-[0.5vw] p-[0.65vw] flex items-center justify-between">
-                    <span className="text-[0.78vw] font-semibold text-blue-900">Selected:</span>
-                    <span className="text-[0.85vw] font-bold text-blue-700 bg-white px-[0.55vw] py-[0.1vw] rounded-full border border-blue-200">
+                  <div className="bg-blue-50/70 border border-blue-200 rounded-[8px] p-[10px] flex items-center justify-between">
+                    <span className="text-[12px] font-semibold text-blue-900">Selected:</span>
+                    <span className="text-[14px] font-bold text-blue-700 bg-white px-[9px] py-[2px] rounded-full border border-blue-200">
                       {selectedUserIds.length}
                     </span>
                   </div>
 
                   {/* Selected Chips */}
                   {selectedUserIds.length > 0 && (
-                    <div className="space-y-[0.3vw]">
-                      <div className="flex items-center justify-between text-[0.75vw]">
+                    <div className="space-y-[5px]">
+                      <div className="flex items-center justify-between text-[12px]">
                         <span className="font-semibold text-slate-600">Selected List Preview:</span>
                         <button 
                           type="button" 
@@ -1116,17 +1116,17 @@ const ProductionMaster = () => {
                           Clear All
                         </button>
                       </div>
-                      <div className="max-h-[10vw] overflow-y-auto border border-slate-200 rounded-[0.4vw] p-[0.4vw] flex flex-wrap gap-[0.3vw] bg-slate-50/50">
+                      <div className="max-h-[160px] overflow-y-auto border border-slate-200 rounded-[6px] p-[6px] flex flex-wrap gap-[5px] bg-slate-50/50">
                         {selectedUserIds.map(uid => {
                           const emp = employees.find(e => (e.userId || e._id) === uid);
                           return (
                             <span 
                               key={uid}
-                              className="inline-flex items-center gap-[0.3vw] bg-white border border-blue-200 text-blue-800 text-[0.75vw] font-medium px-[0.45vw] py-[0.15vw] rounded shadow-2xs"
+                              className="inline-flex items-center gap-[5px] bg-white border border-blue-200 text-blue-800 text-[12px] font-medium px-[7px] py-[2px] rounded shadow-2xs"
                             >
                               <span>{emp?.name || uid}</span>
                               <X 
-                                className="w-[0.7vw] h-[0.7vw] hover:text-rose-600 cursor-pointer" 
+                                className="w-[11px] h-[11px] hover:text-rose-600 cursor-pointer" 
                                 onClick={() => toggleEmployeeSelect(uid)}
                               />
                             </span>
@@ -1138,20 +1138,20 @@ const ProductionMaster = () => {
                 </div>
 
                 {/* Bottom Action */}
-                <div className="pt-[1vw] border-t border-slate-200 flex flex-col gap-[0.6vw]">
+                <div className="pt-[16px] border-t border-slate-200 flex flex-col gap-[10px]">
                   <button
                     type="button"
                     onClick={handleBatchAssign}
                     disabled={isSavingAssignment || selectedUserIds.length === 0 || !selectedZone || !selectedRoleInZone}
-                    className="w-full py-[0.6vw] rounded-[0.45vw] bg-blue-600 hover:bg-blue-700 text-white text-[0.85vw] font-semibold shadow-xs hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-[0.4vw]"
+                    className="w-full py-[10px] rounded-[7px] bg-blue-600 hover:bg-blue-700 text-white text-[14px] font-semibold shadow-xs hover:shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-[6px]"
                   >
-                    <Check className="w-[0.9vw] h-[0.9vw]" />
+                    <Check className="w-[14px] h-[14px]" />
                     {isSavingAssignment ? "Saving..." : `Assign (${selectedUserIds.length}) to ${selectedZone}`}
                   </button>
                   <button
                     type="button"
                     onClick={() => setAssignSubTab("view")}
-                    className="w-full py-[0.45vw] rounded-[0.45vw] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[0.81vw] font-medium transition-all"
+                    className="w-full py-[7px] rounded-[7px] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[13px] font-medium transition-all"
                   >
                     View Assigned Staff ({zoneMappings.length})
                   </button>
@@ -1159,44 +1159,44 @@ const ProductionMaster = () => {
               </div>
 
               {/* Right Panel: Employee Directory */}
-              <div className="flex-1 bg-white border border-slate-200 rounded-[0.6vw] shadow-2xs overflow-hidden flex flex-col">
-                <div className="p-[0.9vw] border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-[1vw]">
-                  <div className="flex items-center gap-[0.8vw] flex-1">
-                    <div className="relative w-[18vw]">
-                      <Search className="w-[0.85vw] h-[0.85vw] absolute left-[0.7vw] top-1/2 -translate-y-1/2 text-slate-400" />
+              <div className="flex-1 bg-white border border-slate-200 rounded-[10px] shadow-2xs overflow-hidden flex flex-col">
+                <div className="p-[14px] border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-[16px]">
+                  <div className="flex items-center gap-[13px] flex-1">
+                    <div className="relative w-[288px]">
+                      <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
                       <input
                         type="text"
                         placeholder="Search employee by name, ID..."
                         value={empSearch}
                         onChange={(e) => setEmpSearch(e.target.value)}
-                        className="w-full pl-[2.2vw] pr-[0.8vw] py-[0.38vw] bg-white border border-slate-200 rounded-[0.4vw] text-[0.81vw] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
+                        className="w-full pl-[35px] pr-[13px] py-[6px] bg-white border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 transition-all"
                       />
                       {empSearch && (
-                        <button onClick={() => setEmpSearch("")} className="absolute right-[0.6vw] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                          <X className="w-[0.8vw] h-[0.8vw]" />
+                        <button onClick={() => setEmpSearch("")} className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                          <X className="w-[13px] h-[13px]" />
                         </button>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-[0.4vw]">
-                      <span className="text-[0.78vw] font-semibold text-slate-500 uppercase tracking-wider">Dept:</span>
-                      <div className="w-[11vw]">
+                    <div className="flex items-center gap-[6px]">
+                      <span className="text-[12px] font-semibold text-slate-500 uppercase tracking-wider">Dept:</span>
+                      <div className="w-[176px]">
                         <CustomDropdown
                           value={empDeptFilter}
                           onChange={(val) => setEmpDeptFilter(val)}
                           options={[{ value: "All", label: "All Departments" }, ...departments.map(d => ({ value: d, label: d }))]}
                           size="sm"
-                          triggerClassName="!py-[0.3vw] !h-[2.1vw] !rounded-[0.4vw] text-[0.81vw] font-medium bg-white border-slate-200"
+                          triggerClassName="!py-[5px] !h-[34px] !rounded-[6px] text-[13px] font-medium bg-white border-slate-200"
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-[0.6vw]">
+                  <div className="flex items-center gap-[10px]">
                     <button
                       type="button"
                       onClick={selectAllVisible}
-                      className="px-[0.8vw] py-[0.35vw] rounded-[0.4vw] bg-white border border-slate-300 hover:bg-slate-50 text-blue-700 text-[0.78vw] font-semibold transition-all cursor-pointer shadow-2xs"
+                      className="px-[13px] py-[6px] rounded-[6px] bg-white border border-slate-300 hover:bg-slate-50 text-blue-700 text-[12px] font-semibold transition-all cursor-pointer shadow-2xs"
                     >
                       + Select All Visible ({assignableEmployees.length})
                     </button>
@@ -1204,7 +1204,7 @@ const ProductionMaster = () => {
                       <button
                         type="button"
                         onClick={clearSelection}
-                        className="px-[0.8vw] py-[0.35vw] rounded-[0.4vw] bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-[0.78vw] font-semibold transition-all cursor-pointer shadow-2xs"
+                        className="px-[13px] py-[6px] rounded-[6px] bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-[12px] font-semibold transition-all cursor-pointer shadow-2xs"
                       >
                         Clear All
                       </button>
@@ -1215,22 +1215,22 @@ const ProductionMaster = () => {
                 {/* Employees Grid */}
                 <div className="flex-1 overflow-auto divide-y divide-slate-100">
                   {assignableEmployees.length === 0 ? (
-                    <div className="py-[4vw] text-center text-slate-400 text-[0.85vw]">
+                    <div className="py-[64px] text-center text-slate-400 text-[14px]">
                       No employees found matching filter
                     </div>
                   ) : (
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-300 text-[0.82vw] font-bold text-slate-600 uppercase tracking-wider">
+                      <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-300 text-[13px] font-bold text-slate-600 uppercase tracking-wider">
                         <tr>
-                          <th className="py-[0.65vw] px-[0.8vw] w-[2.8vw] border-r border-slate-200"></th>
-                          <th className="py-[0.65vw] px-[0.9vw] border-r border-slate-200">Employee</th>
-                          <th className="py-[0.65vw] px-[0.9vw] border-r border-slate-200">ID</th>
-                          <th className="py-[0.65vw] px-[0.9vw] border-r border-slate-200">Department</th>
-                          <th className="py-[0.65vw] px-[0.9vw] border-r border-slate-200">Zone</th>
-                          <th className="py-[0.65vw] px-[0.9vw]">Station Role</th>
+                          <th className="py-[10px] px-[13px] w-[45px] border-r border-slate-200"></th>
+                          <th className="py-[10px] px-[14px] border-r border-slate-200">Employee</th>
+                          <th className="py-[10px] px-[14px] border-r border-slate-200">ID</th>
+                          <th className="py-[10px] px-[14px] border-r border-slate-200">Department</th>
+                          <th className="py-[10px] px-[14px] border-r border-slate-200">Zone</th>
+                          <th className="py-[10px] px-[14px]">Station Role</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200 text-[0.88vw]">
+                      <tbody className="divide-y divide-slate-200 text-[14px]">
                         {assignableEmployees.map(emp => {
                           const uid = emp.userId || emp._id;
                           const isSelected = selectedUserIds.includes(uid);
@@ -1244,37 +1244,37 @@ const ProductionMaster = () => {
                                 isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/80"
                               }`}
                             >
-                              <td className="py-[0.6vw] px-[0.8vw] border-r border-slate-200">
-                                <div className={`w-[1.15vw] h-[1.15vw] rounded-[0.25vw] border flex items-center justify-center transition-all ${
+                              <td className="py-[10px] px-[13px] border-r border-slate-200">
+                                <div className={`w-[18px] h-[18px] rounded-[4px] border flex items-center justify-center transition-all ${
                                   isSelected ? "bg-blue-600 border-blue-600 text-white" : "border-slate-300 bg-white"
                                 }`}>
-                                  {isSelected && <Check className="w-[0.8vw] h-[0.8vw] stroke-[3]" />}
+                                  {isSelected && <Check className="w-[13px] h-[13px] stroke-[3]" />}
                                 </div>
                               </td>
-                              <td className="py-[0.6vw] px-[0.9vw] font-semibold text-slate-800 border-r border-slate-200">{emp.name}</td>
-                              <td className="py-[0.6vw] px-[0.9vw] font-mono text-[0.84vw] text-slate-600 border-r border-slate-200">{uid}</td>
-                              <td className="py-[0.6vw] px-[0.9vw] text-[0.84vw] text-slate-600 border-r border-slate-200">{emp.department || "—"}</td>
-                              <td className="py-[0.6vw] px-[0.9vw] border-r border-slate-200">
+                              <td className="py-[10px] px-[14px] font-semibold text-slate-800 border-r border-slate-200">{emp.name}</td>
+                              <td className="py-[10px] px-[14px] font-mono text-[13px] text-slate-600 border-r border-slate-200">{uid}</td>
+                              <td className="py-[10px] px-[14px] text-[13px] text-slate-600 border-r border-slate-200">{emp.department || "—"}</td>
+                              <td className="py-[10px] px-[14px] border-r border-slate-200">
                                 {existingMapping ? (
-                                  <span className="text-[0.78vw] font-semibold px-[0.55vw] py-[0.12vw] rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                                  <span className="text-[12px] font-semibold px-[9px] py-[2px] rounded-full bg-blue-50 text-blue-700 border border-blue-200">
                                     {existingMapping.zone}
                                   </span>
                                 ) : (
-                                  <span className="text-[0.78vw] text-slate-400">Unassigned</span>
+                                  <span className="text-[12px] text-slate-400">Unassigned</span>
                                 )}
                               </td>
-                              <td className="py-[0.6vw] px-[0.9vw]">
+                              <td className="py-[10px] px-[14px]">
                                 {existingMapping ? (
-                                  <div className="inline-flex items-center gap-[0.3vw]">
-                                    <span className="text-[0.78vw] font-medium px-[0.5vw] py-[0.12vw] rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                                  <div className="inline-flex items-center gap-[5px]">
+                                    <span className="text-[12px] font-medium px-[8px] py-[2px] rounded-full bg-slate-100 text-slate-700 border border-slate-200">
                                       {existingMapping.roleInZone || "Manual Testing"}
                                     </span>
                                     {existingMapping.isDefaultReceiver && (
-                                      <span title="Designated Intake Lead" className="text-[0.8vw] text-amber-600 font-bold">★</span>
+                                      <span title="Designated Intake Lead" className="text-[13px] text-amber-600 font-bold">★</span>
                                     )}
                                   </div>
                                 ) : (
-                                  <span className="text-[0.78vw] text-slate-400">—</span>
+                                  <span className="text-[12px] text-slate-400">—</span>
                                 )}
                               </td>
                             </tr>
@@ -1285,7 +1285,7 @@ const ProductionMaster = () => {
                   )}
                 </div>
 
-                <div className="bg-slate-50 border-t border-slate-200 px-[1.2vw] py-[0.55vw] flex items-center justify-between text-[0.78vw] text-slate-500 font-medium">
+                <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex items-center justify-between text-[12px] text-slate-500 font-medium">
                   <span>Showing {assignableEmployees.length} employee(s)</span>
                   <span>{selectedUserIds.length} currently selected</span>
                 </div>
@@ -1295,94 +1295,94 @@ const ProductionMaster = () => {
 
           {/* Sub Tab: VIEW ASSIGNED EMPLOYEES TABLE */}
           {assignSubTab === "view" && (
-            <div className="flex-1 p-[1.5vw] flex flex-col gap-[1vw] overflow-hidden">
-              <div className="bg-white border border-slate-200 rounded-[0.6vw] p-[0.9vw] shadow-2xs flex items-center justify-between gap-[1vw]">
-                <div className="flex items-center gap-[0.8vw] flex-1">
-                  <div className="relative w-[18vw]">
-                    <Search className="w-[0.9vw] h-[0.9vw] absolute left-[0.7vw] top-1/2 -translate-y-1/2 text-slate-400" />
+            <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
+              <div className="bg-white border border-slate-200 rounded-[10px] p-[14px] shadow-2xs flex items-center justify-between gap-[16px]">
+                <div className="flex items-center gap-[13px] flex-1">
+                  <div className="relative w-[288px]">
+                    <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
                       placeholder="Search employee, zone, role..."
                       value={assignedSearch}
                       onChange={(e) => setAssignedSearch(e.target.value)}
-                      className="w-full pl-[2.2vw] pr-[0.8vw] py-[0.4vw] bg-slate-50 border border-slate-200 rounded-[0.4vw] text-[0.81vw] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
+                      className="w-full pl-[35px] pr-[13px] py-[6px] bg-slate-50 border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
                     />
                     {assignedSearch && (
-                      <button onClick={() => setAssignedSearch("")} className="absolute right-[0.6vw] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                        <X className="w-[0.8vw] h-[0.8vw]" />
+                      <button onClick={() => setAssignedSearch("")} className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                        <X className="w-[13px] h-[13px]" />
                       </button>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-[0.4vw]">
-                    <span className="text-[0.78vw] font-semibold text-slate-500 uppercase tracking-wider">Zone:</span>
-                    <div className="w-[11vw]">
+                  <div className="flex items-center gap-[6px]">
+                    <span className="text-[12px] font-semibold text-slate-500 uppercase tracking-wider">Zone:</span>
+                    <div className="w-[176px]">
                       <CustomDropdown
                         value={assignedZoneFilter}
                         onChange={(val) => setAssignedZoneFilter(val)}
                         options={[{ value: "All", label: "All Zones" }, ...zones.map(z => ({ value: z.name, label: z.name }))]}
                         size="sm"
-                        triggerClassName="!py-[0.35vw] !h-[2.1vw] !rounded-[0.4vw] text-[0.81vw] font-medium bg-slate-50 border-slate-200"
+                        triggerClassName="!py-[6px] !h-[34px] !rounded-[6px] text-[13px] font-medium bg-slate-50 border-slate-200"
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-[0.4vw]">
-                    <span className="text-[0.78vw] font-semibold text-slate-500 uppercase tracking-wider">Role:</span>
-                    <div className="w-[11vw]">
+                  <div className="flex items-center gap-[6px]">
+                    <span className="text-[12px] font-semibold text-slate-500 uppercase tracking-wider">Role:</span>
+                    <div className="w-[176px]">
                       <CustomDropdown
                         value={assignedRoleFilter}
                         onChange={(val) => setAssignedRoleFilter(val)}
                         options={[{ value: "All", label: "All Roles" }, ...allDistinctRoles.map(r => ({ value: r, label: r }))]}
                         size="sm"
-                        triggerClassName="!py-[0.35vw] !h-[2.1vw] !rounded-[0.4vw] text-[0.81vw] font-medium bg-slate-50 border-slate-200"
+                        triggerClassName="!py-[6px] !h-[34px] !rounded-[6px] text-[13px] font-medium bg-slate-50 border-slate-200"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-[1vw]">
+                <div className="flex items-center gap-[16px]">
                   <button
                     onClick={() => setAssignSubTab("assign")}
-                    className="flex items-center gap-[0.35vw] px-[0.9vw] py-[0.4vw] bg-blue-600 hover:bg-blue-700 text-white rounded-[0.4vw] text-[0.81vw] font-semibold transition-all shadow-xs cursor-pointer"
+                    className="flex items-center gap-[6px] px-[14px] py-[6px] bg-blue-600 hover:bg-blue-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
                   >
-                    <UserPlus className="w-[0.85vw] h-[0.85vw]" />
+                    <UserPlus className="w-[14px] h-[14px]" />
                     + Assign More Employees
                   </button>
-                  <div className="h-[2vw] w-[1px] bg-slate-200" />
+                  <div className="h-[32px] w-[1px] bg-slate-200" />
                   <div className="text-right">
-                    <div className="text-[0.7vw] font-semibold uppercase text-slate-400">Total Staff</div>
-                    <div className="text-[1.05vw] font-bold text-blue-600">{zoneMappings.length}</div>
+                    <div className="text-[11px] font-semibold uppercase text-slate-400">Total Staff</div>
+                    <div className="text-[17px] font-bold text-blue-600">{zoneMappings.length}</div>
                   </div>
                 </div>
               </div>
 
               {/* Table */}
-              <div className="flex-1 bg-white border border-slate-200 rounded-[0.6vw] shadow-2xs overflow-hidden flex flex-col">
+              <div className="flex-1 bg-white border border-slate-200 rounded-[10px] shadow-2xs overflow-hidden flex flex-col">
                 <div className="flex-1 overflow-auto">
                   <table className="w-full border-collapse text-left">
                     <thead>
                       <tr className="bg-[#E9EDF7] border-b border-slate-300 sticky top-0 z-20">
-                        <th className="py-[0.6vw] px-[1vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[4vw] text-center border-r border-slate-300">#</th>
-                        <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[18vw] border-r border-slate-300">Employee</th>
-                        <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[9vw] border-r border-slate-300">Employee ID</th>
-                        <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[11vw] border-r border-slate-300">Department</th>
-                        <th className="py-[0.6vw] px-[1.2vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[14vw] border-r border-slate-300">Station / Role</th>
-                        <th className="py-[0.6vw] px-[1vw] text-[0.78vw] font-bold text-slate-700 uppercase tracking-wider w-[8vw] text-center">Actions</th>
+                        <th className="py-[10px] px-[16px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[64px] text-center border-r border-slate-300">#</th>
+                        <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[288px] border-r border-slate-300">Employee</th>
+                        <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[144px] border-r border-slate-300">Employee ID</th>
+                        <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[176px] border-r border-slate-300">Department</th>
+                        <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[224px] border-r border-slate-300">Station / Role</th>
+                        <th className="py-[10px] px-[16px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[128px] text-center">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200">
                       {isLoading ? (
                         <tr>
-                          <td colSpan={7} className="py-[4vw] text-center text-slate-400 text-[0.85vw]">
-                            <RefreshCw className="w-[1.4vw] h-[1.4vw] animate-spin mx-auto mb-[0.5vw] text-blue-500" />
+                          <td colSpan={7} className="py-[64px] text-center text-slate-400 text-[14px]">
+                            <RefreshCw className="w-[22px] h-[22px] animate-spin mx-auto mb-[8px] text-blue-500" />
                             Loading assigned staff...
                           </td>
                         </tr>
                       ) : filteredAssignedMappings.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="py-[4vw] text-center text-slate-400 text-[0.85vw]">
-                            <AlertCircle className="w-[1.6vw] h-[1.6vw] mx-auto mb-[0.4vw] text-slate-300" />
+                          <td colSpan={7} className="py-[64px] text-center text-slate-400 text-[14px]">
+                            <AlertCircle className="w-[26px] h-[26px] mx-auto mb-[6px] text-slate-300" />
                             No employee zone assignments found.
                           </td>
                         </tr>
@@ -1396,14 +1396,14 @@ const ProductionMaster = () => {
                           }, {})
                         ).map(([zoneName, zoneStaff]) => (
                           <React.Fragment key={zoneName}>
-                            <tr className="bg-blue-50/95 border-y border-blue-200 sticky top-[2.3vw] z-10 shadow-2xs">
-                              <td colSpan={6} className="py-[0.45vw] px-[1.2vw]">
+                            <tr className="bg-blue-50/95 border-y border-blue-200 sticky top-[37px] z-10 shadow-2xs">
+                              <td colSpan={6} className="py-[7px] px-[19px]">
                                 <div className="flex items-center justify-between">
-                                  <span className="inline-flex items-center gap-[0.35vw] text-[0.82vw] font-bold text-blue-800">
-                                    <MapPin className="w-[0.85vw] h-[0.85vw] text-blue-600" />
+                                  <span className="inline-flex items-center gap-[6px] text-[13px] font-bold text-blue-800">
+                                    <MapPin className="w-[14px] h-[14px] text-blue-600" />
                                     {zoneName}
                                   </span>
-                                  <span className="text-[0.72vw] font-semibold text-blue-700 bg-white px-[0.5vw] py-[0.05vw] rounded-full border border-blue-200">
+                                  <span className="text-[12px] font-semibold text-blue-700 bg-white px-[8px] py-[1px] rounded-full border border-blue-200">
                                     {zoneStaff.length} staff
                                   </span>
                                 </div>
@@ -1411,41 +1411,41 @@ const ProductionMaster = () => {
                             </tr>
                             {zoneStaff.map((m, idx) => (
                           <tr key={m._id} className="hover:bg-blue-50/40 transition-colors group">
-                            <td className="py-[0.6vw] px-[1vw] text-center text-[0.81vw] font-medium text-slate-500 border-r border-slate-200">
+                            <td className="py-[10px] px-[16px] text-center text-[13px] font-medium text-slate-500 border-r border-slate-200">
                               {idx + 1}
                             </td>
-                            <td className="py-[0.6vw] px-[1.2vw] border-r border-slate-200">
-                              <div className="flex items-center gap-[0.6vw]">
-                                <div className="w-[1.8vw] h-[1.8vw] rounded-full bg-blue-100 text-blue-700 font-bold text-[0.75vw] flex items-center justify-center">
+                            <td className="py-[10px] px-[19px] border-r border-slate-200">
+                              <div className="flex items-center gap-[10px]">
+                                <div className="w-[29px] h-[29px] rounded-full bg-blue-100 text-blue-700 font-bold text-[12px] flex items-center justify-center">
                                   {(m.userName || "U")[0]?.toUpperCase()}
                                 </div>
                                 <div>
-                                  <div className="text-[0.83vw] font-semibold text-slate-800 flex items-center gap-[0.3vw]">
+                                  <div className="text-[13px] font-semibold text-slate-800 flex items-center gap-[5px]">
                                     {m.userName}
                                     {m.isDefaultReceiver && (
-                                      <span title="Default Intake Lead for Cross-Zone NC" className="px-[0.35vw] py-[0.05vw] rounded bg-amber-100 text-amber-800 text-[0.68vw] font-bold border border-amber-300">
+                                      <span title="Default Intake Lead for Cross-Zone NC" className="px-[6px] py-[1px] rounded bg-amber-100 text-amber-800 text-[11px] font-bold border border-amber-300">
                                         ★ Receiver Lead
                                       </span>
                                     )}
                                   </div>
-                                  {m.userEmail && <div className="text-[0.71vw] text-slate-400">{m.userEmail}</div>}
+                                  {m.userEmail && <div className="text-[11px] text-slate-400">{m.userEmail}</div>}
                                 </div>
                               </div>
                             </td>
-                            <td className="py-[0.6vw] px-[1.2vw] text-[0.81vw] font-mono text-slate-600 font-medium border-r border-slate-200">
+                            <td className="py-[10px] px-[19px] text-[13px] font-mono text-slate-600 font-medium border-r border-slate-200">
                               {m.userId}
                             </td>
-                            <td className="py-[0.6vw] px-[1.2vw] text-[0.81vw] text-slate-600 border-r border-slate-200">
+                            <td className="py-[10px] px-[19px] text-[13px] text-slate-600 border-r border-slate-200">
                               {m.department || "—"}
                             </td>
-                            <td className="py-[0.6vw] px-[1.2vw] border-r border-slate-200">
-                              <span className="inline-flex items-center gap-[0.3vw] px-[0.65vw] py-[0.15vw] rounded-full text-[0.78vw] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <CheckCircle2 className="w-[0.7vw] h-[0.7vw]" />
+                            <td className="py-[10px] px-[19px] border-r border-slate-200">
+                              <span className="inline-flex items-center gap-[5px] px-[10px] py-[2px] rounded-full text-[12px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <CheckCircle2 className="w-[11px] h-[11px]" />
                                 {m.roleInZone || "Manual Testing"}
                               </span>
                             </td>
-                            <td className="py-[0.6vw] px-[1vw] text-center">
-                              <div className="flex items-center justify-center gap-[0.4vw]">
+                            <td className="py-[10px] px-[16px] text-center">
+                              <div className="flex items-center justify-center gap-[6px]">
                                 <button
                                   onClick={() => {
                                     setEditingAssignment(m);
@@ -1453,17 +1453,17 @@ const ProductionMaster = () => {
                                     setEditSelectedRole(m.roleInZone || "Manual Testing");
                                     setEditIsDefaultReceiver(Boolean(m.isDefaultReceiver));
                                   }}
-                                  className="p-[0.35vw] text-blue-600 hover:bg-blue-100 rounded-[0.3vw] transition-all cursor-pointer"
+                                  className="p-[6px] text-blue-600 hover:bg-blue-100 rounded-[5px] transition-all cursor-pointer"
                                   title="Edit Assignment"
                                 >
-                                  <Edit3 className="w-[0.9vw] h-[0.9vw]" />
+                                  <Edit3 className="w-[14px] h-[14px]" />
                                 </button>
                                 <button
                                   onClick={() => handleDeleteAssignment(m._id, m.userName)}
-                                  className="p-[0.35vw] text-rose-600 hover:bg-rose-100 rounded-[0.3vw] transition-all cursor-pointer"
+                                  className="p-[6px] text-rose-600 hover:bg-rose-100 rounded-[5px] transition-all cursor-pointer"
                                   title="Remove Assignment"
                                 >
-                                  <Trash2 className="w-[0.9vw] h-[0.9vw]" />
+                                  <Trash2 className="w-[14px] h-[14px]" />
                                 </button>
                               </div>
                             </td>
@@ -1476,7 +1476,7 @@ const ProductionMaster = () => {
                   </table>
                 </div>
 
-                <div className="bg-slate-50 border-t border-slate-200 px-[1.2vw] py-[0.55vw] flex items-center justify-between text-[0.78vw] text-slate-500 font-medium">
+                <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex items-center justify-between text-[12px] text-slate-500 font-medium">
                   <span>Showing {filteredAssignedMappings.length} of {zoneMappings.length} employee mapping(s)</span>
                   <span>Employees can be assigned to exactly 1 zone & role</span>
                 </div>
@@ -1490,19 +1490,19 @@ const ProductionMaster = () => {
       {/* TAB 3: INSIDE MASTER (EMPTY / PLACEHOLDER FOR NOW)        */}
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "master" && (
-        <div className="flex-1 p-[2vw] flex items-center justify-center">
-          <div className="bg-white border border-slate-200 rounded-[0.8vw] p-[3vw] max-w-[32vw] text-center shadow-sm space-y-[1vw]">
-            <div className="w-[4vw] h-[4vw] rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto text-slate-400">
-              <Database className="w-[2vw] h-[2vw]" />
+        <div className="flex-1 p-[32px] flex items-center justify-center">
+          <div className="bg-white border border-slate-200 rounded-[13px] p-[48px] max-w-[512px] text-center shadow-sm space-y-[16px]">
+            <div className="w-[64px] h-[64px] rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto text-slate-400">
+              <Database className="w-[32px] h-[32px]" />
             </div>
             <div>
-              <h3 className="text-[1.1vw] font-bold text-slate-800">Inside Master</h3>
-              <p className="text-[0.82vw] text-slate-500 mt-[0.3vw] leading-relaxed">
+              <h3 className="text-[18px] font-bold text-slate-800">Inside Master</h3>
+              <p className="text-[13px] text-slate-500 mt-[5px] leading-relaxed">
                 This section is reserved for future production master configurations. It will be updated soon.
               </p>
             </div>
-            <div className="pt-[0.5vw]">
-              <span className="inline-flex items-center gap-[0.4vw] px-[0.8vw] py-[0.25vw] rounded-full bg-slate-100 text-slate-600 text-[0.75vw] font-medium border border-slate-200">
+            <div className="pt-[8px]">
+              <span className="inline-flex items-center gap-[6px] px-[13px] py-[4px] rounded-full bg-slate-100 text-slate-600 text-[12px] font-medium border border-slate-200">
                 Coming soon
               </span>
             </div>
@@ -1512,26 +1512,26 @@ const ProductionMaster = () => {
 
       {/* ── MODAL: CREATE / EDIT ZONE ── */}
       {isZoneModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-[1vw]">
-          <div className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-200 w-[30vw] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-[1.2vw] py-[0.9vw] flex items-center justify-between text-white">
-              <div className="flex items-center gap-[0.5vw]">
-                <MapPin className="w-[1.1vw] h-[1.1vw]" />
-                <h3 className="text-[1vw] font-bold">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-[16px]">
+          <div className="bg-white rounded-[13px] shadow-2xl border border-slate-200 w-full max-w-[480px] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-[19px] py-[14px] flex items-center justify-between text-white">
+              <div className="flex items-center gap-[8px]">
+                <MapPin className="w-[18px] h-[18px]" />
+                <h3 className="text-[16px] font-bold">
                   {editingZone ? `Edit Zone: ${editingZone.name}` : "Create New Zone"}
                 </h3>
               </div>
               <button 
                 onClick={() => setIsZoneModalOpen(false)}
-                className="text-white/80 hover:text-white p-[0.2vw] rounded-full hover:bg-white/10 transition-colors"
+                className="text-white/80 hover:text-white p-[3px] rounded-full hover:bg-white/10 transition-colors"
               >
-                <X className="w-[1.1vw] h-[1.1vw]" />
+                <X className="w-[18px] h-[18px]" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveZone} className="p-[1.4vw] space-y-[1.2vw]">
-              <div className="space-y-[0.3vw]">
-                <label className="text-[0.78vw] font-semibold text-slate-700 uppercase tracking-wider">
+            <form onSubmit={handleSaveZone} className="p-[22px] space-y-[19px]">
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase tracking-wider">
                   Zone Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -1541,12 +1541,12 @@ const ProductionMaster = () => {
                   onChange={(e) => setZoneForm(prev => ({ ...prev, name: e.target.value }))}
                   required
                   autoFocus
-                  className="w-full px-[0.8vw] py-[0.45vw] bg-slate-50 border border-slate-300 rounded-[0.45vw] text-[0.83vw] outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
+                  className="w-full px-[13px] py-[7px] bg-slate-50 border border-slate-300 rounded-[7px] text-[13px] outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
                 />
               </div>
 
-              <div className="space-y-[0.3vw]">
-                <label className="text-[0.78vw] font-semibold text-slate-700 uppercase tracking-wider">
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase tracking-wider">
                   Description <span className="text-slate-400 font-normal lowercase">(optional)</span>
                 </label>
                 <textarea
@@ -1554,22 +1554,22 @@ const ProductionMaster = () => {
                   placeholder="Optional details or description for this zone..."
                   value={zoneForm.description}
                   onChange={(e) => setZoneForm(prev => ({ ...prev, description: e.target.value }))}
-                  className="w-full px-[0.8vw] py-[0.45vw] bg-slate-50 border border-slate-300 rounded-[0.45vw] text-[0.83vw] outline-none focus:border-blue-500 focus:bg-white transition-all resize-none"
+                  className="w-full px-[13px] py-[7px] bg-slate-50 border border-slate-300 rounded-[7px] text-[13px] outline-none focus:border-blue-500 focus:bg-white transition-all resize-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-[0.6vw] pt-[0.6vw] border-t border-slate-200">
+              <div className="flex items-center justify-end gap-[10px] pt-[10px] border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setIsZoneModalOpen(false)}
-                  className="px-[1vw] py-[0.45vw] rounded-[0.45vw] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[0.81vw] font-medium transition-all"
+                  className="px-[16px] py-[7px] rounded-[7px] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[13px] font-medium transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSavingZone}
-                  className="px-[1.2vw] py-[0.45vw] rounded-[0.45vw] bg-blue-600 hover:bg-blue-700 text-white text-[0.81vw] font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer disabled:opacity-50"
+                  className="px-[19px] py-[7px] rounded-[7px] bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSavingZone ? "Saving..." : editingZone ? "Update Zone" : "Create Zone"}
                 </button>
@@ -1581,32 +1581,32 @@ const ProductionMaster = () => {
 
       {/* ── MODAL: EDIT SINGLE EMPLOYEE ZONE ASSIGNMENT ── */}
       {editingAssignment && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-[1vw]">
-          <div className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-200 w-[28vw] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-[1.2vw] py-[0.9vw] flex items-center justify-between text-white">
-              <div className="flex items-center gap-[0.5vw]">
-                <Edit3 className="w-[1.1vw] h-[1.1vw]" />
-                <h3 className="text-[1vw] font-bold">Edit Staff Zone & Role</h3>
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-[16px]">
+          <div className="bg-white rounded-[13px] shadow-2xl border border-slate-200 w-full max-w-[448px] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 px-[19px] py-[14px] flex items-center justify-between text-white">
+              <div className="flex items-center gap-[8px]">
+                <Edit3 className="w-[18px] h-[18px]" />
+                <h3 className="text-[16px] font-bold">Edit Staff Zone & Role</h3>
               </div>
               <button 
                 onClick={() => setEditingAssignment(null)}
-                className="text-white/80 hover:text-white p-[0.2vw] rounded-full hover:bg-white/10 transition-colors"
+                className="text-white/80 hover:text-white p-[3px] rounded-full hover:bg-white/10 transition-colors"
               >
-                <X className="w-[1.1vw] h-[1.1vw]" />
+                <X className="w-[18px] h-[18px]" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveEditAssignment} className="p-[1.4vw] space-y-[1.1vw]">
-              <div className="space-y-[0.3vw]">
-                <label className="text-[0.78vw] font-semibold text-slate-500 uppercase">Employee</label>
-                <div className="p-[0.6vw] bg-slate-100 border border-slate-200 rounded-[0.4vw] flex items-center justify-between">
-                  <span className="text-[0.83vw] font-bold text-slate-800">{editingAssignment.userName}</span>
-                  <span className="text-[0.75vw] text-slate-500 font-mono">({editingAssignment.userId})</span>
+            <form onSubmit={handleSaveEditAssignment} className="p-[22px] space-y-[18px]">
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-500 uppercase">Employee</label>
+                <div className="p-[10px] bg-slate-100 border border-slate-200 rounded-[6px] flex items-center justify-between">
+                  <span className="text-[13px] font-bold text-slate-800">{editingAssignment.userName}</span>
+                  <span className="text-[12px] text-slate-500 font-mono">({editingAssignment.userId})</span>
                 </div>
               </div>
 
-              <div className="space-y-[0.3vw]">
-                <label className="text-[0.78vw] font-semibold text-slate-700 uppercase">Target Zone</label>
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Target Zone</label>
                 <CustomDropdown
                   value={editSelectedZone}
                   onChange={(val) => {
@@ -1619,48 +1619,48 @@ const ProductionMaster = () => {
                   options={zoneDropdownOptions}
                   placeholder="Select Zone..."
                   usePortal={true}
-                  maxHeight="12vw"
-                  triggerClassName="!py-[0.45vw] !h-[2.3vw] !rounded-[0.45vw] text-[0.83vw] font-medium"
+                  maxHeight="192px"
+                  triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-medium"
                 />
               </div>
 
-              <div className="space-y-[0.3vw]">
-                <label className="text-[0.78vw] font-semibold text-slate-700 uppercase">Station / Role In {editSelectedZone || "Zone"}</label>
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Station / Role In {editSelectedZone || "Zone"}</label>
                 <CustomDropdown
                   value={editSelectedRole}
                   onChange={(val) => setEditSelectedRole(val)}
                   options={rolesForEditModalZone.map(r => ({ value: r, label: r }))}
                   placeholder="Select Role..."
                   usePortal={true}
-                  maxHeight="12vw"
-                  triggerClassName="!py-[0.45vw] !h-[2.3vw] !rounded-[0.45vw] text-[0.83vw] font-medium"
+                  maxHeight="192px"
+                  triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-medium"
                 />
               </div>
 
-              <div className="bg-slate-50 border border-slate-200 rounded-[0.45vw] p-[0.6vw] flex items-start gap-[0.5vw]">
+              <div className="bg-slate-50 border border-slate-200 rounded-[7px] p-[10px] flex items-start gap-[8px]">
                 <input
                   type="checkbox"
                   id="editDefaultReceiverCheck"
                   checked={editIsDefaultReceiver}
                   onChange={(e) => setEditIsDefaultReceiver(e.target.checked)}
-                  className="mt-[0.15vw] w-[0.9vw] h-[0.9vw] text-blue-600 rounded cursor-pointer"
+                  className="mt-[2px] w-[14px] h-[14px] text-blue-600 rounded cursor-pointer"
                 />
-                <label htmlFor="editDefaultReceiverCheck" className="text-[0.77vw] text-slate-700 cursor-pointer">
+                <label htmlFor="editDefaultReceiverCheck" className="text-[12px] text-slate-700 cursor-pointer">
                   <strong>Designated Receiver:</strong> Primary contact for incoming cross-zone NCs.
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-[0.6vw] pt-[0.6vw] border-t border-slate-200">
+              <div className="flex items-center justify-end gap-[10px] pt-[10px] border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setEditingAssignment(null)}
-                  className="px-[1vw] py-[0.45vw] rounded-[0.45vw] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[0.81vw] font-medium transition-all"
+                  className="px-[16px] py-[7px] rounded-[7px] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[13px] font-medium transition-all"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-[1.2vw] py-[0.45vw] rounded-[0.45vw] bg-blue-600 hover:bg-blue-700 text-white text-[0.81vw] font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
+                  className="px-[19px] py-[7px] rounded-[7px] bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
                 >
                   Update Staff
                 </button>

@@ -593,7 +593,7 @@ const API_BASE_URL1 = import.meta.env.VITE_API_BASE_URL1;
       )}
 
 
-      <div className="absolute z-10 right-[2vw] cursor-pointer">
+      <div className="absolute z-10 right-[32px] cursor-pointer">
         <button
         className=""
           onClick={() => (isAdmin ? setIsAdmin(false) : setShowAdminLogin(true))}
@@ -630,7 +630,7 @@ const API_BASE_URL1 = import.meta.env.VITE_API_BASE_URL1;
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            maxWidth: isAdmin ? "50vw" : "100vw",
+            maxWidth: isAdmin ? "800px" : "1600px",
             width: "100%",
             position: "relative",
           }}
@@ -960,13 +960,13 @@ const API_BASE_URL1 = import.meta.env.VITE_API_BASE_URL1;
         {isAdmin && (
           <div
             style={{
-              width: "35vw",
+              width: "560px",
               background: "#2d2d2d",
               borderLeft: "1px solid #404040",
               padding: "1.5rem",
               overflowY: "auto",
             }}
-            className="custom-scrollbar rounded-lg mt-[5.5vh]"
+            className="custom-scrollbar rounded-lg mt-[55px]"
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
               <h2 style={{ fontSize: "1.25rem", fontWeight: "bold", margin: 0 }}>

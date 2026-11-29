@@ -25,7 +25,7 @@ function Sparkline({ color = "#6366f1" }) {
       viewBox="0 0 80 28"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-[4.2vw] h-[1.5vw] shrink-0 overflow-visible"
+      className="w-[67px] h-[24px] shrink-0 overflow-visible"
     >
       <path
         d="M2 20 C 14 17, 20 22, 28 13 C 38 4, 46 19, 55 9 C 64 0, 71 11, 78 9"
@@ -93,7 +93,7 @@ export function KpiCard({
 
   return (
     <div
-      className={`relative bg-white rounded-[0.7vw] p-[0.8vw] flex flex-col justify-between border transition-all duration-200
+      className={`relative bg-white rounded-[11px] p-[13px] flex flex-col justify-between border transition-all duration-200
         ${
           isAlert
             ? "border-rose-200 shadow-[0_2px_10px_-2px_rgba(244,63,94,0.08)] bg-rose-50/[0.15]"
@@ -102,23 +102,23 @@ export function KpiCard({
     >
       <div className="flex items-start justify-between">
         <p
-          className={`text-[0.67vw] font-semibold uppercase tracking-wider ${
+          className={`text-[11px] font-semibold uppercase tracking-wider ${
             isAlert ? "text-rose-600" : "text-slate-500"
           }`}
         >
           {label}
         </p>
         <div
-          className={`w-[1.7vw] h-[1.7vw] rounded-[0.4vw] flex items-center justify-center border ${a.bg} ${a.text} ${a.ring}`}
+          className={`w-[27px] h-[27px] rounded-[6px] flex items-center justify-center border ${a.bg} ${a.text} ${a.ring}`}
         >
-          <Icon className="w-[0.85vw] h-[0.85vw]" strokeWidth={2} />
+          <Icon className="w-[14px] h-[14px]" strokeWidth={2} />
         </div>
       </div>
 
-      <div className="mt-[0.6vw] flex items-end justify-between gap-[0.4vw]">
+      <div className="mt-[10px] flex items-end justify-between gap-[6px]">
         <div>
           <h3
-            className={`text-[1.4vw] font-bold leading-none tracking-tight ${
+            className={`text-[22px] font-bold leading-none tracking-tight ${
               isAlert ? "text-rose-600" : "text-slate-800"
             }`}
           >
@@ -126,7 +126,7 @@ export function KpiCard({
           </h3>
           {sub && (
             <p
-              className={`text-[0.7vw] mt-[0.3vw] font-medium truncate ${
+              className={`text-[11px] mt-[5px] font-medium truncate ${
                 isAlert ? "text-rose-500" : "text-slate-400"
               }`}
             >
@@ -134,7 +134,7 @@ export function KpiCard({
             </p>
           )}
         </div>
-        <div className="pb-[0.1vw]">
+        <div className="pb-[2px]">
           <Sparkline color={a.spark || sparkColor} />
         </div>
       </div>
@@ -149,12 +149,12 @@ export function PanelHeader({ icon: Icon, title, count, actionLabel, onAction, t
     red: "text-rose-600",
   };
   return (
-    <div className="flex items-center justify-between px-[0.8vw] py-[0.6vw] border-b border-slate-100 flex-shrink-0">
-      <h3 className={`text-[0.81vw] font-semibold flex items-center gap-[0.4vw] ${tones[tone]}`}>
-        <Icon className="w-[0.85vw] h-[0.85vw]" strokeWidth={2} />
+    <div className="flex items-center justify-between px-[13px] py-[10px] border-b border-slate-100 flex-shrink-0">
+      <h3 className={`text-[13px] font-semibold flex items-center gap-[6px] ${tones[tone]}`}>
+        <Icon className="w-[14px] h-[14px]" strokeWidth={2} />
         {title}
         {count !== undefined && (
-          <span className="text-[0.7vw] font-medium px-[0.4vw] py-[0.1vw] rounded-full bg-slate-100 text-slate-600">
+          <span className="text-[11px] font-medium px-[6px] py-[2px] rounded-full bg-slate-100 text-slate-600">
             {count}
           </span>
         )}
@@ -162,10 +162,10 @@ export function PanelHeader({ icon: Icon, title, count, actionLabel, onAction, t
       {actionLabel && (
         <button
           onClick={onAction}
-          className="text-[0.73vw] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[0.2vw] transition-colors cursor-pointer"
+          className="text-[12px] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[3px] transition-colors cursor-pointer"
         >
           {actionLabel}
-          <ChevronRight className="w-[0.75vw] h-[0.75vw]" />
+          <ChevronRight className="w-[12px] h-[12px]" />
         </button>
       )}
     </div>
@@ -174,11 +174,11 @@ export function PanelHeader({ icon: Icon, title, count, actionLabel, onAction, t
 
 export function EmptyState({ icon: Icon, title }) {
   return (
-    <div className="h-full flex flex-col items-center justify-center text-center py-[1.2vw]">
-      <div className="w-[2.2vw] h-[2.2vw] rounded-full bg-slate-50 flex items-center justify-center mb-[0.4vw]">
-        <Icon className="w-[1.1vw] h-[1.1vw] text-slate-400" strokeWidth={2} />
+    <div className="h-full flex flex-col items-center justify-center text-center py-[19px]">
+      <div className="w-[35px] h-[35px] rounded-full bg-slate-50 flex items-center justify-center mb-[6px]">
+        <Icon className="w-[18px] h-[18px] text-slate-400" strokeWidth={2} />
       </div>
-      <p className="text-[0.73vw] font-medium text-slate-400">{title}</p>
+      <p className="text-[12px] font-medium text-slate-400">{title}</p>
     </div>
   );
 }
@@ -226,7 +226,7 @@ function DonutChart({ segments, total, label = "Total Calls", size = 160 }) {
 
   return (
     <div
-      className="relative flex items-center justify-center shrink-0 w-[9.8vw] h-[9.8vw]"
+      className="relative flex items-center justify-center shrink-0 w-[157px] h-[157px]"
     >
       <svg
         viewBox={`0 0 ${size} ${size}`}
@@ -279,10 +279,10 @@ function DonutChart({ segments, total, label = "Total Calls", size = 160 }) {
 
       {/* Center text */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-        <span className="text-[1.85vw] font-bold leading-none text-slate-800">
+        <span className="text-[30px] font-bold leading-none text-slate-800">
           {total}
         </span>
-        <span className="text-[0.77vw] font-medium text-slate-400 mt-[0.3vw]">
+        <span className="text-[12px] font-medium text-slate-400 mt-[5px]">
           {label}
         </span>
       </div>
@@ -368,9 +368,9 @@ export default function AdminDashboard({
   const totalMaterialsCount = matTotal || 0;
 
   return (
-    <div className="flex-1 flex flex-col gap-[0.55vw] min-h-0 overflow-hidden">
+    <div className="flex-1 flex flex-col gap-[9px] min-h-0 overflow-hidden">
       {/* ── 1. Top KPI Cards Row ────────────────────────────── */}
-      <div className="grid grid-cols-5 gap-[0.55vw] flex-shrink-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[9px] flex-shrink-0">
         <KpiCard
           label="REGISTERED CALLS"
           value={totalRegisteredCalls}
@@ -410,15 +410,15 @@ export default function AdminDashboard({
       </div>
 
       {/* ── 2. Middle Row: Donut Chart Breakdowns ────────────── */}
-      <div className="grid grid-cols-2 gap-[0.55vw] flex-1 min-h-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[9px] flex-1 min-h-0">
         {/* Card: Service Calls Breakdown */}
-        <section className="bg-white rounded-[0.7vw] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[0.8vw] py-[0.6vw] flex flex-col justify-between min-h-0 overflow-hidden">
-          <div className="flex items-center gap-[0.4vw] text-indigo-700 font-semibold text-[0.81vw] flex-shrink-0">
-            <Activity className="w-[0.85vw] h-[0.85vw]" strokeWidth={2} />
+        <section className="bg-white rounded-[11px] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[13px] py-[10px] flex flex-col justify-between min-h-0 overflow-hidden">
+          <div className="flex items-center gap-[6px] text-indigo-700 font-semibold text-[13px] flex-shrink-0">
+            <Activity className="w-[14px] h-[14px]" strokeWidth={2} />
             <span>Service Calls Breakdown</span>
           </div>
 
-          <div className="flex items-center justify-between gap-[1.5vw] my-auto px-[0.6vw] flex-1 min-h-0">
+          <div className="flex items-center justify-between gap-[24px] my-auto px-[10px] flex-1 min-h-0">
             {/* Donut Chart */}
             <DonutChart
               segments={callSegments}
@@ -428,7 +428,7 @@ export default function AdminDashboard({
             />
 
             {/* Legend & Stats Table */}
-            <div className="flex-1 space-y-[0.55vw]">
+            <div className="flex-1 space-y-[9px]">
               {callSegments.map((item, idx) => {
                 const pct =
                   totalCallsCount > 0
@@ -437,22 +437,22 @@ export default function AdminDashboard({
                 return (
                   <div
                     key={idx}
-                    className="flex items-center justify-between text-[0.85vw]"
+                    className="flex items-center justify-between text-[14px]"
                   >
-                    <div className="flex items-center gap-[0.55vw]">
+                    <div className="flex items-center gap-[9px]">
                       <span
-                        className="w-[0.6vw] h-[0.6vw] rounded-full shrink-0"
+                        className="w-[10px] h-[10px] rounded-full shrink-0"
                         style={{ backgroundColor: item.color }}
                       />
                       <span className="text-slate-600 font-medium">
                         {item.label}
                       </span>
                     </div>
-                    <div className="flex items-center gap-[0.8vw]">
-                      <span className="font-semibold text-slate-800 font-mono text-[0.87vw]">
+                    <div className="flex items-center gap-[13px]">
+                      <span className="font-semibold text-slate-800 font-mono text-[14px]">
                         {item.value}
                       </span>
-                      <span className="text-slate-400 font-mono text-[0.85vw] w-[2.2vw] text-right">
+                      <span className="text-slate-400 font-mono text-[14px] w-[35px] text-right">
                         {pct}%
                       </span>
                     </div>
@@ -462,10 +462,10 @@ export default function AdminDashboard({
             </div>
           </div>
 
-          <div className="pt-[0.4vw] border-t border-slate-100 flex items-center justify-center flex-shrink-0">
+          <div className="pt-[6px] border-t border-slate-100 flex items-center justify-center flex-shrink-0">
             <button
               onClick={() => navigate("/serviceCall")}
-              className="text-[0.8vw] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[0.3vw] transition-colors cursor-pointer group"
+              className="text-[13px] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[5px] transition-colors cursor-pointer group"
             >
               <span>View all service calls</span>
               <span className="group-hover:translate-x-0.5 transition-transform">
@@ -476,13 +476,13 @@ export default function AdminDashboard({
         </section>
 
         {/* Card: Service Materials Breakdown */}
-        <section className="bg-white rounded-[0.7vw] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[0.8vw] py-[0.6vw] flex flex-col justify-between min-h-0 overflow-hidden">
-          <div className="flex items-center gap-[0.4vw] text-indigo-700 font-semibold text-[0.81vw] flex-shrink-0">
-            <Boxes className="w-[0.85vw] h-[0.85vw]" strokeWidth={2} />
+        <section className="bg-white rounded-[11px] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[13px] py-[10px] flex flex-col justify-between min-h-0 overflow-hidden">
+          <div className="flex items-center gap-[6px] text-indigo-700 font-semibold text-[13px] flex-shrink-0">
+            <Boxes className="w-[14px] h-[14px]" strokeWidth={2} />
             <span>Service Materials Breakdown</span>
           </div>
 
-          <div className="flex items-center justify-between gap-[1.5vw] my-auto px-[0.6vw] flex-1 min-h-0">
+          <div className="flex items-center justify-between gap-[24px] my-auto px-[10px] flex-1 min-h-0">
             {/* Donut Chart */}
             <DonutChart
               segments={materialSegments}
@@ -492,7 +492,7 @@ export default function AdminDashboard({
             />
 
             {/* Legend & Stats Table */}
-            <div className="flex-1 space-y-[0.55vw]">
+            <div className="flex-1 space-y-[9px]">
               {materialSegments.map((item, idx) => {
                 const pct =
                   totalMaterialsCount > 0
@@ -501,22 +501,22 @@ export default function AdminDashboard({
                 return (
                   <div
                     key={idx}
-                    className="flex items-center justify-between text-[0.85vw]"
+                    className="flex items-center justify-between text-[14px]"
                   >
-                    <div className="flex items-center gap-[0.55vw]">
+                    <div className="flex items-center gap-[9px]">
                       <span
-                        className="w-[0.6vw] h-[0.6vw] rounded-full shrink-0"
+                        className="w-[10px] h-[10px] rounded-full shrink-0"
                         style={{ backgroundColor: item.color }}
                       />
                       <span className="text-slate-600 font-medium">
                         {item.label}
                       </span>
                     </div>
-                    <div className="flex items-center gap-[0.8vw]">
-                      <span className="font-semibold text-slate-800 font-mono text-[0.87vw]">
+                    <div className="flex items-center gap-[13px]">
+                      <span className="font-semibold text-slate-800 font-mono text-[14px]">
                         {item.value}
                       </span>
-                      <span className="text-slate-400 font-mono text-[0.85vw] w-[2.2vw] text-right">
+                      <span className="text-slate-400 font-mono text-[14px] w-[35px] text-right">
                         {pct}%
                       </span>
                     </div>
@@ -526,10 +526,10 @@ export default function AdminDashboard({
             </div>
           </div>
 
-          <div className="pt-[0.4vw] border-t border-slate-100 flex items-center justify-center flex-shrink-0">
+          <div className="pt-[6px] border-t border-slate-100 flex items-center justify-center flex-shrink-0">
             <button
               onClick={() => navigate("/serviceMaterial")}
-              className="text-[0.8vw] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[0.3vw] transition-colors cursor-pointer group"
+              className="text-[13px] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[5px] transition-colors cursor-pointer group"
             >
               <span>View materials</span>
               <span className="group-hover:translate-x-0.5 transition-transform">
@@ -541,57 +541,57 @@ export default function AdminDashboard({
       </div>
 
       {/* ── 3. Bottom Row: Approvals & SLA Breaches ────────────── */}
-      <div className="grid grid-cols-2 gap-[0.55vw] flex-1 min-h-0">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-[9px] flex-1 min-h-0">
         {/* Materials Awaiting Approval */}
-        <section className="bg-white rounded-[0.7vw] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[0.8vw] py-[0.6vw] flex flex-col min-h-0 overflow-hidden">
-          <div className="flex items-center justify-between pb-[0.35vw] border-b border-slate-100 flex-shrink-0">
-            <div className="flex items-center gap-[0.4vw] text-indigo-700 font-semibold text-[0.81vw]">
-              <CheckSquare className="w-[0.85vw] h-[0.85vw]" strokeWidth={2} />
+        <section className="bg-white rounded-[11px] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[13px] py-[10px] flex flex-col min-h-0 overflow-hidden">
+          <div className="flex items-center justify-between pb-[6px] border-b border-slate-100 flex-shrink-0">
+            <div className="flex items-center gap-[6px] text-indigo-700 font-semibold text-[13px]">
+              <CheckSquare className="w-[14px] h-[14px]" strokeWidth={2} />
               <span>Materials Awaiting Approval</span>
-              <span className="ml-[0.2vw] px-[0.45vw] py-[0.1vw] rounded-full bg-slate-100 text-slate-600 font-medium text-[0.7vw]">
+              <span className="ml-[3px] px-[7px] py-[2px] rounded-full bg-slate-100 text-slate-600 font-medium text-[11px]">
                 {stats.pendingAdminReviews.length}
               </span>
             </div>
             <button
               onClick={() => navigate("/serviceMaterial")}
-              className="text-[0.73vw] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[0.2vw] transition-colors cursor-pointer"
+              className="text-[12px] font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-[3px] transition-colors cursor-pointer"
             >
               <span>Review all</span>
               <span>&rarr;</span>
             </button>
           </div>
 
-          <div className="flex-1 flex flex-col items-center justify-center py-[0.35vw] min-h-0 overflow-y-auto">
+          <div className="flex-1 flex flex-col items-center justify-center py-[6px] min-h-0 overflow-y-auto">
             {stats.pendingAdminReviews.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center my-auto">
-                <div className="w-[2.2vw] h-[2.2vw] rounded-full bg-indigo-50/70 border border-indigo-100 flex items-center justify-center mb-[0.35vw] text-indigo-500 shadow-2xs">
-                  <ClipboardList className="w-[1.1vw] h-[1.1vw]" strokeWidth={1.8} />
+                <div className="w-[35px] h-[35px] rounded-full bg-indigo-50/70 border border-indigo-100 flex items-center justify-center mb-[6px] text-indigo-500 shadow-2xs">
+                  <ClipboardList className="w-[18px] h-[18px]" strokeWidth={1.8} />
                 </div>
-                <h4 className="text-[0.81vw] font-semibold text-slate-700">
+                <h4 className="text-[13px] font-semibold text-slate-700">
                   No pending reviews — all clear!
                 </h4>
-                <p className="text-[0.7vw] text-slate-400 mt-[0.1vw]">
+                <p className="text-[11px] text-slate-400 mt-[2px]">
                   Great job! There are currently no materials awaiting approval.
                 </p>
               </div>
             ) : (
-              <div className="w-full space-y-[0.3vw] overflow-y-auto max-h-full custom-scrollbar">
+              <div className="w-full space-y-[5px] overflow-y-auto max-h-full custom-scrollbar">
                 {stats.pendingAdminReviews.map(({ entry, product }) => (
                   <div
                     key={product._pid}
                     onClick={() => navigate("/serviceMaterial")}
-                    className="flex items-center justify-between p-[0.4vw] rounded-[0.4vw] border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/40 transition-colors cursor-pointer"
+                    className="flex items-center justify-between p-[6px] rounded-[6px] border border-slate-100 hover:border-indigo-200 hover:bg-indigo-50/40 transition-colors cursor-pointer"
                   >
                     <div>
-                      <div className="font-semibold text-slate-800 text-[0.73vw]">
+                      <div className="font-semibold text-slate-800 text-[12px]">
                         {product.productDescription || "—"}
                       </div>
-                      <div className="text-[0.67vw] text-slate-500">
+                      <div className="text-[11px] text-slate-500">
                         {entry.customerName || "—"} • SN:{" "}
                         {product.serialNumber || "—"}
                       </div>
                     </div>
-                    <span className="text-[0.67vw] font-medium text-indigo-600 bg-indigo-50 border border-indigo-100 px-[0.4vw] py-[0.1vw] rounded">
+                    <span className="text-[11px] font-medium text-indigo-600 bg-indigo-50 border border-indigo-100 px-[6px] py-[2px] rounded">
                       {product.assignedToName || "Assigned"}
                     </span>
                   </div>
@@ -602,58 +602,58 @@ export default function AdminDashboard({
         </section>
 
         {/* Active SLA Breaches */}
-        <section className="bg-white rounded-[0.7vw] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[0.8vw] py-[0.6vw] flex flex-col min-h-0 overflow-hidden">
-          <div className="flex items-center justify-between pb-[0.35vw] border-b border-slate-100 flex-shrink-0">
-            <div className="flex items-center gap-[0.4vw] text-rose-600 font-semibold text-[0.81vw]">
-              <AlertTriangle className="w-[0.85vw] h-[0.85vw]" strokeWidth={2} />
+        <section className="bg-white rounded-[11px] border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] px-[13px] py-[10px] flex flex-col min-h-0 overflow-hidden">
+          <div className="flex items-center justify-between pb-[6px] border-b border-slate-100 flex-shrink-0">
+            <div className="flex items-center gap-[6px] text-rose-600 font-semibold text-[13px]">
+              <AlertTriangle className="w-[14px] h-[14px]" strokeWidth={2} />
               <span>Active SLA Breaches</span>
-              <span className="ml-[0.2vw] px-[0.45vw] py-[0.1vw] rounded-full bg-rose-100 text-rose-700 font-medium text-[0.7vw]">
+              <span className="ml-[3px] px-[7px] py-[2px] rounded-full bg-rose-100 text-rose-700 font-medium text-[11px]">
                 {stats.criticalCalls.length}
               </span>
             </div>
             <button
               onClick={() => navigate("/serviceCall/escalations")}
-              className="text-[0.73vw] font-medium text-rose-600 hover:text-rose-800 flex items-center gap-[0.2vw] transition-colors cursor-pointer"
+              className="text-[12px] font-medium text-rose-600 hover:text-rose-800 flex items-center gap-[3px] transition-colors cursor-pointer"
             >
               <span>Manage all</span>
               <span>&rarr;</span>
             </button>
           </div>
 
-          <div className="flex-1 flex flex-col justify-start py-[0.35vw] min-h-0 overflow-y-auto">
+          <div className="flex-1 flex flex-col justify-start py-[6px] min-h-0 overflow-y-auto">
             {stats.criticalCalls.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center my-auto">
-                <div className="w-[2.2vw] h-[2.2vw] rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-[0.35vw] text-emerald-600">
-                  <Shield className="w-[1.1vw] h-[1.1vw]" strokeWidth={1.8} />
+                <div className="w-[35px] h-[35px] rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-[6px] text-emerald-600">
+                  <Shield className="w-[18px] h-[18px]" strokeWidth={1.8} />
                 </div>
-                <h4 className="text-[0.81vw] font-semibold text-slate-700">
+                <h4 className="text-[13px] font-semibold text-slate-700">
                   No SLA breaches — system healthy
                 </h4>
-                <p className="text-[0.7vw] text-slate-400 mt-[0.1vw]">
+                <p className="text-[11px] text-slate-400 mt-[2px]">
                   All current service calls are operating within expected time limits.
                 </p>
               </div>
             ) : (
-              <div className="space-y-[0.3vw] overflow-y-auto max-h-full custom-scrollbar pr-[0.1vw]">
+              <div className="space-y-[5px] overflow-y-auto max-h-full custom-scrollbar pr-[2px]">
                 {stats.criticalCalls.map((call) => (
                   <div
                     key={call._id || call.callNumber}
                     onClick={() => navigate("/serviceCall/escalations")}
-                    className="flex items-center justify-between p-[0.45vw] rounded-[0.4vw] border-[1.5px] border-rose-400 bg-rose-50/30 hover:bg-rose-50/70 hover:border-rose-200 transition-colors cursor-pointer"
+                    className="flex items-center justify-between p-[7px] rounded-[6px] border-[1.5px] border-rose-400 bg-rose-50/30 hover:bg-rose-50/70 hover:border-rose-200 transition-colors cursor-pointer"
                   >
                     <div>
-                      <div className="font-mono font-medium text-rose-600 text-[0.73vw]">
+                      <div className="font-mono font-medium text-rose-600 text-[12px]">
                         {call.callNumber}
                       </div>
-                      <div className="text-[0.73vw] font-medium text-slate-700 mt-[0.05vw]">
+                      <div className="text-[12px] font-medium text-slate-700 mt-[1px]">
                         {call.customerName || "—"}
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="text-[0.63vw] font-bold uppercase tracking-wide text-rose-600 bg-rose-100/70 border border-rose-200 px-[0.35vw] py-[0.1vw] rounded">
+                      <span className="text-[11px] font-bold uppercase tracking-wide text-rose-600 bg-rose-100/70 border border-rose-200 px-[6px] py-[2px] rounded">
                         BREACH
                       </span>
-                      <div className="text-[0.67vw] text-slate-400 mt-[0.05vw]">
+                      <div className="text-[11px] text-slate-400 mt-[1px]">
                         {formatBreachTime(call)}
                       </div>
                     </div>

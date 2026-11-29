@@ -513,57 +513,57 @@ export default function ProductionMaterialReports() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center h-full min-h-[60vh] bg-slate-50 p-[1.2vw] rounded-[1vw] border border-slate-200">
-        <div className="w-[3vw] h-[3vw] border-[0.3vw] border-black/10 border-t-blue-600 rounded-full animate-spin mb-[1vw]" />
-        <span className="text-[1.05vw] font-bold text-slate-800">Loading Production Reports...</span>
+      <div className="flex flex-col items-center justify-center h-full min-h-[60vh] bg-slate-50 p-[19px] rounded-[16px] border border-slate-200">
+        <div className="w-[48px] h-[48px] border-[5px] border-black/10 border-t-blue-600 rounded-full animate-spin mb-[16px]" />
+        <span className="text-[17px] font-bold text-slate-800">Loading Production Reports...</span>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col font-sans text-[0.85vw] overflow-hidden gap-[0.55vw]">
+    <div className="w-full h-full flex-1 min-h-0 flex flex-col font-sans text-[14px] overflow-hidden gap-[9px]">
       {/* Top Toolbar */}
-      <div className="bg-white rounded-[0.8vw] border border-slate-300 px-[1vw] py-[0.65vw] flex flex-wrap items-center justify-between gap-[0.6vw] shrink-0 shadow-2xs">
-        <div className="flex items-center gap-[0.6vw]">
-          <div className="w-[2.2vw] h-[2.2vw] rounded-[0.5vw] bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
-            <Layers className="w-[1.1vw] h-[1.1vw]" />
+      <div className="bg-white rounded-[13px] border border-slate-300 px-[16px] py-[10px] flex flex-wrap items-center justify-between gap-[10px] shrink-0 shadow-2xs">
+        <div className="flex items-center gap-[10px]">
+          <div className="w-[35px] h-[35px] rounded-[8px] bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
+            <Layers className="w-[18px] h-[18px]" />
           </div>
           <div>
-            <h1 className="text-[1.05vw] font-bold text-slate-800 leading-tight">Production NC Reports</h1>
-            <p className="text-[0.72vw] text-slate-500">
+            <h1 className="text-[17px] font-bold text-slate-800 leading-tight">Production NC Reports</h1>
+            <p className="text-[12px] text-slate-500">
               Updated {lastUpdated.toLocaleTimeString("en-GB")} · {finalRows.length} matching items
             </p>
           </div>
         </div>
 
         {/* Search + Date + Actions */}
-        <div className="flex flex-wrap items-center gap-[0.5vw]">
+        <div className="flex flex-wrap items-center gap-[8px]">
           <div className="relative">
-            <Search className="w-[0.85vw] h-[0.85vw] text-slate-400 absolute left-[0.7vw] top-1/2 -translate-y-1/2" />
+            <Search className="w-[14px] h-[14px] text-slate-400 absolute left-[11px] top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search customer, JO, ref, product..."
-              className="pl-[2vw] pr-[0.8vw] h-[2.1vw] w-[16vw] rounded-full border-[1.5px] border-slate-400 text-[0.78vw] outline-none focus:border-blue-500"
+              className="pl-[32px] pr-[13px] h-[34px] w-[256px] rounded-full border-[1.5px] border-slate-400 text-[12px] outline-none focus:border-blue-500"
             />
           </div>
 
-          <div className="flex items-center gap-[0.3vw] border-[1.5px] border-slate-400 rounded-full px-[0.7vw] h-[2.1vw] bg-white">
-            <span className="text-[0.73vw] text-slate-500">From</span>
+          <div className="flex items-center gap-[5px] border-[1.5px] border-slate-400 rounded-full px-[11px] h-[34px] bg-white">
+            <span className="text-[12px] text-slate-500">From</span>
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="text-[0.75vw] outline-none bg-transparent"
+              className="text-[12px] outline-none bg-transparent"
             />
             <span className="text-slate-400">→</span>
-            <span className="text-[0.73vw] text-slate-500">To</span>
+            <span className="text-[12px] text-slate-500">To</span>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="text-[0.75vw] outline-none bg-transparent"
+              className="text-[12px] outline-none bg-transparent"
             />
           </div>
 
@@ -576,22 +576,22 @@ export default function ProductionMaterialReports() {
                 setDateTo("");
                 setCustomFilters([]);
               }}
-              className="h-[2.1vw] px-[0.75vw] rounded-full border border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100 text-[0.76vw] font-semibold inline-flex items-center gap-[0.3vw] cursor-pointer"
+              className="h-[34px] px-[12px] rounded-full border border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100 text-[12px] font-semibold inline-flex items-center gap-[5px] cursor-pointer"
             >
-              <RotateCcw className="w-[0.75vw] h-[0.75vw]" /> Reset
+              <RotateCcw className="w-[12px] h-[12px]" /> Reset
             </button>
           )}
 
           <button
             type="button"
             onClick={() => setShowFilterBuilder((v) => !v)}
-            className={`h-[2.1vw] px-[0.8vw] rounded-full border-[1.5px] text-[0.76vw] font-semibold inline-flex items-center gap-[0.3vw] cursor-pointer ${
+            className={`h-[34px] px-[13px] rounded-full border-[1.5px] text-[12px] font-semibold inline-flex items-center gap-[5px] cursor-pointer ${
               showFilterBuilder || customFilters.length > 0
                 ? "bg-indigo-50 text-indigo-700 border-indigo-400"
                 : "bg-white text-slate-700 border-slate-400 hover:bg-slate-50"
             }`}
           >
-            <Filter className="w-[0.8vw] h-[0.8vw]" />
+            <Filter className="w-[13px] h-[13px]" />
             <span>Filters {customFilters.length > 0 ? `(${customFilters.length})` : ""}</span>
           </button>
 
@@ -599,16 +599,16 @@ export default function ProductionMaterialReports() {
             <button
               type="button"
               onClick={() => setShowColPicker((v) => !v)}
-              className="h-[2.1vw] px-[0.8vw] rounded-full border-[1.5px] border-slate-400 bg-white hover:bg-slate-50 text-slate-700 text-[0.76vw] font-semibold inline-flex items-center gap-[0.3vw] cursor-pointer"
+              className="h-[34px] px-[13px] rounded-full border-[1.5px] border-slate-400 bg-white hover:bg-slate-50 text-slate-700 text-[12px] font-semibold inline-flex items-center gap-[5px] cursor-pointer"
             >
-              <Bookmark className="w-[0.8vw] h-[0.8vw]" /> Templates
+              <Bookmark className="w-[13px] h-[13px]" /> Templates
             </button>
             {showColPicker && (
-              <div className="absolute right-0 mt-[0.35vw] w-[19vw] bg-white border border-slate-300 rounded-[0.6vw] shadow-xl p-[0.7vw] z-50 space-y-[0.55vw]">
+              <div className="absolute right-0 mt-[6px] w-[304px] bg-white border border-slate-300 rounded-[10px] shadow-xl p-[11px] z-50 space-y-[9px]">
                 {/* Template Selector */}
-                <div className="space-y-[0.3vw] pb-[0.45vw] border-b border-slate-200">
-                  <div className="text-[0.72vw] font-bold text-slate-700 uppercase tracking-wider">Templates</div>
-                  <div className="flex items-center gap-[0.35vw]">
+                <div className="space-y-[5px] pb-[7px] border-b border-slate-200">
+                  <div className="text-[12px] font-bold text-slate-700 uppercase tracking-wider">Templates</div>
+                  <div className="flex items-center gap-[6px]">
                     <select
                       value={selectedTemplateId}
                       onChange={(e) => {
@@ -617,7 +617,7 @@ export default function ProductionMaterialReports() {
                         const tpl = colTemplates.find((t) => t.id === val);
                         if (tpl) setVisibleCols(tpl.cols);
                       }}
-                      className="flex-1 border border-slate-300 rounded px-[0.45vw] py-[0.22vw] text-[0.74vw] bg-white outline-none"
+                      className="flex-1 border border-slate-300 rounded px-[7px] py-[4px] text-[12px] bg-white outline-none"
                     >
                       {colTemplates.map((tpl) => (
                         <option key={tpl.id} value={tpl.id}>
@@ -636,19 +636,19 @@ export default function ProductionMaterialReports() {
                           setVisibleCols(DEFAULT_PRODUCTION_COL_TEMPLATES[0].cols);
                         }}
                         title="Delete Template"
-                        className="p-[0.25vw] text-rose-500 hover:bg-rose-50 rounded cursor-pointer"
+                        className="p-[4px] text-rose-500 hover:bg-rose-50 rounded cursor-pointer"
                       >
-                        <Trash2 className="w-[0.8vw] h-[0.8vw]" />
+                        <Trash2 className="w-[13px] h-[13px]" />
                       </button>
                     )}
                   </div>
-                  <div className="flex items-center gap-[0.3vw]">
+                  <div className="flex items-center gap-[5px]">
                     <input
                       type="text"
                       value={newTemplateName}
                       onChange={(e) => setNewTemplateName(e.target.value)}
                       placeholder="Save current as template..."
-                      className="flex-1 border border-slate-300 rounded px-[0.45vw] py-[0.2vw] text-[0.73vw] outline-none"
+                      className="flex-1 border border-slate-300 rounded px-[7px] py-[3px] text-[12px] outline-none"
                     />
                     <button
                       type="button"
@@ -667,7 +667,7 @@ export default function ProductionMaterialReports() {
                         setNewTemplateName("");
                         toast?.(`Template "${name}" saved`, "success");
                       }}
-                      className="px-[0.5vw] py-[0.2vw] bg-[#1E4B94] text-white rounded text-[0.72vw] font-semibold cursor-pointer"
+                      className="px-[8px] py-[3px] bg-[#1E4B94] text-white rounded text-[12px] font-semibold cursor-pointer"
                     >
                       Save
                     </button>
@@ -675,11 +675,11 @@ export default function ProductionMaterialReports() {
                 </div>
 
                 {/* Column Checkboxes */}
-                <div className="max-h-[16vw] overflow-y-auto space-y-[0.2vw]">
+                <div className="max-h-[256px] overflow-y-auto space-y-[3px]">
                   {ALL_COLUMNS.filter((c) => c.key !== "sno" && c.key !== "actions").map((col) => (
                     <label
                       key={col.key}
-                      className="flex items-center gap-[0.45vw] text-[0.75vw] text-slate-700 cursor-pointer hover:bg-slate-50 px-[0.35vw] py-[0.18vw] rounded"
+                      className="flex items-center gap-[7px] text-[12px] text-slate-700 cursor-pointer hover:bg-slate-50 px-[6px] py-[3px] rounded"
                     >
                       <input
                         type="checkbox"
@@ -703,27 +703,27 @@ export default function ProductionMaterialReports() {
           <button
             type="button"
             onClick={exportExcel}
-            className="h-[2.1vw] px-[0.95vw] rounded-full bg-[#059669] hover:bg-[#047857] text-white text-[0.78vw] font-semibold inline-flex items-center gap-[0.35vw] cursor-pointer shadow-xs transition-all"
+            className="h-[34px] px-[15px] rounded-full bg-[#059669] hover:bg-[#047857] text-white text-[12px] font-semibold inline-flex items-center gap-[6px] cursor-pointer shadow-xs transition-all"
           >
-            <Download className="w-[0.85vw] h-[0.85vw]" /> Export Excel
+            <Download className="w-[14px] h-[14px]" /> Export Excel
           </button>
 
           <button
             type="button"
             onClick={fetchData}
             title="Refresh"
-            className="h-[2.1vw] w-[2.1vw] rounded-full border-[1.5px] border-slate-400 bg-white hover:bg-slate-50 text-slate-600 inline-flex items-center justify-center cursor-pointer"
+            className="h-[34px] w-[34px] rounded-full border-[1.5px] border-slate-400 bg-white hover:bg-slate-50 text-slate-600 inline-flex items-center justify-center cursor-pointer"
           >
-            <RefreshCw className="w-[0.8vw] h-[0.8vw]" />
+            <RefreshCw className="w-[13px] h-[13px]" />
           </button>
         </div>
       </div>
 
       {/* Custom Filter Builder */}
       {showFilterBuilder && (
-        <div className="bg-white rounded-[0.7vw] border border-slate-300 px-[1vw] py-[0.65vw] space-y-[0.45vw] shrink-0">
+        <div className="bg-white rounded-[11px] border border-slate-300 px-[16px] py-[10px] space-y-[7px] shrink-0">
           <div className="flex items-center justify-between">
-            <span className="text-[0.78vw] font-bold text-slate-700">Custom Field Filters</span>
+            <span className="text-[12px] font-bold text-slate-700">Custom Field Filters</span>
             <button
               type="button"
               onClick={() =>
@@ -732,13 +732,13 @@ export default function ProductionMaterialReports() {
                   { field: "customerName", operator: "contains", value: "" },
                 ])
               }
-              className="text-[0.75vw] font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-[0.25vw] cursor-pointer"
+              className="text-[12px] font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center gap-[4px] cursor-pointer"
             >
-              <Plus className="w-[0.8vw] h-[0.8vw]" /> Add Filter
+              <Plus className="w-[13px] h-[13px]" /> Add Filter
             </button>
           </div>
           {customFilters.map((cf, idx) => (
-            <div key={idx} className="flex items-center gap-[0.5vw]">
+            <div key={idx} className="flex items-center gap-[8px]">
               <select
                 value={cf.field}
                 onChange={(e) =>
@@ -746,7 +746,7 @@ export default function ProductionMaterialReports() {
                     prev.map((item, i) => (i === idx ? { ...item, field: e.target.value } : item))
                   )
                 }
-                className="border border-slate-300 rounded px-[0.5vw] py-[0.25vw] text-[0.76vw]"
+                className="border border-slate-300 rounded px-[8px] py-[4px] text-[12px]"
               >
                 {PRODUCTION_CUSTOM_FILTER_FIELDS.map((f) => (
                   <option key={f.key} value={f.key}>
@@ -763,7 +763,7 @@ export default function ProductionMaterialReports() {
                     )
                   )
                 }
-                className="border border-slate-300 rounded px-[0.5vw] py-[0.25vw] text-[0.76vw]"
+                className="border border-slate-300 rounded px-[8px] py-[4px] text-[12px]"
               >
                 <option value="contains">Contains</option>
                 <option value="equals">Equals</option>
@@ -778,7 +778,7 @@ export default function ProductionMaterialReports() {
                   )
                 }
                 placeholder="Value..."
-                className="border border-slate-300 rounded px-[0.6vw] py-[0.25vw] text-[0.76vw] w-[14vw]"
+                className="border border-slate-300 rounded px-[10px] py-[4px] text-[12px] w-[224px]"
               />
               <button
                 type="button"
@@ -787,7 +787,7 @@ export default function ProductionMaterialReports() {
                 }
                 className="text-rose-500 hover:text-rose-700 cursor-pointer"
               >
-                <Trash2 className="w-[0.85vw] h-[0.85vw]" />
+                <Trash2 className="w-[14px] h-[14px]" />
               </button>
             </div>
           ))}
@@ -795,10 +795,10 @@ export default function ProductionMaterialReports() {
       )}
 
       {/* Table Card */}
-      <div className="bg-white rounded-[0.8vw] border border-slate-300 flex flex-col flex-1 min-h-0 overflow-hidden shadow-2xs">
+      <div className="bg-white rounded-[13px] border border-slate-300 flex flex-col flex-1 min-h-0 overflow-hidden shadow-2xs">
         {/* Pills Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-[0.6vw] px-[0.9vw] py-[0.5vw] border-b border-slate-300 bg-slate-50/60 shrink-0">
-          <div className="inline-flex bg-slate-100 p-[0.2vw] rounded-full border border-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-[10px] px-[14px] py-[8px] border-b border-slate-300 bg-slate-50/60 shrink-0">
+          <div className="inline-flex bg-slate-100 p-[3px] rounded-full border border-slate-300">
             {[
               { id: "all", label: "All Zones", count: zoneCounts.all },
               { id: "same", label: "Same Zone", count: zoneCounts.same },
@@ -809,7 +809,7 @@ export default function ProductionMaterialReports() {
                 key={t.id}
                 type="button"
                 onClick={() => setZoneScope(t.id)}
-                className={`px-[0.8vw] py-[0.25vw] rounded-full text-[0.8vw] font-semibold inline-flex items-center gap-[0.35vw] cursor-pointer transition-all ${
+                className={`px-[13px] py-[4px] rounded-full text-[13px] font-semibold inline-flex items-center gap-[6px] cursor-pointer transition-all ${
                   zoneScope === t.id
                     ? "bg-[#1E4B94] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-800"
@@ -817,7 +817,7 @@ export default function ProductionMaterialReports() {
               >
                 <span>{t.label}</span>
                 <span
-                  className={`px-[0.35vw] rounded-full text-[0.68vw] font-bold ${
+                  className={`px-[6px] rounded-full text-[11px] font-bold ${
                     zoneScope === t.id ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
                   }`}
                 >
@@ -827,13 +827,13 @@ export default function ProductionMaterialReports() {
             ))}
           </div>
 
-          <div className="inline-flex bg-slate-100 p-[0.2vw] rounded-full border border-slate-300">
+          <div className="inline-flex bg-slate-100 p-[3px] rounded-full border border-slate-300">
             {["All", "Pending", "Rejected", "Completed"].map((st) => (
               <button
                 key={st}
                 type="button"
                 onClick={() => setStatusFilter(st)}
-                className={`px-[0.8vw] py-[0.25vw] rounded-full text-[0.8vw] font-semibold inline-flex items-center gap-[0.35vw] cursor-pointer transition-all ${
+                className={`px-[13px] py-[4px] rounded-full text-[13px] font-semibold inline-flex items-center gap-[6px] cursor-pointer transition-all ${
                   statusFilter === st
                     ? "bg-[#1a73e8] text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-800"
@@ -841,7 +841,7 @@ export default function ProductionMaterialReports() {
               >
                 <span>{st}</span>
                 <span
-                  className={`px-[0.35vw] rounded-full text-[0.68vw] font-bold ${
+                  className={`px-[6px] rounded-full text-[11px] font-bold ${
                     statusFilter === st ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
                   }`}
                 >
@@ -854,28 +854,28 @@ export default function ProductionMaterialReports() {
 
         {/* Table */}
         <div className="flex-1 min-h-0 overflow-auto">
-          <table className="w-full border-collapse text-[0.84vw]">
-            <thead className="bg-[#E9EDF7] sticky top-0 z-10 border-b border-slate-300 text-slate-700 font-bold uppercase text-[0.78vw]">
+          <table className="w-full border-collapse text-[13px]">
+            <thead className="bg-[#E9EDF7] sticky top-0 z-10 border-b border-slate-300 text-slate-700 font-bold uppercase text-[12px]">
               <tr>
                 {ALL_COLUMNS.filter((c) => visibleCols.includes(c.key)).map((col) => (
                   <th
                     key={col.key}
                     onClick={() => col.sortable && toggleSort(col.key)}
-                    className={`py-[0.55vw] px-[0.65vw] border-r border-slate-300 whitespace-nowrap text-left ${
+                    className={`py-[9px] px-[10px] border-r border-slate-300 whitespace-nowrap text-left ${
                       col.sortable ? "cursor-pointer hover:bg-slate-200/60" : ""
                     }`}
                   >
-                    <div className="inline-flex items-center gap-[0.25vw]">
+                    <div className="inline-flex items-center gap-[4px]">
                       <span>{col.label}</span>
                       {col.sortable &&
                         (sortConfig.key === col.key ? (
                           sortConfig.direction === "asc" ? (
-                            <ArrowUp className="w-[0.7vw] h-[0.7vw]" />
+                            <ArrowUp className="w-[11px] h-[11px]" />
                           ) : (
-                            <ArrowDown className="w-[0.7vw] h-[0.7vw]" />
+                            <ArrowDown className="w-[11px] h-[11px]" />
                           )
                         ) : (
-                          <ArrowUpDown className="w-[0.7vw] h-[0.7vw] text-slate-400" />
+                          <ArrowUpDown className="w-[11px] h-[11px] text-slate-400" />
                         ))}
                     </div>
                   </th>
@@ -887,7 +887,7 @@ export default function ProductionMaterialReports() {
                 <tr>
                   <td
                     colSpan={visibleCols.length}
-                    className="py-[3vw] text-center text-slate-500 font-medium"
+                    className="py-[48px] text-center text-slate-500 font-medium"
                   >
                     No matching production records found.
                   </td>
@@ -901,16 +901,16 @@ export default function ProductionMaterialReports() {
                     {ALL_COLUMNS.filter((c) => visibleCols.includes(c.key)).map((col) => {
                       if (col.key === "actions") {
                         return (
-                          <td key={col.key} className="py-[0.45vw] px-[0.65vw] border-r border-slate-200 text-center">
+                          <td key={col.key} className="py-[7px] px-[10px] border-r border-slate-200 text-center">
                             <button
                               type="button"
                               onClick={() =>
                                 setDetailModal({ entry: row.entry, product: row.product })
                               }
-                              className="p-[0.3vw] rounded-full hover:bg-blue-50 text-slate-500 hover:text-blue-600 cursor-pointer"
+                              className="p-[5px] rounded-full hover:bg-blue-50 text-slate-500 hover:text-blue-600 cursor-pointer"
                               title="View Full Details"
                             >
-                              <Eye className="w-[0.9vw] h-[0.9vw]" />
+                              <Eye className="w-[14px] h-[14px]" />
                             </button>
                           </td>
                         );
@@ -918,9 +918,9 @@ export default function ProductionMaterialReports() {
                       if (col.key === "effectiveStatus") {
                         const st = row.effectiveStatus;
                         return (
-                          <td key={col.key} className="py-[0.45vw] px-[0.65vw] border-r border-slate-200">
+                          <td key={col.key} className="py-[7px] px-[10px] border-r border-slate-200">
                             <span
-                              className={`inline-flex items-center gap-[0.25vw] px-[0.55vw] py-[0.12vw] rounded-full text-[0.7vw] font-semibold border ${
+                              className={`inline-flex items-center gap-[4px] px-[9px] py-[2px] rounded-full text-[11px] font-semibold border ${
                                 st === "Completed"
                                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                   : st === "Rejected"
@@ -929,11 +929,11 @@ export default function ProductionMaterialReports() {
                               }`}
                             >
                               {st === "Completed" ? (
-                                <CheckCircle2 className="w-[0.7vw] h-[0.7vw]" />
+                                <CheckCircle2 className="w-[11px] h-[11px]" />
                               ) : st === "Rejected" ? (
-                                <XCircle className="w-[0.7vw] h-[0.7vw]" />
+                                <XCircle className="w-[11px] h-[11px]" />
                               ) : (
-                                <Clock className="w-[0.7vw] h-[0.7vw]" />
+                                <Clock className="w-[11px] h-[11px]" />
                               )}
                               {st}
                             </span>
@@ -943,7 +943,7 @@ export default function ProductionMaterialReports() {
                       return (
                         <td
                           key={col.key}
-                          className="py-[0.45vw] px-[0.65vw] border-r border-slate-200 max-w-[16vw] truncate"
+                          className="py-[7px] px-[10px] border-r border-slate-200 max-w-[256px] truncate"
                           title={String(formatCellValue(row, col.key, idx))}
                         >
                           {formatCellValue(row, col.key, idx)}
@@ -958,32 +958,32 @@ export default function ProductionMaterialReports() {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-[0.9vw] py-[0.5vw] border-t border-slate-300 bg-slate-50/60 shrink-0 text-[0.76vw] text-slate-600">
-          <div className="flex items-center gap-[0.5vw]">
+        <div className="flex items-center justify-between px-[14px] py-[8px] border-t border-slate-300 bg-slate-50/60 shrink-0 text-[12px] text-slate-600">
+          <div className="flex items-center gap-[8px]">
             <span>
               Showing {finalRows.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}–
               {Math.min(currentPage * pageSize, finalRows.length)} of {finalRows.length}
             </span>
           </div>
-          <div className="flex items-center gap-[0.35vw]">
+          <div className="flex items-center gap-[6px]">
             <button
               type="button"
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="p-[0.3vw] rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+              className="p-[5px] rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
             >
-              <ChevronLeft className="w-[0.85vw] h-[0.85vw]" />
+              <ChevronLeft className="w-[14px] h-[14px]" />
             </button>
-            <span className="px-[0.5vw] font-semibold">
+            <span className="px-[8px] font-semibold">
               Page {currentPage} of {totalPages}
             </span>
             <button
               type="button"
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="p-[0.3vw] rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+              className="p-[5px] rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
             >
-              <ChevronRight className="w-[0.85vw] h-[0.85vw]" />
+              <ChevronRight className="w-[14px] h-[14px]" />
             </button>
           </div>
         </div>

@@ -350,11 +350,11 @@ const NotificationsDropdown = () => {
           setIsOpen(!isOpen);
           requestPermission();
         }}
-        className={`relative p-[0.55vw] rounded-full border transition-all cursor-pointer group ${isOpen ? 'bg-indigo-50 border-indigo-200' : 'bg-white border-slate-350 hover:border-indigo-300'}`}
+        className={`relative p-[9px] rounded-full border transition-all cursor-pointer group ${isOpen ? 'bg-indigo-50 border-indigo-200' : 'bg-white border-slate-350 hover:border-indigo-300'}`}
       >
-        <Bell className={`w-[1.1vw] h-[1.1vw] transition-colors ${isOpen ? 'text-indigo-650' : 'text-slate-800 group-hover:text-indigo-600'}`} />
+        <Bell className={`w-[18px] h-[18px] transition-colors ${isOpen ? 'text-indigo-650' : 'text-slate-800 group-hover:text-indigo-600'}`} />
         {unreadCount > 0 && (
-          <span className="absolute -top-[0.1vw] -right-[0.1vw] bg-indigo-600 text-white text-[0.65vw] font-bold px-[0.35vw] py-[0.05vw] rounded-full border border-white">
+          <span className="absolute -top-[2px] -right-[2px] bg-indigo-600 text-white text-[11px] font-bold px-[6px] py-[1px] rounded-full border border-white">
             {unreadCount}
           </span>
         )}
@@ -367,35 +367,35 @@ const NotificationsDropdown = () => {
             initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            className="absolute right-0 mt-[0.6vw] w-[30vw] bg-white rounded-[1.2vw] border border-slate-200/80 z-[2000] shadow-[0_12px_32px_-4px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col"
+            className="absolute right-0 mt-[10px] w-[calc(100vw-24px)] sm:w-[400px] md:w-[440px] max-w-[480px] bg-white rounded-[19px] border border-slate-200/80 z-[2000] shadow-[0_12px_32px_-4px_rgba(0,0,0,0.12)] overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="p-[1vw] pb-[0.6vw] flex items-center justify-between bg-white relative">
-              <h3 className="text-[1.1vw] font-bold text-indigo-950">Notifications</h3>
+            <div className="p-[16px] pb-[10px] flex items-center justify-between bg-white relative">
+              <h3 className="text-[18px] font-bold text-indigo-950">Notifications</h3>
 
               {/* Action Icons */}
-              <div className="flex items-center gap-[0.7vw]">
+              <div className="flex items-center gap-[11px]">
                 <button
                   onClick={markAllAsRead}
-                  className="flex items-center gap-[0.2vw] px-[0.4vw] py-[0.2vw] text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-[0.4vw] transition-all cursor-pointer text-[0.77vw] font-bold"
+                  className="flex items-center gap-[3px] px-[6px] py-[3px] text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-[6px] transition-all cursor-pointer text-[12px] font-bold"
                 >
-                  <CheckCheck className="w-[0.9vw] h-[0.9vw]" />
+                  <CheckCheck className="w-[14px] h-[14px]" />
                   Mark all as read
                 </button>
                 <button
                   onClick={clearAllNotifications}
-                  className="flex items-center gap-[0.2vw] px-[0.4vw] py-[0.2vw] text-slate-500 hover:text-red-650 hover:bg-red-50 rounded-[0.4vw] transition-all cursor-pointer text-[0.77vw] font-bold"
+                  className="flex items-center gap-[3px] px-[6px] py-[3px] text-slate-500 hover:text-red-650 hover:bg-red-50 rounded-[6px] transition-all cursor-pointer text-[12px] font-bold"
                 >
-                  <Trash2 className="w-[0.9vw] h-[0.9vw]" />
+                  <Trash2 className="w-[14px] h-[14px]" />
                   Clear all
                 </button>
                 <div className="relative" ref={settingsRef}>
                   <button
                     onClick={() => setSettingsOpen(!settingsOpen)}
                     title="Notification Settings"
-                    className="p-[0.35vw] text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
+                    className="p-[6px] text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
                   >
-                    <Settings className="w-[0.95vw] h-[0.95vw]" />
+                    <Settings className="w-[15px] h-[15px]" />
                   </button>
 
                   {/* Settings Panel Popover */}
@@ -405,24 +405,24 @@ const NotificationsDropdown = () => {
                         initial={{ opacity: 0, y: 5 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 5 }}
-                        className="absolute right-0 mt-[0.4vw] w-[12vw] bg-white rounded-[0.8vw] border border-slate-200 shadow-lg z-[2100] p-[0.6vw] flex flex-col gap-[0.4vw]"
+                        className="absolute right-0 mt-[6px] w-[192px] bg-white rounded-[13px] border border-slate-200 shadow-lg z-[2100] p-[10px] flex flex-col gap-[6px]"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[0.8vw] font-semibold text-indigo-955">Only Unread</span>
+                          <span className="text-[13px] font-semibold text-indigo-955">Only Unread</span>
                           <button
                             onClick={() => {
                               const nextVal = !onlyUnread;
                               setOnlyUnread(nextVal);
                               updateSettings({ onlyUnread: nextVal, sortOrder });
                             }}
-                            className={`relative w-[1.8vw] h-[1vw] rounded-full transition-colors border ${onlyUnread ? 'bg-indigo-600 border-indigo-700' : 'bg-slate-200 border-slate-300'}`}
+                            className={`relative w-[29px] h-[16px] rounded-full transition-colors border ${onlyUnread ? 'bg-indigo-600 border-indigo-700' : 'bg-slate-200 border-slate-300'}`}
                           >
-                            <div className={`absolute top-1/2 -translate-y-1/2 w-[0.65vw] h-[0.65vw] bg-white rounded-full transition-all ${onlyUnread ? 'left-[1vw]' : 'left-[0.1vw]'}`} />
+                            <div className={`absolute top-1/2 -translate-y-1/2 w-[10px] h-[10px] bg-white rounded-full transition-all ${onlyUnread ? 'left-[16px]' : 'left-[2px]'}`} />
                           </button>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[0.8vw] font-semibold text-indigo-955">Sort</span>
-                          <span className="text-[0.73vw] font-semibold text-indigo-600 bg-indigo-50 px-[0.4vw] py-[0.1vw] rounded">
+                          <span className="text-[13px] font-semibold text-indigo-955">Sort</span>
+                          <span className="text-[12px] font-semibold text-indigo-600 bg-indigo-50 px-[6px] py-[2px] rounded">
                             Latest First
                           </span>
                         </div>
@@ -434,8 +434,8 @@ const NotificationsDropdown = () => {
             </div>
 
             {/* Modern Single-Tier Navigation Bar */}
-            <div className="px-[1vw] py-[0.5vw] border-b border-slate-200 bg-white flex items-center justify-between gap-[0.6vw]">
-              <div className="flex items-center gap-[0.4vw] overflow-x-auto">
+            <div className="px-[16px] py-[8px] border-b border-slate-200 bg-white flex items-center justify-between gap-[10px]">
+              <div className="flex items-center gap-[6px] overflow-x-auto">
                 {[
                   { id: 'all', label: 'All', count: getUnreadCount('All') },
                   { id: 'Service Call', label: 'Service Calls', count: getUnreadCount('Service Call') },
@@ -449,7 +449,7 @@ const NotificationsDropdown = () => {
                         setActiveMainTab(tab.id === 'all' ? 'All' : tab.id);
                         setActiveSubTab('all');
                       }}
-                      className={`px-[0.65vw] py-[0.25vw] rounded-[0.4vw] text-[0.79vw] font-semibold transition-all cursor-pointer flex items-center gap-[0.35vw] ${
+                      className={`px-[10px] py-[4px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer flex items-center gap-[6px] ${
                         isActive 
                           ? 'bg-slate-900 text-white shadow-2xs' 
                           : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -457,7 +457,7 @@ const NotificationsDropdown = () => {
                     >
                       <span>{tab.label}</span>
                       {tab.count > 0 && (
-                        <span className={`text-[0.65vw] px-[0.35vw] py-[0.02vw] rounded-full font-bold ${
+                        <span className={`text-[11px] px-[6px] py-[1px] rounded-full font-bold ${
                           isActive ? 'bg-white text-slate-900' : 'bg-indigo-50 text-indigo-700'
                         }`}>
                           {tab.count}
@@ -470,19 +470,19 @@ const NotificationsDropdown = () => {
             </div>
 
             {/* List Content */}
-            <div className="max-h-[28vw] overflow-y-auto bg-slate-50/50 flex flex-col min-h-[16vw] divide-y divide-slate-100">
+            <div className="max-h-[448px] overflow-y-auto bg-slate-50/50 flex flex-col min-h-[256px] divide-y divide-slate-100">
               {filteredNotifications.length === 0 ? (
-                <div className="py-[4vw] flex flex-col items-center justify-center text-center my-auto">
-                  <div className="w-[3.6vw] h-[3.6vw] rounded-full border border-slate-200/80 bg-white shadow-sm flex items-center justify-center mb-[0.8vw]">
-                    <Inbox className="w-[1.6vw] h-[1.6vw] text-slate-350" />
+                <div className="py-[64px] flex flex-col items-center justify-center text-center my-auto">
+                  <div className="w-[58px] h-[58px] rounded-full border border-slate-200/80 bg-white shadow-sm flex items-center justify-center mb-[13px]">
+                    <Inbox className="w-[26px] h-[26px] text-slate-350" />
                   </div>
-                  <p className="text-[0.95vw] font-bold text-slate-800">You're all caught up!</p>
-                  <p className="text-[0.77vw] text-slate-500 max-w-[75%] mt-[0.2vw] leading-relaxed">
+                  <p className="text-[15px] font-bold text-slate-800">You're all caught up!</p>
+                  <p className="text-[12px] text-slate-500 max-w-[75%] mt-[3px] leading-relaxed">
                     No new alerts or escalations pending in this category.
                   </p>
                 </div>
               ) : (
-                <div className="flex flex-col p-[0.6vw] gap-[0.45vw]">
+                <div className="flex flex-col p-[10px] gap-[7px]">
                   <AnimatePresence initial={false}>
                     {filteredNotifications.map((n) => {
                       const visuals = getNotificationVisuals(n);
@@ -497,7 +497,7 @@ const NotificationsDropdown = () => {
                           initial={{ opacity: 0, y: 6 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
-                          className={`group relative rounded-[0.8vw] p-[0.75vw] flex items-center gap-[0.75vw] transition-all cursor-pointer border ${
+                          className={`group relative rounded-[13px] p-[12px] flex items-center gap-[12px] transition-all cursor-pointer border ${
                             isUnread
                               ? 'bg-white border-slate-200 shadow-[0_3px_12px_-2px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_16px_-2px_rgba(0,0,0,0.12)]'
                               : 'bg-white/90 border-slate-200/80 hover:bg-white hover:border-slate-300 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.05)] hover:shadow-md'
@@ -506,16 +506,16 @@ const NotificationsDropdown = () => {
                         >
                           {/* Circular App-Themed Icon on the Left without extra distracting dot */}
                           <div className="relative shrink-0">
-                            <div className={`w-[2.3vw] h-[2.3vw] rounded-full flex items-center justify-center border shadow-2xs ${visuals.iconBg}`}>
-                              <IconComp className={`w-[1.15vw] h-[1.15vw] ${visuals.iconColor}`} />
+                            <div className={`w-[37px] h-[37px] rounded-full flex items-center justify-center border shadow-2xs ${visuals.iconBg}`}>
+                              <IconComp className={`w-[18px] h-[18px] ${visuals.iconColor}`} />
                             </div>
                           </div>
 
                           {/* Content Body: Clean layout with non-wrapping title row */}
-                          <div className="flex-1 min-w-0 pr-[0.2vw]">
+                          <div className="flex-1 min-w-0 pr-[3px]">
                             {/* Row 1: Title without noisy badge tags */}
                             <div className="flex items-center justify-between">
-                              <h4 className={`text-[0.87vw] truncate ${
+                              <h4 className={`text-[14px] truncate ${
                                 isUnread ? 'font-bold text-slate-900' : 'font-semibold text-slate-800'
                               }`}>
                                 {cleanTitle}
@@ -523,24 +523,24 @@ const NotificationsDropdown = () => {
                             </div>
 
                             {/* Row 2: Clean, straightforward message */}
-                            <p className="text-[0.79vw] text-slate-650 leading-snug mt-[0.1vw] line-clamp-2 break-words">
+                            <p className="text-[13px] text-slate-650 leading-snug mt-[2px] line-clamp-2 break-words">
                               {cleanMessage}
                             </p>
 
                             {/* Row 3: Timestamp & Call Number */}
-                            <div className="flex items-center gap-[0.4vw] mt-[0.2vw] text-[0.73vw] text-slate-500 font-medium">
+                            <div className="flex items-center gap-[6px] mt-[3px] text-[12px] text-slate-500 font-medium">
                               <span>{formatTimeShort(n.createdAt)}</span>
                               <span>•</span>
-                              <span className="text-slate-600 font-semibold font-mono text-[0.71vw]">
+                              <span className="text-slate-600 font-semibold font-mono text-[11px]">
                                 {n.data?.callNumber || (n.type === 'Service Material' ? 'Material Dispatch' : 'Akira Service')}
                               </span>
                             </div>
                           </div>
 
                           {/* Right Side: Unread indicator & absolute-pinned dismiss button so it never causes title wrapping */}
-                          <div className="relative w-[1.4vw] flex items-center justify-end shrink-0 self-center">
+                          <div className="relative w-[22px] flex items-center justify-end shrink-0 self-center">
                             {isUnread && (
-                              <span className="w-[0.5vw] h-[0.5vw] rounded-full bg-blue-600 shadow-xs group-hover:opacity-0 transition-opacity" />
+                              <span className="w-[8px] h-[8px] rounded-full bg-blue-600 shadow-xs group-hover:opacity-0 transition-opacity" />
                             )}
                             <button
                               onClick={(e) => {
@@ -548,9 +548,9 @@ const NotificationsDropdown = () => {
                                 deleteNotification(n._id);
                               }}
                               title="Dismiss notification"
-                              className="absolute right-0 opacity-0 group-hover:opacity-100 p-[0.3vw] text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-[0.4vw] transition-all cursor-pointer"
+                              className="absolute right-0 opacity-0 group-hover:opacity-100 p-[5px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-[6px] transition-all cursor-pointer"
                             >
-                              <X className="w-[0.85vw] h-[0.85vw]" />
+                              <X className="w-[14px] h-[14px]" />
                             </button>
                           </div>
                         </motion.div>
@@ -562,12 +562,12 @@ const NotificationsDropdown = () => {
             </div>
 
             {/* Footer */}
-            <div className="px-[1vw] py-[0.6vw] border-t border-slate-100 flex items-center justify-between bg-slate-50/20">
-              <div className="flex items-center gap-[0.3vw] text-[0.77vw] font-bold text-indigo-955 opacity-70">
-                <Bell className="w-[0.8vw] h-[0.8vw] text-indigo-650" />
+            <div className="px-[16px] py-[10px] border-t border-slate-100 flex items-center justify-between bg-slate-50/20">
+              <div className="flex items-center gap-[5px] text-[12px] font-bold text-indigo-955 opacity-70">
+                <Bell className="w-[13px] h-[13px] text-indigo-650" />
                 Akira Service Tool
               </div>
-              <div className="text-[0.7vw] font-bold text-slate-400">
+              <div className="text-[11px] font-bold text-slate-400">
                 {unreadCount > 0 ? `${unreadCount} unread` : 'All read'}
               </div>
             </div>
@@ -578,11 +578,11 @@ const NotificationsDropdown = () => {
       {/* Notification Information / Detail Popup Modal */}
       {selectedNotification && (
         <div 
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-xs p-[1vw] animate-in fade-in duration-200"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/40 backdrop-blur-xs p-[16px] animate-in fade-in duration-200"
           onClick={() => setSelectedNotification(null)}
         >
           <div 
-            className="bg-white rounded-[1vw] shadow-2xl border border-slate-200 w-full max-w-[32vw] overflow-hidden flex flex-col"
+            className="bg-white rounded-[16px] shadow-2xl border border-slate-200 w-full max-w-[512px] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -590,73 +590,73 @@ const NotificationsDropdown = () => {
               const visuals = getNotificationVisuals(selectedNotification);
               const IconComp = visuals.icon;
               return (
-                <div className="p-[1.2vw] border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 via-white to-indigo-50/30">
-                  <div className="flex items-start gap-[0.8vw]">
-                    <div className={`w-[2.8vw] h-[2.8vw] rounded-full flex items-center justify-center border shadow-xs ${visuals.iconBg}`}>
-                      <IconComp className={`w-[1.4vw] h-[1.4vw] ${visuals.iconColor}`} />
+                <div className="p-[19px] border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-slate-50 via-white to-indigo-50/30">
+                  <div className="flex items-start gap-[13px]">
+                    <div className={`w-[45px] h-[45px] rounded-full flex items-center justify-center border shadow-xs ${visuals.iconBg}`}>
+                      <IconComp className={`w-[22px] h-[22px] ${visuals.iconColor}`} />
                     </div>
                     <div>
-                      <div className="flex items-center gap-[0.4vw]">
-                        <span className={`text-[0.7vw] font-bold px-[0.4vw] py-[0.08vw] rounded-[0.25vw] border uppercase tracking-wider ${visuals.badgeBg}`}>
+                      <div className="flex items-center gap-[6px]">
+                        <span className={`text-[11px] font-bold px-[6px] py-[1px] rounded-[4px] border uppercase tracking-wider ${visuals.badgeBg}`}>
                           {visuals.badgeText}
                         </span>
-                        <span className="text-[0.73vw] text-slate-400 font-medium">
+                        <span className="text-[12px] text-slate-400 font-medium">
                           {formatTimeShort(selectedNotification.createdAt)}
                         </span>
                       </div>
-                      <h3 className="text-[1.05vw] font-bold text-slate-900 mt-[0.3vw] leading-tight">
+                      <h3 className="text-[17px] font-bold text-slate-900 mt-[5px] leading-tight">
                         {selectedNotification.title}
                       </h3>
                     </div>
                   </div>
                   <button 
                     onClick={() => setSelectedNotification(null)}
-                    className="p-[0.35vw] text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
+                    className="p-[6px] text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
                   >
-                    <X className="w-[1vw] h-[1vw]" />
+                    <X className="w-[16px] h-[16px]" />
                   </button>
                 </div>
               );
             })()}
 
             {/* Modal Body */}
-            <div className="p-[1.2vw] space-y-[0.9vw] text-slate-700">
-              <div className="bg-slate-50 border border-slate-200/80 rounded-[0.6vw] p-[0.9vw]">
-                <p className="text-[0.85vw] text-slate-700 leading-relaxed font-medium">
+            <div className="p-[19px] space-y-[14px] text-slate-700">
+              <div className="bg-slate-50 border border-slate-200/80 rounded-[10px] p-[14px]">
+                <p className="text-[14px] text-slate-700 leading-relaxed font-medium">
                   {selectedNotification.message}
                 </p>
               </div>
 
               {/* Context Details Grid */}
-              <div className="grid grid-cols-2 gap-[0.7vw] text-[0.8vw]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[11px] text-[13px]">
                 {selectedNotification.data?.callNumber && (
-                  <div className="bg-white border border-slate-200 rounded-[0.5vw] p-[0.6vw]">
-                    <span className="text-[0.7vw] font-semibold text-slate-400 block uppercase">Call Number</span>
-                    <span className="font-bold text-indigo-700 text-[0.87vw]">
+                  <div className="bg-white border border-slate-200 rounded-[8px] p-[10px]">
+                    <span className="text-[11px] font-semibold text-slate-400 block uppercase">Call Number</span>
+                    <span className="font-bold text-indigo-700 text-[14px]">
                       #{selectedNotification.data.callNumber}
                     </span>
                   </div>
                 )}
                 {selectedNotification.priority && (
-                  <div className="bg-white border border-slate-200 rounded-[0.5vw] p-[0.6vw]">
-                    <span className="text-[0.7vw] font-semibold text-slate-400 block uppercase">Priority</span>
-                    <span className="font-bold text-slate-800 text-[0.87vw]">
+                  <div className="bg-white border border-slate-200 rounded-[8px] p-[10px]">
+                    <span className="text-[11px] font-semibold text-slate-400 block uppercase">Priority</span>
+                    <span className="font-bold text-slate-800 text-[14px]">
                       {selectedNotification.priority}
                     </span>
                   </div>
                 )}
                 {selectedNotification.type && (
-                  <div className="bg-white border border-slate-200 rounded-[0.5vw] p-[0.6vw]">
-                    <span className="text-[0.7vw] font-semibold text-slate-400 block uppercase">Notification Type</span>
-                    <span className="font-bold text-slate-800 text-[0.87vw]">
+                  <div className="bg-white border border-slate-200 rounded-[8px] p-[10px]">
+                    <span className="text-[11px] font-semibold text-slate-400 block uppercase">Notification Type</span>
+                    <span className="font-bold text-slate-800 text-[14px]">
                       {selectedNotification.type}
                     </span>
                   </div>
                 )}
                 {selectedNotification.createdAt && (
-                  <div className="bg-white border border-slate-200 rounded-[0.5vw] p-[0.6vw]">
-                    <span className="text-[0.7vw] font-semibold text-slate-400 block uppercase">Received Time</span>
-                    <span className="font-semibold text-slate-700 text-[0.8vw]">
+                  <div className="bg-white border border-slate-200 rounded-[8px] p-[10px]">
+                    <span className="text-[11px] font-semibold text-slate-400 block uppercase">Received Time</span>
+                    <span className="font-semibold text-slate-700 text-[13px]">
                       {new Date(selectedNotification.createdAt).toLocaleString("en-IN", {
                         dateStyle: "medium",
                         timeStyle: "short",
@@ -668,20 +668,20 @@ const NotificationsDropdown = () => {
             </div>
 
             {/* Modal Actions */}
-            <div className="p-[1vw] border-t border-slate-100 flex items-center justify-end gap-[0.6vw] bg-slate-50/60">
+            <div className="p-[16px] border-t border-slate-100 flex items-center justify-end gap-[10px] bg-slate-50/60">
               <button
                 onClick={() => setSelectedNotification(null)}
-                className="px-[0.9vw] py-[0.4vw] rounded-[0.5vw] border border-slate-300 text-[0.8vw] font-semibold text-slate-700 hover:bg-white transition-all cursor-pointer"
+                className="px-[14px] py-[6px] rounded-[8px] border border-slate-300 text-[13px] font-semibold text-slate-700 hover:bg-white transition-all cursor-pointer"
               >
                 Close
               </button>
               {(selectedNotification.data?.callNumber || selectedNotification.type === 'Service Material') && (
                 <button
                   onClick={() => handleNavigateToTarget(selectedNotification)}
-                  className="px-[1vw] py-[0.4vw] rounded-[0.5vw] bg-blue-600 hover:bg-blue-700 text-white text-[0.8vw] font-bold flex items-center gap-[0.35vw] shadow-sm transition-all cursor-pointer"
+                  className="px-[16px] py-[6px] rounded-[8px] bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-bold flex items-center gap-[6px] shadow-sm transition-all cursor-pointer"
                 >
                   <span>View Details</span>
-                  <ArrowUpRight className="w-[0.9vw] h-[0.9vw]" />
+                  <ArrowUpRight className="w-[14px] h-[14px]" />
                 </button>
               )}
             </div>

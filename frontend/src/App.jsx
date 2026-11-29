@@ -41,18 +41,18 @@ function MainLayout() {
   const { isCollapsed, isFullScreen } = useSidebar();
 
   return (
-    <div className="flex w-full h-full max-w-full max-h-full overflow-hidden relative">
+    <div className="flex w-full min-w-full h-full max-w-full max-h-full overflow-hidden relative">
       {!isFullScreen && <Sidebar />}
       <main
         className={`
-          flex-1 bg-[#f2f8ff] h-full min-h-0 min-w-0
-          ${isFullScreen ? "px-[1.5vw] py-[0.8vh] z-50 w-full" : "px-[1.2vw] pt-[0.4vh] pb-[0.8vh]"}
-          overflow-hidden flex flex-col
+          flex-1 w-full bg-[#f2f8ff] h-full min-h-0 min-w-0
+          ${isFullScreen ? "px-[24px] py-[8px] z-50 w-full" : "px-[19px] pt-[4px] pb-[8px]"}
+          overflow-y-auto overflow-x-hidden md:overflow-hidden flex flex-col
           transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
         `}
       >
         <NavBarWithTitle />
-        <div className="flex-1 min-h-0 w-full overflow-hidden flex flex-col">
+        <div className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden md:overflow-hidden flex flex-col">
           <Routes>
           <Route
             path="dashboard"

@@ -313,7 +313,7 @@ const formatDurationFrom = (startDateStr, endDateStr = null) => {
 
 
 
-const UserAvatar = ({ name, image, size = "1.6vw", textClass = "text-[0.73vw]" }) => {
+const UserAvatar = ({ name, image, size = "26px", textClass = "text-[12px]" }) => {
   const [imgError, setImgError] = useState(false);
 
   if (image && !imgError) {
@@ -344,9 +344,9 @@ const CustomerInfoCell = ({ customerName, contactNumber, partyCode }) => {
   const hasExtra = Boolean(contactNumber || partyCode);
 
   return (
-    <div className="flex items-center gap-[0.35vw] max-w-full">
+    <div className="flex items-center gap-[6px] max-w-full">
       <CustomTooltip text={customerName} position="top-start" className="min-w-0 flex-1">
-        <span className="font-medium text-slate-900 text-[0.87vw] truncate block">
+        <span className="font-medium text-slate-900 text-[14px] truncate block">
           {customerName || "—"}
         </span>
       </CustomTooltip>
@@ -355,18 +355,18 @@ const CustomerInfoCell = ({ customerName, contactNumber, partyCode }) => {
         <CustomTooltip
           position="top-start"
           content={
-            <div className="flex flex-col gap-[0.2vw] text-left py-[0.1vw]">
-              <div className="font-medium text-slate-200 border-b border-slate-700/80 pb-[0.2vw] mb-[0.1vw]">
+            <div className="flex flex-col gap-[3px] text-left py-[2px]">
+              <div className="font-medium text-slate-200 border-b border-slate-700/80 pb-[3px] mb-[2px]">
                 {customerName || "Customer Details"}
               </div>
               {contactNumber && (
-                <div className="flex items-center gap-[0.3vw] text-sky-300">
-                  <Phone className="w-[0.65vw] h-[0.65vw] text-sky-400 shrink-0" />
+                <div className="flex items-center gap-[5px] text-sky-300">
+                  <Phone className="w-[10px] h-[10px] text-sky-400 shrink-0" />
                   <span>{contactNumber}</span>
                 </div>
               )}
               {partyCode && (
-                <div className="flex items-center gap-[0.3vw] text-slate-400 font-mono text-[0.69vw]">
+                <div className="flex items-center gap-[5px] text-slate-400 font-mono text-[11px]">
                   <span className="text-slate-500 font-sans">ID:</span>
                   <span>{partyCode}</span>
                 </div>
@@ -377,9 +377,9 @@ const CustomerInfoCell = ({ customerName, contactNumber, partyCode }) => {
           <button
             type="button"
             tabIndex={-1}
-            className="p-[0.15vw] text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors cursor-pointer shrink-0"
+            className="p-[2px] text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full transition-colors cursor-pointer shrink-0"
           >
-            <Info className="w-[0.78vw] h-[0.78vw]" />
+            <Info className="w-[12px] h-[12px]" />
           </button>
         </CustomTooltip>
       )}
@@ -450,19 +450,19 @@ const CustomTooltip = ({ children, text, content: tooltipContent, position = "to
                   : "translate(-50%, -100%)",
               zIndex: 99999,
             }}
-            className="flex items-center bg-slate-900 text-white rounded-md px-[0.55vw] py-[0.25vw] text-[0.73vw] font-medium tracking-wide shadow-xl pointer-events-none whitespace-nowrap border border-slate-700 animate-fadeIn"
+            className="flex items-center bg-slate-900 text-white rounded-md px-[9px] py-[4px] text-[12px] font-medium tracking-wide shadow-xl pointer-events-none whitespace-nowrap border border-slate-700 animate-fadeIn"
           >
             {tooltipContent ? tooltipContent : <span>{text}</span>}
             <div
-              className={`absolute w-0 h-0 border-[0.25vw] ${
+              className={`absolute w-0 h-0 border-[4px] ${
                 coords.side === "bottom"
                   ? "bottom-full border-transparent border-b-slate-900"
                   : "top-full border-transparent border-t-slate-900"
               } ${
                 coords.align === "top-start"
-                  ? "left-[0.6vw]"
+                  ? "left-[10px]"
                   : coords.align === "top-end"
-                  ? "right-[0.6vw]"
+                  ? "right-[10px]"
                   : "left-1/2 -translate-x-1/2"
               }`}
             />
@@ -1680,11 +1680,11 @@ const buildEscalationHistoryString = (call, prod) => {
   };
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 w-full text-[0.9vw] bg-slate-100/70 p-[0.6vw] overflow-hidden">
+    <div className="flex flex-col flex-1 min-h-0 w-full text-[14px] bg-slate-100/70 p-[10px] overflow-hidden">
       {/* ── Top Header Bar ───────────────────────────────────────────── */}
-      <div className="flex items-center justify-between gap-[0.8vw] mb-[0.6vw] shrink-0">
+      <div className="flex items-center justify-between gap-[13px] mb-[10px] shrink-0">
         {/* Main Tab Navigation: Sleek Segmented Capsule */}
-        <div className="inline-flex items-center p-[0.25vw] bg-slate-200/70 rounded-full border border-slate-300/80 gap-[0.45vw] shadow-2xs status-pills-track">
+        <div className="inline-flex items-center p-[4px] bg-slate-200/70 rounded-full border border-slate-300/80 gap-[7px] shadow-2xs status-pills-track">
           <button
             onClick={() => {
               if (selectedEmployee) return;
@@ -1693,7 +1693,7 @@ const buildEscalationHistoryString = (call, prod) => {
               setCurrentPage(1);
             }}
             disabled={!!selectedEmployee}
-            className={`flex items-center gap-[0.35vw] px-[0.75vw] py-[0.38vw] rounded-full text-[0.81vw] font-medium transition-all whitespace-nowrap ${
+            className={`flex items-center gap-[6px] px-[12px] py-[6px] rounded-full text-[13px] font-medium transition-all whitespace-nowrap ${
               selectedEmployee
                 ? "opacity-50 cursor-not-allowed text-slate-500 bg-slate-100"
                 : activeMainView === "registered"
@@ -1702,12 +1702,12 @@ const buildEscalationHistoryString = (call, prod) => {
             }`}
             title={selectedEmployee ? "Exit employee drilldown view first" : "All Calls"}
           >
-            <Layers className="w-[0.85vw] h-[0.85vw]" />
+            <Layers className="w-[14px] h-[14px]" />
             <span>All Calls</span>
             <span
-              className={`text-[0.71vw] font-medium ml-[0.15vw] transition-all ${
+              className={`text-[11px] font-medium ml-[2px] transition-all ${
                 !selectedEmployee && activeMainView === "registered"
-                  ? "bg-white/20 text-white px-[0.38vw] py-[0.02vw] rounded-full"
+                  ? "bg-white/20 text-white px-[6px] py-[1px] rounded-full"
                   : "text-slate-400"
               }`}
             >
@@ -1723,7 +1723,7 @@ const buildEscalationHistoryString = (call, prod) => {
               setCurrentPage(1);
             }}
             disabled={!!selectedEmployee}
-            className={`flex items-center gap-[0.35vw] px-[0.75vw] py-[0.38vw] rounded-full text-[0.81vw] font-medium transition-all whitespace-nowrap ${
+            className={`flex items-center gap-[6px] px-[12px] py-[6px] rounded-full text-[13px] font-medium transition-all whitespace-nowrap ${
               selectedEmployee
                 ? "opacity-50 cursor-not-allowed text-slate-500 bg-slate-100"
                 : activeMainView === "escalations"
@@ -1732,12 +1732,12 @@ const buildEscalationHistoryString = (call, prod) => {
             }`}
             title={selectedEmployee ? "Exit employee drilldown view first" : "Escalation View"}
           >
-            <Flame className="w-[0.85vw] h-[0.85vw]" />
+            <Flame className="w-[14px] h-[14px]" />
             <span>Escalation View</span>
             <span
-              className={`text-[0.71vw] font-medium ml-[0.15vw] transition-all ${
+              className={`text-[11px] font-medium ml-[2px] transition-all ${
                 !selectedEmployee && activeMainView === "escalations"
-                  ? "bg-white/20 text-white px-[0.38vw] py-[0.02vw] rounded-full"
+                  ? "bg-white/20 text-white px-[6px] py-[1px] rounded-full"
                   : "text-slate-400"
               }`}
             >
@@ -1754,7 +1754,7 @@ const buildEscalationHistoryString = (call, prod) => {
                 setCurrentPage(1);
               }}
               disabled={!!selectedEmployee}
-              className={`flex items-center gap-[0.35vw] px-[0.75vw] py-[0.38vw] rounded-full text-[0.81vw] font-medium transition-all whitespace-nowrap ${
+              className={`flex items-center gap-[6px] px-[12px] py-[6px] rounded-full text-[13px] font-medium transition-all whitespace-nowrap ${
                 selectedEmployee
                   ? "opacity-50 cursor-not-allowed text-slate-500 bg-slate-100"
                   : activeMainView === "assignments"
@@ -1763,12 +1763,12 @@ const buildEscalationHistoryString = (call, prod) => {
               }`}
               title={selectedEmployee ? "Exit employee drilldown view first" : "Employee & Assignment Report"}
             >
-              <UserCheck className="w-[0.85vw] h-[0.85vw]" />
+              <UserCheck className="w-[14px] h-[14px]" />
               <span>Employee & Assignment Report</span>
               <span
-                className={`text-[0.71vw] font-medium ml-[0.15vw] transition-all ${
+                className={`text-[11px] font-medium ml-[2px] transition-all ${
                   !selectedEmployee && activeMainView === "assignments"
-                    ? "bg-white/20 text-white px-[0.38vw] py-[0.02vw] rounded-full"
+                    ? "bg-white/20 text-white px-[6px] py-[1px] rounded-full"
                     : "text-slate-400"
                 }`}
               >
@@ -1779,10 +1779,10 @@ const buildEscalationHistoryString = (call, prod) => {
         </div>
 
         {/* Global Controls & Filters */}
-        <div className="flex items-center gap-[0.6vw]">
+        <div className="flex items-center gap-[10px]">
           {/* Soft Pill Search Input */}
           <div className="relative">
-            <Search className="w-[0.85vw] h-[0.85vw] absolute left-[0.8vw] top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-[14px] h-[14px] absolute left-[13px] top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={search}
@@ -1791,7 +1791,7 @@ const buildEscalationHistoryString = (call, prod) => {
                 setCurrentPage(1);
               }}
               placeholder="Search call, customer, item, SN..."
-              className="pl-[2.2vw] pr-[2vw] h-[2.2vw] w-[15vw] rounded-full border border-slate-200/90 text-[0.81vw] font-medium text-slate-700 bg-white hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 placeholder-slate-400 shadow-2xs transition-all"
+              className="pl-[35px] pr-[32px] h-[35px] w-[240px] rounded-full border border-slate-200/90 text-[13px] font-medium text-slate-700 bg-white hover:bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 placeholder-slate-400 shadow-2xs transition-all"
             />
             {search && (
               <button
@@ -1799,10 +1799,10 @@ const buildEscalationHistoryString = (call, prod) => {
                   setSearch("");
                   setCurrentPage(1);
                 }}
-                className="absolute right-[0.7vw] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-[0.2vw] cursor-pointer transition-colors"
+                className="absolute right-[11px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-[3px] cursor-pointer transition-colors"
                 title="Clear search"
               >
-                <X className="w-[0.8vw] h-[0.8vw]" />
+                <X className="w-[13px] h-[13px]" />
               </button>
             )}
           </div>
@@ -1811,17 +1811,17 @@ const buildEscalationHistoryString = (call, prod) => {
           <div className="relative">
             <button
               onClick={() => setShowFilterPopover(!showFilterPopover)}
-              className={`flex items-center gap-[0.35vw] px-[0.85vw] h-[2.2vw] rounded-full border font-medium text-[0.81vw] transition-all cursor-pointer shadow-2xs ${
+              className={`flex items-center gap-[6px] px-[14px] h-[35px] rounded-full border font-medium text-[13px] transition-all cursor-pointer shadow-2xs ${
                 showFilterPopover || fromDate || toDate || selectedEmployee || categoryFilter !== "All"
                   ? "bg-blue-50 border-blue-300 text-blue-700"
                   : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50"
               }`}
               title="Filter by Date, Employee & Customer Category"
             >
-              <Filter className="w-[0.85vw] h-[0.85vw]" />
+              <Filter className="w-[14px] h-[14px]" />
               <span>Filters</span>
               {(fromDate || toDate || selectedEmployee || categoryFilter !== "All") && (
-                <span className="w-[0.45vw] h-[0.45vw] rounded-full bg-blue-600" />
+                <span className="w-[7px] h-[7px] rounded-full bg-blue-600" />
               )}
             </button>
 
@@ -1832,10 +1832,10 @@ const buildEscalationHistoryString = (call, prod) => {
                   className="fixed inset-0 z-40"
                   onClick={() => setShowFilterPopover(false)}
                 />
-                <div className="absolute right-0 top-full mt-[0.4vw] w-[17.5vw] bg-white border border-slate-300 rounded-[0.5vw] shadow-xl z-50 p-[0.75vw] flex flex-col gap-[0.6vw] animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-[6px] w-[280px] bg-white border border-slate-300 rounded-[8px] shadow-xl z-50 p-[12px] flex flex-col gap-[10px] animate-in fade-in zoom-in-95 duration-100">
                   {/* Header */}
-                  <div className="flex items-center justify-between pb-[0.3vw] border-b border-slate-200">
-                    <span className="text-[0.81vw] font-bold text-slate-800">Quick Filters</span>
+                  <div className="flex items-center justify-between pb-[5px] border-b border-slate-200">
+                    <span className="text-[13px] font-bold text-slate-800">Quick Filters</span>
                     {(fromDate || toDate || selectedEmployee || categoryFilter !== "All") && (
                       <button
                         onClick={() => {
@@ -1845,7 +1845,7 @@ const buildEscalationHistoryString = (call, prod) => {
                           setCategoryFilter("All");
                           setCurrentPage(1);
                         }}
-                        className="text-[0.73vw] text-rose-600 hover:text-rose-700 font-medium cursor-pointer"
+                        className="text-[12px] text-rose-600 hover:text-rose-700 font-medium cursor-pointer"
                       >
                         Reset
                       </button>
@@ -1854,10 +1854,10 @@ const buildEscalationHistoryString = (call, prod) => {
 
                   {/* Date Range */}
                   <div>
-                    <label className="block text-[0.75vw] text-slate-700 font-medium mb-[0.2vw]">
+                    <label className="block text-[12px] text-slate-700 font-medium mb-[3px]">
                       Date Range
                     </label>
-                    <div className="flex items-center justify-between bg-white border border-slate-300 rounded-[0.35vw] h-[1.9vw] px-[0.5vw] text-[0.75vw] hover:border-slate-400 transition-colors">
+                    <div className="flex items-center justify-between bg-white border border-slate-300 rounded-[6px] h-[30px] px-[8px] text-[12px] hover:border-slate-400 transition-colors">
                       <input
                         type="date"
                         value={fromDate}
@@ -1867,7 +1867,7 @@ const buildEscalationHistoryString = (call, prod) => {
                         }}
                         className="bg-transparent text-slate-700 font-medium outline-none cursor-pointer flex-1 min-w-0"
                       />
-                      <span className="text-slate-400 mx-[0.25vw] shrink-0">—</span>
+                      <span className="text-slate-400 mx-[4px] shrink-0">—</span>
                       <input
                         type="date"
                         value={toDate}
@@ -1884,7 +1884,7 @@ const buildEscalationHistoryString = (call, prod) => {
                   {/* Assigned Employee (Admin only) */}
                   {isAdmin && (
                     <div>
-                      <label className="block text-[0.75vw] text-slate-700 font-medium mb-[0.2vw]">
+                      <label className="block text-[12px] text-slate-700 font-medium mb-[3px]">
                         Assigned Employee
                       </label>
                       <CustomDropdown
@@ -1903,14 +1903,14 @@ const buildEscalationHistoryString = (call, prod) => {
                             label: `${emp.name} (${emp.department || "No Dept"})`,
                           })),
                         ]}
-                        triggerClassName="!h-[1.9vw] !text-[0.77vw] border-slate-300 rounded-[0.35vw] font-medium !text-slate-700"
+                        triggerClassName="!h-[30px] !text-[12px] border-slate-300 rounded-[6px] font-medium !text-slate-700"
                       />
                     </div>
                   )}
 
                   {/* Customer Category */}
                   <div>
-                    <label className="block text-[0.75vw] text-slate-700 font-medium mb-[0.2vw]">
+                    <label className="block text-[12px] text-slate-700 font-medium mb-[3px]">
                       Customer Category
                     </label>
                     <CustomDropdown
@@ -1927,13 +1927,13 @@ const buildEscalationHistoryString = (call, prod) => {
                         { value: "Distributor", label: "Distributor" },
                         { value: "Dealer", label: "Dealer" },
                       ]}
-                      triggerClassName="!h-[1.9vw] !text-[0.77vw] border-slate-300 rounded-[0.35vw] font-medium !text-slate-700"
+                      triggerClassName="!h-[30px] !text-[12px] border-slate-300 rounded-[6px] font-medium !text-slate-700"
                     />
                   </div>
 
                   {/* Clear All Filters */}
                   {(fromDate || toDate || selectedEmployee || categoryFilter !== "All") && (
-                    <div className="pt-[0.3vw] border-t border-slate-200 mt-[0.1vw]">
+                    <div className="pt-[5px] border-t border-slate-200 mt-[2px]">
                       <button
                         onClick={() => {
                           setFromDate("");
@@ -1942,9 +1942,9 @@ const buildEscalationHistoryString = (call, prod) => {
                           setCategoryFilter("All");
                           setCurrentPage(1);
                         }}
-                        className="inline-flex items-center gap-[0.3vw] text-[0.75vw] font-medium text-slate-800 hover:text-rose-600 transition-colors cursor-pointer py-[0.1vw]"
+                        className="inline-flex items-center gap-[5px] text-[12px] font-medium text-slate-800 hover:text-rose-600 transition-colors cursor-pointer py-[2px]"
                       >
-                        <Filter className="w-[0.75vw] h-[0.75vw] text-slate-800" />
+                        <Filter className="w-[12px] h-[12px] text-slate-800" />
                         <span>Clear Filters</span>
                       </button>
                     </div>
@@ -1965,17 +1965,17 @@ const buildEscalationHistoryString = (call, prod) => {
                 ]);
               }
             }}
-            className={`flex items-center gap-[0.35vw] px-[0.85vw] h-[2.2vw] rounded-full border font-medium text-[0.81vw] transition-all cursor-pointer shadow-2xs ${
+            className={`flex items-center gap-[6px] px-[14px] h-[35px] rounded-full border font-medium text-[13px] transition-all cursor-pointer shadow-2xs ${
               showCustomFilterBar || customFilters.some((cf) => cf.field && cf.value.trim())
                 ? "bg-indigo-50 border-indigo-300 text-indigo-700"
                 : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50"
             }`}
             title="Toggle custom field filter rows"
           >
-            <SlidersHorizontal className="w-[0.8vw] h-[0.8vw]" />
+            <SlidersHorizontal className="w-[13px] h-[13px]" />
             <span>Custom Filters</span>
             {customFilters.some((cf) => cf.field && cf.value.trim()) && (
-              <span className="px-[0.35vw] py-[0.02vw] rounded-full bg-indigo-600 text-white text-[0.67vw] font-bold">
+              <span className="px-[6px] py-[1px] rounded-full bg-indigo-600 text-white text-[11px] font-bold">
                 {customFilters.filter((cf) => cf.field && cf.value.trim()).length}
               </span>
             )}
@@ -1989,13 +1989,13 @@ const buildEscalationHistoryString = (call, prod) => {
             >
               <button
                 onClick={() => setShowColPicker(!showColPicker)}
-                className={`flex items-center gap-[0.35vw] px-[0.85vw] h-[2.2vw] rounded-full border font-medium text-[0.81vw] transition-all cursor-pointer shadow-2xs ${
+                className={`flex items-center gap-[6px] px-[14px] h-[35px] rounded-full border font-medium text-[13px] transition-all cursor-pointer shadow-2xs ${
                   showColPicker
                     ? "bg-blue-50 border-blue-300 text-blue-700"
                     : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50"
                 }`}
               >
-                <Columns className="w-[0.85vw] h-[0.85vw] text-slate-500" />
+                <Columns className="w-[14px] h-[14px] text-slate-500" />
                 <span>Templates</span>
               </button>
             </CustomTooltip>
@@ -2007,26 +2007,26 @@ const buildEscalationHistoryString = (call, prod) => {
                   className="fixed inset-0 z-40"
                   onClick={() => setShowColPicker(false)}
                 />
-                <div className="absolute right-0 top-full mt-[0.4vw] w-[21vw] max-h-[30vw] bg-white border border-slate-200 rounded-[0.6vw] shadow-xl z-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-[6px] w-full max-w-[336px] max-h-[480px] bg-white border border-slate-200 rounded-[10px] shadow-xl z-50 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-100">
                   {/* Header */}
-                  <div className="p-[0.65vw] border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-                    <div className="flex items-center gap-[0.35vw]">
-                      <Columns className="w-[0.85vw] h-[0.85vw] text-slate-600" />
-                      <span className="text-[0.83vw] font-bold text-slate-800">
+                  <div className="p-[10px] border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                    <div className="flex items-center gap-[6px]">
+                      <Columns className="w-[14px] h-[14px] text-slate-600" />
+                      <span className="text-[13px] font-bold text-slate-800">
                         Export Columns
                       </span>
                     </div>
-                    <div className="flex items-center gap-[0.4vw]">
+                    <div className="flex items-center gap-[6px]">
                       <button
                         onClick={selectAllExportCols}
-                        className="text-[0.75vw] font-medium text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                        className="text-[12px] font-medium text-indigo-600 hover:text-indigo-800 cursor-pointer"
                       >
                         Select All
                       </button>
-                      <span className="text-slate-300 text-[0.75vw]">|</span>
+                      <span className="text-slate-300 text-[12px]">|</span>
                       <button
                         onClick={unselectAllExportCols}
-                        className="text-[0.75vw] font-medium text-slate-500 hover:text-slate-700 cursor-pointer"
+                        className="text-[12px] font-medium text-slate-500 hover:text-slate-700 cursor-pointer"
                       >
                         Unselect All
                       </button>
@@ -2034,25 +2034,25 @@ const buildEscalationHistoryString = (call, prod) => {
                   </div>
 
                   {/* Template Dropdown Selector */}
-                  <div className="px-[0.65vw] py-[0.5vw] bg-slate-50/90 border-b border-slate-100 flex flex-col gap-[0.35vw]">
+                  <div className="px-[10px] py-[8px] bg-slate-50/90 border-b border-slate-100 flex flex-col gap-[6px]">
                     <div className="flex items-center justify-between">
-                      <label className="text-[0.73vw] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-[0.25vw]">
-                        <Bookmark className="w-[0.7vw] h-[0.7vw] text-indigo-500" />
+                      <label className="text-[12px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-[4px]">
+                        <Bookmark className="w-[11px] h-[11px] text-indigo-500" />
                         Template Presets
                       </label>
                       <button
                         onClick={() => setShowSaveTplInput(!showSaveTplInput)}
-                        className="text-[0.73vw] font-medium text-indigo-600 hover:text-indigo-800 cursor-pointer flex items-center gap-[0.15vw]"
+                        className="text-[12px] font-medium text-indigo-600 hover:text-indigo-800 cursor-pointer flex items-center gap-[2px]"
                         title="Save current selection as a new template"
                       >
-                        <Plus className="w-[0.68vw] h-[0.68vw]" />
+                        <Plus className="w-[11px] h-[11px]" />
                         <span>Save Current</span>
                       </button>
                     </div>
 
                     {/* Inline Save Template Input */}
                     {showSaveTplInput && (
-                      <div className="flex items-center gap-[0.3vw] p-[0.3vw] bg-white rounded-[0.4vw] border border-indigo-200">
+                      <div className="flex items-center gap-[5px] p-[5px] bg-white rounded-[6px] border border-indigo-200">
                         <input
                           type="text"
                           value={newTemplateName}
@@ -2061,12 +2061,12 @@ const buildEscalationHistoryString = (call, prod) => {
                             if (e.key === "Enter") saveCurrentAsTemplate(newTemplateName);
                           }}
                           placeholder="New template name..."
-                          className="flex-1 text-[0.75vw] px-[0.4vw] py-[0.2vw] border border-slate-200 rounded-[0.25vw] outline-none focus:border-indigo-500 text-slate-800 placeholder-slate-400"
+                          className="flex-1 text-[12px] px-[6px] py-[3px] border border-slate-200 rounded-[4px] outline-none focus:border-indigo-500 text-slate-800 placeholder-slate-400"
                           autoFocus
                         />
                         <button
                           onClick={() => saveCurrentAsTemplate(newTemplateName)}
-                          className="px-[0.55vw] py-[0.2vw] bg-indigo-600 hover:bg-indigo-700 text-white text-[0.73vw] font-semibold rounded-[0.25vw] cursor-pointer"
+                          className="px-[9px] py-[3px] bg-indigo-600 hover:bg-indigo-700 text-white text-[12px] font-semibold rounded-[4px] cursor-pointer"
                         >
                           Save
                         </button>
@@ -2075,9 +2075,9 @@ const buildEscalationHistoryString = (call, prod) => {
                             setShowSaveTplInput(false);
                             setNewTemplateName("");
                           }}
-                          className="text-slate-400 hover:text-slate-600 p-[0.1vw] cursor-pointer"
+                          className="text-slate-400 hover:text-slate-600 p-[2px] cursor-pointer"
                         >
-                          <X className="w-[0.7vw] h-[0.7vw]" />
+                          <X className="w-[11px] h-[11px]" />
                         </button>
                       </div>
                     )}
@@ -2092,7 +2092,7 @@ const buildEscalationHistoryString = (call, prod) => {
                           const tpl = colTemplates.find((t) => t.id === val);
                           if (tpl) applyTemplate(tpl);
                         }}
-                        className="w-full appearance-none bg-white border border-slate-200 hover:border-indigo-300 rounded-[0.4vw] px-[0.55vw] py-[0.3vw] pr-[1.5vw] text-[0.77vw] text-slate-700 font-medium outline-none cursor-pointer transition-all shadow-2xs"
+                        className="w-full appearance-none bg-white border border-slate-200 hover:border-indigo-300 rounded-[6px] px-[9px] py-[5px] pr-[24px] text-[12px] text-slate-700 font-medium outline-none cursor-pointer transition-all shadow-2xs"
                       >
                         <option value="" disabled>
                           {selectedTemplateId ? "Select a template..." : "Custom selection active"}
@@ -2103,7 +2103,7 @@ const buildEscalationHistoryString = (call, prod) => {
                           </option>
                         ))}
                       </select>
-                      <ChevronRight className="w-[0.75vw] h-[0.75vw] text-slate-500 absolute right-[0.5vw] pointer-events-none rotate-90" />
+                      <ChevronRight className="w-[12px] h-[12px] text-slate-500 absolute right-[8px] pointer-events-none rotate-90" />
                     </div>
 
                     {/* Template Actions Toolbar: Update Columns, Rename, Delete */}
@@ -2112,10 +2112,10 @@ const buildEscalationHistoryString = (call, prod) => {
                       if (!curTpl) return null;
                       const isExactMatch = activeTemplateMatch === curTpl.id;
                       return (
-                        <div className="flex flex-col gap-[0.25vw] pt-[0.1vw]">
+                        <div className="flex flex-col gap-[4px] pt-[2px]">
                           {/* Rename Input if triggered */}
                           {showRenameInput ? (
-                            <div className="flex items-center gap-[0.3vw] p-[0.25vw] bg-white rounded-[0.35vw] border border-indigo-200">
+                            <div className="flex items-center gap-[5px] p-[4px] bg-white rounded-[6px] border border-indigo-200">
                               <input
                                 type="text"
                                 value={editingTemplateName}
@@ -2124,12 +2124,12 @@ const buildEscalationHistoryString = (call, prod) => {
                                   if (e.key === "Enter") renameTemplate(curTpl.id, editingTemplateName);
                                 }}
                                 placeholder="Rename template..."
-                                className="flex-1 text-[0.75vw] px-[0.35vw] py-[0.15vw] border border-slate-200 rounded-[0.2vw] outline-none focus:border-indigo-500 text-slate-800"
+                                className="flex-1 text-[12px] px-[6px] py-[2px] border border-slate-200 rounded-[3px] outline-none focus:border-indigo-500 text-slate-800"
                                 autoFocus
                               />
                               <button
                                 onClick={() => renameTemplate(curTpl.id, editingTemplateName)}
-                                className="px-[0.45vw] py-[0.18vw] bg-indigo-600 hover:bg-indigo-700 text-white text-[0.71vw] font-semibold rounded-[0.2vw] cursor-pointer"
+                                className="px-[7px] py-[3px] bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold rounded-[3px] cursor-pointer"
                               >
                                 Save
                               </button>
@@ -2138,28 +2138,28 @@ const buildEscalationHistoryString = (call, prod) => {
                                   setShowRenameInput(false);
                                   setEditingTemplateName("");
                                 }}
-                                className="text-slate-400 hover:text-slate-600 p-[0.1vw] cursor-pointer"
+                                className="text-slate-400 hover:text-slate-600 p-[2px] cursor-pointer"
                               >
-                                <X className="w-[0.65vw] h-[0.65vw]" />
+                                <X className="w-[10px] h-[10px]" />
                               </button>
                             </div>
                           ) : (
-                            <div className="flex items-center justify-between text-[0.71vw] text-slate-500 px-[0.1vw]">
-                              <span className="flex items-center gap-[0.25vw] truncate">
-                                <span className={`w-[0.35vw] h-[0.35vw] rounded-full inline-block shrink-0 ${isExactMatch ? "bg-emerald-500" : "bg-amber-400"}`}></span>
+                            <div className="flex items-center justify-between text-[11px] text-slate-500 px-[2px]">
+                              <span className="flex items-center gap-[4px] truncate">
+                                <span className={`w-[6px] h-[6px] rounded-full inline-block shrink-0 ${isExactMatch ? "bg-emerald-500" : "bg-amber-400"}`}></span>
                                 <span className="truncate">
                                   {isExactMatch ? "Active: " : "Modified: "}
                                   <strong className="text-slate-700">{curTpl.name}</strong>
                                 </span>
                               </span>
-                              <div className="flex items-center gap-[0.35vw] shrink-0">
+                              <div className="flex items-center gap-[6px] shrink-0">
                                 {/* Update Existing Template with Current Selection */}
                                 <button
                                   onClick={() => updateCurrentTemplateColumns(curTpl.id)}
-                                  className="text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer flex items-center gap-[0.1vw] bg-indigo-50 hover:bg-indigo-100/70 px-[0.3vw] py-[0.05vw] rounded border border-indigo-200"
+                                  className="text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer flex items-center gap-[2px] bg-indigo-50 hover:bg-indigo-100/70 px-[5px] py-[1px] rounded border border-indigo-200"
                                   title={`Update "${curTpl.name}" to match the current checkboxes`}
                                 >
-                                  <Check className="w-[0.6vw] h-[0.6vw]" />
+                                  <Check className="w-[10px] h-[10px]" />
                                   <span>Update</span>
                                 </button>
                                 {/* Rename */}
@@ -2168,19 +2168,19 @@ const buildEscalationHistoryString = (call, prod) => {
                                     setEditingTemplateName(curTpl.name);
                                     setShowRenameInput(true);
                                   }}
-                                  className="text-slate-600 hover:text-indigo-600 cursor-pointer p-[0.1vw]"
+                                  className="text-slate-600 hover:text-indigo-600 cursor-pointer p-[2px]"
                                   title="Rename this template"
                                 >
-                                  <Edit2 className="w-[0.6vw] h-[0.6vw]" />
+                                  <Edit2 className="w-[10px] h-[10px]" />
                                 </button>
                                 {/* Delete (Custom only) */}
                                 {!curTpl.isDefault && (
                                   <button
                                     onClick={(e) => deleteCustomTemplate(curTpl.id, e)}
-                                    className="text-rose-500 hover:text-rose-700 cursor-pointer p-[0.1vw]"
+                                    className="text-rose-500 hover:text-rose-700 cursor-pointer p-[2px]"
                                     title="Delete template"
                                   >
-                                    <Trash2 className="w-[0.6vw] h-[0.6vw]" />
+                                    <Trash2 className="w-[10px] h-[10px]" />
                                   </button>
                                 )}
                               </div>
@@ -2192,21 +2192,21 @@ const buildEscalationHistoryString = (call, prod) => {
                   </div>
 
                   {/* Columns List */}
-                  <div className="flex-1 overflow-y-auto p-[0.4vw] space-y-[0.15vw] max-h-[16vw]">
+                  <div className="flex-1 overflow-y-auto p-[6px] space-y-[2px] max-h-[256px]">
                     {activeExportConfig.map((col) => {
                       const isChecked = selectedExportCols.includes(col.key);
                       return (
                         <div
                           key={col.key}
                           onClick={() => toggleExportCol(col.key)}
-                          className="flex items-center gap-[0.5vw] px-[0.6vw] py-[0.3vw] rounded-[0.35vw] cursor-pointer text-[0.8vw] font-medium text-slate-700 hover:bg-slate-50 transition-colors select-none"
+                          className="flex items-center gap-[8px] px-[10px] py-[5px] rounded-[6px] cursor-pointer text-[13px] font-medium text-slate-700 hover:bg-slate-50 transition-colors select-none"
                         >
                           <input
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => toggleExportCol(col.key)}
                             onClick={(e) => e.stopPropagation()}
-                            className="w-[0.85vw] h-[0.85vw] rounded text-indigo-600 border-slate-300 focus:ring-0 cursor-pointer"
+                            className="w-[14px] h-[14px] rounded text-indigo-600 border-slate-300 focus:ring-0 cursor-pointer"
                           />
                           <span className="truncate">{col.label}</span>
                         </div>
@@ -2215,13 +2215,13 @@ const buildEscalationHistoryString = (call, prod) => {
                   </div>
 
                   {/* Footer */}
-                  <div className="p-[0.5vw] border-t border-slate-100 bg-slate-50/70 flex items-center justify-between">
-                    <span className="text-[0.75vw] text-slate-500">
+                  <div className="p-[8px] border-t border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                    <span className="text-[12px] text-slate-500">
                       {selectedExportCols.length} of {activeExportConfig.length} selected
                     </span>
                     <button
                       onClick={() => setShowColPicker(false)}
-                      className="px-[0.6vw] py-[0.25vw] bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[0.77vw] rounded-[0.35vw] cursor-pointer shadow-2xs"
+                      className="px-[10px] py-[4px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[12px] rounded-[6px] cursor-pointer shadow-2xs"
                     >
                       Done
                     </button>
@@ -2234,10 +2234,10 @@ const buildEscalationHistoryString = (call, prod) => {
           {/* Export Excel Button */}
           <button
             onClick={executeExportExcel}
-            className="flex items-center gap-[0.35vw] px-[1vw] h-[2.2vw] bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-[0.81vw] transition-all cursor-pointer shadow-sm"
+            className="flex items-center gap-[6px] px-[16px] h-[35px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-[13px] transition-all cursor-pointer shadow-sm"
             title="Export filtered reports to Excel"
           >
-            <Download className="w-[0.85vw] h-[0.85vw]" />
+            <Download className="w-[14px] h-[14px]" />
             <span>Export Excel</span>
           </button>
         </div>
@@ -2245,16 +2245,16 @@ const buildEscalationHistoryString = (call, prod) => {
 
       {/* ── Dynamic Custom Filters Row (Appears below when Custom Filters is toggled) ── */}
       {showCustomFilterBar && (
-        <div className="mb-[0.6vw] bg-white border border-slate-300 rounded-[0.6vw] p-[0.6vw] shadow-2xs flex flex-col gap-[0.45vw] shrink-0 animate-in fade-in slide-in-from-top-1 duration-150">
+        <div className="mb-[10px] bg-white border border-slate-300 rounded-[10px] p-[10px] shadow-2xs flex flex-col gap-[7px] shrink-0 animate-in fade-in slide-in-from-top-1 duration-150">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-[0.4vw]">
-              <SlidersHorizontal className="w-[0.85vw] h-[0.85vw] text-indigo-600" />
-              <span className="text-[0.81vw] font-bold text-slate-800">Custom Filters</span>
-              <span className="text-[0.73vw] text-slate-500">
+            <div className="flex items-center gap-[6px]">
+              <SlidersHorizontal className="w-[14px] h-[14px] text-indigo-600" />
+              <span className="text-[13px] font-bold text-slate-800">Custom Filters</span>
+              <span className="text-[12px] text-slate-500">
                 (Select field and type search query to filter table records)
               </span>
             </div>
-            <div className="flex items-center gap-[0.5vw]">
+            <div className="flex items-center gap-[8px]">
               <button
                 type="button"
                 onClick={() => {
@@ -2266,9 +2266,9 @@ const buildEscalationHistoryString = (call, prod) => {
                     { id: Date.now() + Math.random(), field: unused?.key || "customerName", value: "" },
                   ]);
                 }}
-                className="flex items-center gap-[0.25vw] px-[0.6vw] py-[0.2vw] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-md text-[0.75vw] font-bold cursor-pointer transition-colors shadow-2xs"
+                className="flex items-center gap-[4px] px-[10px] py-[3px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-md text-[12px] font-bold cursor-pointer transition-colors shadow-2xs"
               >
-                <Plus className="w-[0.75vw] h-[0.75vw]" />
+                <Plus className="w-[12px] h-[12px]" />
                 <span>Add Filter</span>
               </button>
               {customFilters.length > 0 && (
@@ -2278,7 +2278,7 @@ const buildEscalationHistoryString = (call, prod) => {
                     setCustomFilters([]);
                     setCurrentPage(1);
                   }}
-                  className="text-[0.73vw] text-rose-600 hover:text-rose-700 font-medium cursor-pointer px-[0.3vw]"
+                  className="text-[12px] text-rose-600 hover:text-rose-700 font-medium cursor-pointer px-[5px]"
                 >
                   Clear All
                 </button>
@@ -2288,15 +2288,15 @@ const buildEscalationHistoryString = (call, prod) => {
 
           {/* Filter Rows */}
           {customFilters.length === 0 ? (
-            <div className="py-[0.5vw] text-center text-slate-400 text-[0.75vw] italic bg-slate-50 border border-dashed border-slate-200 rounded-md">
+            <div className="py-[8px] text-center text-slate-400 text-[12px] italic bg-slate-50 border border-dashed border-slate-200 rounded-md">
               No custom filters active. Click &quot;Add Filter&quot; above to select any column header and enter a value.
             </div>
           ) : (
-            <div className="flex items-center gap-[0.5vw] overflow-x-auto pb-[0.35vw] pt-[0.1vw] scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
+            <div className="flex items-center gap-[8px] overflow-x-auto pb-[6px] pt-[2px] scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
               {customFilters.map((cf, idx) => (
                 <div
                   key={cf.id}
-                  className="flex items-center gap-[0.3vw] bg-slate-50/90 border border-slate-300 rounded-md px-[0.4vw] py-[0.25vw] shadow-2xs shrink-0"
+                  className="flex items-center gap-[5px] bg-slate-50/90 border border-slate-300 rounded-md px-[6px] py-[4px] shadow-2xs shrink-0"
                 >
                   {/* Field Selector */}
                   <div className="relative">
@@ -2309,7 +2309,7 @@ const buildEscalationHistoryString = (call, prod) => {
                         );
                         setCurrentPage(1);
                       }}
-                      className="h-[1.8vw] pl-[0.5vw] pr-[1.4vw] bg-white border border-slate-300 rounded text-[0.75vw] text-slate-800 font-bold outline-none cursor-pointer appearance-none hover:border-slate-400"
+                      className="h-[29px] pl-[8px] pr-[22px] bg-white border border-slate-300 rounded text-[12px] text-slate-800 font-bold outline-none cursor-pointer appearance-none hover:border-slate-400"
                     >
                       {SERVICE_CALL_CUSTOM_FILTER_FIELDS.map((f) => (
                         <option key={f.key} value={f.key}>
@@ -2317,7 +2317,7 @@ const buildEscalationHistoryString = (call, prod) => {
                         </option>
                       ))}
                     </select>
-                    <ChevronRight className="w-[0.65vw] h-[0.65vw] text-slate-600 absolute right-[0.35vw] top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
+                    <ChevronRight className="w-[10px] h-[10px] text-slate-600 absolute right-[6px] top-1/2 -translate-y-1/2 rotate-90 pointer-events-none" />
                   </div>
 
                   {/* Value Input */}
@@ -2332,7 +2332,7 @@ const buildEscalationHistoryString = (call, prod) => {
                       setCurrentPage(1);
                     }}
                     placeholder="Type value..."
-                    className="h-[1.8vw] w-[11vw] px-[0.5vw] bg-white border border-slate-300 rounded text-[0.75vw] text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30"
+                    className="h-[29px] w-[176px] px-[8px] bg-white border border-slate-300 rounded text-[12px] text-slate-800 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30"
                   />
 
                   {/* Delete button */}
@@ -2342,10 +2342,10 @@ const buildEscalationHistoryString = (call, prod) => {
                       setCustomFilters((prev) => prev.filter((_, i) => i !== idx));
                       setCurrentPage(1);
                     }}
-                    className="text-slate-400 hover:text-rose-600 p-[0.2vw] cursor-pointer transition-colors"
+                    className="text-slate-400 hover:text-rose-600 p-[3px] cursor-pointer transition-colors"
                     title="Remove this filter"
                   >
-                    <Trash2 className="w-[0.75vw] h-[0.75vw]" />
+                    <Trash2 className="w-[12px] h-[12px]" />
                   </button>
                 </div>
               ))}
@@ -2357,9 +2357,9 @@ const buildEscalationHistoryString = (call, prod) => {
       {/* ── Main Report Display Container ────────────────────────────── */}
       <div className="flex-1 min-h-0 bg-white rounded-lg shadow-sm border border-slate-300 flex flex-col overflow-hidden">
         {loading ? (
-          <div className="flex-1 flex flex-col items-center justify-center gap-[0.8vw] text-slate-500">
-            <div className="w-[2.5vw] h-[2.5vw] border-[3px] border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
-            <span className="text-[0.95vw] font-bold">Loading comprehensive reports...</span>
+          <div className="flex-1 flex flex-col items-center justify-center gap-[13px] text-slate-500">
+            <div className="w-[40px] h-[40px] border-[3px] border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+            <span className="text-[15px] font-bold">Loading comprehensive reports...</span>
           </div>
         ) : (
           <>
@@ -2368,25 +2368,25 @@ const buildEscalationHistoryString = (call, prod) => {
               <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
                 <div className="flex-1 overflow-auto">
                   <table className="w-full text-left border-collapse">
-                    <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw]">
+                    <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[13px]">
                       <tr>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[3vw] whitespace-nowrap">S.No</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[10.5vw] whitespace-nowrap">Registered Date</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9vw] whitespace-nowrap">Call No</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[6.5vw] whitespace-nowrap">Origin</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[14vw] whitespace-nowrap">Customer & Contact</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7vw] whitespace-nowrap">Customer Type</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[14vw] whitespace-nowrap">Product / Model</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9vw] whitespace-nowrap">Assigned</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7vw] whitespace-nowrap">Escalation</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7.5vw] whitespace-nowrap">Status</th>
-                        <th className="py-[0.7vw] px-[0.7vw] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[5.5vw]">Actions</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[48px] whitespace-nowrap">S.No</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[168px] whitespace-nowrap">Registered Date</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[144px] whitespace-nowrap">Call No</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[104px] whitespace-nowrap">Origin</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[224px] whitespace-nowrap">Customer & Contact</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[112px] whitespace-nowrap">Customer Type</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[224px] whitespace-nowrap">Product / Model</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[144px] whitespace-nowrap">Assigned</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[112px] whitespace-nowrap">Escalation</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[120px] whitespace-nowrap">Status</th>
+                        <th className="py-[11px] px-[11px] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[88px]">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="text-[0.85vw]">
+                    <tbody className="text-[14px]">
                       {paginatedData.length === 0 ? (
                         <tr>
-                          <td colSpan={11} className="py-[10vh] text-center text-slate-400 font-bold">
+                          <td colSpan={11} className="py-[100px] text-center text-slate-400 font-bold">
                             No service call records match the active criteria.
                           </td>
                         </tr>
@@ -2421,7 +2421,7 @@ const buildEscalationHistoryString = (call, prod) => {
                                 {pIdx === 0 && (
                                   <td
                                     rowSpan={rowCount}
-                                    className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[0.81vw]"
+                                    className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[13px]"
                                   >
                                     {callSno}
                                   </td>
@@ -2431,19 +2431,19 @@ const buildEscalationHistoryString = (call, prod) => {
                                 {pIdx === 0 && (
                                   <td
                                     rowSpan={rowCount}
-                                    className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white"
+                                    className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white"
                                   >
                                     {(() => {
                                       const { date, time } = fmtDateParts(call.createdAt || call.dateTime);
                                       return (
-                                        <div className="flex flex-col text-[0.79vw] text-slate-800 font-medium leading-normal">
+                                        <div className="flex flex-col text-[13px] text-slate-800 font-medium leading-normal">
                                           <span>{date}</span>
-                                          {time && <span className="text-[0.73vw] text-slate-700 font-medium mt-[0.14vw]">{time}</span>}
+                                          {time && <span className="text-[12px] text-slate-700 font-medium mt-[2px]">{time}</span>}
                                         </div>
                                       );
                                     })()}
                                     {call.registeredByName && call.registeredByName !== "System" ? (
-                                      <div className="text-[0.73vw] text-slate-700 font-medium mt-[0.1vw]">
+                                      <div className="text-[12px] text-slate-700 font-medium mt-[2px]">
                                         By: <span className="text-black font-medium">{call.registeredByName}</span>
                                       </div>
                                     ) : null}
@@ -2454,16 +2454,16 @@ const buildEscalationHistoryString = (call, prod) => {
                                 {pIdx === 0 && (
                                   <td
                                     rowSpan={rowCount}
-                                    className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white"
+                                    className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white"
                                   >
-                                    <div className="flex items-center gap-[0.35vw]">
-                                       <span className="font-mono font-medium text-[0.87vw] text-black block leading-tight select-text">
+                                    <div className="flex items-center gap-[6px]">
+                                       <span className="font-mono font-medium text-[14px] text-black block leading-tight select-text">
                                          {call.callNumber}
                                        </span>
                                       {hasEdits && (
                                         <CustomTooltip text="This call has edited records" position="top">
-                                          <span className="inline-flex items-center justify-center text-amber-600 hover:text-amber-700 cursor-default p-[0.1vw] transition-colors">
-                                            <Icon icon="solar:pen-new-square-linear" className="w-[0.9vw] h-[0.9vw]" />
+                                          <span className="inline-flex items-center justify-center text-amber-600 hover:text-amber-700 cursor-default p-[2px] transition-colors">
+                                            <Icon icon="solar:pen-new-square-linear" className="w-[14px] h-[14px]" />
                                           </span>
                                         </CustomTooltip>
                                       )}
@@ -2475,14 +2475,14 @@ const buildEscalationHistoryString = (call, prod) => {
                                 {pIdx === 0 && (
                                   <td
                                     rowSpan={rowCount}
-                                    className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle text-center whitespace-nowrap bg-white"
+                                    className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle text-center whitespace-nowrap bg-white"
                                   >
                                     {isSelf ? (
-                                      <span className="inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium bg-teal-50 text-teal-700 border border-teal-200 shadow-2xs whitespace-nowrap">
+                                      <span className="inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium bg-teal-50 text-teal-700 border border-teal-200 shadow-2xs whitespace-nowrap">
                                         Self Assigned
                                       </span>
                                     ) : (
-                                      <span className="inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium bg-slate-100 text-slate-600 border border-slate-300 shadow-2xs whitespace-nowrap">
+                                      <span className="inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium bg-slate-100 text-slate-600 border border-slate-300 shadow-2xs whitespace-nowrap">
                                         Registered
                                       </span>
                                     )}
@@ -2493,7 +2493,7 @@ const buildEscalationHistoryString = (call, prod) => {
                                 {pIdx === 0 && (
                                   <td
                                     rowSpan={rowCount}
-                                    className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle bg-white max-w-[14vw]"
+                                    className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle bg-white max-w-[224px]"
                                   >
                                     <CustomerInfoCell
                                       customerName={call.customerName}
@@ -2507,10 +2507,10 @@ const buildEscalationHistoryString = (call, prod) => {
                                 {pIdx === 0 && (
                                   <td
                                     rowSpan={rowCount}
-                                    className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center align-middle whitespace-nowrap bg-white font-medium text-[0.83vw]"
+                                    className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center align-middle whitespace-nowrap bg-white font-medium text-[13px]"
                                   >
                                     {call.customerType && call.customerType !== "All" ? (
-                                      <span className={`inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium border shadow-2xs whitespace-nowrap ${getCustomerTypeBadgeStyle(call.customerType)}`}>
+                                      <span className={`inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium border shadow-2xs whitespace-nowrap ${getCustomerTypeBadgeStyle(call.customerType)}`}>
                                         {call.customerType}
                                       </span>
                                     ) : (
@@ -2520,17 +2520,17 @@ const buildEscalationHistoryString = (call, prod) => {
                                 )}
 
                                 {/* 6. Product / Model */}
-                                <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle max-w-[14vw]">
+                                <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle max-w-[224px]">
                                   <CustomTooltip
                                     position="top-start"
                                     className="max-w-full"
                                     content={
-                                      <div className="flex flex-col gap-[0.15vw] text-left py-[0.05vw]">
+                                      <div className="flex flex-col gap-[2px] text-left py-[1px]">
                                         <div className="font-medium text-slate-200">
                                           {prod.productModel || prod.itemCode || "—"}
                                         </div>
                                         {prod.serialNumber && (
-                                          <div className="text-[0.69vw] text-sky-300 font-mono border-t border-slate-700/80 pt-[0.15vw] mt-[0.05vw]">
+                                          <div className="text-[11px] text-sky-300 font-mono border-t border-slate-700/80 pt-[2px] mt-[1px]">
                                             <span className="text-slate-400 font-sans">SN: </span>
                                             <span>{prod.serialNumber}</span>
                                           </div>
@@ -2538,19 +2538,19 @@ const buildEscalationHistoryString = (call, prod) => {
                                       </div>
                                     }
                                   >
-                                    <div className="font-medium text-slate-900 text-[0.85vw] truncate cursor-default">
+                                    <div className="font-medium text-slate-900 text-[14px] truncate cursor-default">
                                       {prod.productModel || prod.itemCode || "—"}
                                     </div>
                                   </CustomTooltip>
                                 </td>
 
                                 {/* 7. Assigned Info */}
-                                <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle whitespace-nowrap">
+                                <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle whitespace-nowrap">
                                   {(() => {
                                     const engName = prod._assignedEngineerName || call.currentEngineerName;
                                     const engId = prod._assignedEngineerId || call.currentEngineerId;
                                     if (!engName) {
-                                      return <span className="text-slate-600 font-medium italic text-[0.77vw]">Unassigned</span>;
+                                      return <span className="text-slate-600 font-medium italic text-[12px]">Unassigned</span>;
                                     }
                                     const matchedEmp = employees.find(e => (engId && (e.userId === engId || e._id === engId)) || (e.name && e.name.toLowerCase() === engName.toLowerCase()));
                                     const userImg = matchedEmp?.profilePicture || matchedEmp?.image || null;
@@ -2560,9 +2560,9 @@ const buildEscalationHistoryString = (call, prod) => {
                                         text={`Assigned: ${fmtDateTime(prod._assignedAt || call.createdAt)}`}
                                         position="top-start"
                                       >
-                                        <div className="flex items-center gap-[0.45vw] cursor-default">
-                                          <UserAvatar name={engName} image={userImg} size="1.6vw" textClass="text-[0.73vw]" />
-                                          <div className="font-medium text-black text-[0.8vw]">
+                                        <div className="flex items-center gap-[7px] cursor-default">
+                                          <UserAvatar name={engName} image={userImg} size="26px" textClass="text-[12px]" />
+                                          <div className="font-medium text-black text-[13px]">
                                             {engName}
                                           </div>
                                         </div>
@@ -2572,23 +2572,23 @@ const buildEscalationHistoryString = (call, prod) => {
                                 </td>
 
                                 {/* 8. Escalation Info */}
-                                <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle text-center whitespace-nowrap">
+                                <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle text-center whitespace-nowrap">
                                   {isEscalated ? (
                                     <CustomTooltip
                                       text={`Open duration: ${formatDurationFrom(prod._assignedAt || call.createdAt)}`}
                                       position="top"
                                     >
-                                      <span className="text-[0.8vw] text-slate-800 font-medium hover:text-slate-900 transition-colors cursor-default">
+                                      <span className="text-[13px] text-slate-800 font-medium hover:text-slate-900 transition-colors cursor-default">
                                         Level {prod._escalationLevel || call.escalationLevel || 1}
                                       </span>
                                     </CustomTooltip>
                                   ) : (
-                                    <span className="text-slate-300 font-medium text-[0.8vw]">—</span>
+                                    <span className="text-slate-300 font-medium text-[13px]">—</span>
                                   )}
                                 </td>
 
                                 {/* 9. Status */}
-                                <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle text-center whitespace-nowrap">
+                                <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle text-center whitespace-nowrap">
                                   {(() => {
                                     const displayStatus = isClosed ? "Completed" : (cfg.label || "In Progress");
                                     let badgeStyle = "bg-[#6366f1] text-white"; // default purple/indigo
@@ -2606,11 +2606,11 @@ const buildEscalationHistoryString = (call, prod) => {
 
                                     return (
                                       <div className="flex flex-col items-center justify-center">
-                                        <span className={`inline-flex items-center justify-center px-[1vw] py-[0.35vw] rounded-lg text-[0.77vw] font-medium min-w-[6.2vw] shadow-xs tracking-wide ${badgeStyle}`}>
+                                        <span className={`inline-flex items-center justify-center px-[16px] py-[6px] rounded-lg text-[12px] font-medium min-w-[99px] shadow-xs tracking-wide ${badgeStyle}`}>
                                           {displayStatus}
                                         </span>
                                         {isClosed && (prod._productClosure?.closedAt || prod._productClosure?.date) && (
-                                          <div className="text-[0.73vw] text-slate-700 font-medium mt-[0.15vw]">
+                                          <div className="text-[12px] text-slate-700 font-medium mt-[2px]">
                                             {fmtDateTime(prod._productClosure?.closedAt || prod._productClosure?.date)}
                                           </div>
                                         )}
@@ -2620,11 +2620,11 @@ const buildEscalationHistoryString = (call, prod) => {
                                 </td>
 
                                 {/* 10. Actions Column (Sleek Icon Buttons) */}
-                                <td className="py-[0.7vw] px-[0.7vw] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
-                                  <div className="flex items-center justify-center gap-[0.3vw]">
+                                <td className="py-[11px] px-[11px] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
+                                  <div className="flex items-center justify-center gap-[5px]">
                                     <button
                                       onClick={() => setSelectedInfoCall(call)}
-                                      className="px-[0.7vw] py-[0.3vw] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-full text-[0.75vw] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                                      className="px-[11px] py-[5px] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-full text-[12px] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap"
                                     >
                                       View Reports
                                     </button>
@@ -2632,18 +2632,18 @@ const buildEscalationHistoryString = (call, prod) => {
                                       <CustomTooltip text="Edit Report" position="top">
                                         <button
                                           onClick={() => handleOpenEditReport(call, prod, pIdx)}
-                                          className="p-[0.35vw] text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
+                                          className="p-[6px] text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
                                         >
-                                          <Edit3 className="w-[0.9vw] h-[0.9vw]" />
+                                          <Edit3 className="w-[14px] h-[14px]" />
                                         </button>
                                       </CustomTooltip>
                                     )}
                                     <CustomTooltip text="View Lifecycle History" position="top-end">
                                       <button
                                         onClick={() => setHistoryModalCall(call)}
-                                        className="p-[0.35vw] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
+                                        className="p-[6px] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
                                       >
-                                        <History className="w-[0.9vw] h-[0.9vw]" />
+                                        <History className="w-[14px] h-[14px]" />
                                       </button>
                                     </CustomTooltip>
                                   </div>
@@ -2664,25 +2664,25 @@ const buildEscalationHistoryString = (call, prod) => {
               <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
                 <div className="flex-1 overflow-auto">
                   <table className="w-full text-left border-collapse">
-                    <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw]">
+                    <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[13px]">
                       <tr>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[3vw] whitespace-nowrap">S.No</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9vw] whitespace-nowrap">Call No</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[14vw] whitespace-nowrap">Customer & Contact</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7vw] whitespace-nowrap">Customer Type</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[13vw] whitespace-nowrap">Product / SN</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9vw] whitespace-nowrap">Escalated By</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9.5vw] whitespace-nowrap">Escalated Date</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[13vw] whitespace-nowrap">Reason</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7.5vw] whitespace-nowrap">Open Duration</th>
-                        <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7.5vw] whitespace-nowrap">Status</th>
-                        <th className="py-[0.7vw] px-[0.7vw] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[5vw]">Actions</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[48px] whitespace-nowrap">S.No</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[144px] whitespace-nowrap">Call No</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[224px] whitespace-nowrap">Customer & Contact</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[112px] whitespace-nowrap">Customer Type</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[208px] whitespace-nowrap">Product / SN</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[144px] whitespace-nowrap">Escalated By</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[152px] whitespace-nowrap">Escalated Date</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 w-[208px] whitespace-nowrap">Reason</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[120px] whitespace-nowrap">Open Duration</th>
+                        <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[120px] whitespace-nowrap">Status</th>
+                        <th className="py-[11px] px-[11px] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[80px]">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="text-[0.85vw]">
+                    <tbody className="text-[14px]">
                       {paginatedData.length === 0 ? (
                         <tr>
-                          <td colSpan={11} className="py-[10vh] text-center text-slate-400 font-bold">
+                          <td colSpan={11} className="py-[100px] text-center text-slate-400 font-bold">
                             No escalated calls found.
                           </td>
                         </tr>
@@ -2690,19 +2690,19 @@ const buildEscalationHistoryString = (call, prod) => {
                         paginatedData.map((item, idx) => (
                           <tr key={idx} className="hover:bg-slate-50 transition-colors">
                             {/* 0. S.No */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[0.81vw]">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[13px]">
                               {(currentPage - 1) * rowsPerPage + idx + 1}
                             </td>
 
                             {/* 1. Call No */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white">
-                              <span className="font-mono font-medium text-[0.87vw] text-slate-800 block leading-tight select-text">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white">
+                              <span className="font-mono font-medium text-[14px] text-slate-800 block leading-tight select-text">
                                   {item.call.callNumber}
                                 </span>
                             </td>
 
                             {/* 2. Customer & Contact */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle bg-white max-w-[14vw]">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle bg-white max-w-[224px]">
                               <CustomerInfoCell
                                 customerName={item.call.customerName}
                                 contactNumber={item.call.contactNumber}
@@ -2711,9 +2711,9 @@ const buildEscalationHistoryString = (call, prod) => {
                             </td>
 
                             {/* 3. Customer Type */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center align-middle whitespace-nowrap bg-white font-medium text-[0.83vw]">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center align-middle whitespace-nowrap bg-white font-medium text-[13px]">
                               {item.call.customerType && item.call.customerType !== "All" ? (
-                                <span className={`inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium border shadow-2xs whitespace-nowrap ${getCustomerTypeBadgeStyle(item.call.customerType)}`}>
+                                <span className={`inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium border shadow-2xs whitespace-nowrap ${getCustomerTypeBadgeStyle(item.call.customerType)}`}>
                                   {item.call.customerType}
                                 </span>
                               ) : (
@@ -2722,17 +2722,17 @@ const buildEscalationHistoryString = (call, prod) => {
                             </td>
 
                             {/* 4. Product / SN */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle max-w-[13vw]">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle max-w-[208px]">
                               <CustomTooltip
                                 position="top-start"
                                 className="max-w-full"
                                 content={
-                                  <div className="flex flex-col gap-[0.15vw] text-left py-[0.05vw]">
+                                  <div className="flex flex-col gap-[2px] text-left py-[1px]">
                                     <div className="font-medium text-slate-200">
                                       {item.prod.productModel || item.prod.itemCode || "—"}
                                     </div>
                                     {item.prod.serialNumber && (
-                                      <div className="text-[0.69vw] text-sky-300 font-mono border-t border-slate-700/80 pt-[0.15vw] mt-[0.05vw]">
+                                      <div className="text-[11px] text-sky-300 font-mono border-t border-slate-700/80 pt-[2px] mt-[1px]">
                                         <span className="text-slate-400 font-sans">SN: </span>
                                         <span>{item.prod.serialNumber}</span>
                                       </div>
@@ -2740,65 +2740,65 @@ const buildEscalationHistoryString = (call, prod) => {
                                   </div>
                                 }
                               >
-                                <div className="font-medium text-slate-800 text-[0.85vw] truncate cursor-default">
+                                <div className="font-medium text-slate-800 text-[14px] truncate cursor-default">
                                   {item.prod.productModel || item.prod.itemCode || "—"}
                                 </div>
                               </CustomTooltip>
                             </td>
 
                             {/* 5. Who Escalated */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap align-middle">
-                              <div className="flex items-center gap-[0.45vw]">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap align-middle">
+                              <div className="flex items-center gap-[7px]">
                                 {(() => {
                                   const isSystem = !item.escalatedById && (item.escalatedBy === "System Automation" || item.escalatedBy === "System");
                                   if (isSystem) {
                                     return (
-                                      <div className="w-[1.6vw] h-[1.6vw] rounded-full bg-slate-100 text-slate-500 border border-slate-300 flex items-center justify-center text-[0.77vw] shrink-0">
-                                        <Icon icon="solar:cpu-bolt-linear" className="w-[0.95vw] h-[0.95vw] text-slate-500" />
+                                      <div className="w-[26px] h-[26px] rounded-full bg-slate-100 text-slate-500 border border-slate-300 flex items-center justify-center text-[12px] shrink-0">
+                                        <Icon icon="solar:cpu-bolt-linear" className="w-[15px] h-[15px] text-slate-500" />
                                       </div>
                                     );
                                   }
                                   const matchedEmp = employees.find(e => (e.userId === item.escalatedById || (e.name && e.name.toLowerCase() === (item.escalatedBy || '').toLowerCase())));
-                                  return <UserAvatar name={item.escalatedBy} image={matchedEmp?.profilePicture || matchedEmp?.image} size="1.6vw" textClass="text-[0.73vw]" />;
+                                  return <UserAvatar name={item.escalatedBy} image={matchedEmp?.profilePicture || matchedEmp?.image} size="26px" textClass="text-[12px]" />;
                                 })()}
-                                <div className="font-medium text-slate-800 text-[0.8vw]">
+                                <div className="font-medium text-slate-800 text-[13px]">
                                   {item.escalatedBy}
                                 </div>
                               </div>
                             </td>
 
                             {/* 6. When Escalated */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap align-middle">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap align-middle">
                               {(() => {
                                 const { date, time } = fmtDateParts(item.escalatedAt);
                                 return (
-                                  <div className="flex flex-col text-[0.77vw] text-gray-800 font-medium leading-normal">
+                                  <div className="flex flex-col text-[12px] text-gray-800 font-medium leading-normal">
                                     <span>{date}</span>
-                                    {time && <span className="text-[0.71vw] text-slate-500 mt-[0.25vw]">{time}</span>}
+                                    {time && <span className="text-[11px] text-slate-500 mt-[4px]">{time}</span>}
                                   </div>
                                 );
                               })()}
                             </td>
 
                             {/* 7. Why (Reason) */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 max-w-[13vw] align-middle">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 max-w-[208px] align-middle">
                               <CustomTooltip text={item.reason} position="top-start" className="max-w-full">
-                                <span className="font-medium text-rose-700 bg-rose-50 border border-rose-200 px-[0.45vw] py-[0.12vw] rounded text-[0.77vw] inline-block truncate max-w-full">
+                                <span className="font-medium text-rose-700 bg-rose-50 border border-rose-200 px-[7px] py-[2px] rounded text-[12px] inline-block truncate max-w-full">
                                   {item.reason}
                                 </span>
                               </CustomTooltip>
                             </td>
 
                             {/* 8. Open Duration */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap text-center align-middle">
-                              <span className="text-[0.79vw] font-medium text-slate-700">
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap text-center align-middle">
+                              <span className="text-[13px] font-medium text-slate-700">
                                 {item.openDuration}
                               </span>
                             </td>
 
                             {/* 9. Status */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center align-middle whitespace-nowrap">
-                              <span className={`inline-flex items-center justify-center px-[1vw] py-[0.35vw] rounded-lg text-[0.77vw] font-medium min-w-[6.2vw] shadow-xs tracking-wide ${
+                            <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center align-middle whitespace-nowrap">
+                              <span className={`inline-flex items-center justify-center px-[16px] py-[6px] rounded-lg text-[12px] font-medium min-w-[99px] shadow-xs tracking-wide ${
                                 item.isClosed ? "bg-[#05a854] text-white" : "bg-[#e53935] text-white"
                               }`}>
                                 {item.isClosed ? "Completed" : "Critical"}
@@ -2806,20 +2806,20 @@ const buildEscalationHistoryString = (call, prod) => {
                             </td>
 
                             {/* 10. Actions Column (Sleek Icon Buttons) */}
-                            <td className="py-[0.7vw] px-[0.7vw] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
-                              <div className="flex items-center justify-center gap-[0.3vw]">
+                            <td className="py-[11px] px-[11px] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
+                              <div className="flex items-center justify-center gap-[5px]">
                                 <button
                                   onClick={() => setSelectedInfoCall(item.call)}
-                                  className="px-[0.7vw] py-[0.3vw] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-full text-[0.75vw] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                                  className="px-[11px] py-[5px] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-full text-[12px] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap"
                                 >
                                   View Reports
                                 </button>
                                 <CustomTooltip text="View Lifecycle History" position="top-end">
                                   <button
                                     onClick={() => setHistoryModalCall(item.call)}
-                                    className="p-[0.35vw] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
+                                    className="p-[6px] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
                                   >
-                                    <History className="w-[0.9vw] h-[0.9vw]" />
+                                    <History className="w-[14px] h-[14px]" />
                                   </button>
                                 </CustomTooltip>
                               </div>
@@ -2839,23 +2839,23 @@ const buildEscalationHistoryString = (call, prod) => {
                 {!selectedEmployee ? (
                   <div className="flex-1 overflow-auto">
                     <table className="w-full text-left border-collapse">
-                      <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw]">
+                      <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[13px]">
                         <tr>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[3vw] whitespace-nowrap">S.No.</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[14vw] whitespace-nowrap">Employee</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[12vw] whitespace-nowrap">Department</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7vw] whitespace-nowrap">Total Calls</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7.5vw] whitespace-nowrap">Self Assigned</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[6vw] whitespace-nowrap">Open</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[6vw] whitespace-nowrap">Closed</th>
-                          <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[8vw] whitespace-nowrap">Avg Response</th>
-                          <th className="py-[0.7vw] px-[0.7vw] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[5vw]">Action</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[48px] whitespace-nowrap">S.No.</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 w-[224px] whitespace-nowrap">Employee</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 w-[192px] whitespace-nowrap">Department</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[112px] whitespace-nowrap">Total Calls</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[120px] whitespace-nowrap">Self Assigned</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[96px] whitespace-nowrap">Open</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[96px] whitespace-nowrap">Closed</th>
+                          <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[128px] whitespace-nowrap">Avg Response</th>
+                          <th className="py-[11px] px-[11px] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[80px]">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="text-[0.85vw]">
+                      <tbody className="text-[14px]">
                         {paginatedData.length === 0 ? (
                           <tr>
-                            <td colSpan={9} className="py-[10vh] text-center text-slate-400 font-bold">
+                            <td colSpan={9} className="py-[100px] text-center text-slate-400 font-bold">
                               No assignment records found.
                             </td>
                           </tr>
@@ -2866,37 +2866,37 @@ const buildEscalationHistoryString = (call, prod) => {
                               className="hover:bg-slate-50 transition-colors"
                             >
                               {/* Index */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[0.81vw]">
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[13px]">
                                 {(currentPage - 1) * rowsPerPage + idx + 1}
                               </td>
 
                               {/* User */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap bg-white">
-                                <div className="flex items-center gap-[0.55vw]">
-                                  <UserAvatar name={emp.name} image={emp.profilePicture || emp.image} size="1.8vw" textClass="text-[0.79vw]" />
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap bg-white">
+                                <div className="flex items-center gap-[9px]">
+                                  <UserAvatar name={emp.name} image={emp.profilePicture || emp.image} size="29px" textClass="text-[13px]" />
                                   <div>
-                                    <div className="font-medium text-slate-900 leading-tight text-[0.85vw]">{emp.name}</div>
-                                    <div className="text-[0.71vw] text-slate-400 font-mono mt-[0.05vw]">{emp.userId}</div>
+                                    <div className="font-medium text-slate-900 leading-tight text-[14px]">{emp.name}</div>
+                                    <div className="text-[11px] text-slate-400 font-mono mt-[1px]">{emp.userId}</div>
                                   </div>
                                 </div>
                               </td>
 
                               {/* Department */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-slate-700 whitespace-nowrap font-medium text-[0.81vw]">
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-slate-700 whitespace-nowrap font-medium text-[13px]">
                                 {emp.department || "—"}
                               </td>
 
                               {/* Total Calls */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap">
-                                <span className={`font-medium text-[0.83vw] ${emp.callsPerUser > 0 ? "text-slate-900" : "text-slate-300"}`}>
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap">
+                                <span className={`font-medium text-[13px] ${emp.callsPerUser > 0 ? "text-slate-900" : "text-slate-300"}`}>
                                   {emp.callsPerUser}
                                 </span>
                               </td>
 
                               {/* Self Assigned */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap">
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap">
                                 {emp.selfAssignedCount > 0 ? (
-                                  <span className="font-medium text-[0.79vw] text-teal-700 bg-teal-50 border border-teal-200 px-[0.45vw] py-[0.08vw] rounded-full">
+                                  <span className="font-medium text-[13px] text-teal-700 bg-teal-50 border border-teal-200 px-[7px] py-[1px] rounded-full">
                                     {emp.selfAssignedCount}
                                   </span>
                                 ) : (
@@ -2905,9 +2905,9 @@ const buildEscalationHistoryString = (call, prod) => {
                               </td>
 
                               {/* Open */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap">
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap">
                                 {emp.openCount > 0 ? (
-                                  <span className="font-medium text-[0.79vw] text-amber-700 bg-amber-50 border border-amber-200 px-[0.45vw] py-[0.08vw] rounded-full">
+                                  <span className="font-medium text-[13px] text-amber-700 bg-amber-50 border border-amber-200 px-[7px] py-[1px] rounded-full">
                                     {emp.openCount}
                                   </span>
                                 ) : (
@@ -2916,9 +2916,9 @@ const buildEscalationHistoryString = (call, prod) => {
                               </td>
 
                               {/* Closed */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap">
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap">
                                 {emp.closedCount > 0 ? (
-                                  <span className="font-medium text-[0.79vw] text-emerald-700 bg-emerald-50 border border-emerald-200 px-[0.45vw] py-[0.08vw] rounded-full">
+                                  <span className="font-medium text-[13px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-[7px] py-[1px] rounded-full">
                                     {emp.closedCount}
                                   </span>
                                 ) : (
@@ -2927,10 +2927,10 @@ const buildEscalationHistoryString = (call, prod) => {
                               </td>
 
                               {/* Avg Response */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap">
+                              <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap">
                                 {emp.avgResponseTime !== "—" ? (
-                                  <span className="inline-flex items-center gap-[0.25vw] text-slate-700 text-[0.79vw] font-medium">
-                                    <Clock className="w-[0.65vw] h-[0.65vw] text-slate-400" />
+                                  <span className="inline-flex items-center gap-[4px] text-slate-700 text-[13px] font-medium">
+                                    <Clock className="w-[10px] h-[10px] text-slate-400" />
                                     <span>{emp.avgResponseTime}</span>
                                   </span>
                                 ) : (
@@ -2939,7 +2939,7 @@ const buildEscalationHistoryString = (call, prod) => {
                               </td>
 
                               {/* Action */}
-                              <td className="py-[0.7vw] px-[0.7vw] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
+                              <td className="py-[11px] px-[11px] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
                                 <CustomTooltip
                                   text={emp.callsPerUser > 0 ? "View Assigned Calls" : "No Calls"}
                                   position="top-end"
@@ -2950,7 +2950,7 @@ const buildEscalationHistoryString = (call, prod) => {
                                       setCurrentPage(1);
                                     }}
                                     disabled={emp.callsPerUser === 0}
-                                    className={`px-[0.7vw] py-[0.3vw] rounded-full text-[0.75vw] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap ${
+                                    className={`px-[11px] py-[5px] rounded-full text-[12px] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap ${
                                       emp.callsPerUser > 0
                                         ? "bg-[#1a73e8] hover:bg-[#1557b0] text-white"
                                         : "bg-slate-200 text-slate-400 cursor-not-allowed opacity-50"
@@ -2969,27 +2969,27 @@ const buildEscalationHistoryString = (call, prod) => {
                 ) : (
                   /* Drilldown view for selected employee calls */
                   <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-                    <div className="px-[0.8vw] py-[0.4vw] border-b border-slate-300 bg-slate-50/70 flex items-center justify-between shrink-0">
-                      <div className="flex items-center gap-[0.6vw]">
+                    <div className="px-[13px] py-[6px] border-b border-slate-300 bg-slate-50/70 flex items-center justify-between shrink-0">
+                      <div className="flex items-center gap-[10px]">
                         <button
                           onClick={() => {
                             setSelectedEmployee(null);
                             setCurrentPage(1);
                           }}
-                          className="flex items-center gap-[0.25vw] px-[0.55vw] py-[0.2vw] bg-white border border-slate-300 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-medium text-[0.77vw] cursor-pointer shadow-2xs transition-colors"
+                          className="flex items-center gap-[4px] px-[9px] py-[3px] bg-white border border-slate-300 rounded-full text-slate-700 hover:text-slate-900 hover:bg-slate-100 font-medium text-[12px] cursor-pointer shadow-2xs transition-colors"
                         >
-                          <ArrowLeft className="w-[0.75vw] h-[0.75vw]" />
+                          <ArrowLeft className="w-[12px] h-[12px]" />
                           <span>Back to All Employees</span>
                         </button>
-                        <div className="flex items-center gap-[0.4vw]">
-                          <span className="text-[0.85vw] font-medium text-slate-900">
+                        <div className="flex items-center gap-[6px]">
+                          <span className="text-[14px] font-medium text-slate-900">
                             {selectedEmployee.name}
                           </span>
-                          <span className="text-slate-300 text-[0.77vw]">/</span>
-                          <span className="text-[0.77vw] text-slate-500 font-medium">
+                          <span className="text-slate-300 text-[12px]">/</span>
+                          <span className="text-[12px] text-slate-500 font-medium">
                             {selectedEmployee.department}
                           </span>
-                          <span className="ml-[0.2vw] px-[0.45vw] py-[0.08vw] rounded-full text-[0.73vw] font-medium bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">
+                          <span className="ml-[3px] px-[7px] py-[1px] rounded-full text-[12px] font-medium bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">
                             {selectedEmployeeCalls.length} Assigned Calls
                           </span>
                         </div>
@@ -2998,21 +2998,21 @@ const buildEscalationHistoryString = (call, prod) => {
 
                     <div className="flex-1 overflow-auto">
                       <table className="w-full text-left border-collapse">
-                        <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw]">
+                        <thead className="sticky top-0 bg-[#E9EDF7] z-10 border-b border-slate-300 text-slate-700 font-bold text-[13px]">
                           <tr>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[3vw] whitespace-nowrap">S.No</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9.5vw] whitespace-nowrap">Registered Date</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[9vw] whitespace-nowrap">Call No</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[6vw] whitespace-nowrap">Origin</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[14vw] whitespace-nowrap">Customer</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[13vw] whitespace-nowrap">Product / Model</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[8vw] whitespace-nowrap">Assigned</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 w-[8vw] whitespace-nowrap">Closed</th>
-                            <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-300 text-center w-[7.5vw] whitespace-nowrap">Status</th>
-                            <th className="py-[0.7vw] px-[0.7vw] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[5vw]">Actions</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[48px] whitespace-nowrap">S.No</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 w-[152px] whitespace-nowrap">Registered Date</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 w-[144px] whitespace-nowrap">Call No</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[96px] whitespace-nowrap">Origin</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 w-[224px] whitespace-nowrap">Customer</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 w-[208px] whitespace-nowrap">Product / Model</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 w-[128px] whitespace-nowrap">Assigned</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 w-[128px] whitespace-nowrap">Closed</th>
+                            <th className="py-[11px] px-[11px] border-r border-slate-300 text-center w-[120px] whitespace-nowrap">Status</th>
+                            <th className="py-[11px] px-[11px] text-center sticky right-0 top-0 bg-[#E9EDF7] shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)] whitespace-nowrap w-[80px]">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="text-[0.85vw]">
+                        <tbody className="text-[14px]">
                           {paginatedData.map((call, cIdx) => {
                             const prods = call.products && call.products.length > 0 ? call.products : [{}];
                             const callSno = (currentPage - 1) * rowsPerPage + cIdx + 1;
@@ -3031,7 +3031,7 @@ const buildEscalationHistoryString = (call, prod) => {
                                   {pIdx === 0 && (
                                     <td
                                       rowSpan={prods.length}
-                                      className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[0.81vw]"
+                                      className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center font-medium text-slate-700 bg-white whitespace-nowrap text-[13px]"
                                     >
                                       {callSno}
                                     </td>
@@ -3039,14 +3039,14 @@ const buildEscalationHistoryString = (call, prod) => {
                                   {pIdx === 0 && (
                                     <td
                                       rowSpan={prods.length}
-                                      className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap bg-white text-slate-700 text-[0.77vw] font-medium leading-normal align-middle"
+                                      className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap bg-white text-slate-700 text-[12px] font-medium leading-normal align-middle"
                                     >
                                       {(() => {
                                         const { date, time } = fmtDateParts(call.createdAt || call.dateTime);
                                         return (
                                           <div className="flex flex-col">
                                             <span>{date}</span>
-                                            {time && <span className="text-[0.71vw] text-slate-500 mt-[0.14vw]">{time}</span>}
+                                            {time && <span className="text-[11px] text-slate-500 mt-[2px]">{time}</span>}
                                           </div>
                                         );
                                       })()}
@@ -3055,16 +3055,16 @@ const buildEscalationHistoryString = (call, prod) => {
                                   {pIdx === 0 && (
                                     <td
                                       rowSpan={prods.length}
-                                      className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white"
+                                      className="py-[11px] px-[11px] border-r border-b border-slate-300 align-middle whitespace-nowrap bg-white"
                                     >
-                                      <div className="flex items-center gap-[0.35vw]">
-                                        <span className="font-mono font-medium text-[0.87vw] text-slate-800 block leading-tight select-text">
+                                      <div className="flex items-center gap-[6px]">
+                                        <span className="font-mono font-medium text-[14px] text-slate-800 block leading-tight select-text">
                                           {call.callNumber}
                                         </span>
                                         {(call.editHistory?.length > 0 || call.isEdited) && (
                                           <CustomTooltip text="This call has edited records" position="top">
-                                            <span className="inline-flex items-center justify-center text-amber-600 hover:text-amber-700 cursor-default p-[0.1vw] transition-colors">
-                                              <Icon icon="solar:pen-new-square-linear" className="w-[0.9vw] h-[0.9vw]" />
+                                            <span className="inline-flex items-center justify-center text-amber-600 hover:text-amber-700 cursor-default p-[2px] transition-colors">
+                                              <Icon icon="solar:pen-new-square-linear" className="w-[14px] h-[14px]" />
                                             </span>
                                           </CustomTooltip>
                                         )}
@@ -3074,14 +3074,14 @@ const buildEscalationHistoryString = (call, prod) => {
                                   {pIdx === 0 && (
                                     <td
                                       rowSpan={prods.length}
-                                      className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap bg-white align-middle"
+                                      className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap bg-white align-middle"
                                     >
                                       {isSelf ? (
-                                        <span className="inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium bg-teal-50 text-teal-700 border border-teal-200 shadow-2xs whitespace-nowrap">
+                                        <span className="inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium bg-teal-50 text-teal-700 border border-teal-200 shadow-2xs whitespace-nowrap">
                                           Self Assigned
                                         </span>
                                       ) : (
-                                        <span className="inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium bg-slate-100 text-slate-600 border border-slate-300 shadow-2xs whitespace-nowrap">
+                                        <span className="inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium bg-slate-100 text-slate-600 border border-slate-300 shadow-2xs whitespace-nowrap">
                                           Registered
                                         </span>
                                       )}
@@ -3090,7 +3090,7 @@ const buildEscalationHistoryString = (call, prod) => {
                                   {pIdx === 0 && (
                                     <td
                                       rowSpan={prods.length}
-                                      className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 max-w-[14vw] bg-white align-middle"
+                                      className="py-[11px] px-[11px] border-r border-b border-slate-300 max-w-[224px] bg-white align-middle"
                                     >
                                       <CustomerInfoCell
                                         customerName={call.customerName}
@@ -3099,17 +3099,17 @@ const buildEscalationHistoryString = (call, prod) => {
                                       />
                                     </td>
                                   )}
-                                  <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 max-w-[13vw]">
+                                  <td className="py-[11px] px-[11px] border-r border-b border-slate-300 max-w-[208px]">
                                     <CustomTooltip
                                       position="top-start"
                                       className="max-w-full"
                                       content={
-                                        <div className="flex flex-col gap-[0.15vw] text-left py-[0.05vw]">
+                                        <div className="flex flex-col gap-[2px] text-left py-[1px]">
                                           <div className="font-medium text-slate-200">
                                             {prod.productModel || prod.itemCode || "—"}
                                           </div>
                                           {prod.serialNumber && (
-                                            <div className="text-[0.69vw] text-sky-300 font-mono border-t border-slate-700/80 pt-[0.15vw] mt-[0.05vw]">
+                                            <div className="text-[11px] text-sky-300 font-mono border-t border-slate-700/80 pt-[2px] mt-[1px]">
                                               <span className="text-slate-400 font-sans">SN: </span>
                                               <span>{prod.serialNumber}</span>
                                             </div>
@@ -3117,36 +3117,36 @@ const buildEscalationHistoryString = (call, prod) => {
                                         </div>
                                       }
                                     >
-                                      <div className="font-medium text-slate-800 text-[0.85vw] truncate cursor-default">
+                                      <div className="font-medium text-slate-800 text-[14px] truncate cursor-default">
                                         {prod.productModel || prod.itemCode || "—"}
                                       </div>
                                     </CustomTooltip>
                                   </td>
-                                  <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap text-slate-700 text-[0.77vw] font-medium leading-normal">
+                                  <td className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap text-slate-700 text-[12px] font-medium leading-normal">
                                     {(() => {
                                       const { date, time } = fmtDateParts(prod._assignedAt || call.createdAt);
                                       return (
                                         <div className="flex flex-col">
                                           <span>{date}</span>
-                                          {time && <span className="text-[0.71vw] text-slate-500 mt-[0.13vw]">{time}</span>}
+                                          {time && <span className="text-[11px] text-slate-500 mt-[2px]">{time}</span>}
                                         </div>
                                       );
                                     })()}
                                   </td>
-                                  <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 whitespace-nowrap text-slate-700 text-[0.77vw] font-medium leading-normal">
+                                  <td className="py-[11px] px-[11px] border-r border-b border-slate-300 whitespace-nowrap text-slate-700 text-[12px] font-medium leading-normal">
                                     {isClosed ? (() => {
                                       const { date, time } = fmtDateParts(prod._productClosure?.closedAt || prod._productClosure?.date);
                                       return (
                                         <div className="flex flex-col">
                                           <span>{date}</span>
-                                          {time && <span className="text-[0.71vw] text-slate-500 mt-[0.13vw]">{time}</span>}
+                                          {time && <span className="text-[11px] text-slate-500 mt-[2px]">{time}</span>}
                                         </div>
                                       );
                                     })() : (
                                       <span className="text-slate-300">—</span>
                                     )}
                                   </td>
-                                  <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-300 text-center whitespace-nowrap">
+                                  <td className="py-[11px] px-[11px] border-r border-b border-slate-300 text-center whitespace-nowrap">
                                     {(() => {
                                       const displayStatus = isClosed ? "Completed" : (cfg.label || "In Progress");
                                       let badgeStyle = "bg-[#6366f1] text-white";
@@ -3162,17 +3162,17 @@ const buildEscalationHistoryString = (call, prod) => {
                                         badgeStyle = "bg-[#5551f3] text-white";
                                       }
                                       return (
-                                        <span className={`inline-flex items-center justify-center px-[1vw] py-[0.35vw] rounded-lg text-[0.77vw] font-medium min-w-[6.2vw] shadow-xs tracking-wide ${badgeStyle}`}>
+                                        <span className={`inline-flex items-center justify-center px-[16px] py-[6px] rounded-lg text-[12px] font-medium min-w-[99px] shadow-xs tracking-wide ${badgeStyle}`}>
                                           {displayStatus}
                                         </span>
                                       );
                                     })()}
                                   </td>
-                                  <td className="py-[0.7vw] px-[0.7vw] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
-                                    <div className="flex items-center justify-center gap-[0.3vw]">
+                                  <td className="py-[11px] px-[11px] border-b border-r border-slate-300 text-center align-middle whitespace-nowrap sticky right-0 bg-white shadow-[-4px_0_10px_-3px_rgba(0,0,0,0.06)]">
+                                    <div className="flex items-center justify-center gap-[5px]">
                                       <button
                                         onClick={() => setSelectedInfoCall(call)}
-                                        className="px-[0.7vw] py-[0.3vw] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-full text-[0.75vw] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                                        className="px-[11px] py-[5px] bg-[#1a73e8] hover:bg-[#1557b0] text-white rounded-full text-[12px] font-medium transition-all cursor-pointer shadow-xs whitespace-nowrap"
                                       >
                                         View Reports
                                       </button>
@@ -3180,18 +3180,18 @@ const buildEscalationHistoryString = (call, prod) => {
                                         <CustomTooltip text="Edit Report" position="top">
                                           <button
                                             onClick={() => handleOpenEditReport(call, prod, pIdx)}
-                                            className="p-[0.35vw] text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
+                                            className="p-[6px] text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
                                           >
-                                            <Edit3 className="w-[0.9vw] h-[0.9vw]" />
+                                            <Edit3 className="w-[14px] h-[14px]" />
                                           </button>
                                         </CustomTooltip>
                                       )}
                                       <CustomTooltip text="View Lifecycle History" position="top-end">
                                         <button
                                           onClick={() => setHistoryModalCall(call)}
-                                          className="p-[0.35vw] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
+                                          className="p-[6px] text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
                                         >
-                                          <History className="w-[0.9vw] h-[0.9vw]" />
+                                          <History className="w-[14px] h-[14px]" />
                                         </button>
                                       </CustomTooltip>
                                     </div>
@@ -3209,8 +3209,8 @@ const buildEscalationHistoryString = (call, prod) => {
             )}
 
             {/* ── Modern Pagination Footer (matching ServiceCall) ────────── */}
-            <div className="flex items-center justify-between px-[0.8vw] py-[0.45vw] border-t border-slate-300 bg-white shrink-0">
-              <div className="text-[0.79vw] text-slate-500 font-medium">
+            <div className="flex items-center justify-between px-[13px] py-[7px] border-t border-slate-300 bg-white shrink-0">
+              <div className="text-[13px] text-slate-500 font-medium">
                 Showing{" "}
                 <span className="font-semibold text-slate-900">
                   {activeDataset.length === 0 ? 0 : (currentPage - 1) * rowsPerPage + 1}
@@ -3225,15 +3225,15 @@ const buildEscalationHistoryString = (call, prod) => {
                 </span>{" "}
                 entries
               </div>
-              <div className="flex items-center gap-[0.5vw]">
+              <div className="flex items-center gap-[8px]">
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className="p-[0.35vw] border border-gray-300 rounded-[0.4vw] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
+                  className="p-[6px] border border-gray-300 rounded-[6px] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
                 >
-                  <ChevronLeft className="w-[0.9vw] h-[0.9vw]" />
+                  <ChevronLeft className="w-[14px] h-[14px]" />
                 </button>
-                <div className="flex gap-[0.3vw]">
+                <div className="flex gap-[5px]">
                   {[...Array(totalPages)].map((_, i) => {
                     const pNum = i + 1;
                     if (
@@ -3246,7 +3246,7 @@ const buildEscalationHistoryString = (call, prod) => {
                         return (
                           <span
                             key={pNum}
-                            className="px-1 text-gray-400 text-[0.8vw]"
+                            className="px-1 text-gray-400 text-[13px]"
                           >
                             ...
                           </span>
@@ -3257,7 +3257,7 @@ const buildEscalationHistoryString = (call, prod) => {
                       <button
                         key={pNum}
                         onClick={() => setCurrentPage(pNum)}
-                        className={`w-[1.7vw] h-[1.7vw] flex items-center justify-center rounded-[0.4vw] text-[0.8vw] font-bold transition-all cursor-pointer ${
+                        className={`w-[27px] h-[27px] flex items-center justify-center rounded-[6px] text-[13px] font-bold transition-all cursor-pointer ${
                           currentPage === pNum
                             ? "bg-[#1a73e8] text-white shadow-2xs"
                             : "bg-white border border-gray-300 text-gray-700 hover:border-blue-400 hover:text-blue-600"
@@ -3271,9 +3271,9 @@ const buildEscalationHistoryString = (call, prod) => {
                 <button
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={currentPage === totalPages || totalPages === 0}
-                  className="p-[0.35vw] border border-gray-300 rounded-[0.4vw] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
+                  className="p-[6px] border border-gray-300 rounded-[6px] hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
                 >
-                  <ChevronRight className="w-[0.9vw] h-[0.9vw]" />
+                  <ChevronRight className="w-[14px] h-[14px]" />
                 </button>
               </div>
             </div>
@@ -3285,29 +3285,29 @@ const buildEscalationHistoryString = (call, prod) => {
       <AnimatePresence>
         {/* Edit Report Modal */}
         {editingReportItem && (
-          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[9999] flex items-center justify-center p-[1vw]">
+          <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[9999] flex items-center justify-center p-[16px]">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.15 }}
-              className="bg-white rounded-[1vw] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] border border-slate-200/90 w-full max-w-[34vw] overflow-hidden flex flex-col font-sans"
+              className="bg-white rounded-[16px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] border border-slate-200/90 w-full max-w-[544px] overflow-hidden flex flex-col font-sans"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="px-[1.4vw] py-[1vw] border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50/40 via-white to-slate-50">
-                <div className="flex items-center gap-[0.75vw]">
-                  <div className="w-[2.2vw] h-[2.2vw] rounded-[0.55vw] bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
-                    <Edit3 className="w-[1vw] h-[1vw]" />
+              <div className="px-[22px] py-[16px] border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50/40 via-white to-slate-50">
+                <div className="flex items-center gap-[12px]">
+                  <div className="w-[35px] h-[35px] rounded-[9px] bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
+                    <Edit3 className="w-[16px] h-[16px]" />
                   </div>
                   <div>
-                    <h3 className="text-[1.05vw] font-semibold text-slate-800 leading-tight">
+                    <h3 className="text-[17px] font-semibold text-slate-800 leading-tight">
                       Edit Submitted Report
                     </h3>
-                    <div className="text-[0.77vw] text-slate-500 font-medium mt-[0.15vw] flex items-center gap-[0.35vw]">
+                    <div className="text-[12px] text-slate-500 font-medium mt-[2px] flex items-center gap-[6px]">
                       <span className="font-medium text-[#6e000a] font-mono">{editingReportItem.callNumber}</span>
                       <span className="text-slate-300">•</span>
-                      <span className="truncate max-w-[18vw] text-slate-600">
+                      <span className="truncate max-w-[288px] text-slate-600">
                         {editingReportItem.product.productModel || editingReportItem.product.productDescription || editingReportItem.product.itemCode || "Equipment"}
                       </span>
                     </div>
@@ -3316,46 +3316,46 @@ const buildEscalationHistoryString = (call, prod) => {
                 <button
                   type="button"
                   onClick={() => setEditingReportItem(null)}
-                  className="p-[0.35vw] text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
+                  className="p-[6px] text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors cursor-pointer"
                 >
-                  <X className="w-[1.05vw] h-[1.05vw]" />
+                  <X className="w-[17px] h-[17px]" />
                 </button>
               </div>
 
               {/* Form Body */}
-              <form onSubmit={handleSaveEditReport} className="p-[1.4vw] flex flex-col gap-[1.1vw]">
+              <form onSubmit={handleSaveEditReport} className="p-[22px] flex flex-col gap-[18px]">
                 {/* Status Segmented Selection (from ProductClosurePanel / Response modal) */}
-                <div className="flex flex-col gap-[0.35vw]">
-                  <label className="text-[0.81vw] font-medium text-slate-700">
+                <div className="flex flex-col gap-[6px]">
+                  <label className="text-[13px] font-medium text-slate-700">
                     Report Outcome / Status
                   </label>
-                  <div className="flex items-center gap-[0.4vw] w-full">
+                  <div className="flex items-center gap-[6px] w-full">
                     {[
                       {
                         k: "Resolved",
                         l: "Resolve",
-                        icon: <CheckCircle2 className="w-[0.85vw] h-[0.85vw]" />,
+                        icon: <CheckCircle2 className="w-[14px] h-[14px]" />,
                         activeStyle: "bg-emerald-600 text-white border-emerald-600 shadow-sm",
                         hoverStyle: "hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300",
                       },
                       {
                         k: "Pending",
                         l: "Pending",
-                        icon: <PauseCircle className="w-[0.85vw] h-[0.85vw]" />,
+                        icon: <PauseCircle className="w-[14px] h-[14px]" />,
                         activeStyle: "bg-amber-600 text-white border-amber-600 shadow-sm",
                         hoverStyle: "hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300",
                       },
                       {
                         k: "Field Visit Required",
                         l: "Field Visit",
-                        icon: <MapPin className="w-[0.85vw] h-[0.85vw]" />,
+                        icon: <MapPin className="w-[14px] h-[14px]" />,
                         activeStyle: "bg-indigo-600 text-white border-indigo-600 shadow-sm",
                         hoverStyle: "hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-300",
                       },
                       {
                         k: "Supporting",
                         l: "Support",
-                        icon: <LifeBuoy className="w-[0.85vw] h-[0.85vw]" />,
+                        icon: <LifeBuoy className="w-[14px] h-[14px]" />,
                         activeStyle: "bg-blue-600 text-white border-blue-600 shadow-sm",
                         hoverStyle: "hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300",
                       },
@@ -3364,7 +3364,7 @@ const buildEscalationHistoryString = (call, prod) => {
                             {
                               k: "ReverseEscalate",
                               l: "Reverse Escalate",
-                              icon: <RotateCcw className="w-[0.85vw] h-[0.85vw]" />,
+                              icon: <RotateCcw className="w-[14px] h-[14px]" />,
                               activeStyle: "bg-rose-600 text-white border-rose-600 shadow-sm",
                               hoverStyle: "hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300",
                             },
@@ -3377,7 +3377,7 @@ const buildEscalationHistoryString = (call, prod) => {
                           type="button"
                           key={tab.k}
                           onClick={() => setEditForm((prev) => ({ ...prev, status: tab.k }))}
-                          className={`flex-1 min-w-0 flex items-center justify-center gap-[0.3vw] py-[0.5vw] px-[0.4vw] rounded-[0.45vw] border text-[0.79vw] font-medium transition-all cursor-pointer shadow-2xs whitespace-nowrap ${
+                          className={`flex-1 min-w-0 flex items-center justify-center gap-[5px] py-[8px] px-[6px] rounded-[7px] border text-[13px] font-medium transition-all cursor-pointer shadow-2xs whitespace-nowrap ${
                             isActive
                               ? tab.activeStyle
                               : `bg-white border-slate-200 text-slate-650 ${tab.hoverStyle}`
@@ -3393,8 +3393,8 @@ const buildEscalationHistoryString = (call, prod) => {
 
                 {/* Reverse Escalate Info Notice (if ReverseEscalate selected) */}
                 {editForm.status === "ReverseEscalate" && (
-                  <div className="bg-rose-50/70 border border-rose-200/80 rounded-[0.55vw] p-[0.75vw] text-[0.77vw] text-rose-800 flex items-center gap-[0.5vw]">
-                    <RotateCcw className="w-[0.85vw] h-[0.85vw] text-rose-600 shrink-0" />
+                  <div className="bg-rose-50/70 border border-rose-200/80 rounded-[9px] p-[12px] text-[12px] text-rose-800 flex items-center gap-[8px]">
+                    <RotateCcw className="w-[14px] h-[14px] text-rose-600 shrink-0" />
                     <span>
                       This report will be sent back to previous assignee:{" "}
                       <strong className="font-semibold text-rose-950">
@@ -3405,8 +3405,8 @@ const buildEscalationHistoryString = (call, prod) => {
                 )}
 
                 {/* Resolution / Outcome Remarks */}
-                <div className="flex flex-col gap-[0.3vw]">
-                  <label className="text-[0.81vw] font-medium text-slate-700 flex items-center justify-between">
+                <div className="flex flex-col gap-[5px]">
+                  <label className="text-[13px] font-medium text-slate-700 flex items-center justify-between">
                     <span>
                       {editForm.status === "Resolved"
                         ? "Resolution Details / Solution Notes"
@@ -3417,7 +3417,7 @@ const buildEscalationHistoryString = (call, prod) => {
                         : "Report Remarks / Findings"}{" "}
                       <span className="text-rose-500">*</span>
                     </span>
-                    <span className="text-[0.73vw] text-slate-400 font-medium">Mandatory</span>
+                    <span className="text-[12px] text-slate-400 font-medium">Mandatory</span>
                   </label>
                   <textarea
                     rows={3}
@@ -3429,18 +3429,18 @@ const buildEscalationHistoryString = (call, prod) => {
                         ? "Enter reason for sending this report back to the previous engineer..."
                         : "Enter comprehensive findings, steps taken, or reason..."
                     }
-                    className="w-full px-[0.8vw] py-[0.55vw] text-[0.81vw] border border-slate-200 rounded-[0.45vw] outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 text-slate-800 font-medium resize-none placeholder:text-slate-400 transition-all bg-white hover:border-slate-300"
+                    className="w-full px-[13px] py-[9px] text-[13px] border border-slate-200 rounded-[7px] outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 text-slate-800 font-medium resize-none placeholder:text-slate-400 transition-all bg-white hover:border-slate-300"
                   />
                 </div>
 
                 {/* Mandatory Edit Reason (only needed when updating report, not when reverse escalating) */}
                 {editForm.status !== "ReverseEscalate" && (
-                  <div className="flex flex-col gap-[0.3vw]">
-                    <label className="text-[0.81vw] font-medium text-slate-700 flex items-center justify-between">
+                  <div className="flex flex-col gap-[5px]">
+                    <label className="text-[13px] font-medium text-slate-700 flex items-center justify-between">
                       <span>
                         Mandatory Reason for Editing Report <span className="text-rose-500">*</span>
                       </span>
-                      <span className="text-[0.73vw] text-slate-400 font-medium">Required for audit trail</span>
+                      <span className="text-[12px] text-slate-400 font-medium">Required for audit trail</span>
                     </label>
                     <input
                       type="text"
@@ -3448,18 +3448,18 @@ const buildEscalationHistoryString = (call, prod) => {
                       value={editForm.editReason}
                       onChange={(e) => setEditForm((prev) => ({ ...prev, editReason: e.target.value }))}
                       placeholder="e.g. Corrected faulty capacitor replaced details, customer update..."
-                      className="w-full px-[0.8vw] py-[0.55vw] text-[0.81vw] border border-slate-200 rounded-[0.45vw] outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 text-slate-800 font-medium placeholder:text-slate-400 transition-all bg-white hover:border-slate-300"
+                      className="w-full px-[13px] py-[9px] text-[13px] border border-slate-200 rounded-[7px] outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/10 text-slate-800 font-medium placeholder:text-slate-400 transition-all bg-white hover:border-slate-300"
                     />
                   </div>
                 )}
 
                 {/* Footer Buttons */}
-                <div className="pt-[0.8vw] flex items-center justify-end gap-[0.6vw] border-t border-slate-100">
+                <div className="pt-[13px] flex items-center justify-end gap-[10px] border-t border-slate-100">
                   <button
                     type="button"
                     disabled={isSubmittingEdit}
                     onClick={() => setEditingReportItem(null)}
-                    className="px-[0.95vw] py-[0.45vw] text-[0.8vw] font-medium text-slate-600 hover:text-slate-800 bg-slate-100/70 hover:bg-slate-200/70 rounded-[0.4vw] transition-colors cursor-pointer"
+                    className="px-[15px] py-[7px] text-[13px] font-medium text-slate-600 hover:text-slate-800 bg-slate-100/70 hover:bg-slate-200/70 rounded-[6px] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -3470,7 +3470,7 @@ const buildEscalationHistoryString = (call, prod) => {
                       !editForm.remarks.trim() ||
                       (editForm.status !== "ReverseEscalate" && !editForm.editReason.trim())
                     }
-                    className={`px-[1.1vw] py-[0.45vw] text-[0.8vw] font-semibold text-white rounded-[0.4vw] transition-all cursor-pointer flex items-center gap-[0.35vw] shadow-sm disabled:opacity-50 active:scale-98 ${
+                    className={`px-[18px] py-[7px] text-[13px] font-semibold text-white rounded-[6px] transition-all cursor-pointer flex items-center gap-[6px] shadow-sm disabled:opacity-50 active:scale-98 ${
                       editForm.status === "ReverseEscalate"
                         ? "bg-rose-600 hover:bg-rose-700 active:bg-rose-800 shadow-rose-500/20"
                         : "bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 shadow-indigo-500/20"

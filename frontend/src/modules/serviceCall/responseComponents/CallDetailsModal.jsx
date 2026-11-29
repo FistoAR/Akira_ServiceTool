@@ -217,32 +217,32 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
   const priorityCfg = getPriorityBadge(call.priority || "Medium");
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-[1.5vw] animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-[24px] animate-in fade-in duration-200">
       <motion.div
         initial={{ opacity: 0, scale: 0.97, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 10 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="bg-slate-50 rounded-[1.2vw] shadow-2xl border border-slate-200 w-full max-w-[58vw] h-[84vh] max-h-[88vh] flex flex-col overflow-hidden font-sans"
+        className="bg-slate-50 rounded-[19px] shadow-2xl border border-slate-200 w-full max-w-[928px] h-[84vh] max-h-[88vh] flex flex-col overflow-hidden font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── HEADER ──────────────────────────────────────────────────────── */}
-        <div className="px-[1.6vw] pt-[1vw] border-b border-slate-200/80 bg-slate-50/90 shrink-0 space-y-[0.8vw]">
+        <div className="px-[26px] pt-[16px] border-b border-slate-200/80 bg-slate-50/90 shrink-0 space-y-[13px]">
           {/* Top Row: Call ID, Chips & Close button */}
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-[0.75vw]">
-              <div className="w-[2.4vw] h-[2.4vw] rounded-[0.55vw] bg-[#1B539A] flex items-center justify-center text-white shadow-sm shrink-0">
-                <FileText className="w-[1.2vw] h-[1.2vw]" />
+            <div className="flex items-center gap-[12px]">
+              <div className="w-[38px] h-[38px] rounded-[9px] bg-[#1B539A] flex items-center justify-center text-white shadow-sm shrink-0">
+                <FileText className="w-[19px] h-[19px]" />
               </div>
 
               <div>
-                <div className="flex items-center gap-[0.6vw] flex-wrap">
-                  <span className="font-mono font-bold text-[1.1vw] text-slate-900 tracking-tight">
+                <div className="flex items-center gap-[10px] flex-wrap">
+                  <span className="font-mono font-bold text-[18px] text-slate-900 tracking-tight">
                     {call.callNumber || "Service Call"}
                   </span>
 
                   {/* Plain text status & priority */}
-                  <div className="flex items-center gap-[0.45vw] text-[0.81vw] text-slate-500 font-medium">
+                  <div className="flex items-center gap-[7px] text-[13px] text-slate-500 font-medium">
                     {(!isSelfAssigned || (statusCfg.label !== "Assigned" && statusCfg.label !== "Registered")) && (
                       <>
                         <span className="text-slate-300">•</span>
@@ -268,8 +268,8 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                   </div>
                 </div>
 
-                <div className="text-[0.77vw] text-slate-700 font-medium mt-[0.3vw] flex items-center gap-[0.35vw]">
-                  <Clock className="w-[0.68vw] h-[0.68vw] text-amber-900/70 shrink-0" />
+                <div className="text-[12px] text-slate-700 font-medium mt-[5px] flex items-center gap-[6px]">
+                  <Clock className="w-[11px] h-[11px] text-amber-900/70 shrink-0" />
                   <span>
                     Registered on <span className="text-amber-900 font-medium">{fmtDate(call.dateTime || call.createdAt)}</span>
                   </span>
@@ -289,15 +289,15 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="p-[0.45vw] text-slate-700 hover:text-slate-950 hover:bg-slate-200/70 rounded-full transition-colors cursor-pointer"
+              className="p-[7px] text-slate-700 hover:text-slate-950 hover:bg-slate-200/70 rounded-full transition-colors cursor-pointer"
               title="Close modal"
             >
-              <X className="w-[1.1vw] h-[1.1vw]" />
+              <X className="w-[18px] h-[18px]" />
             </button>
           </div>
 
           {/* Bottom Row: Classic Line Tab View */}
-          <div className="flex items-center gap-[1.6vw] pt-[0.2vw] -mb-[1px]">
+          <div className="flex items-center gap-[26px] pt-[3px] -mb-[1px]">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -306,17 +306,17 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-[0.4vw] pb-[0.65vw] text-[0.83vw] transition-all cursor-pointer relative ${
+                  className={`flex items-center gap-[6px] pb-[10px] text-[13px] transition-all cursor-pointer relative ${
                     isActive
                       ? "text-[#1B539A] font-bold"
                       : "text-slate-700 hover:text-slate-950 font-semibold"
                   }`}
                 >
-                  <Icon className={`w-[0.85vw] h-[0.85vw] ${isActive ? "text-[#1B539A]" : "text-slate-700"}`} />
+                  <Icon className={`w-[14px] h-[14px] ${isActive ? "text-[#1B539A]" : "text-slate-700"}`} />
                   <span>{tab.label}</span>
                   {tab.count !== null && (
                     <span
-                      className={`text-[0.71vw] font-bold px-[0.4vw] py-[0.05vw] rounded-full transition-colors ${
+                      className={`text-[11px] font-bold px-[6px] py-[1px] rounded-full transition-colors ${
                         isActive
                           ? "bg-[#1B539A]/15 text-[#1B539A]"
                           : "bg-slate-200 text-slate-800"
@@ -339,31 +339,31 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
         </div>
 
         {/* ── MODAL BODY ──────────────────────────────────────────────────── */}
-        <div className="p-[1.6vw] overflow-y-auto flex-1 min-h-0 bg-slate-100/70 space-y-[1.2vw]">
+        <div className="p-[26px] overflow-y-auto flex-1 min-h-0 bg-slate-100/70 space-y-[19px]">
           {/* TAB 1: OVERVIEW */}
           {activeTab === "overview" && (
-            <div className="space-y-[1.2vw]">
+            <div className="space-y-[19px]">
               {/* Customer & Call Attributes Cards */}
-              <div className="grid grid-cols-2 gap-[1.2vw] items-stretch">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[19px] items-stretch">
                 {/* 1. Customer Details Card */}
-                <div className="bg-white border-2 border-slate-300 rounded-[0.8vw] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] flex flex-col justify-start overflow-hidden">
-                  <div className="flex items-center justify-between px-[1.1vw] py-[0.7vw] bg-[#1B539A]/[0.04] border-b-2 border-slate-200">
-                    <div className="flex items-center gap-[0.4vw] text-[0.85vw] font-bold text-slate-900">
-                      <div className="p-[0.28vw] rounded-[0.35vw] bg-[#1B539A]/10 text-[#1B539A]">
-                        <Building2 className="w-[0.85vw] h-[0.85vw]" />
+                <div className="bg-white border-2 border-slate-300 rounded-[13px] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] flex flex-col justify-start overflow-hidden">
+                  <div className="flex items-center justify-between px-[18px] py-[11px] bg-[#1B539A]/[0.04] border-b-2 border-slate-200">
+                    <div className="flex items-center gap-[6px] text-[14px] font-bold text-slate-900">
+                      <div className="p-[4px] rounded-[6px] bg-[#1B539A]/10 text-[#1B539A]">
+                        <Building2 className="w-[14px] h-[14px]" />
                       </div>
                       <span>Customer Details</span>
                     </div>
                     {call.partyCode && (
-                      <span className="font-mono text-[0.73vw] font-bold text-[#1B539A] bg-[#1B539A]/10 px-[0.4vw] py-[0.08vw] rounded border-2 border-[#1B539A]/30">
+                      <span className="font-mono text-[12px] font-bold text-[#1B539A] bg-[#1B539A]/10 px-[6px] py-[1px] rounded border-2 border-[#1B539A]/30">
                         {call.partyCode}
                       </span>
                     )}
                   </div>
 
-                  <div className="p-[1.1vw] space-y-[0.6vw] text-[0.81vw]">
-                    <div className="flex items-start gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                  <div className="p-[18px] space-y-[10px] text-[13px]">
+                    <div className="flex items-start gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Customer Name</span>
                         <span>:</span>
                       </span>
@@ -373,28 +373,28 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                     </div>
 
                     {call.customerType && (
-                      <div className="flex items-center gap-[0.6vw]">
-                        <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                      <div className="flex items-center gap-[10px]">
+                        <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                           <span>Customer Type</span>
                           <span>:</span>
                         </span>
-                        <span className={`px-[0.45vw] py-[0.08vw] rounded-full text-[0.73vw] font-medium border ${getCustomerTypePill(call.customerType)}`}>
+                        <span className={`px-[7px] py-[1px] rounded-full text-[12px] font-medium border ${getCustomerTypePill(call.customerType)}`}>
                           {call.customerType}
                         </span>
                       </div>
                     )}
 
-                    <div className="flex items-center gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                    <div className="flex items-center gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Contact Number</span>
                         <span>:</span>
                       </span>
                       {call.contactNumber ? (
                         <a
                           href={`tel:${call.contactNumber}`}
-                          className="font-medium text-[#1B539A] hover:underline flex items-center gap-[0.25vw] transition-colors"
+                          className="font-medium text-[#1B539A] hover:underline flex items-center gap-[4px] transition-colors"
                         >
-                          <Phone className="w-[0.65vw] h-[0.65vw] text-[#1B539A] shrink-0" />
+                          <Phone className="w-[10px] h-[10px] text-[#1B539A] shrink-0" />
                           <span>{call.contactNumber}</span>
                         </a>
                       ) : (
@@ -403,8 +403,8 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                     </div>
 
                     {call.contactPerson && (
-                      <div className="flex items-center gap-[0.6vw]">
-                        <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                      <div className="flex items-center gap-[10px]">
+                        <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                           <span>Contact Person</span>
                           <span>:</span>
                         </span>
@@ -413,35 +413,35 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                     )}
 
                     {call.emailId && (
-                      <div className="flex items-center gap-[0.6vw]">
-                        <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                      <div className="flex items-center gap-[10px]">
+                        <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                           <span>Email Address</span>
                           <span>:</span>
                         </span>
                         <a
                           href={`mailto:${call.emailId}`}
-                          className="font-medium text-[#1B539A] hover:underline flex items-center gap-[0.25vw]"
+                          className="font-medium text-[#1B539A] hover:underline flex items-center gap-[4px]"
                         >
-                          <Mail className="w-[0.65vw] h-[0.65vw] text-[#1B539A] shrink-0" />
+                          <Mail className="w-[10px] h-[10px] text-[#1B539A] shrink-0" />
                           <span>{call.emailId}</span>
                         </a>
                       </div>
                     )}
 
-                    <div className="flex items-start gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                    <div className="flex items-start gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Location</span>
                         <span>:</span>
                       </span>
-                      <span className="font-medium text-slate-900 flex items-start gap-[0.25vw] flex-1 leading-snug">
-                        <MapPin className="w-[0.65vw] h-[0.65vw] text-slate-600 shrink-0 mt-[0.12vw]" />
+                      <span className="font-medium text-slate-900 flex items-start gap-[4px] flex-1 leading-snug">
+                        <MapPin className="w-[10px] h-[10px] text-slate-600 shrink-0 mt-[2px]" />
                         <span>{call.location || "—"}</span>
                       </span>
                     </div>
 
                     {call.site && (
-                      <div className="flex items-center gap-[0.6vw]">
-                        <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                      <div className="flex items-center gap-[10px]">
+                        <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                           <span>Site / Branch</span>
                           <span>:</span>
                         </span>
@@ -452,40 +452,40 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                 </div>
 
                 {/* 2. Call Attributes Card */}
-                <div className="bg-white border-2 border-slate-300 rounded-[0.8vw] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] flex flex-col justify-start overflow-hidden">
-                  <div className="flex items-center justify-between px-[1.1vw] py-[0.7vw] bg-[#1B539A]/[0.04] border-b-2 border-slate-200">
-                    <div className="flex items-center gap-[0.4vw] text-[0.85vw] font-bold text-slate-900">
-                      <div className="p-[0.28vw] rounded-[0.35vw] bg-[#1B539A]/10 text-[#1B539A]">
-                        <Briefcase className="w-[0.85vw] h-[0.85vw]" />
+                <div className="bg-white border-2 border-slate-300 rounded-[13px] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] flex flex-col justify-start overflow-hidden">
+                  <div className="flex items-center justify-between px-[18px] py-[11px] bg-[#1B539A]/[0.04] border-b-2 border-slate-200">
+                    <div className="flex items-center gap-[6px] text-[14px] font-bold text-slate-900">
+                      <div className="p-[4px] rounded-[6px] bg-[#1B539A]/10 text-[#1B539A]">
+                        <Briefcase className="w-[14px] h-[14px]" />
                       </div>
                       <span>Call Attributes</span>
                     </div>
-                    <span className="font-bold text-[0.73vw] text-slate-800 bg-white px-[0.4vw] py-[0.08vw] rounded border-2 border-slate-300">
+                    <span className="font-bold text-[12px] text-slate-800 bg-white px-[6px] py-[1px] rounded border-2 border-slate-300">
                       {products.length} Product{products.length > 1 ? "s" : ""}
                     </span>
                   </div>
 
-                  <div className="p-[1.1vw] space-y-[0.6vw] text-[0.81vw]">
-                    <div className="flex items-center gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                  <div className="p-[18px] space-y-[10px] text-[13px]">
+                    <div className="flex items-center gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Call Mode</span>
                         <span>:</span>
                       </span>
                       <span className="font-medium text-slate-900">{call.mode || "Phone"}</span>
                     </div>
 
-                    <div className="flex items-center gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                    <div className="flex items-center gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Current Engineer</span>
                         <span>:</span>
                       </span>
-                      <span className="font-medium text-[#1B539A] bg-[#1B539A]/10 px-[0.45vw] py-[0.1vw] rounded text-[0.79vw] border border-[#1B539A]/20">
+                      <span className="font-medium text-[#1B539A] bg-[#1B539A]/10 px-[7px] py-[2px] rounded text-[13px] border border-[#1B539A]/20">
                         {call.currentEngineerName || "Unassigned"}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                    <div className="flex items-center gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Department</span>
                         <span>:</span>
                       </span>
@@ -494,8 +494,8 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                    <div className="flex items-center gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Registered By</span>
                         <span>:</span>
                       </span>
@@ -504,8 +504,8 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-[0.6vw]">
-                      <span className="text-[#530000] font-semibold w-[7.8vw] shrink-0 flex justify-between">
+                    <div className="flex items-center gap-[10px]">
+                      <span className="text-[#530000] font-semibold w-[125px] shrink-0 flex justify-between">
                         <span>Registered Date</span>
                         <span>:</span>
                       </span>
@@ -518,25 +518,25 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
               </div>
 
               {/* Quick Products Summary Section */}
-              <div className="bg-white border-2 border-slate-300 rounded-[0.8vw] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] overflow-hidden">
-                <div className="px-[1.1vw] py-[0.7vw] bg-[#1B539A]/[0.04] border-b-2 border-slate-200 text-[0.85vw] font-bold text-slate-900 flex items-center justify-between">
-                  <span className="flex items-center gap-[0.4vw]">
-                    <div className="p-[0.28vw] rounded-[0.35vw] bg-[#1B539A]/10 text-[#1B539A]">
-                      <Wrench className="w-[0.85vw] h-[0.85vw]" />
+              <div className="bg-white border-2 border-slate-300 rounded-[13px] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="px-[18px] py-[11px] bg-[#1B539A]/[0.04] border-b-2 border-slate-200 text-[14px] font-bold text-slate-900 flex items-center justify-between">
+                  <span className="flex items-center gap-[6px]">
+                    <div className="p-[4px] rounded-[6px] bg-[#1B539A]/10 text-[#1B539A]">
+                      <Wrench className="w-[14px] h-[14px]" />
                     </div>
                     <span>Product Summary ({products.length})</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setActiveTab("products")}
-                    className="text-[0.77vw] text-[#1B539A] font-bold hover:underline flex items-center gap-[0.15vw] transition-colors cursor-pointer group"
+                    className="text-[12px] text-[#1B539A] font-bold hover:underline flex items-center gap-[2px] transition-colors cursor-pointer group"
                   >
                     <span>View Details</span>
-                    <ChevronRight className="w-[0.7vw] h-[0.7vw] group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="w-[11px] h-[11px] group-hover:translate-x-0.5 transition-transform" />
                   </button>
                 </div>
 
-                <div className="p-[0.8vw] divide-y divide-slate-200">
+                <div className="p-[13px] divide-y divide-slate-200">
                   {products.map((p, idx) => {
                     const closureStatus = p._productClosure?.status || (p._resolved ? "Resolved" : "Open");
                     const pStatusCfg = getStatusBadge(closureStatus);
@@ -544,17 +544,17 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                     return (
                       <div
                         key={idx}
-                        className="p-[0.6vw] first:pt-[0.3vw] last:pb-[0.3vw] flex items-center justify-between text-[0.81vw] hover:bg-slate-50/90 rounded-[0.5vw] transition-colors"
+                        className="p-[10px] first:pt-[5px] last:pb-[5px] flex items-center justify-between text-[13px] hover:bg-slate-50/90 rounded-[8px] transition-colors"
                       >
-                        <div className="flex items-center gap-[0.75vw]">
-                          <span className="w-[1.6vw] h-[1.6vw] rounded bg-slate-100 text-slate-800 font-bold flex items-center justify-center text-[0.73vw] border border-slate-300">
+                        <div className="flex items-center gap-[12px]">
+                          <span className="w-[26px] h-[26px] rounded bg-slate-100 text-slate-800 font-bold flex items-center justify-center text-[12px] border border-slate-300">
                             #{idx + 1}
                           </span>
                           <div>
-                            <div className="font-medium text-slate-900 text-[0.83vw]">
+                            <div className="font-medium text-slate-900 text-[13px]">
                               {p.productModel || p.productName || p.itemCode || "Product"}
                             </div>
-                            <div className="text-[0.73vw] text-slate-700 font-mono mt-[0.05vw] flex items-center gap-[0.35vw]">
+                            <div className="text-[12px] text-slate-700 font-mono mt-[1px] flex items-center gap-[6px]">
                               <span><strong className="font-semibold text-slate-800">SN:</strong> <span className="text-slate-900 font-medium">{p.serialNumber || "N/A"}</span></span>
                               <span className="text-slate-400">•</span>
                               <span><strong className="font-semibold text-slate-800">Segment:</strong> <span className="text-slate-900 font-medium">{p.productSegment || "General"}</span></span>
@@ -562,14 +562,14 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-[0.6vw]">
+                        <div className="flex items-center gap-[10px]">
                           {p.errorCode && (
-                            <span className="px-[0.4vw] py-[0.08vw] bg-rose-50 border border-rose-300 text-rose-800 font-mono font-bold text-[0.73vw] rounded">
+                            <span className="px-[6px] py-[1px] bg-rose-50 border border-rose-300 text-rose-800 font-mono font-bold text-[12px] rounded">
                               Err: {p.errorCode}
                             </span>
                           )}
-                          <span className={`inline-flex items-center gap-[0.25vw] px-[0.55vw] py-[0.12vw] rounded-full text-[0.71vw] font-bold border uppercase tracking-wide ${pStatusCfg.pill}`}>
-                            <span className={`w-[0.32vw] h-[0.32vw] rounded-full ${pStatusCfg.dot}`} />
+                          <span className={`inline-flex items-center gap-[4px] px-[9px] py-[2px] rounded-full text-[11px] font-bold border uppercase tracking-wide ${pStatusCfg.pill}`}>
+                            <span className={`w-[5px] h-[5px] rounded-full ${pStatusCfg.dot}`} />
                             {pStatusCfg.label}
                           </span>
                         </div>
@@ -583,7 +583,7 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
 
           {/* TAB 2: PRODUCTS DETAILED */}
           {activeTab === "products" && (
-            <div className="space-y-[1vw]">
+            <div className="space-y-[16px]">
               {products.map((p, idx) => {
                 const closure = p._productClosure || {};
                 const closureStatus = closure.status || (p._resolved ? "Resolved" : "Open");
@@ -592,84 +592,84 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
                 return (
                   <div
                     key={idx}
-                    className="bg-white border-2 border-slate-300 rounded-[0.8vw] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] overflow-hidden"
+                    className="bg-white border-2 border-slate-300 rounded-[13px] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] overflow-hidden"
                   >
                     {/* Header Banner */}
-                    <div className="flex items-center justify-between px-[1.2vw] py-[0.75vw] bg-[#1B539A]/[0.04] border-b-2 border-slate-200">
-                      <div className="flex items-center gap-[0.6vw]">
-                        <span className="w-[1.6vw] h-[1.6vw] rounded bg-[#1B539A]/10 text-[#1B539A] font-bold text-[0.75vw] flex items-center justify-center border-2 border-[#1B539A]/30">
+                    <div className="flex items-center justify-between px-[19px] py-[12px] bg-[#1B539A]/[0.04] border-b-2 border-slate-200">
+                      <div className="flex items-center gap-[10px]">
+                        <span className="w-[26px] h-[26px] rounded bg-[#1B539A]/10 text-[#1B539A] font-bold text-[12px] flex items-center justify-center border-2 border-[#1B539A]/30">
                           #{idx + 1}
                         </span>
-                        <h4 className="text-[0.93vw] font-bold text-slate-900">
+                        <h4 className="text-[15px] font-bold text-slate-900">
                           {p.productModel || p.productName || p.itemCode || "Item"}
                         </h4>
                       </div>
 
-                      <span className={`inline-flex items-center gap-[0.25vw] px-[0.55vw] py-[0.12vw] rounded-full text-[0.71vw] font-bold border-2 uppercase tracking-wide ${pStatusCfg.pill}`}>
-                        <span className={`w-[0.32vw] h-[0.32vw] rounded-full ${pStatusCfg.dot}`} />
+                      <span className={`inline-flex items-center gap-[4px] px-[9px] py-[2px] rounded-full text-[11px] font-bold border-2 uppercase tracking-wide ${pStatusCfg.pill}`}>
+                        <span className={`w-[5px] h-[5px] rounded-full ${pStatusCfg.dot}`} />
                         {pStatusCfg.label}
                       </span>
                     </div>
 
-                    <div className="p-[1.2vw] space-y-[0.9vw]">
+                    <div className="p-[19px] space-y-[14px]">
                       {/* Clean Inline Specs Row */}
-                      <div className="grid grid-cols-4 gap-[1.2vw] py-[0.4vw] border-b-2 border-slate-200 text-[0.81vw]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[19px] py-[6px] border-b-2 border-slate-200 text-[13px]">
                         <div>
-                          <span className="text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider block">Serial Number</span>
-                          <span className="font-mono font-medium text-slate-900 mt-[0.1vw] block">
+                          <span className="text-[11px] font-semibold text-[#530000] uppercase tracking-wider block">Serial Number</span>
+                          <span className="font-mono font-medium text-slate-900 mt-[2px] block">
                             {p.serialNumber || "—"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider block">Product Segment</span>
-                          <span className="font-medium text-slate-900 mt-[0.1vw] block">
+                          <span className="text-[11px] font-semibold text-[#530000] uppercase tracking-wider block">Product Segment</span>
+                          <span className="font-medium text-slate-900 mt-[2px] block">
                             {p.productSegment || "—"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider block">Warranty Status</span>
-                          <span className="font-medium text-slate-900 mt-[0.1vw] block">
+                          <span className="text-[11px] font-semibold text-[#530000] uppercase tracking-wider block">Warranty Status</span>
+                          <span className="font-medium text-slate-900 mt-[2px] block">
                             {p.warrantyStatus || "In Warranty"}
                           </span>
                         </div>
                         <div>
-                          <span className="text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider block">Error Code</span>
-                          <span className="font-mono font-medium text-rose-600 mt-[0.1vw] block">
+                          <span className="text-[11px] font-semibold text-[#530000] uppercase tracking-wider block">Error Code</span>
+                          <span className="font-mono font-medium text-rose-600 mt-[2px] block">
                             {p.errorCode || "—"}
                           </span>
                         </div>
                       </div>
 
                       {/* Reported Issue */}
-                      <div className="space-y-[0.25vw]">
-                        <span className="text-[0.71vw] font-semibold text-[#530000] uppercase tracking-wider block">
+                      <div className="space-y-[4px]">
+                        <span className="text-[11px] font-semibold text-[#530000] uppercase tracking-wider block">
                           Reported Issue
                         </span>
-                        <div className="text-[0.81vw] text-slate-900 leading-relaxed font-medium">
+                        <div className="text-[13px] text-slate-900 leading-relaxed font-medium">
                           {p.callDescription ? p.callDescription : <span className="text-slate-500 italic">No specific issue description entered.</span>}
                         </div>
                       </div>
 
                       {/* Closure Report Section (Minimalist Alert) */}
                       {closure.status && (
-                        <div className="bg-emerald-50/60 border-2 border-emerald-300 rounded-[0.55vw] p-[0.8vw] space-y-[0.35vw]">
+                        <div className="bg-emerald-50/60 border-2 border-emerald-300 rounded-[9px] p-[13px] space-y-[6px]">
                           <div className="flex items-center justify-between">
-                            <span className="text-[0.79vw] font-bold text-emerald-900 flex items-center gap-[0.3vw]">
-                              <CheckCircle2 className="w-[0.75vw] h-[0.75vw] text-emerald-700" />
+                            <span className="text-[13px] font-bold text-emerald-900 flex items-center gap-[5px]">
+                              <CheckCircle2 className="w-[12px] h-[12px] text-emerald-700" />
                               Closure Report ({closure.status})
                             </span>
                             {closure.resolutionType && (
-                              <span className="text-[0.71vw] font-bold bg-white text-emerald-800 px-[0.4vw] py-[0.08vw] rounded border-2 border-emerald-300">
+                              <span className="text-[11px] font-bold bg-white text-emerald-800 px-[6px] py-[1px] rounded border-2 border-emerald-300">
                                 {closure.resolutionType}
                               </span>
                             )}
                           </div>
                           {closure.remarks && (
-                            <div className="text-[0.81vw] text-emerald-950 font-medium leading-relaxed">
+                            <div className="text-[13px] text-emerald-950 font-medium leading-relaxed">
                               {closure.remarks}
                             </div>
                           )}
-                          <div className="text-[0.73vw] text-emerald-800 font-bold pt-[0.1vw]">
+                          <div className="text-[12px] text-emerald-800 font-bold pt-[2px]">
                             Closed by: <span className="text-emerald-950 font-black">{closure.closedByName || closure.userName || "Engineer"}</span>
                             {closure.closedAt && ` on ${fmtDate(closure.closedAt)}`}
                           </div>
@@ -684,10 +684,10 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
 
           {/* TAB 3: AUDIT TIMELINE */}
           {activeTab === "timeline" && (
-            <div className="bg-white border-2 border-slate-300 rounded-[0.8vw] p-[1.1vw] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] space-y-[0.9vw]">
-              <div className="text-[0.85vw] font-bold text-slate-900 pb-[0.6vw] border-b-2 border-slate-200 flex items-center gap-[0.4vw]">
-                <div className="p-[0.28vw] rounded-[0.35vw] bg-indigo-50 text-indigo-700">
-                  <Activity className="w-[0.85vw] h-[0.85vw]" />
+            <div className="bg-white border-2 border-slate-300 rounded-[13px] p-[18px] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)] space-y-[14px]">
+              <div className="text-[14px] font-bold text-slate-900 pb-[10px] border-b-2 border-slate-200 flex items-center gap-[6px]">
+                <div className="p-[4px] rounded-[6px] bg-indigo-50 text-indigo-700">
+                  <Activity className="w-[14px] h-[14px]" />
                 </div>
                 <span>Lifecycle History & Audits</span>
               </div>
@@ -778,16 +778,16 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
 
                 if (timelineEvents.length === 0) {
                   return (
-                    <div className="text-center py-[2vw] text-slate-400 text-[0.81vw] font-medium">
+                    <div className="text-center py-[32px] text-slate-400 text-[13px] font-medium">
                       No historical events recorded for this call.
                     </div>
                   );
                 }
 
                 return (
-                  <div className="relative pl-[2vw] space-y-[0.65vw]">
+                  <div className="relative pl-[32px] space-y-[10px]">
                     {/* Vertical timeline line precisely running through the dot column */}
-                    <div className="absolute left-[0.7vw] -translate-x-1/2 top-[0.6vw] bottom-[0.6vw] w-[2px] bg-slate-200 pointer-events-none" />
+                    <div className="absolute left-[11px] -translate-x-1/2 top-[10px] bottom-[10px] w-[2px] bg-slate-200 pointer-events-none" />
 
                     {timelineEvents.map((ev, i) => {
                       const isCritical = ev.title.includes("Critical");
@@ -810,19 +810,19 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
 
                       return (
                         <div key={i} className="relative group">
-                          {/* Dot positioned cleanly in the gutter at -left-[1.3vw], exactly centered on the line at left-[0.7vw] */}
+                          {/* Dot positioned cleanly in the gutter at -left-[21px], exactly centered on the line at left-[11px] */}
                           <div
-                            className={`absolute -left-[1.3vw] -translate-x-1/2 top-[0.7vw] w-[0.55vw] h-[0.55vw] rounded-full ${dotColor} ring-4 ring-white shadow-2xs z-10`}
+                            className={`absolute -left-[21px] -translate-x-1/2 top-[11px] w-[9px] h-[9px] rounded-full ${dotColor} ring-4 ring-white shadow-2xs z-10`}
                           />
 
-                          <div className={`border rounded-[0.5vw] p-[0.65vw] transition-colors ${cardBorder} hover:bg-white`}>
-                            <div className="flex items-center justify-between text-[0.79vw]">
+                          <div className={`border rounded-[8px] p-[10px] transition-colors ${cardBorder} hover:bg-white`}>
+                            <div className="flex items-center justify-between text-[13px]">
                               <span className="font-bold text-slate-900">{ev.title}</span>
-                              <span className="text-slate-700 font-mono text-[0.73vw] font-medium">
+                              <span className="text-slate-700 font-mono text-[12px] font-medium">
                                 {fmtDate(ev.time)}
                               </span>
                             </div>
-                            <div className="text-[0.77vw] text-slate-800 mt-[0.15vw] leading-relaxed font-medium flex items-center flex-wrap gap-x-[0.35vw]">
+                            <div className="text-[12px] text-slate-800 mt-[2px] leading-relaxed font-medium flex items-center flex-wrap gap-x-[6px]">
                               <span>
                                 By <span className="text-slate-950 font-bold">{ev.person}</span>
                               </span>
@@ -853,11 +853,11 @@ export const CallDetailsModal = ({ call, employees, onClose }) => {
         </div>
 
         {/* ── FOOTER ──────────────────────────────────────────────────────── */}
-        <div className="px-[1.6vw] py-[0.9vw] border-t border-slate-200/80 bg-slate-50/90 flex items-center justify-end shrink-0">
+        <div className="px-[26px] py-[14px] border-t border-slate-200/80 bg-slate-50/90 flex items-center justify-end shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-[1.3vw] h-[2.1vw] text-[0.79vw] font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-full transition-all cursor-pointer shadow-xs active:scale-95"
+            className="px-[21px] h-[34px] text-[13px] font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-full transition-all cursor-pointer shadow-xs active:scale-95"
           >
             Close
           </button>

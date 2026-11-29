@@ -48,37 +48,37 @@ const ColumnVisibilitySection = ({ colVis, setColVis }) => {
   const totalCount = CUSTOMER_DB_COLUMNS.length;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-white p-[1.4vw]">
+    <div className="flex-1 flex flex-col min-h-0 bg-white p-[22px]">
       {/* Header */}
-      <div className="flex items-center justify-between pb-[0.8vw] mb-[1.2vw] border-b border-gray-100">
+      <div className="flex items-center justify-between pb-[13px] mb-[19px] border-b border-gray-100">
         <div>
-          <h3 className="text-[0.95vw] font-bold text-gray-900">Database Column Visibility</h3>
-          <p className="text-[0.79vw] text-gray-500">
+          <h3 className="text-[15px] font-bold text-gray-900">Database Column Visibility</h3>
+          <p className="text-[13px] text-gray-500">
             Control table column presence in Customer Database. Core identifying columns remain pinned.
           </p>
         </div>
-        <div className="flex items-center gap-[0.7vw]">
-          <span className="text-[0.77vw] font-semibold text-blue-700 bg-blue-50 px-[0.7vw] py-[0.25vw] rounded-full border border-blue-200">
+        <div className="flex items-center gap-[11px]">
+          <span className="text-[12px] font-semibold text-blue-700 bg-blue-50 px-[11px] py-[4px] rounded-full border border-blue-200">
             {visibleCount} of {totalCount} columns visible
           </span>
           <button
             type="button"
             onClick={enableAll}
-            className="flex items-center gap-[0.35vw] border border-gray-300 text-gray-700 hover:bg-gray-50 px-[0.85vw] py-[0.42vw] rounded-[0.4vw] cursor-pointer text-[0.83vw] font-medium transition-all"
+            className="flex items-center gap-[6px] border border-gray-300 text-gray-700 hover:bg-gray-50 px-[14px] py-[7px] rounded-[6px] cursor-pointer text-[13px] font-medium transition-all"
           >
-            <Eye className="w-[0.85vw] h-[0.85vw]" /> Show All
+            <Eye className="w-[14px] h-[14px]" /> Show All
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className={`flex items-center gap-[0.4vw] px-[1.2vw] py-[0.42vw] rounded-[0.4vw] cursor-pointer text-[0.87vw] font-semibold transition-all shadow-sm ${
+            className={`flex items-center gap-[6px] px-[19px] py-[7px] rounded-[6px] cursor-pointer text-[14px] font-semibold transition-all shadow-sm ${
               saved ? "bg-emerald-600 text-white" : "bg-blue-600 hover:bg-blue-700 text-white"
             }`}
           >
             {saved ? (
-              <CheckCircle className="w-[0.9vw] h-[0.9vw]" />
+              <CheckCircle className="w-[14px] h-[14px]" />
             ) : (
-              <Save className="w-[0.9vw] h-[0.9vw]" />
+              <Save className="w-[14px] h-[14px]" />
             )}
             {saved ? "Saved!" : "Save Configuration"}
           </button>
@@ -86,7 +86,7 @@ const ColumnVisibilitySection = ({ colVis, setColVis }) => {
       </div>
 
       {/* Modern Compact Grid with clean list item style */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[0.8vw]">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[13px]">
         {CUSTOMER_DB_COLUMNS.map((col) => {
           const isOn = colVis[col.key] ?? true;
           const isRequired = col.required;
@@ -94,7 +94,7 @@ const ColumnVisibilitySection = ({ colVis, setColVis }) => {
             <div
               key={col.key}
               onClick={() => toggle(col.key)}
-              className={`flex items-center justify-between px-[1vw] py-[0.75vw] rounded-[0.5vw] border transition-all select-none ${
+              className={`flex items-center justify-between px-[16px] py-[12px] rounded-[8px] border transition-all select-none ${
                 isRequired
                   ? "opacity-60 cursor-not-allowed bg-gray-50 border-gray-200"
                   : isOn
@@ -102,18 +102,18 @@ const ColumnVisibilitySection = ({ colVis, setColVis }) => {
                     : "bg-gray-50/50 border-gray-200 hover:border-gray-300 cursor-pointer"
               }`}
             >
-              <div className="flex flex-col gap-[0.15vw] min-w-0 pr-[0.8vw]">
-                <div className="flex items-center gap-[0.4vw]">
-                  <span className={`text-[0.85vw] font-semibold truncate ${isOn ? "text-gray-900" : "text-gray-400"}`}>
+              <div className="flex flex-col gap-[2px] min-w-0 pr-[13px]">
+                <div className="flex items-center gap-[6px]">
+                  <span className={`text-[14px] font-semibold truncate ${isOn ? "text-gray-900" : "text-gray-400"}`}>
                     {col.label}
                   </span>
                   {isRequired && (
-                    <span className="text-[0.65vw] bg-gray-200 text-gray-700 px-[0.35vw] py-[0.05vw] rounded font-semibold flex-shrink-0">
+                    <span className="text-[11px] bg-gray-200 text-gray-700 px-[6px] py-[1px] rounded font-semibold flex-shrink-0">
                       Required
                     </span>
                   )}
                 </div>
-                <span className="text-[0.73vw] text-gray-400 truncate">
+                <span className="text-[12px] text-gray-400 truncate">
                   {col.description}
                 </span>
               </div>
@@ -127,7 +127,7 @@ const ColumnVisibilitySection = ({ colVis, setColVis }) => {
                   readOnly
                   className="sr-only peer"
                 />
-                <div className={`w-[2.1vw] h-[1.15vw] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[0.12vw] after:left-[0.15vw] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[0.9vw] after:w-[0.9vw] after:transition-all ${
+                <div className={`w-[34px] h-[18px] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-[14px] after:w-[14px] after:transition-all ${
                   isRequired ? "bg-gray-300" : "bg-gray-200 peer-checked:bg-blue-600"
                 }`}></div>
               </label>
@@ -137,26 +137,26 @@ const ColumnVisibilitySection = ({ colVis, setColVis }) => {
       </div>
 
       {/* Live Table Header Preview */}
-      <div className="mt-[1.6vw] bg-gray-50/80 border border-gray-200 rounded-[0.5vw] p-[0.9vw]">
-        <div className="flex items-center justify-between mb-[0.5vw]">
-          <span className="text-[0.77vw] font-bold text-gray-700 uppercase tracking-wider">
+      <div className="mt-[26px] bg-gray-50/80 border border-gray-200 rounded-[8px] p-[14px]">
+        <div className="flex items-center justify-between mb-[8px]">
+          <span className="text-[12px] font-bold text-gray-700 uppercase tracking-wider">
             Live Header Strip Preview
           </span>
-          <span className="text-[0.73vw] text-gray-400">
+          <span className="text-[12px] text-gray-400">
             Preview of customer database columns
           </span>
         </div>
-        <div className="flex items-center gap-[0.4vw] flex-wrap">
-          <span className="text-[0.73vw] bg-gray-200 text-gray-600 px-[0.55vw] py-[0.2vw] rounded font-mono font-medium">
+        <div className="flex items-center gap-[6px] flex-wrap">
+          <span className="text-[12px] bg-gray-200 text-gray-600 px-[9px] py-[3px] rounded font-mono font-medium">
             ☑
           </span>
-          <span className="text-[0.73vw] bg-gray-200 text-gray-600 px-[0.55vw] py-[0.2vw] rounded font-mono font-medium">
+          <span className="text-[12px] bg-gray-200 text-gray-600 px-[9px] py-[3px] rounded font-mono font-medium">
             S.No
           </span>
           {CUSTOMER_DB_COLUMNS.filter((c) => colVis[c.key] ?? true).map((c) => (
             <span
               key={c.key}
-              className="text-[0.73vw] bg-white text-blue-700 border border-blue-200 px-[0.6vw] py-[0.2vw] rounded font-semibold shadow-2xs"
+              className="text-[12px] bg-white text-blue-700 border border-blue-200 px-[10px] py-[3px] rounded font-semibold shadow-2xs"
             >
               {c.label}
             </span>

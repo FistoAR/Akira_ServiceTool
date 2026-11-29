@@ -198,13 +198,13 @@ export function initials(name = "") {
 // ─────────────────────────────────────────────────────────────────────────────
 // HelpTooltip
 // ─────────────────────────────────────────────────────────────────────────────
-export const HelpTooltip = ({ content, position = "right", width = "16vw" }) => {
+export const HelpTooltip = ({ content, position = "right", width = "256px" }) => {
   const [visible, setVisible] = useState(false);
   const posMap = {
-    right: "left-full top-1/2 -translate-y-1/2 ml-[0.6vw]",
-    left: "right-full top-1/2 -translate-y-1/2 mr-[0.6vw]",
-    top: "bottom-full left-1/2 -translate-x-1/2 mb-[0.6vw]",
-    bottom: "top-full left-1/2 -translate-x-1/2 mt-[0.6vw]",
+    right: "left-full top-1/2 -translate-y-1/2 ml-[10px]",
+    left: "right-full top-1/2 -translate-y-1/2 mr-[10px]",
+    top: "bottom-full left-1/2 -translate-x-1/2 mb-[10px]",
+    bottom: "top-full left-1/2 -translate-x-1/2 mt-[10px]",
   };
   const arrowMap = {
     right:
@@ -222,16 +222,16 @@ export const HelpTooltip = ({ content, position = "right", width = "16vw" }) => 
         onMouseLeave={() => setVisible(false)}
         className="flex items-center justify-center text-slate-400 hover:text-blue-500 transition-colors duration-150 cursor-help"
       >
-        <HelpCircle className="w-[1vw] h-[1vw]" />
+        <HelpCircle className="w-[16px] h-[16px]" />
       </button>
       {visible && (
         <div className={`absolute z-50 ${posMap[position]}`} style={{ width }}>
           <div
-            className={`absolute w-0 h-0 border-[0.35vw] ${arrowMap[position]}`}
+            className={`absolute w-0 h-0 border-[6px] ${arrowMap[position]}`}
           />
-          <div className="bg-slate-700 text-white rounded-[0.4vw] shadow-xl px-[0.8vw] py-[0.6vw]">
+          <div className="bg-slate-700 text-white rounded-[6px] shadow-xl px-[13px] py-[10px]">
             {typeof content === "string" ? (
-              <p className="text-[0.75vw] leading-relaxed">{content}</p>
+              <p className="text-[12px] leading-relaxed">{content}</p>
             ) : (
               content
             )}

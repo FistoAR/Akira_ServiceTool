@@ -76,7 +76,7 @@ const SitesSection = ({ sites = [], setSites }) => {
     const confirmed = await confirm({
       title: "Delete Site",
       message: (
-        <div className="flex flex-col gap-[0.5vw]">
+        <div className="flex flex-col gap-[8px]">
           <p>Are you sure you want to delete <span className="font-bold text-slate-900">"{site.name}"</span>?</p>
         </div>
       ),
@@ -115,30 +115,30 @@ const SitesSection = ({ sites = [], setSites }) => {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 bg-white">
-      <div className="p-[1.4vw] grid grid-cols-1 lg:grid-cols-12 gap-[1.8vw] items-start">
+      <div className="p-[22px] grid grid-cols-1 lg:grid-cols-12 gap-[29px] items-start">
         {/* Left Column: Sites List */}
         <div className="lg:col-span-7 flex flex-col">
-          <div className="flex items-center justify-between pb-[0.6vw] mb-[0.6vw] border-b border-gray-100 gap-[1vw]">
+          <div className="flex items-center justify-between pb-[10px] mb-[10px] border-b border-gray-100 gap-[16px]">
             <div>
-              <h3 className="text-[0.93vw] font-bold text-gray-900">Configured Operating Sites</h3>
-              <p className="text-[0.77vw] text-gray-500">Plant and warehouse operational locations</p>
+              <h3 className="text-[15px] font-bold text-gray-900">Configured Operating Sites</h3>
+              <p className="text-[12px] text-gray-500">Plant and warehouse operational locations</p>
             </div>
             <div className="relative">
-              <Search className="absolute left-[0.6vw] top-1/2 -translate-y-1/2 w-[0.8vw] h-[0.8vw] text-gray-400" />
+              <Search className="absolute left-[10px] top-1/2 -translate-y-1/2 w-[13px] h-[13px] text-gray-400" />
               <input
                 type="text"
                 placeholder="Search sites..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-[12vw] pl-[1.8vw] pr-[0.6vw] py-[0.3vw] border border-slate-400 rounded-[0.4vw] text-[0.8vw] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 bg-white text-gray-800 placeholder-gray-400 transition-all"
+                className="w-[192px] pl-[29px] pr-[10px] py-[5px] border border-slate-400 rounded-[6px] text-[13px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 bg-white text-gray-800 placeholder-gray-400 transition-all"
               />
             </div>
           </div>
 
-          <div className="border border-slate-400 rounded-[0.6vw] bg-white overflow-hidden shadow-2xs flex flex-col">
-            <div className="divide-y divide-gray-100 min-h-[18vw]">
+          <div className="border border-slate-400 rounded-[10px] bg-white overflow-hidden shadow-2xs flex flex-col">
+            <div className="divide-y divide-gray-100 min-h-[288px]">
               {paginatedSites.length === 0 ? (
-                <div className="p-[3vw] text-center text-gray-400 text-[0.85vw]">
+                <div className="p-[48px] text-center text-gray-400 text-[14px]">
                   {searchTerm ? "No sites match your search." : "No sites configured yet."}
                 </div>
               ) : (
@@ -149,11 +149,11 @@ const SitesSection = ({ sites = [], setSites }) => {
                   return (
                     <div
                       key={site.id || site._id || idx}
-                      className={`flex items-center justify-between px-[1vw] py-[0.75vw] transition-colors group ${isEditingThis ? "bg-blue-50/70" : "hover:bg-gray-50/70"
+                      className={`flex items-center justify-between px-[16px] py-[12px] transition-colors group ${isEditingThis ? "bg-blue-50/70" : "hover:bg-gray-50/70"
                         }`}
                     >
                       {isEditingThis ? (
-                        <div className="flex-1 flex items-center gap-[0.5vw]">
+                        <div className="flex-1 flex items-center gap-[8px]">
                           <input
                             autoFocus
                             type="text"
@@ -168,56 +168,56 @@ const SitesSection = ({ sites = [], setSites }) => {
                               if (e.key === "Enter") handleUpdate();
                               if (e.key === "Escape") setEditingSite(null);
                             }}
-                            className="flex-1 bg-white border border-blue-400 rounded-[0.35vw] px-[0.6vw] py-[0.35vw] text-[0.87vw] outline-none ring-2 ring-blue-100 font-medium"
+                            className="flex-1 bg-white border border-blue-400 rounded-[6px] px-[10px] py-[6px] text-[14px] outline-none ring-2 ring-blue-100 font-medium"
                           />
                           <button
                             type="button"
                             onClick={handleUpdate}
-                            className="p-[0.4vw] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[0.3vw] cursor-pointer"
+                            className="p-[6px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[5px] cursor-pointer"
                           >
-                            <Check className="w-[0.85vw] h-[0.85vw]" />
+                            <Check className="w-[14px] h-[14px]" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditingSite(null)}
-                            className="p-[0.4vw] bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-[0.3vw] cursor-pointer"
+                            className="p-[6px] bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-[5px] cursor-pointer"
                           >
-                            <X className="w-[0.85vw] h-[0.85vw]" />
+                            <X className="w-[14px] h-[14px]" />
                           </button>
                         </div>
                       ) : (
                         <>
-                          <div className="flex items-center gap-[0.65vw]">
-                            <span className="w-[1.6vw] h-[1.6vw] rounded-full bg-blue-50 text-blue-700 flex items-center justify-center text-[0.77vw] font-bold">
+                          <div className="flex items-center gap-[10px]">
+                            <span className="w-[26px] h-[26px] rounded-full bg-blue-50 text-blue-700 flex items-center justify-center text-[12px] font-bold">
                               {globalIdx + 1}
                             </span>
-                            <span className={`text-[0.81vw] font-semibold px-[0.6vw] py-[0.2vw] rounded-[0.35vw] border ${badgeClass}`}>
+                            <span className={`text-[13px] font-semibold px-[10px] py-[3px] rounded-[6px] border ${badgeClass}`}>
                               {site.name}
                             </span>
                           </div>
 
                           {(canUpdate || canDelete) && (
-                            <div className="flex items-center gap-[0.35vw] opacity-0 group-hover:opacity-100 transition-opacity">
+                            <div className="flex items-center gap-[6px] opacity-0 group-hover:opacity-100 transition-opacity">
                               {canUpdate && (
                                 <button
                                   type="button"
                                   onClick={() =>
                                     setEditingSite({ id: site.id, _id: site._id, name: site.name })
                                   }
-                                  className="p-[0.35vw] text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-[0.3vw] transition-colors cursor-pointer"
+                                  className="p-[6px] text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-[5px] transition-colors cursor-pointer"
                                   title="Edit Site"
                                 >
-                                  <Icon icon="solar:pen-new-square-linear" className="w-[0.95vw] h-[0.95vw]" />
+                                  <Icon icon="solar:pen-new-square-linear" className="w-[15px] h-[15px]" />
                                 </button>
                               )}
                               {canDelete && (
                                 <button
                                   type="button"
                                   onClick={() => handleDelete(site.id, site._id)}
-                                  className="p-[0.35vw] text-gray-500 hover:text-rose-600 hover:bg-rose-50 rounded-[0.3vw] transition-colors cursor-pointer"
+                                  className="p-[6px] text-gray-500 hover:text-rose-600 hover:bg-rose-50 rounded-[5px] transition-colors cursor-pointer"
                                   title="Delete Site"
                                 >
-                                  <Icon icon="solar:trash-bin-trash-linear" className="w-[0.95vw] h-[0.95vw]" />
+                                  <Icon icon="solar:trash-bin-trash-linear" className="w-[15px] h-[15px]" />
                                 </button>
                               )}
                             </div>
@@ -232,25 +232,25 @@ const SitesSection = ({ sites = [], setSites }) => {
 
             {/* Pagination Controls */}
             {filteredSites.length > 0 && (
-              <div className="border-t border-gray-100 px-[1vw] py-[0.55vw] bg-gray-50/50 flex justify-between items-center flex-shrink-0">
-                <div className="text-[0.79vw] text-gray-500 font-medium">
+              <div className="border-t border-gray-100 px-[16px] py-[9px] bg-gray-50/50 flex justify-between items-center flex-shrink-0">
+                <div className="text-[13px] text-gray-500 font-medium">
                   Showing <span className="text-gray-900 font-semibold">{(currentPage - 1) * ITEMS_PER_PAGE + 1}</span> to <span className="text-gray-900 font-semibold">{Math.min(currentPage * ITEMS_PER_PAGE, filteredSites.length)}</span> of <span className="text-gray-900 font-semibold">{filteredSites.length}</span> sites
                 </div>
-                <div className="flex items-center gap-[0.5vw]">
+                <div className="flex items-center gap-[8px]">
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="p-[0.3vw] border border-slate-400 rounded-[0.35vw] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
+                    className="p-[5px] border border-slate-400 rounded-[6px] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
                     title="Previous page"
                   >
-                    <ChevronLeft className="w-[0.85vw] h-[0.85vw]" />
+                    <ChevronLeft className="w-[14px] h-[14px]" />
                   </button>
-                  <div className="flex gap-[0.25vw]">
+                  <div className="flex gap-[4px]">
                     {[...Array(totalPages)].map((_, i) => {
                       const pNum = i + 1;
                       if (totalPages > 5 && (pNum < currentPage - 1 || pNum > currentPage + 1) && pNum !== 1 && pNum !== totalPages) {
-                        if (pNum === currentPage - 2 || pNum === currentPage + 2) return <span key={pNum} className="px-1 text-gray-400 text-[0.75vw]">...</span>;
+                        if (pNum === currentPage - 2 || pNum === currentPage + 2) return <span key={pNum} className="px-1 text-gray-400 text-[12px]">...</span>;
                         return null;
                       }
                       return (
@@ -258,7 +258,7 @@ const SitesSection = ({ sites = [], setSites }) => {
                           key={pNum}
                           type="button"
                           onClick={() => setCurrentPage(pNum)}
-                          className={`w-[1.6vw] h-[1.6vw] flex items-center justify-center rounded-[0.35vw] text-[0.79vw] font-semibold transition-all cursor-pointer ${currentPage === pNum
+                          className={`w-[26px] h-[26px] flex items-center justify-center rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${currentPage === pNum
                               ? "bg-blue-600 text-white shadow-2xs"
                               : "bg-white border border-slate-400 text-gray-700 hover:border-blue-400 hover:text-blue-600"
                             }`}
@@ -272,10 +272,10 @@ const SitesSection = ({ sites = [], setSites }) => {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="p-[0.3vw] border border-slate-400 rounded-[0.35vw] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
+                    className="p-[5px] border border-slate-400 rounded-[6px] hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-gray-600"
                     title="Next page"
                   >
-                    <ChevronRight className="w-[0.85vw] h-[0.85vw]" />
+                    <ChevronRight className="w-[14px] h-[14px]" />
                   </button>
                 </div>
               </div>
@@ -284,20 +284,20 @@ const SitesSection = ({ sites = [], setSites }) => {
         </div>
 
         {/* Right Column: Quick Add Workspace */}
-        <div className="lg:col-span-5 bg-gray-50/60 border border-slate-400 rounded-[0.6vw] p-[1.2vw]">
-          <div className="space-y-[1vw]">
-            <div className="pb-[0.5vw] border-b border-slate-400">
-              <h4 className="text-[0.93vw] font-bold text-gray-900 flex items-center gap-[0.4vw]">
-                <Icon icon="solar:map-point-wave-bold-duotone" className="w-[1.05vw] h-[1.05vw] text-blue-600" />
+        <div className="lg:col-span-5 bg-gray-50/60 border border-slate-400 rounded-[10px] p-[19px]">
+          <div className="space-y-[16px]">
+            <div className="pb-[8px] border-b border-slate-400">
+              <h4 className="text-[15px] font-bold text-gray-900 flex items-center gap-[6px]">
+                <Icon icon="solar:map-point-wave-bold-duotone" className="w-[17px] h-[17px] text-blue-600" />
                 Add Plant / Site
               </h4>
-              <p className="text-[0.75vw] text-gray-500">Configure new site or plant facility name</p>
+              <p className="text-[12px] text-gray-500">Configure new site or plant facility name</p>
             </div>
 
             {canWrite ? (
-              <div className="space-y-[0.8vw]">
-                <div className="space-y-[0.35vw]">
-                  <label className="text-[0.79vw] font-semibold text-gray-700">Site Name *</label>
+              <div className="space-y-[13px]">
+                <div className="space-y-[6px]">
+                  <label className="text-[13px] font-semibold text-gray-700">Site Name *</label>
                   <input
                     type="text"
                     value={newSiteName}
@@ -306,7 +306,7 @@ const SitesSection = ({ sites = [], setSites }) => {
                       if (e.key === "Enter") handleAdd();
                     }}
                     placeholder="e.g. Unit 1, Unit 2, Unit 3…"
-                    className="w-full bg-white border border-slate-400 rounded-[0.4vw] px-[0.75vw] py-[0.5vw] text-[0.87vw] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all font-medium"
+                    className="w-full bg-white border border-slate-400 rounded-[6px] px-[12px] py-[8px] text-[14px] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all font-medium"
                   />
                 </div>
 
@@ -314,14 +314,14 @@ const SitesSection = ({ sites = [], setSites }) => {
                   type="button"
                   onClick={handleAdd}
                   disabled={!newSiteName.trim()}
-                  className="w-full flex items-center justify-center gap-[0.4vw] bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white py-[0.5vw] rounded-[0.4vw] text-[0.87vw] font-semibold transition-all cursor-pointer shadow-sm"
+                  className="w-full flex items-center justify-center gap-[6px] bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white py-[8px] rounded-[6px] text-[14px] font-semibold transition-all cursor-pointer shadow-sm"
                 >
-                  <Icon icon="solar:add-circle-linear" className="w-[0.9vw] h-[0.9vw]" /> Add Site
+                  <Icon icon="solar:add-circle-linear" className="w-[14px] h-[14px]" /> Add Site
                 </button>
               </div>
             ) : (
-              <div className="p-[2vw] text-center text-gray-400 text-[0.83vw] flex flex-col items-center justify-center gap-[0.4vw]">
-                <Icon icon="solar:lock-keyhole-bold-duotone" className="w-[1.8vw] h-[1.8vw] text-gray-300" />
+              <div className="p-[32px] text-center text-gray-400 text-[13px] flex flex-col items-center justify-center gap-[6px]">
+                <Icon icon="solar:lock-keyhole-bold-duotone" className="w-[29px] h-[29px] text-gray-300" />
                 <span>Read-only access. You can view existing sites on the left.</span>
               </div>
             )}

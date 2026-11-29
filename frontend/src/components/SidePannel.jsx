@@ -16,6 +16,7 @@ export const SidebarContext = createContext();
 export function SidebarProvider({ children }) {
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [isFullScreen, setIsFullScreen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   // Sync state if user exits or enters fullscreen via Esc or browser shortcut (e.g. F11)
   useEffect(() => {
@@ -86,6 +87,8 @@ export function SidebarProvider({ children }) {
         isFullScreen,
         setIsFullScreen,
         toggleFullScreen,
+        isMobileOpen,
+        setIsMobileOpen,
       }}
     >
       {children}
@@ -101,7 +104,7 @@ export default function Sidebar() {
   const location = useLocation();
   const navigate = useNavigate(); // Hook for programmatic navigation
   const [loggedInUser, setLoggedInUser] = useState(null);
-  const { isCollapsed, setIsCollapsed } = useSidebar();
+  const { isCollapsed, setIsCollapsed, isMobileOpen, setIsMobileOpen } = useSidebar();
   const [hoveredItem, setHoveredItem] = useState(null);
   const [openMenu, setOpenMenu] = useState(null);
   const [hoveredSub, setHoveredSub] = useState(null);
@@ -299,33 +302,41 @@ export default function Sidebar() {
   };
 
   return (
-    <aside
-      className={`
-        flex flex-col bg-white relative
-        transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]
-        border-r border-slate-300 shadow-[4px_0_24px_-8px_rgba(0,0,0,0.08)]
-        ${isCollapsed ? "min-w-[4vw] max-w-[4vw]" : "min-w-[15.75vw] max-w-[15.75vw]"}
-      `}
-      style={{ height: "100vh" }}
-    >
+    <>
+      {isMobileOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          onClick={() => setIsMobileOpen(false)}
+        />
+      )}
+      <aside
+        className={`
+          flex flex-col bg-white h-full
+          fixed inset-y-0 left-0 z-50 md:relative md:z-auto
+          transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
+          border-r border-slate-300 shadow-[4px_0_24px_-8px_rgba(0,0,0,0.08)]
+          ${isMobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+          ${isCollapsed ? "md:min-w-[64px] md:max-w-[64px] min-w-[240px] max-w-[240px]" : "min-w-[252px] max-w-[252px]"}
+        `}
+      >
       {/* Logo */}
       <div
         className={`flex items-center justify-center border-b border-gray-50 transition-all duration-500 ease-out ${
-          isCollapsed ? "h-[10vh] px-[0.5vw]" : "h-[12vh] px-[1vw]"
+          isCollapsed ? "h-[100px] px-[8px]" : "h-[120px] px-[16px]"
         }`}
       >
         <img
           src={AkiraLogo}
           alt="Logo"
           className={`transition-all duration-500 ease-out object-contain ${
-            isCollapsed ? "w-auto h-[4vw] ml-[0.2vw]" : "w-auto h-[7vh]"
+            isCollapsed ? "w-auto h-[64px] ml-[3px]" : "w-auto h-[70px]"
           }`}
         />
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-[2vh] px-[0.3vw] custom-scrollbar">
-        <ul className="space-y-[1.5vh]">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-[20px] px-[5px] custom-scrollbar">
+        <ul className="space-y-[15px]">
           {navItems
             .filter((item) => item.show)
             .map((item, index) => {
@@ -351,8 +362,8 @@ export default function Sidebar() {
                       transition-all duration-200 ease-out overflow-hidden
                       ${
                         isCollapsed
-                          ? "justify-center px-[0.6vw] py-[1.2vh]"
-                          : "px-[1vw] py-[1.2vh] gap-[1vw]"
+                          ? "justify-center px-[10px] py-[12px]"
+                          : "px-[16px] py-[12px] gap-[16px]"
                       }
                       ${
                         active
@@ -368,8 +379,8 @@ export default function Sidebar() {
                     <div
                       className={`relative flex-shrink-0 flex items-center justify-center transition-all duration-200 ${
                         isCollapsed
-                          ? "w-[1.8vw] h-[1.8vw]"
-                          : "w-[1.4vw] h-[1.4vw]"
+                          ? "w-[29px] h-[29px]"
+                          : "w-[22px] h-[22px]"
                       }`}
                     >
                       {item.iconify ? (
@@ -398,9 +409,9 @@ export default function Sidebar() {
                     </div>
 
                     <span
-                      className={`whitespace-nowrap flex-1 text-[0.9vw] transition-all duration-500 ease-out ${
+                      className={`whitespace-nowrap flex-1 text-[14px] transition-all duration-500 ease-out ${
                         isCollapsed
-                          ? "w-0 opacity-0 translate-x-[-1vw] pointer-events-none"
+                          ? "w-0 opacity-0 translate-x-[-16px] pointer-events-none"
                           : "w-auto opacity-100 translate-x-0"
                       }`}
                     >
@@ -408,9 +419,9 @@ export default function Sidebar() {
                     </span>
 
                     {hasSubItems && !isCollapsed && (
-                      <div className="flex items-center gap-[0.3vw] flex-shrink-0">
+                      <div className="flex items-center gap-[5px] flex-shrink-0">
                         <span
-                          className={`text-[0.65vw] rounded-full w-[1.2vw] h-[1.2vw] flex items-center justify-center transition-all duration-200 ${
+                          className={`text-[11px] rounded-full w-[19px] h-[19px] flex items-center justify-center transition-all duration-200 ${
                             active
                               ? "bg-blue-200/80 text-blue-800 font-medium"
                               : "bg-slate-100 text-slate-400 font-medium"
@@ -419,7 +430,7 @@ export default function Sidebar() {
                           {item.subItems.length}
                         </span>
                         <svg
-                          className={`w-[0.8vw] h-[0.8vw] transition-transform duration-300 ${
+                          className={`w-[13px] h-[13px] transition-transform duration-300 ${
                             isSubMenuOpen ? "rotate-180" : ""
                           } ${active ? "text-blue-600" : "text-slate-400"}`}
                           fill="none"
@@ -437,7 +448,7 @@ export default function Sidebar() {
                     )}
 
                     {active && (
-                      <div className="absolute left-0 top-[14%] bottom-[14%] w-[0.32vw] bg-blue-600 rounded-r-full shadow-xs" />
+                      <div className="absolute left-0 top-[14%] bottom-[14%] w-[5px] bg-blue-600 rounded-r-full shadow-xs" />
                     )}
                   </Link>
 
@@ -450,9 +461,9 @@ export default function Sidebar() {
                           : "max-h-0 opacity-0"
                       }`}
                     >
-                      <div className="mx-[0.5vw] mt-[0.6vh] mb-[0.3vh]">
-                        <div className="bg-slate-50/70 rounded-xl border border-slate-200/80 p-[0.5vw]">
-                          <ul className="flex flex-col gap-[0.4vh]">
+                      <div className="mx-[8px] mt-[6px] mb-[3px]">
+                        <div className="bg-slate-50/70 rounded-xl border border-slate-200/80 p-[8px]">
+                          <ul className="flex flex-col gap-[4px]">
                             {item.subItems.map((subItem, subIndex) => {
                               const isSubActive = (location.pathname + location.search) === subItem.path || (location.pathname === subItem.path);
                               const isSubHovered =
@@ -475,7 +486,7 @@ export default function Sidebar() {
                                   <Link
                                     to={subItem.path}
                                     className={`
-                                      relative flex items-center gap-[0.55vw] px-[0.65vw] py-[0.75vh] rounded-lg text-[0.76vw]
+                                      relative flex items-center gap-[9px] px-[10px] py-[8px] rounded-lg text-[12px]
                                       transition-all duration-200 ease-out
                                       ${
                                         isSubActive
@@ -486,8 +497,8 @@ export default function Sidebar() {
                                   >
                                     <div
                                       className={`
-                                        flex-shrink-0 rounded-md flex items-center justify-center text-[0.65vw] font-medium
-                                        transition-all duration-200 w-[1.4vw] h-[1.4vw]
+                                        flex-shrink-0 rounded-md flex items-center justify-center text-[11px] font-medium
+                                        transition-all duration-200 w-[22px] h-[22px]
                                         ${
                                           isSubActive
                                             ? "bg-blue-600 text-white"
@@ -505,12 +516,12 @@ export default function Sidebar() {
                                     </span>
 
                                     <svg
-                                      className={`w-[0.6vw] h-[0.6vw] flex-shrink-0 transition-all duration-200 ${
+                                      className={`w-[10px] h-[10px] flex-shrink-0 transition-all duration-200 ${
                                         isSubActive
                                           ? "opacity-100 text-blue-600 translate-x-0"
                                           : isSubHovered
                                             ? "opacity-100 text-slate-400 translate-x-0"
-                                            : "opacity-0 -translate-x-[0.3vw]"
+                                            : "opacity-0 -translate-x-[5px]"
                                       }`}
                                       fill="none"
                                       viewBox="0 0 24 24"
@@ -535,9 +546,9 @@ export default function Sidebar() {
 
                   {/* Collapsed tooltip */}
                   {isCollapsed && hoveredItem === item.path && (
-                    <div className="absolute left-[120%] top-1/2 -translate-y-1/2 z-[100] bg-gray-900 text-white text-[0.8vw] font-medium px-[0.8vw] py-[0.5vh] rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
+                    <div className="absolute left-[120%] top-1/2 -translate-y-1/2 z-[100] bg-gray-900 text-white text-[13px] font-medium px-[13px] py-[5px] rounded-lg shadow-xl whitespace-nowrap pointer-events-none">
                       {item.label}
-                      <div className="absolute right-full top-1/2 -translate-y-1/2 border-[0.4vw] border-transparent border-r-gray-900" />
+                      <div className="absolute right-full top-1/2 -translate-y-1/2 border-[6px] border-transparent border-r-gray-900" />
                     </div>
                   )}
                 </li>
@@ -547,42 +558,42 @@ export default function Sidebar() {
       </nav>
 
       {/* Divider */}
-      <div className={isCollapsed ? "mx-[0.5vw]" : "mx-[1vw]"}>
+      <div className={isCollapsed ? "mx-[8px]" : "mx-[16px]"}>
         <div className="h-[1px] bg-slate-200" />
       </div>
 
       {/* Footer: Toggle Collapse / Expand */}
       <div
-        className={`py-[1vh] transition-all duration-300 ease-out ${
-          isCollapsed ? "px-[0.3vw]" : "px-[0.8vw]"
+        className={`py-[10px] shrink-0 transition-all duration-300 ease-out ${
+          isCollapsed ? "px-[5px]" : "px-[13px]"
         }`}
       >
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
           className={`w-full flex items-center rounded-xl transition-all duration-200 cursor-pointer group ${
             isCollapsed
-              ? "justify-center py-[0.4vh] bg-transparent"
-              : "px-[0.85vw] py-[0.8vh] justify-between text-slate-700 hover:text-blue-700 bg-white hover:bg-blue-50/70 border border-slate-200 hover:border-blue-200 shadow-2xs hover:shadow-xs"
+              ? "justify-center py-[4px] bg-transparent"
+              : "px-[14px] py-[8px] justify-between text-slate-700 hover:text-blue-700 bg-white hover:bg-blue-50/70 border border-slate-200 hover:border-blue-200 shadow-2xs hover:shadow-xs"
           }`}
           title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {!isCollapsed && (
-            <span className="text-[0.81vw] font-semibold text-slate-700 group-hover:text-blue-700 transition-colors">
+            <span className="text-[13px] font-semibold text-slate-700 group-hover:text-blue-700 transition-colors">
               Collapse menu
             </span>
           )}
           <div
             className={`rounded-xl flex items-center justify-center transition-all duration-200 ${
               isCollapsed
-                ? "w-[2.4vw] h-[2.4vw] bg-blue-50 hover:bg-blue-600 border border-blue-200 hover:border-blue-600 text-[#1a73e8] hover:text-white shadow-2xs hover:shadow-md"
-                : "w-[1.8vw] h-[1.8vw] bg-blue-50 group-hover:bg-blue-600 border border-blue-200 group-hover:border-blue-600 text-[#1a73e8] group-hover:text-white shadow-2xs"
+                ? "w-[38px] h-[38px] bg-blue-50 hover:bg-blue-600 border border-blue-200 hover:border-blue-600 text-[#1a73e8] hover:text-white shadow-2xs hover:shadow-md"
+                : "w-[29px] h-[29px] bg-blue-50 group-hover:bg-blue-600 border border-blue-200 group-hover:border-blue-600 text-[#1a73e8] group-hover:text-white shadow-2xs"
             }`}
           >
             <svg
               className={`transition-all duration-300 ${
                 isCollapsed
-                  ? "w-[1.15vw] h-[1.15vw] text-[#1a73e8] group-hover:text-white group-hover:translate-x-[0.08vw]"
-                  : "w-[0.9vw] h-[0.9vw] rotate-180 text-[#1a73e8] group-hover:text-white"
+                  ? "w-[18px] h-[18px] text-[#1a73e8] group-hover:text-white group-hover:translate-x-[1px]"
+                  : "w-[14px] h-[14px] rotate-180 text-[#1a73e8] group-hover:text-white"
               }`}
               fill="none"
               viewBox="0 0 24 24"
@@ -603,7 +614,7 @@ export default function Sidebar() {
         @keyframes cardSlideIn {
           from {
             opacity: 0;
-            transform: translateY(0.8vh) scale(0.95);
+            transform: translateY(8px) scale(0.95);
           }
           to {
             opacity: 1;
@@ -612,5 +623,6 @@ export default function Sidebar() {
         }
       `}</style>
     </aside>
+    </>
   );
 }

@@ -95,7 +95,7 @@ export default function AutocompleteInput({
         placeholder={placeholder}
       />
       {showDropdown && (
-        <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-slate-400 rounded-[0.4vw] shadow-lg max-h-[14vw] overflow-y-auto">
+        <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-slate-400 rounded-[6px] shadow-lg max-h-[224px] overflow-y-auto">
           {filtered.map((s, i) => (
             <div
               key={i}
@@ -107,7 +107,7 @@ export default function AutocompleteInput({
                 setSelectedIndex(-1);
               }}
               onMouseEnter={() => setSelectedIndex(i)}
-              className={`px-[0.7vw] py-[0.4vw] text-[0.81vw] cursor-pointer transition-colors ${
+              className={`px-[11px] py-[6px] text-[13px] cursor-pointer transition-colors ${
                 i === selectedIndex
                   ? "bg-blue-50 text-blue-700 font-semibold"
                   : "text-gray-800 hover:bg-gray-50"

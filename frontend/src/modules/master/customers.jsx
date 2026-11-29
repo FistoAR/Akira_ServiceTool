@@ -161,7 +161,7 @@ function AutocompleteInput({ value, onChange, suggestions, placeholder, classNam
         placeholder={placeholder}
       />
       {showDropdown && (
-        <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-slate-400 rounded-[0.4vw] shadow-lg max-h-[14vw] overflow-y-auto">
+        <div className="absolute z-50 left-0 right-0 top-full mt-1 bg-white border border-slate-400 rounded-[6px] shadow-lg max-h-[224px] overflow-y-auto">
           {filtered.map((s, i) => (
             <div
               key={i}
@@ -173,7 +173,7 @@ function AutocompleteInput({ value, onChange, suggestions, placeholder, classNam
                 setSelectedIndex(-1);
               }}
               onMouseEnter={() => setSelectedIndex(i)}
-              className={`px-[0.8vw] py-[0.5vw] cursor-pointer text-[0.9vw] text-gray-800 border-b border-gray-50 last:border-0 ${
+              className={`px-[13px] py-[8px] cursor-pointer text-[14px] text-gray-800 border-b border-gray-50 last:border-0 ${
                 selectedIndex === i ? "bg-blue-100" : "hover:bg-blue-50"
               }`}
             >
@@ -1120,8 +1120,8 @@ const CustomerDatabase = () => {
   const renderHeaderCell = (col) => (
     <th
       key={col.key}
-      className={`py-[0.7vw] px-[0.7vw] font-semibold text-slate-700 uppercase tracking-wider text-[0.77vw] border-r border-slate-400 whitespace-nowrap ${
-        col.key === "state" ? "min-w-[8vw] w-[8vw]" : ""
+      className={`py-[11px] px-[11px] font-semibold text-slate-700 uppercase tracking-wider text-[12px] border-r border-slate-400 whitespace-nowrap ${
+        col.key === "state" ? "min-w-[128px] w-[128px]" : ""
       }`}
     >
       {col.label}
@@ -1133,13 +1133,13 @@ const CustomerDatabase = () => {
     if (isSpanned && isSameParty) return null;
 
     const spanProps = isSpanned && !isSameParty ? { rowSpan } : {};
-    const baseClass = `py-[0.7vw] px-[0.7vw] border-r border-b border-slate-400 text-[0.82vw] font-medium text-slate-800 ${isSpanned ? "bg-white align-middle" : ""}`;
+    const baseClass = `py-[11px] px-[11px] border-r border-b border-slate-400 text-[13px] font-medium text-slate-800 ${isSpanned ? "bg-white align-middle" : ""}`;
 
     switch (col.key) {
       case "partyType":
         return (
           <td key={col.key} {...spanProps} className={baseClass + " text-center"}>
-            <span className={`inline-flex items-center justify-center px-[0.55vw] py-[0.12vw] rounded-full text-[0.73vw] font-medium border shadow-2xs whitespace-nowrap ${
+            <span className={`inline-flex items-center justify-center px-[9px] py-[2px] rounded-full text-[12px] font-medium border shadow-2xs whitespace-nowrap ${
               row.partyType === "OEM"
                 ? "bg-blue-50 text-blue-700 border-blue-200"
                 : row.partyType === "End Customer"
@@ -1158,7 +1158,7 @@ const CustomerDatabase = () => {
         return (
           <td key={col.key} className={baseClass}>
             {row.productSegment ? (
-              <span className="inline-block bg-indigo-50 text-indigo-700 px-[0.45vw] py-[0.08vw] rounded text-[0.73vw] border border-indigo-200/80 font-medium">
+              <span className="inline-block bg-indigo-50 text-indigo-700 px-[7px] py-[1px] rounded text-[12px] border border-indigo-200/80 font-medium">
                 {row.productSegment}
               </span>
             ) : "—"}
@@ -1172,15 +1172,15 @@ const CustomerDatabase = () => {
         );
       case "partyDescription":
         return (
-          <td key={col.key} {...spanProps} className={baseClass + " text-slate-900 font-medium truncate max-w-[14vw]"} title={row.partyDescription}>
+          <td key={col.key} {...spanProps} className={baseClass + " text-slate-900 font-medium truncate max-w-[224px]"} title={row.partyDescription}>
             {row.partyDescription}
           </td>
         );
       case "itemCode":
-        return <td key={col.key} className={baseClass + " text-slate-800 font-mono text-[0.79vw] font-medium"}>{row.itemCode}</td>;
+        return <td key={col.key} className={baseClass + " text-slate-800 font-mono text-[13px] font-medium"}>{row.itemCode}</td>;
       case "itemDescription":
         return (
-          <td key={col.key} className={baseClass + " text-slate-800 truncate max-w-[16vw] text-[0.79vw] font-medium"} title={row.itemDescription}>
+          <td key={col.key} className={baseClass + " text-slate-800 truncate max-w-[256px] text-[13px] font-medium"} title={row.itemDescription}>
             {row.itemDescription}
           </td>
         );
@@ -1192,7 +1192,7 @@ const CustomerDatabase = () => {
         );
       case "state":
         return (
-          <td key={col.key} {...spanProps} className={baseClass + " text-slate-800 min-w-[8vw] w-[8vw] whitespace-nowrap font-medium"}>
+          <td key={col.key} {...spanProps} className={baseClass + " text-slate-800 min-w-[128px] w-[128px] whitespace-nowrap font-medium"}>
             {row.state || "—"}
           </td>
         );
@@ -1209,6 +1209,156 @@ const CustomerDatabase = () => {
 
   const totalCols = 2 + visibleCols.length + 1; // checkbox + S.No + visible + edit
 
+  // ── Export Excel (Matching Service Call Reports styling) ────────────────────
+  const executeExportExcel = (exportSelectedOnly = false) => {
+    try {
+      const sourceRows = exportSelectedOnly
+        ? data.filter((item) => selectedItems.has(getRowId(item)))
+        : filteredData;
+
+      if (!sourceRows || sourceRows.length === 0) {
+        toast(
+          exportSelectedOnly
+            ? "No selected rows to export"
+            : "No customer data available to export",
+          "warning"
+        );
+        return;
+      }
+
+      const rows = sourceRows.map((row, idx) => ({
+        "S.No": idx + 1,
+        "Party Type": row.partyType || "—",
+        "Party Code": row.partyCode || "—",
+        "Party Description": row.partyDescription || "—",
+        "Item Code": row.itemCode || "—",
+        "Item Description": row.itemDescription || "—",
+        "Warranty (Days)":
+          row.warrantyPeriodDays !== undefined && row.warrantyPeriodDays !== null && row.warrantyPeriodDays !== ""
+            ? row.warrantyPeriodDays
+            : "—",
+        "Product Segment": row.productSegment || "—",
+        "State": row.state || "—",
+        "District/City": row.districtCity || "—",
+      }));
+
+      const todayStr = new Date().toISOString().split("T")[0];
+      const sheetName = "Customers";
+      const fileName = exportSelectedOnly
+        ? `Customers_Selected_${todayStr}.xlsx`
+        : `Customers_Master_${todayStr}.xlsx`;
+
+      const scopeLabel = exportSelectedOnly
+        ? `Selected Rows (${rows.length})`
+        : filterType !== "All" || searchTerm.trim()
+          ? `Filtered (${rows.length} of ${data.length})`
+          : `All Records (${rows.length})`;
+
+      const metaRows = [
+        ["Customer Database Report"],
+        [
+          `Generated on: ${new Date().toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          })}`,
+          "",
+          "",
+          "",
+          `Scope: ${scopeLabel}`,
+        ],
+        [],
+      ];
+
+      const ws = XLSX.utils.aoa_to_sheet(metaRows);
+      XLSX.utils.sheet_add_json(ws, rows, { origin: "A4" });
+
+      const colCount = Object.keys(rows[0] || {}).length;
+      ws["!merges"] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(3, colCount - 1) } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: Math.min(3, Math.floor(colCount / 2) - 1) } },
+        { s: { r: 1, c: Math.min(3, Math.floor(colCount / 2) - 1) + 1 }, e: { r: 1, c: Math.max(4, colCount - 1) } },
+      ];
+
+      const titleStyle = {
+        font: { name: "Segoe UI", sz: 12, bold: true, color: { rgb: "FFFFFF" } },
+        fill: { fgColor: { rgb: "1E3A8A" } },
+        alignment: { horizontal: "left", vertical: "center", indent: 1 },
+      };
+
+      const metaInfoStyle = {
+        font: { name: "Segoe UI", sz: 9.5, bold: true, color: { rgb: "334155" } },
+        fill: { fgColor: { rgb: "F1F5F9" } },
+        alignment: { vertical: "center", indent: 1 },
+      };
+
+      const thinBorder = {
+        top: { style: "thin", color: { rgb: "CBD5E1" } },
+        bottom: { style: "thin", color: { rgb: "CBD5E1" } },
+        left: { style: "thin", color: { rgb: "CBD5E1" } },
+        right: { style: "thin", color: { rgb: "CBD5E1" } },
+      };
+
+      const headerStyle = {
+        fill: { fgColor: { rgb: "1E40AF" } },
+        font: { name: "Segoe UI", sz: 11, bold: true, color: { rgb: "FFFFFF" } },
+        alignment: { horizontal: "left", vertical: "center", wrapText: true },
+        border: {
+          top: { style: "medium", color: { rgb: "1E3A8A" } },
+          bottom: { style: "medium", color: { rgb: "1E3A8A" } },
+          left: { style: "thin", color: { rgb: "3B82F6" } },
+          right: { style: "thin", color: { rgb: "3B82F6" } },
+        },
+      };
+
+      const cellStyle = {
+        font: { name: "Segoe UI", sz: 10.5, color: { rgb: "1E293B" } },
+        alignment: { horizontal: "left", vertical: "center", wrapText: true },
+        border: thinBorder,
+      };
+
+      const alternateCellStyle = {
+        fill: { fgColor: { rgb: "F8FAFC" } },
+        font: { name: "Segoe UI", sz: 10.5, color: { rgb: "1E293B" } },
+        alignment: { horizontal: "left", vertical: "center", wrapText: true },
+        border: thinBorder,
+      };
+
+      const range = XLSX.utils.decode_range(ws["!ref"] || "A1");
+      for (let R = range.s.r; R <= range.e.r; ++R) {
+        if (R === 2) continue;
+        for (let C = range.s.c; C <= range.e.c; ++C) {
+          const cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+          if (!ws[cellRef]) ws[cellRef] = { t: "s", v: "" };
+          if (R === 0) ws[cellRef].s = titleStyle;
+          else if (R === 1) ws[cellRef].s = metaInfoStyle;
+          else if (R === 3) ws[cellRef].s = headerStyle;
+          else ws[cellRef].s = (R - 4) % 2 === 1 ? alternateCellStyle : cellStyle;
+        }
+      }
+
+      ws["!cols"] = Object.keys(rows[0] || {}).map((key) => {
+        const maxLen = Math.max(
+          key.length,
+          ...rows.map((r) => (r[key] !== undefined && r[key] !== null ? String(r[key]).length : 0))
+        );
+        return { wch: Math.min(Math.max(maxLen + 3, 12), 40) };
+      });
+
+      ws["!rows"] = [{ hpt: 28 }, { hpt: 20 }, { hpt: 8 }, { hpt: 28 }];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      XLSX.writeFile(wb, fileName);
+      toast(`${rows.length} customer record(s) exported successfully`, "success");
+    } catch (err) {
+      console.error("Customer export failed:", err);
+      toast("Failed to export Excel report", "error");
+    }
+  };
+
   // ── Reset Add Modal ────────────────────────────────────────────────────────
   const openAddModal = () => {
     setNewEntry({
@@ -1223,32 +1373,32 @@ const CustomerDatabase = () => {
   };
 
   return (
-    <div className="w-full h-full font-sans text-[0.9vw] flex flex-col gap-[0.55vw] min-h-0 overflow-hidden">
+    <div className="w-full h-full font-sans text-[14px] flex flex-col gap-[9px] min-h-0 overflow-hidden">
       {/* ── Top Bar: Search, Type Dropdown, Add Party, Upload Excel (Matching Service Call Entry page) ── */}
-      <div className="flex items-center justify-between bg-white px-[0.7vw] py-[0.4vw] rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-400/90 gap-[0.7vw] shrink-0">
+      <div className="flex items-center justify-between bg-white px-[11px] py-[6px] rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-400/90 gap-[11px] shrink-0">
         {/* Soft Pill Search Box */}
-        <div className="relative w-[22vw]">
-          <Search className="absolute left-[0.9vw] top-1/2 -translate-y-1/2 text-slate-400 w-[0.9vw] h-[0.9vw]" />
+        <div className="relative w-full max-w-[352px]">
+          <Search className="absolute left-[14px] top-1/2 -translate-y-1/2 text-slate-400 w-[14px] h-[14px]" />
           <input
             type="text"
             placeholder="Search by party code, description or item code..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-[2.4vw] pr-[2vw] h-[2.2vw] border-0 rounded-full text-[0.81vw] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+            className="w-full pl-[38px] pr-[32px] h-[35px] border-0 rounded-full text-[13px] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm("")}
-              className="absolute right-[0.7vw] top-1/2 -translate-y-1/2 p-[0.15vw] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
+              className="absolute right-[11px] top-1/2 -translate-y-1/2 p-[2px] text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
             >
-              <X className="w-[0.7vw] h-[0.7vw]" />
+              <X className="w-[11px] h-[11px]" />
             </button>
           )}
         </div>
 
         {/* Right Action Controls */}
-        <div className="flex items-center gap-[0.6vw] flex-shrink-0">
-          <div className="w-[10.5vw]">
+        <div className="flex items-center gap-[10px] flex-shrink-0">
+          <div className="w-[168px]">
             <CustomDropdown
               size="sm"
               value={filterType}
@@ -1257,7 +1407,7 @@ const CustomerDatabase = () => {
                 { value: "All", label: "All Types" },
                 ...partyTypes.map((t) => ({ value: t.name, label: t.name })),
               ]}
-              triggerClassName="h-[2.2vw] !rounded-full border-slate-400 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[0.8vw]"
+              triggerClassName="h-[35px] !rounded-full border-slate-400 bg-white hover:bg-slate-50 text-slate-700 font-semibold shadow-2xs text-[13px]"
             />
           </div>
 
@@ -1266,72 +1416,94 @@ const CustomerDatabase = () => {
               {canWrite && (
                 <button
                   onClick={openAddModal}
-                  className="cursor-pointer shrink-0 flex items-center gap-[0.4vw] bg-white hover:bg-slate-50 text-slate-700 border border-slate-400 hover:border-slate-400 px-[1.1vw] h-[2.2vw] rounded-full font-bold text-[0.81vw] transition-all shadow-2xs"
+                  className="cursor-pointer shrink-0 flex items-center gap-[6px] bg-white hover:bg-slate-50 text-slate-700 border border-slate-400 hover:border-slate-400 px-[18px] h-[35px] rounded-full font-bold text-[13px] transition-all shadow-2xs"
                 >
-                  <Plus className="w-[0.85vw] h-[0.85vw] text-slate-600" />
+                  <Plus className="w-[14px] h-[14px] text-slate-600" />
                   <span>Add Party</span>
                 </button>
               )}
               {canWrite && (
                 <button
                   onClick={() => setShowUploadModal(true)}
-                  className="cursor-pointer shrink-0 flex items-center gap-[0.4vw] bg-[#1a73e8] hover:bg-blue-700 active:bg-blue-800 text-white px-[1.1vw] h-[2.2vw] rounded-full font-bold text-[0.81vw] transition-all shadow-[0_2px_8px_-1px_rgba(26,115,232,0.4)] hover:shadow-[0_4px_12px_-1px_rgba(26,115,232,0.5)]"
+                  className="cursor-pointer shrink-0 flex items-center gap-[6px] bg-[#1a73e8] hover:bg-blue-700 active:bg-blue-800 text-white px-[18px] h-[35px] rounded-full font-bold text-[13px] transition-all shadow-[0_2px_8px_-1px_rgba(26,115,232,0.4)] hover:shadow-[0_4px_12px_-1px_rgba(26,115,232,0.5)]"
                 >
-                  <UploadCloud className="w-[0.9vw] h-[0.9vw]" />
+                  <UploadCloud className="w-[14px] h-[14px]" />
                   <span>Upload Excel</span>
                 </button>
               )}
             </>
           )}
+
+          <button
+            onClick={() => executeExportExcel(false)}
+            title="Export all filtered customer records to Excel"
+            className="cursor-pointer shrink-0 flex items-center gap-[6px] bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white px-[18px] h-[35px] rounded-full font-bold text-[13px] transition-all shadow-[0_2px_8px_-1px_rgba(5,150,105,0.35)] hover:shadow-[0_4px_12px_-1px_rgba(5,150,105,0.45)]"
+          >
+            <FileSpreadsheet className="w-[14px] h-[14px]" />
+            <span>Export Excel</span>
+          </button>
         </div>
       </div>
 
       {/* ── Table Controls Bar: Count, Bulk Delete, Sort Dropdown & Layout Mode Icons ── */}
       <div className="flex items-center justify-between shrink-0">
         {/* Left Side: Clean, subtle counter (no loud highlight pill) */}
-        <div className="flex items-center gap-[0.4vw]">
-          <span className="text-[0.81vw] font-semibold text-slate-700">
+        <div className="flex items-center gap-[6px]">
+          <span className="text-[13px] font-semibold text-slate-700">
             {filterType !== "All" || searchTerm.trim() ? "Filtered Customers" : "All Customers"}
           </span>
-          <span className="text-[0.75vw] font-bold text-slate-500 bg-slate-200/80 px-[0.45vw] py-[0.05vw] rounded-full">
+          <span className="text-[12px] font-bold text-slate-500 bg-slate-200/80 px-[7px] py-[1px] rounded-full">
             {filteredPartyCount}
           </span>
           {(filterType !== "All" || searchTerm.trim()) && (
-            <span className="text-[0.73vw] text-slate-400 font-medium">
+            <span className="text-[12px] text-slate-400 font-medium">
               (of {partyStats.total})
             </span>
           )}
         </div>
 
         {/* Right Side: Bulk Delete, Sort Dropdown & Layout Mode Icons */}
-        <div className="flex items-center gap-[0.6vw]">
-          {/* Bulk Delete */}
+        <div className="flex items-center gap-[10px]">
+          {/* Bulk Actions (Export Selected & Bulk Delete) */}
           <AnimatePresence>
-            {selectedItems.size > 0 && !isSupervisor && canDelete && (
-              <div className="flex items-center gap-[0.4vw]">
+            {selectedItems.size > 0 && (
+              <div className="flex items-center gap-[6px]">
                 <motion.button
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  onClick={handleSelectAllOverall}
-                  className="flex items-center gap-[0.4vw] bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-100 px-[0.7vw] h-[1.9vw] rounded-[0.4vw] font-semibold text-[0.77vw] cursor-pointer"
+                  onClick={() => executeExportExcel(true)}
+                  className="flex items-center gap-[6px] bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 px-[11px] h-[30px] rounded-[6px] font-semibold text-[12px] cursor-pointer"
                 >
-                  {filteredData.length > 0 && filteredData.every((i) => selectedItems.has(getRowId(i))) ? (
-                    <CheckSquare className="w-[0.85vw] h-[0.85vw]" />
-                  ) : (
-                    <Square className="w-[0.85vw] h-[0.85vw]" />
-                  )}
-                  Select All ({filteredData.length})
+                  <FileSpreadsheet className="w-[14px] h-[14px]" /> Export Selected ({selectedItems.size})
                 </motion.button>
-                <motion.button
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  onClick={handleBulkDelete}
-                  className="flex items-center gap-[0.4vw] bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 px-[0.7vw] h-[1.9vw] rounded-[0.4vw] font-semibold text-[0.77vw] cursor-pointer"
-                >
-                  <Trash2 className="w-[0.85vw] h-[0.85vw]" /> Delete ({selectedItems.size})
-                </motion.button>
+                {!isSupervisor && canDelete && (
+                  <>
+                    <motion.button
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      onClick={handleSelectAllOverall}
+                      className="flex items-center gap-[6px] bg-blue-50 border border-blue-200 text-blue-600 hover:bg-blue-100 px-[11px] h-[30px] rounded-[6px] font-semibold text-[12px] cursor-pointer"
+                    >
+                      {filteredData.length > 0 && filteredData.every((i) => selectedItems.has(getRowId(i))) ? (
+                        <CheckSquare className="w-[14px] h-[14px]" />
+                      ) : (
+                        <Square className="w-[14px] h-[14px]" />
+                      )}
+                      Select All ({filteredData.length})
+                    </motion.button>
+                    <motion.button
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      onClick={handleBulkDelete}
+                      className="flex items-center gap-[6px] bg-rose-50 border border-rose-200 text-rose-600 hover:bg-rose-100 px-[11px] h-[30px] rounded-[6px] font-semibold text-[12px] cursor-pointer"
+                    >
+                      <Trash2 className="w-[14px] h-[14px]" /> Delete ({selectedItems.size})
+                    </motion.button>
+                  </>
+                )}
               </div>
             )}
           </AnimatePresence>
@@ -1341,44 +1513,44 @@ const CustomerDatabase = () => {
             <select
               value={sortOption}
               onChange={(e) => setSortOption(e.target.value)}
-              className="appearance-none bg-white font-medium text-slate-700 border border-slate-400 hover:border-slate-400 pl-[0.8vw] pr-[2vw] rounded-full outline-none cursor-pointer h-[2vw] text-[0.79vw] transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+              className="appearance-none bg-white font-medium text-slate-700 border border-slate-400 hover:border-slate-400 pl-[13px] pr-[32px] rounded-full outline-none cursor-pointer h-[32px] text-[13px] transition-colors focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
             >
               <option value="latest">Sort by: Latest First</option>
               <option value="oldest">Sort by: Oldest First</option>
               <option value="nameAsc">Sort by: Name (A-Z)</option>
               <option value="nameDesc">Sort by: Name (Z-A)</option>
             </select>
-            <ChevronRight className="w-[0.8vw] h-[0.8vw] text-gray-400 pointer-events-none absolute right-[0.6vw] top-1/2 -translate-y-1/2 rotate-90" />
+            <ChevronRight className="w-[13px] h-[13px] text-gray-400 pointer-events-none absolute right-[10px] top-1/2 -translate-y-1/2 rotate-90" />
           </div>
         </div>
       </div>
 
       {/* ── Table Card ── */}
-      <div className="bg-white rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-400 flex flex-col flex-1 overflow-hidden min-h-0">
+      <div className="bg-white rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border border-slate-400 flex flex-col flex-1 overflow-hidden min-h-0">
         <div className="overflow-x-auto overflow-y-auto flex-1 w-full min-h-0">
           <table className="w-full text-left border-collapse">
-            <thead className="bg-[#E9EDF7] sticky top-0 z-20 border-b border-slate-400 text-slate-700 font-bold text-[0.79vw] tracking-wider uppercase">
+            <thead className="bg-[#E9EDF7] sticky top-0 z-20 border-b border-slate-400 text-slate-700 font-bold text-[13px] tracking-wider uppercase">
               <tr className="bg-[#E9EDF7]">
                 {!isSupervisor && (
-                  <th className="py-[0.7vw] px-[0.7vw] border-r border-slate-400 w-[3%] text-center bg-[#E9EDF7]">
+                  <th className="py-[11px] px-[11px] border-r border-slate-400 w-[3%] text-center bg-[#E9EDF7]">
                     <button
                       onClick={() => handleSelectAllPage(paginatedData)}
                       className="flex items-center justify-center w-full cursor-pointer"
                     >
                       {isPageSelected ? (
-                        <CheckSquare className="w-[1vw] h-[1vw] text-[#1a73e8]" />
+                        <CheckSquare className="w-[16px] h-[16px] text-[#1a73e8]" />
                       ) : (
-                        <Square className="w-[1vw] h-[1vw] text-slate-400 hover:text-slate-500" />
+                        <Square className="w-[16px] h-[16px] text-slate-400 hover:text-slate-500" />
                       )}
                     </button>
                   </th>
                 )}
-                <th className="py-[0.7vw] px-[0.7vw] font-semibold text-slate-700 uppercase tracking-wider text-[0.77vw] border-r border-slate-400 w-[3.5%] text-center bg-[#E9EDF7]">
+                <th className="py-[11px] px-[11px] font-semibold text-slate-700 uppercase tracking-wider text-[12px] border-r border-slate-400 w-[3.5%] text-center bg-[#E9EDF7]">
                   S.No
                 </th>
                 {visibleCols.map(renderHeaderCell)}
                 {!isSupervisor && (
-                  <th className="py-[0.7vw] px-[0.7vw] font-bold text-slate-700 uppercase tracking-wider text-[0.79vw] border-slate-400 w-[4.5%] text-center sticky top-0 right-0 bg-[#E9EDF7] z-30 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.08)]">
+                  <th className="py-[11px] px-[11px] font-bold text-slate-700 uppercase tracking-wider text-[13px] border-slate-400 w-[4.5%] text-center sticky top-0 right-0 bg-[#E9EDF7] z-30 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.08)]">
                     Actions
                   </th>
                 )}
@@ -1387,10 +1559,10 @@ const CustomerDatabase = () => {
             <tbody className="divide-y divide-slate-200">
               {isLoading ? (
                 <tr>
-                  <td colSpan={totalCols} className="py-[10vw]">
-                    <div className="flex flex-col items-center justify-center gap-[1vw] text-gray-500">
-                      <Loader2 className="w-[3vw] h-[3vw] animate-spin text-[#1a73e8]" />
-                      <p className="text-[1.05vw] font-medium text-[#1a73e8]">Loading customer data...</p>
+                  <td colSpan={totalCols} className="py-[160px]">
+                    <div className="flex flex-col items-center justify-center gap-[16px] text-gray-500">
+                      <Loader2 className="w-[48px] h-[48px] animate-spin text-[#1a73e8]" />
+                      <p className="text-[17px] font-medium text-[#1a73e8]">Loading customer data...</p>
                     </div>
                   </td>
                 </tr>
@@ -1413,20 +1585,20 @@ const CustomerDatabase = () => {
                       className={`transition-colors border-b border-slate-400 ${isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/70"}`}
                     >
                       {!isSupervisor && (
-                        <td className="py-[0.7vw] px-[0.7vw] border-r border-b border-slate-400 text-center">
+                        <td className="py-[11px] px-[11px] border-r border-b border-slate-400 text-center">
                           <button
                             onClick={() => handleSelectItem(row)}
                             className="flex items-center justify-center w-full cursor-pointer"
                           >
                             {isSelected ? (
-                              <CheckSquare className="w-[1vw] h-[1vw] text-[#1a73e8]" />
+                              <CheckSquare className="w-[16px] h-[16px] text-[#1a73e8]" />
                             ) : (
-                              <Square className="w-[1vw] h-[1vw] text-slate-300 hover:text-slate-400" />
+                              <Square className="w-[16px] h-[16px] text-slate-300 hover:text-slate-400" />
                             )}
                           </button>
                         </td>
                       )}
-                      <td className="py-[0.7vw] px-[0.7vw] text-slate-800 font-medium border-r border-b border-slate-400 text-center text-[0.81vw]">
+                      <td className="py-[11px] px-[11px] text-slate-800 font-medium border-r border-b border-slate-400 text-center text-[13px]">
                         {serialNumber}
                       </td>
                       {visibleCols.map((col) =>
@@ -1436,31 +1608,31 @@ const CustomerDatabase = () => {
                       {!isSameParty && !isSupervisor ? (
                         <td
                           rowSpan={rowSpan}
-                          className="py-[0.7vw] px-[0.7vw] border-b border-r border-slate-400 text-center align-middle bg-white sticky right-0 z-10 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.06)]"
+                          className="py-[11px] px-[11px] border-b border-r border-slate-400 text-center align-middle bg-white sticky right-0 z-10 shadow-[-4px_0_12px_-4px_rgba(0,0,0,0.06)]"
                         >
                           {(canUpdate || canDelete) ? (
-                            <div className="flex items-center justify-center gap-[0.4vw] px-[0.4vw]">
+                            <div className="flex items-center justify-center gap-[6px] px-[6px]">
                               {canUpdate && (
                                 <button
                                   onClick={() => openEditModal(row.partyCode)}
-                                  className="inline-flex items-center justify-center p-[0.35vw] rounded-full hover:bg-blue-50 text-slate-500 hover:text-[#1a73e8] transition-colors cursor-pointer"
+                                  className="inline-flex items-center justify-center p-[6px] rounded-full hover:bg-blue-50 text-slate-500 hover:text-[#1a73e8] transition-colors cursor-pointer"
                                   title="Edit Customer"
                                 >
-                                  <Edit2 className="w-[0.9vw] h-[0.9vw]" />
+                                  <Edit2 className="w-[14px] h-[14px]" />
                                 </button>
                               )}
                               {canDelete && (
                                 <button
                                   onClick={() => handleDeleteParty(row.partyCode)}
-                                  className="inline-flex items-center justify-center p-[0.35vw] rounded-full hover:bg-rose-50 text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+                                  className="inline-flex items-center justify-center p-[6px] rounded-full hover:bg-rose-50 text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
                                   title="Delete Customer"
                                 >
-                                  <Trash2 className="w-[0.9vw] h-[0.9vw]" />
+                                  <Trash2 className="w-[14px] h-[14px]" />
                                 </button>
                               )}
                             </div>
                           ) : (
-                            <span className="text-[0.73vw] text-slate-400 italic">View only</span>
+                            <span className="text-[12px] text-slate-400 italic">View only</span>
                           )}
                         </td>
                       ) : null}
@@ -1469,7 +1641,7 @@ const CustomerDatabase = () => {
                 })
               ) : (
                 <tr>
-                  <td colSpan={totalCols} className="py-[5vw] text-center text-slate-400 font-medium">
+                  <td colSpan={totalCols} className="py-[80px] text-center text-slate-400 font-medium">
                     No customer data found.
                   </td>
                 </tr>
@@ -1479,19 +1651,19 @@ const CustomerDatabase = () => {
         </div>
 
         {/* Pagination */}
-        <div className="border-t border-slate-400 px-[1vw] py-[0.7vw] bg-white flex justify-between items-center rounded-b-[0.8vw]">
-          <div className="text-[0.79vw] text-slate-500 font-medium">
+        <div className="border-t border-slate-400 px-[16px] py-[11px] bg-white flex justify-between items-center rounded-b-[13px]">
+          <div className="text-[13px] text-slate-500 font-medium">
             Showing <span className="font-semibold text-slate-800">{paginatedData.length > 0 ? (currentPage - 1) * ITEMS_PER_PAGE + 1 : 0}</span> to <span className="font-semibold text-slate-800">{Math.min(currentPage * ITEMS_PER_PAGE, filteredData.length)}</span> of <span className="font-semibold text-slate-800">{filteredData.length}</span> entries
           </div>
-          <div className="flex items-center gap-[0.5vw]">
+          <div className="flex items-center gap-[8px]">
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-[0.35vw] border border-slate-400 rounded-[0.4vw] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
+              className="p-[6px] border border-slate-400 rounded-[6px] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
             >
-              <ChevronLeft className="w-[0.9vw] h-[0.9vw]" />
+              <ChevronLeft className="w-[14px] h-[14px]" />
             </button>
-            <div className="flex gap-[0.3vw]">
+            <div className="flex gap-[5px]">
               {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                 let pNum = i + 1;
                 if (totalPages > 5 && currentPage > 3) pNum = currentPage - 2 + i;
@@ -1500,7 +1672,7 @@ const CustomerDatabase = () => {
                   <button
                     key={pNum}
                     onClick={() => setCurrentPage(pNum)}
-                    className={`min-w-[1.6vw] h-[1.6vw] px-[0.35vw] flex items-center justify-center rounded-[0.35vw] text-[0.79vw] font-semibold cursor-pointer transition-all ${
+                    className={`min-w-[26px] h-[26px] px-[6px] flex items-center justify-center rounded-[6px] text-[13px] font-semibold cursor-pointer transition-all ${
                       currentPage === pNum ? "bg-[#1a73e8] text-white shadow-2xs" : "bg-white border border-slate-400 text-slate-700 hover:border-slate-400 hover:bg-slate-50"
                     }`}
                   >
@@ -1512,9 +1684,9 @@ const CustomerDatabase = () => {
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages || totalPages === 0}
-              className="p-[0.35vw] border border-slate-400 rounded-[0.4vw] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
+              className="p-[6px] border border-slate-400 rounded-[6px] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed bg-white transition-all cursor-pointer text-slate-600"
             >
-              <ChevronRight className="w-[0.9vw] h-[0.9vw]" />
+              <ChevronRight className="w-[14px] h-[14px]" />
             </button>
           </div>
         </div>
@@ -1523,56 +1695,56 @@ const CustomerDatabase = () => {
       {/* ── Manual Add Modal ───────────────────────────────────────────────────── */}
       <AnimatePresence>
         {showAddModal && (
-          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-[1vw]">
+          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-[16px]">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="bg-white w-[54vw] rounded-[1vw] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden max-h-[88vh] flex flex-col border border-gray-100"
+              className="bg-white w-full max-w-[864px] rounded-[16px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden max-h-[88vh] flex flex-col border border-gray-100"
             >
               {/* Modal Header */}
-              <div className="px-[1.2vw] py-[0.9vw] border-b border-gray-100 flex justify-between items-center bg-white">
-                <div className="flex items-center gap-[0.5vw]">
-                  <div className="w-[2vw] h-[2vw] rounded-[0.5vw] bg-blue-50 flex items-center justify-center text-blue-600">
-                    <UserPlus className="w-[1vw] h-[1vw]" />
+              <div className="px-[19px] py-[14px] border-b border-gray-100 flex justify-between items-center bg-white">
+                <div className="flex items-center gap-[8px]">
+                  <div className="w-[32px] h-[32px] rounded-[8px] bg-blue-50 flex items-center justify-center text-blue-600">
+                    <UserPlus className="w-[16px] h-[16px]" />
                   </div>
                   <div>
-                    <h2 className="text-[1.1vw] font-bold text-gray-900 leading-none">Add Customer & Items</h2>
-                    <p className="text-[0.73vw] text-gray-400 font-medium mt-[0.15vw]">Register a new party and catalog item details</p>
+                    <h2 className="text-[18px] font-bold text-gray-900 leading-none">Add Customer & Items</h2>
+                    <p className="text-[12px] text-gray-400 font-medium mt-[2px]">Register a new party and catalog item details</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowAddModal(false)}
-                  className="w-[1.8vw] h-[1.8vw] rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-[29px] h-[29px] rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <X className="w-[1vw] h-[1vw]" />
+                  <X className="w-[16px] h-[16px]" />
                 </button>
               </div>
 
               {/* Form Content */}
-              <form onSubmit={handleManualSubmit} className="p-[1.2vw] flex flex-col gap-[1vw] overflow-y-auto">
+              <form onSubmit={handleManualSubmit} className="p-[19px] flex flex-col gap-[16px] overflow-y-auto">
                 {/* Party Details Card */}
-                <div className="bg-slate-50/60 p-[1vw] rounded-[0.7vw] border border-slate-400/80">
-                  <div className="flex items-center gap-[0.4vw] mb-[0.8vw]">
-                    <span className="w-[0.25vw] h-[0.8vw] bg-blue-600 rounded-full inline-block" />
-                    <h3 className="text-[0.87vw] font-bold text-gray-800 uppercase tracking-wider">Party Details</h3>
+                <div className="bg-slate-50/60 p-[16px] rounded-[11px] border border-slate-400/80">
+                  <div className="flex items-center gap-[6px] mb-[13px]">
+                    <span className="w-[4px] h-[13px] bg-blue-600 rounded-full inline-block" />
+                    <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wider">Party Details</h3>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-[1vw] mb-[0.8vw]">
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">Party Code <span className="text-rose-500">*</span></label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] mb-[13px]">
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">Party Code <span className="text-rose-500">*</span></label>
                       <AutocompleteInput
                         required
                         value={newEntry.partyCode}
                         onChange={handleAddPartyCodeChange}
                         suggestions={uniquePartyCodes}
                         placeholder="e.g. CUS-001"
-                        className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                        className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                       />
                     </div>
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">Party Type</label>
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">Party Type</label>
                       <CustomDropdown
                         options={partyTypes.map((t) => ({ value: t.name, label: t.name }))}
                         value={newEntry.partyType}
@@ -1583,113 +1755,113 @@ const CustomerDatabase = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-[0.3vw] mb-[0.8vw]">
-                    <label className="text-[0.79vw] font-semibold text-gray-700">Party Description <span className="text-rose-500">*</span></label>
+                  <div className="flex flex-col gap-[5px] mb-[13px]">
+                    <label className="text-[13px] font-semibold text-gray-700">Party Description <span className="text-rose-500">*</span></label>
                     <AutocompleteInput
                       required
                       value={newEntry.partyDescription}
                       onChange={handleAddPartyDescChange}
                       suggestions={uniquePartyDescriptions}
                       placeholder="Company / Customer Name"
-                      className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                      className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-[1vw]">
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">State</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">State</label>
                       <AutocompleteInput
                         value={newEntry.state}
                         onChange={(val) => setNewEntry({ ...newEntry, state: val })}
                         suggestions={uniqueStates}
                         placeholder="e.g. Tamil Nadu"
-                        className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                        className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                       />
                     </div>
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">District / City</label>
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">District / City</label>
                       <AutocompleteInput
                         value={newEntry.districtCity}
                         onChange={(val) => setNewEntry({ ...newEntry, districtCity: val })}
                         suggestions={addModalDistricts}
                         placeholder="e.g. Coimbatore"
-                        className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                        className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Items Section Card */}
-                <div className="bg-white border border-slate-400/90 rounded-[0.7vw] p-[1vw] shadow-2xs">
-                  <div className="flex justify-between items-center mb-[0.6vw]">
-                    <div className="flex items-center gap-[0.4vw]">
-                      <span className="w-[0.25vw] h-[0.8vw] bg-indigo-600 rounded-full inline-block" />
-                      <h3 className="text-[0.87vw] font-bold text-gray-800 uppercase tracking-wider">Product Items</h3>
+                <div className="bg-white border border-slate-400/90 rounded-[11px] p-[16px] shadow-2xs">
+                  <div className="flex justify-between items-center mb-[10px]">
+                    <div className="flex items-center gap-[6px]">
+                      <span className="w-[4px] h-[13px] bg-indigo-600 rounded-full inline-block" />
+                      <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wider">Product Items</h3>
                     </div>
                     <button
                       type="button"
                       onClick={handleAddItemRow}
-                      className="text-blue-600 hover:text-blue-700 text-[0.79vw] font-semibold flex items-center gap-[0.3vw] cursor-pointer hover:underline"
+                      className="text-blue-600 hover:text-blue-700 text-[13px] font-semibold flex items-center gap-[5px] cursor-pointer hover:underline"
                     >
-                      <PlusCircle className="w-[0.85vw] h-[0.85vw]" /> Add Item
+                      <PlusCircle className="w-[14px] h-[14px]" /> Add Item
                     </button>
                   </div>
 
-                  <div className="space-y-[0.6vw]">
+                  <div className="space-y-[10px]">
                     {newEntry.items.map((item, idx) => {
                       const isExisting = item._existing;
                       return (
                         <div
                           key={idx}
-                          className={`flex gap-[0.5vw] items-center border-b border-gray-100 pb-[0.6vw] last:border-0 ${isExisting ? "bg-blue-50/40 rounded-[0.4vw] p-[0.4vw]" : ""}`}
+                          className={`flex gap-[8px] items-center border-b border-gray-100 pb-[10px] last:border-0 ${isExisting ? "bg-blue-50/40 rounded-[6px] p-[6px]" : ""}`}
                         >
                           {isExisting && (
                             <div className="flex flex-col justify-end shrink-0">
-                              <span className="text-[0.67vw] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Existing</span>
+                              <span className="text-[11px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">Existing</span>
                             </div>
                           )}
-                          <div className="flex-1 flex flex-col gap-[0.2vw]">
-                            {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Segment</label>}
+                          <div className="flex-1 flex flex-col gap-[3px]">
+                            {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Segment</label>}
                             <AutocompleteInput
                               required={!isExisting}
                               value={item.productSegment}
                               onChange={(val) => handleItemChange(idx, "productSegment", val)}
                               suggestions={uniqueSegments}
                               placeholder="Segment"
-                              className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                              className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                             />
                           </div>
-                          <div className="flex-1 flex flex-col gap-[0.2vw]">
-                            {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Item Code</label>}
+                          <div className="flex-1 flex flex-col gap-[3px]">
+                            {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Item Code</label>}
                             <input
                               required={!isExisting}
                               value={item.itemCode}
                               readOnly={isExisting}
                               onChange={(e) => handleItemChange(idx, "itemCode", e.target.value)}
-                              className={`w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono transition-all ${isExisting ? "bg-gray-100 text-gray-400 cursor-not-allowed" : ""}`}
+                              className={`w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono transition-all ${isExisting ? "bg-gray-100 text-gray-400 cursor-not-allowed" : ""}`}
                               placeholder="Item Code"
                             />
                           </div>
-                          <div className="flex-[2] flex flex-col gap-[0.2vw]">
-                            {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Description</label>}
+                          <div className="flex-[2] flex flex-col gap-[3px]">
+                            {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Description</label>}
                             <AutocompleteInput
                               required={!isExisting}
                               value={item.itemDescription}
                               onChange={(val) => handleItemChange(idx, "itemDescription", val)}
                               suggestions={uniqueItemDescriptions}
                               placeholder="Item Description"
-                              className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                              className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                             />
                           </div>
-                          <div className="flex-[0.8] flex flex-col gap-[0.2vw]">
-                            {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Warranty (days)</label>}
+                          <div className="flex-[0.8] flex flex-col gap-[3px]">
+                            {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Warranty (days)</label>}
                             <input
                               required={!isExisting}
                               type="number"
                               min="0"
                               value={item.warrantyPeriodDays}
                               onChange={(e) => handleItemChange(idx, "warrantyPeriodDays", e.target.value)}
-                              className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all font-semibold"
+                              className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all font-semibold"
                               placeholder="Days"
                             />
                           </div>
@@ -1699,9 +1871,9 @@ const CustomerDatabase = () => {
                               type="button"
                               onClick={() => handleRemoveItemRow(idx)}
                               disabled={newEntry.items.length === 1 && !isExisting}
-                              className={`p-[0.35vw] text-gray-400 hover:text-rose-600 disabled:opacity-20 cursor-pointer transition-colors ${idx === 0 ? "mt-[1.1vw]" : ""}`}
+                              className={`p-[6px] text-gray-400 hover:text-rose-600 disabled:opacity-20 cursor-pointer transition-colors ${idx === 0 ? "mt-[18px]" : ""}`}
                             >
-                              <MinusCircle className="w-[1vw] h-[1vw]" />
+                              <MinusCircle className="w-[16px] h-[16px]" />
                             </button>
                           </div>
                         </div>
@@ -1711,17 +1883,17 @@ const CustomerDatabase = () => {
                 </div>
 
                 {/* Footer Buttons */}
-                <div className="flex justify-end gap-[0.6vw] pt-[0.4vw]">
+                <div className="flex justify-end gap-[10px] pt-[6px]">
                   <button
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="px-[1.2vw] h-[2.2vw] border border-slate-400 rounded-[0.45vw] text-gray-600 hover:bg-gray-50 text-[0.81vw] font-semibold transition-all cursor-pointer"
+                    className="px-[19px] h-[35px] border border-slate-400 rounded-[7px] text-gray-600 hover:bg-gray-50 text-[13px] font-semibold transition-all cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-[1.4vw] h-[2.2vw] bg-blue-600 text-white rounded-[0.45vw] hover:bg-blue-700 text-[0.81vw] font-semibold shadow-xs flex items-center gap-[0.4vw] transition-all cursor-pointer"
+                    className="px-[22px] h-[35px] bg-blue-600 text-white rounded-[7px] hover:bg-blue-700 text-[13px] font-semibold shadow-xs flex items-center gap-[6px] transition-all cursor-pointer"
                   >
                     Save All
                   </button>
@@ -1735,57 +1907,57 @@ const CustomerDatabase = () => {
       {/* ── Edit Modal ──────────────────────────────────────────────────────────── */}
       <AnimatePresence>
         {editingPartyCode && editEntry && (
-          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-[1vw]">
+          <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-[16px]">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.2 }}
-              className="bg-white w-[54vw] rounded-[1vw] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden max-h-[88vh] flex flex-col border border-gray-100"
+              className="bg-white w-full max-w-[864px] rounded-[16px] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.2)] overflow-hidden max-h-[88vh] flex flex-col border border-gray-100"
             >
               {/* Modal Header */}
-              <div className="px-[1.2vw] py-[0.9vw] border-b border-gray-100 flex justify-between items-center bg-white">
-                <div className="flex items-center gap-[0.5vw]">
-                  <div className="w-[2vw] h-[2vw] rounded-[0.5vw] bg-blue-50 flex items-center justify-center text-blue-600">
-                    <Edit2 className="w-[1vw] h-[1vw]" />
+              <div className="px-[19px] py-[14px] border-b border-gray-100 flex justify-between items-center bg-white">
+                <div className="flex items-center gap-[8px]">
+                  <div className="w-[32px] h-[32px] rounded-[8px] bg-blue-50 flex items-center justify-center text-blue-600">
+                    <Edit2 className="w-[16px] h-[16px]" />
                   </div>
                   <div>
-                    <h2 className="text-[1.1vw] font-bold text-gray-900 leading-none flex items-center gap-[0.4vw]">
+                    <h2 className="text-[18px] font-bold text-gray-900 leading-none flex items-center gap-[6px]">
                       Edit Customer <span className="text-gray-400 font-medium">—</span> <span className="text-blue-600 font-mono font-bold">{editingPartyCode}</span>
                     </h2>
-                    <p className="text-[0.73vw] text-gray-400 font-medium mt-[0.15vw]">Modify party metadata and catalog line items</p>
+                    <p className="text-[12px] text-gray-400 font-medium mt-[2px]">Modify party metadata and catalog line items</p>
                   </div>
                 </div>
                 <button
                   onClick={() => { setEditingPartyCode(null); setEditEntry(null); }}
-                  className="w-[1.8vw] h-[1.8vw] rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-[29px] h-[29px] rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-700 flex items-center justify-center transition-colors cursor-pointer"
                 >
-                  <X className="w-[1vw] h-[1vw]" />
+                  <X className="w-[16px] h-[16px]" />
                 </button>
               </div>
 
               {/* Edit Form */}
-              <form onSubmit={handleEditSubmit} className="p-[1.2vw] flex flex-col gap-[1vw] overflow-y-auto">
+              <form onSubmit={handleEditSubmit} className="p-[19px] flex flex-col gap-[16px] overflow-y-auto">
                 {/* Party Details Card */}
-                <div className="bg-slate-50/60 p-[1vw] rounded-[0.7vw] border border-slate-400/80">
-                  <div className="flex items-center gap-[0.4vw] mb-[0.8vw]">
-                    <span className="w-[0.25vw] h-[0.8vw] bg-blue-600 rounded-full inline-block" />
-                    <h3 className="text-[0.87vw] font-bold text-gray-800 uppercase tracking-wider">Party Details</h3>
+                <div className="bg-slate-50/60 p-[16px] rounded-[11px] border border-slate-400/80">
+                  <div className="flex items-center gap-[6px] mb-[13px]">
+                    <span className="w-[4px] h-[13px] bg-blue-600 rounded-full inline-block" />
+                    <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wider">Party Details</h3>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-[1vw] mb-[0.8vw]">
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">Party Code <span className="text-rose-500">*</span></label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px] mb-[13px]">
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">Party Code <span className="text-rose-500">*</span></label>
                       <input
                         required
                         value={editEntry.partyCode}
                         onChange={(e) => setEditEntry({ ...editEntry, partyCode: e.target.value })}
-                        className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono font-bold transition-all"
+                        className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono font-bold transition-all"
                         placeholder="e.g. CUS-001"
                       />
                     </div>
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">Party Type</label>
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">Party Type</label>
                       <CustomDropdown
                         options={partyTypes.map((t) => ({ value: t.name, label: t.name }))}
                         value={editEntry.partyType}
@@ -1796,112 +1968,112 @@ const CustomerDatabase = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-[0.3vw] mb-[0.8vw]">
-                    <label className="text-[0.79vw] font-semibold text-gray-700">Party Description <span className="text-rose-500">*</span></label>
+                  <div className="flex flex-col gap-[5px] mb-[13px]">
+                    <label className="text-[13px] font-semibold text-gray-700">Party Description <span className="text-rose-500">*</span></label>
                     <input
                       required
                       value={editEntry.partyDescription}
                       onChange={(e) => setEditEntry({ ...editEntry, partyDescription: e.target.value })}
-                      className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-medium transition-all"
+                      className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-medium transition-all"
                       placeholder="Company Name"
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-[1vw]">
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">State</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[16px]">
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">State</label>
                       <AutocompleteInput
                         value={editEntry.state}
                         onChange={(val) => setEditEntry({ ...editEntry, state: val })}
                         suggestions={uniqueStates}
                         placeholder="e.g. Tamil Nadu"
-                        className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                        className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                       />
                     </div>
-                    <div className="flex flex-col gap-[0.3vw]">
-                      <label className="text-[0.79vw] font-semibold text-gray-700">District / City</label>
+                    <div className="flex flex-col gap-[5px]">
+                      <label className="text-[13px] font-semibold text-gray-700">District / City</label>
                       <AutocompleteInput
                         value={editEntry.districtCity}
                         onChange={(val) => setEditEntry({ ...editEntry, districtCity: val })}
                         suggestions={editModalDistricts}
                         placeholder="e.g. Coimbatore"
-                        className="w-full h-[2.1vw] px-[0.7vw] rounded-[0.45vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                        className="w-full h-[34px] px-[11px] rounded-[7px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Items Section Card */}
-                <div className="bg-white border border-slate-400/90 rounded-[0.7vw] p-[1vw] shadow-2xs">
-                  <div className="flex justify-between items-center mb-[0.6vw]">
-                    <div className="flex items-center gap-[0.4vw]">
-                      <span className="w-[0.25vw] h-[0.8vw] bg-indigo-600 rounded-full inline-block" />
-                      <h3 className="text-[0.87vw] font-bold text-gray-800 uppercase tracking-wider">Product Items</h3>
+                <div className="bg-white border border-slate-400/90 rounded-[11px] p-[16px] shadow-2xs">
+                  <div className="flex justify-between items-center mb-[10px]">
+                    <div className="flex items-center gap-[6px]">
+                      <span className="w-[4px] h-[13px] bg-indigo-600 rounded-full inline-block" />
+                      <h3 className="text-[14px] font-bold text-gray-800 uppercase tracking-wider">Product Items</h3>
                     </div>
                     <button
                       type="button"
                       onClick={handleEditAddItemRow}
-                      className="text-blue-600 hover:text-blue-700 text-[0.79vw] font-semibold flex items-center gap-[0.3vw] cursor-pointer hover:underline"
+                      className="text-blue-600 hover:text-blue-700 text-[13px] font-semibold flex items-center gap-[5px] cursor-pointer hover:underline"
                     >
-                      <PlusCircle className="w-[0.85vw] h-[0.85vw]" /> Add Item
+                      <PlusCircle className="w-[14px] h-[14px]" /> Add Item
                     </button>
                   </div>
 
-                  <div className="space-y-[0.6vw]">
+                  <div className="space-y-[10px]">
                     {editEntry.items.map((item, idx) => (
                       <div
                         key={idx}
-                        className="flex gap-[0.5vw] items-center border-b border-gray-100 pb-[0.6vw] last:border-0"
+                        className="flex gap-[8px] items-center border-b border-gray-100 pb-[10px] last:border-0"
                       >
-                        <div className="flex-1 flex flex-col gap-[0.2vw]">
-                          {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Item Code</label>}
+                        <div className="flex-1 flex flex-col gap-[3px]">
+                          {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Item Code</label>}
                           <input
                             required
                             value={item.itemCode}
                             onChange={(e) => handleEditItemChange(idx, "itemCode", e.target.value)}
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono transition-all"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-mono transition-all"
                             placeholder="Code"
                           />
                         </div>
-                        <div className="flex-[2] flex flex-col gap-[0.2vw]">
-                          {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Description</label>}
+                        <div className="flex-[2] flex flex-col gap-[3px]">
+                          {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Description</label>}
                           <input
                             required
                             value={item.itemDescription}
                             onChange={(e) => handleEditItemChange(idx, "itemDescription", e.target.value)}
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                             placeholder="Description"
                           />
                         </div>
-                        <div className="flex-[0.8] flex flex-col gap-[0.2vw]">
-                          {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Warranty (days)</label>}
+                        <div className="flex-[0.8] flex flex-col gap-[3px]">
+                          {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Warranty (days)</label>}
                           <input
                             required
                             type="number"
                             min="0"
                             value={item.warrantyPeriodDays}
                             onChange={(e) => handleEditItemChange(idx, "warrantyPeriodDays", e.target.value)}
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all font-semibold"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all font-semibold"
                             placeholder="Days"
                           />
                         </div>
-                        <div className="flex-1 flex flex-col gap-[0.2vw]">
-                          {idx === 0 && <label className="text-[0.73vw] font-semibold text-gray-500">Product Segment</label>}
+                        <div className="flex-1 flex flex-col gap-[3px]">
+                          {idx === 0 && <label className="text-[12px] font-semibold text-gray-500">Product Segment</label>}
                           <AutocompleteInput
                             value={item.productSegment}
                             onChange={(val) => handleEditItemChange(idx, "productSegment", val)}
                             suggestions={uniqueSegments}
                             placeholder="Segment"
-                            className="w-full h-[2.1vw] px-[0.6vw] rounded-[0.4vw] border border-slate-400 bg-white text-[0.81vw] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                            className="w-full h-[34px] px-[10px] rounded-[6px] border border-slate-400 bg-white text-[13px] text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
                           />
                         </div>
                         <div className="flex flex-col justify-end">
                           <button
                             type="button"
                             onClick={() => handleEditRemoveItemRow(idx)}
-                            className={`p-[0.35vw] text-gray-400 hover:text-rose-600 cursor-pointer transition-colors ${idx === 0 ? "mt-[1.1vw]" : ""}`}
+                            className={`p-[6px] text-gray-400 hover:text-rose-600 cursor-pointer transition-colors ${idx === 0 ? "mt-[18px]" : ""}`}
                           >
-                            <MinusCircle className="w-[1vw] h-[1vw]" />
+                            <MinusCircle className="w-[16px] h-[16px]" />
                           </button>
                         </div>
                       </div>
@@ -1910,19 +2082,19 @@ const CustomerDatabase = () => {
                 </div>
 
                 {/* Footer Actions */}
-                <div className="flex justify-end gap-[0.6vw] pt-[0.4vw]">
+                <div className="flex justify-end gap-[10px] pt-[6px]">
                   <button
                     type="button"
                     onClick={() => { setEditingPartyCode(null); setEditEntry(null); }}
-                    className="px-[1.2vw] h-[2.2vw] border border-slate-400 rounded-[0.45vw] text-gray-600 hover:bg-gray-50 text-[0.81vw] font-semibold transition-all cursor-pointer"
+                    className="px-[19px] h-[35px] border border-slate-400 rounded-[7px] text-gray-600 hover:bg-gray-50 text-[13px] font-semibold transition-all cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-[1.4vw] h-[2.2vw] bg-blue-600 text-white rounded-[0.45vw] hover:bg-blue-700 text-[0.81vw] font-semibold shadow-xs flex items-center gap-[0.4vw] transition-all cursor-pointer"
+                    className="px-[22px] h-[35px] bg-blue-600 text-white rounded-[7px] hover:bg-blue-700 text-[13px] font-semibold shadow-xs flex items-center gap-[6px] transition-all cursor-pointer"
                   >
-                    <Save className="w-[0.9vw] h-[0.9vw]" /> Update
+                    <Save className="w-[14px] h-[14px]" /> Update
                   </button>
                 </div>
               </form>
@@ -1939,54 +2111,54 @@ const CustomerDatabase = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white w-[55vw] rounded-[0.8vw] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+              className="bg-white w-full max-w-[880px] rounded-[13px] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
             >
-              <div className="px-[1vw] py-[0.7vw] border-b border-slate-400 flex justify-between items-center bg-gray-50">
-                <h2 className="text-[1.25vw] font-semibold text-gray-900">Upload client data</h2>
+              <div className="px-[16px] py-[11px] border-b border-slate-400 flex justify-between items-center bg-gray-50">
+                <h2 className="text-[20px] font-semibold text-gray-900">Upload client data</h2>
                 <button onClick={resetUpload} className="text-gray-400 hover:text-red-500 cursor-pointer">
-                  <X className="w-[1.4vw] h-[1.4vw]" />
+                  <X className="w-[22px] h-[22px]" />
                 </button>
               </div>
-              <div className="px-[2vw] py-[1.2vw] flex-1 flex flex-col justify-center min-h-[25vw]">
+              <div className="px-[32px] py-[19px] flex-1 flex flex-col justify-center min-h-[400px]">
                 {uploadStep === 1 && (
                   <div
                     onDragOver={handleDragOver}
                     onDragLeave={handleDragLeave}
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current.click()}
-                    className={`flex flex-col items-center justify-center h-[20vw] border-[0.2vw] border-dashed rounded-[1vw] cursor-pointer group ${isDragging ? "border-blue-500 bg-blue-50" : "border-gray-400 bg-gray-50 hover:bg-blue-50"}`}
+                    className={`flex flex-col items-center justify-center h-[320px] border-[3px] border-dashed rounded-[16px] cursor-pointer group ${isDragging ? "border-blue-500 bg-blue-50" : "border-gray-400 bg-gray-50 hover:bg-blue-50"}`}
                   >
                     <input type="file" ref={fileInputRef} onChange={handleFileSelect} className="hidden" accept=".xlsx,.xls" />
-                    <UploadCloud className="w-[2.5vw] h-[2.5vw] text-blue-500 mb-[1vw]" />
-                    <p className="text-[1.15vw] font-semibold text-gray-800 mb-[0.4vw]">
+                    <UploadCloud className="w-[40px] h-[40px] text-blue-500 mb-[16px]" />
+                    <p className="text-[18px] font-semibold text-gray-800 mb-[6px]">
                       {isDragging ? "Drop file here" : "Click to upload or Drag & Drop"}
                     </p>
-                    <p className="text-gray-700 text-[0.95vw] mb-[0.5vw] text-center px-[10%]">
+                    <p className="text-gray-700 text-[15px] mb-[8px] text-center px-[10%]">
                       <span className="font-semibold">Expected Columns: </span>
                       Party Type, Product Segment, Party Code, Party Description, Item Code, Item Description, Warranty Period,{" "}
                       <span className="text-blue-600 font-semibold">State, District/City</span>
                     </p>
-                    <p className="text-blue-600 text-[0.9vw] bg-blue-50 px-[1vw] py-[0.4vw] rounded-[0.3vw] border border-blue-200">
+                    <p className="text-blue-600 text-[14px] bg-blue-50 px-[16px] py-[6px] rounded-[5px] border border-blue-200">
                       <span className="font-semibold">Note:</span> Multiple items per customer = new row with same Party Code
                     </p>
                   </div>
                 )}
                 {uploadStep === 2 && (
-                  <div className="flex flex-col items-center justify-center w-full max-w-[30vw] mx-auto">
-                    <div className="w-full flex justify-between font-semibold text-gray-600 mb-[0.5vw]">
+                  <div className="flex flex-col items-center justify-center w-full max-w-[480px] mx-auto">
+                    <div className="w-full flex justify-between font-semibold text-gray-600 mb-[8px]">
                       <span>Processing...</span>
                       <span>{uploadProgress}%</span>
                     </div>
-                    <div className="w-full h-[0.8vw] bg-gray-100 rounded-full overflow-hidden">
+                    <div className="w-full h-[13px] bg-gray-100 rounded-full overflow-hidden">
                       <div className="h-full bg-blue-600 transition-all duration-200" style={{ width: `${uploadProgress}%` }} />
                     </div>
                   </div>
                 )}
                 {uploadStep === 3 && (
-                  <div className="flex gap-[2vw] h-full items-stretch">
-                    <div className="w-[18vw] flex flex-col gap-[1vw]">
-                      <div className="bg-gray-50 p-[1.5vw] rounded-[0.6vw] border border-slate-400 space-y-[0.8vw]">
-                        <h4 className="font-bold text-gray-500 uppercase tracking-wider mb-[1vw]">Summary</h4>
+                  <div className="flex gap-[32px] h-full items-stretch">
+                    <div className="w-[288px] flex flex-col gap-[16px]">
+                      <div className="bg-gray-50 p-[24px] rounded-[10px] border border-slate-400 space-y-[13px]">
+                        <h4 className="font-bold text-gray-500 uppercase tracking-wider mb-[16px]">Summary</h4>
                         <div className="flex justify-between">
                           <span className="text-gray-500">Total</span>
                           <span className="font-bold">{validationResult.total}</span>
@@ -2005,24 +2177,24 @@ const CustomerDatabase = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="flex-1 border border-slate-400 rounded-[0.6vw] flex flex-col overflow-hidden">
-                      <div className="bg-gray-100 px-[1.5vw] py-[0.8vw] border-b border-slate-400 font-semibold text-gray-700 flex justify-between items-center">
+                    <div className="flex-1 border border-slate-400 rounded-[10px] flex flex-col overflow-hidden">
+                      <div className="bg-gray-100 px-[24px] py-[13px] border-b border-slate-400 font-semibold text-gray-700 flex justify-between items-center">
                         <span>Issues Found ({validationResult.issues.length})</span>
                         {validationResult.issues.length > 0 && (
                           <button 
                             onClick={exportIssues} 
-                            className="flex items-center gap-[0.4vw] text-[0.85vw] text-blue-600 hover:text-blue-800 bg-blue-50 border border-blue-200 px-[0.6vw] py-[0.2vw] rounded cursor-pointer transition-colors"
+                            className="flex items-center gap-[6px] text-[14px] text-blue-600 hover:text-blue-800 bg-blue-50 border border-blue-200 px-[10px] py-[3px] rounded cursor-pointer transition-colors"
                           >
-                            <Download className="w-[0.9vw] h-[0.9vw]"/> Export Issues
+                            <Download className="w-[14px] h-[14px]"/> Export Issues
                           </button>
                         )}
                       </div>
-                      <div className="overflow-y-auto flex-1 p-[1vw] space-y-[0.8vw] max-h-[20vw] bg-white">
+                      <div className="overflow-y-auto flex-1 p-[16px] space-y-[13px] max-h-[320px] bg-white">
                         {validationResult.issues.length > 0 ? (
                           validationResult.issues.map((issue, idx) => (
                             <div
                               key={idx}
-                              className={`flex items-start gap-[0.8vw] p-[0.8vw] rounded-[0.4vw] border ${issue.type === "error" ? "bg-red-50 border-red-100" : "bg-blue-50 border-orange-100"}`}
+                              className={`flex items-start gap-[13px] p-[13px] rounded-[6px] border ${issue.type === "error" ? "bg-red-50 border-red-100" : "bg-blue-50 border-orange-100"}`}
                             >
                               <div>
                                 <p className={`font-bold ${issue.type === "error" ? "text-red-700" : "text-blue-500"}`}>
@@ -2034,7 +2206,7 @@ const CustomerDatabase = () => {
                           ))
                         ) : (
                           <div className="h-full flex flex-col items-center justify-center text-gray-400">
-                            <Check className="w-[3vw] h-[3vw] mb-[0.5vw]" />
+                            <Check className="w-[48px] h-[48px] mb-[8px]" />
                             <p>No Issues Found</p>
                           </div>
                         )}
@@ -2044,39 +2216,39 @@ const CustomerDatabase = () => {
                 )}
                 {uploadStep === 4 && (
                   <div className="flex flex-col items-center justify-center h-full w-full">
-                    <h3 className="text-[1.65vw] font-bold text-gray-800 mb-[0.5vw]">Import Summary</h3>
-                    <p className="text-[0.95vw] text-gray-500 mb-[2.5vw]">The import process is complete.</p>
-                    <div className="grid grid-cols-3 gap-[1.5vw] w-full max-w-[35vw] mb-[2vw]">
-                      <div className="bg-green-50 border border-green-100 rounded-[0.6vw] p-[1.2vw] flex flex-col items-center">
-                        <span className="text-[1.85vw] font-bold text-green-700">
+                    <h3 className="text-[26px] font-bold text-gray-800 mb-[8px]">Import Summary</h3>
+                    <p className="text-[15px] text-gray-500 mb-[40px]">The import process is complete.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[24px] w-full max-w-[560px] mb-[32px]">
+                      <div className="bg-green-50 border border-green-100 rounded-[10px] p-[19px] flex flex-col items-center">
+                        <span className="text-[30px] font-bold text-green-700">
                           {uploadResult?.insertedCount || 0}
                         </span>
-                        <span className="text-[0.8vw] font-semibold text-green-600 uppercase tracking-wide">New Records</span>
+                        <span className="text-[13px] font-semibold text-green-600 uppercase tracking-wide">New Records</span>
                       </div>
-                      <div className="bg-blue-50 border border-blue-100 rounded-[0.6vw] p-[1.2vw] flex flex-col items-center">
-                        <span className="text-[1.85vw] font-bold text-blue-600">
+                      <div className="bg-blue-50 border border-blue-100 rounded-[10px] p-[19px] flex flex-col items-center">
+                        <span className="text-[30px] font-bold text-blue-600">
                           {uploadResult 
                             ? (validationResult.duplicates + (uploadResult.duplicateCount || 0))
                             : validationResult.duplicates
                           }
                         </span>
-                        <span className="text-[0.8vw] font-semibold text-blue-500 uppercase tracking-wide">Already in DB</span>
+                        <span className="text-[13px] font-semibold text-blue-500 uppercase tracking-wide">Already in DB</span>
                       </div>
-                      <div className="bg-red-50 border border-red-100 rounded-[0.6vw] p-[1.2vw] flex flex-col items-center">
-                        <span className="text-[1.85vw] font-bold text-red-600">{validationResult.errors}</span>
-                        <span className="text-[0.8vw] font-semibold text-red-500 uppercase tracking-wide">Errors</span>
+                      <div className="bg-red-50 border border-red-100 rounded-[10px] p-[19px] flex flex-col items-center">
+                        <span className="text-[30px] font-bold text-red-600">{validationResult.errors}</span>
+                        <span className="text-[13px] font-semibold text-red-500 uppercase tracking-wide">Errors</span>
                       </div>
                     </div>
 
                     {uploadResult?.insertedCount === 0 && (uploadResult?.duplicateCount > 0 || validationResult.duplicates > 0) && (
-                      <p className="text-[0.9vw] text-blue-600 mb-[2vw] bg-blue-50 px-[1.5vw] py-[0.5vw] rounded-full border border-blue-100">
+                      <p className="text-[14px] text-blue-600 mb-[32px] bg-blue-50 px-[24px] py-[8px] rounded-full border border-blue-100">
                         Notice: All uploaded records already exist in the database.
                       </p>
                     )}
 
                     <button
                       onClick={resetUpload}
-                      className="px-[3vw] py-[0.8vw] text-[0.95vw] font-medium border border-gray-400 rounded-[0.4vw] hover:bg-gray-50 cursor-pointer"
+                      className="px-[48px] py-[13px] text-[15px] font-medium border border-gray-400 rounded-[6px] hover:bg-gray-50 cursor-pointer"
                     >
                       Exit
                     </button>
@@ -2084,19 +2256,19 @@ const CustomerDatabase = () => {
                 )}
               </div>
               {uploadStep === 3 && (
-                <div className="px-[1.5vw] py-[1vw] border-t border-slate-400 bg-gray-50 flex justify-end gap-[1vw]">
+                <div className="px-[24px] py-[16px] border-t border-slate-400 bg-gray-50 flex justify-end gap-[16px]">
                   <button
                     onClick={resetUpload}
-                    className="px-[2vw] py-[0.6vw] border border-gray-400 rounded-[0.4vw] bg-white hover:bg-gray-50 cursor-pointer"
+                    className="px-[32px] py-[10px] border border-gray-400 rounded-[6px] bg-white hover:bg-gray-50 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={commitData}
                     disabled={validationResult.valid === 0}
-                    className={`px-[1vw] py-[0.6vw] rounded-[0.4vw] text-white flex items-center cursor-pointer gap-[0.5vw] ${validationResult.valid > 0 ? "bg-blue-600 hover:bg-blue-700" : "bg-gray-400 cursor-not-allowed"}`}
+                    className={`px-[16px] py-[10px] rounded-[6px] text-white flex items-center cursor-pointer gap-[8px] ${validationResult.valid > 0 ? "bg-blue-600 hover:bg-blue-700" : "bg-gray-400 cursor-not-allowed"}`}
                   >
-                    <Save className="w-[1vw] h-[1vw]" /> Import Records
+                    <Save className="w-[16px] h-[16px]" /> Import Records
                   </button>
                 </div>
               )}

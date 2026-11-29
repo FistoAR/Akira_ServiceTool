@@ -115,30 +115,30 @@ export const ProductionHelpModal = ({ isOpen, onClose, defaultTab = "nc" }) => {
   const current = HELP_TABS.find(t => t.id === activeTab) || HELP_TABS[0];
 
   return (
-    <div className="fixed inset-0 z-[250] flex items-center justify-center bg-black/50 backdrop-blur-xs p-[2vw]">
-      <div className="bg-white rounded-[0.8vw] shadow-2xl border border-slate-200 w-[56vw] max-w-[820px] max-h-[82vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-[250] flex items-center justify-center bg-black/50 backdrop-blur-xs p-[32px]">
+      <div className="bg-white rounded-[13px] shadow-2xl border border-slate-200 w-full max-w-[896px] max-w-[820px] max-h-[82vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="bg-white border-b border-slate-200 px-[1.4vw] py-[0.9vw] flex justify-between items-center shrink-0">
-          <div className="flex items-center gap-[0.65vw]">
-            <div className="bg-blue-50 p-[0.45vw] rounded-full text-blue-600 border border-blue-100">
-              <HelpCircle className="w-[1.1vw] h-[1.1vw]" />
+        <div className="bg-white border-b border-slate-200 px-[22px] py-[14px] flex justify-between items-center shrink-0">
+          <div className="flex items-center gap-[10px]">
+            <div className="bg-blue-50 p-[7px] rounded-full text-blue-600 border border-blue-100">
+              <HelpCircle className="w-[18px] h-[18px]" />
             </div>
             <div>
-              <h3 className="text-[1.02vw] font-bold text-slate-800">Production Module Guide</h3>
-              <p className="text-[0.74vw] text-slate-500 font-medium">Step-by-step help for each section</p>
+              <h3 className="text-[16px] font-bold text-slate-800">Production Module Guide</h3>
+              <p className="text-[12px] text-slate-500 font-medium">Step-by-step help for each section</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-[0.35vw] rounded-full transition-all cursor-pointer"
+            className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-[6px] rounded-full transition-all cursor-pointer"
           >
-            <X className="w-[1.1vw] h-[1.1vw]" />
+            <X className="w-[18px] h-[18px]" />
           </button>
         </div>
 
         {/* Tabs */}
-        <div className="px-[1.4vw] pt-[0.75vw] pb-[0.5vw] bg-slate-50/70 border-b border-slate-200 flex items-center gap-[0.5vw] flex-wrap shrink-0">
+        <div className="px-[22px] pt-[12px] pb-[8px] bg-slate-50/70 border-b border-slate-200 flex items-center gap-[8px] flex-wrap shrink-0">
           {HELP_TABS.map(tab => {
             const IconComp = tab.icon;
             const isActive = tab.id === activeTab;
@@ -147,13 +147,13 @@ export const ProductionHelpModal = ({ isOpen, onClose, defaultTab = "nc" }) => {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-[0.85vw] py-[0.4vw] rounded-full text-[0.78vw] font-semibold inline-flex items-center gap-[0.4vw] transition-all cursor-pointer border ${
+                className={`px-[14px] py-[6px] rounded-full text-[12px] font-semibold inline-flex items-center gap-[6px] transition-all cursor-pointer border ${
                   isActive
                     ? "bg-[#1E4B94] text-white border-[#1E4B94] shadow-xs"
                     : "bg-white text-slate-600 border-slate-300 hover:bg-slate-100"
                 }`}
               >
-                <IconComp className="w-[0.85vw] h-[0.85vw]" />
+                <IconComp className="w-[14px] h-[14px]" />
                 <span>{tab.label}</span>
               </button>
             );
@@ -161,20 +161,20 @@ export const ProductionHelpModal = ({ isOpen, onClose, defaultTab = "nc" }) => {
         </div>
 
         {/* Content */}
-        <div className="p-[1.4vw] overflow-y-auto space-y-[1vw] bg-white">
-          <div className="bg-blue-50/60 border border-blue-100 rounded-[0.6vw] p-[0.9vw]">
-            <h4 className="text-[0.95vw] font-bold text-slate-800">{current.title}</h4>
-            <p className="text-[0.8vw] text-slate-600 mt-[0.25vw]">{current.summary}</p>
+        <div className="p-[22px] overflow-y-auto space-y-[16px] bg-white">
+          <div className="bg-blue-50/60 border border-blue-100 rounded-[10px] p-[14px]">
+            <h4 className="text-[15px] font-bold text-slate-800">{current.title}</h4>
+            <p className="text-[13px] text-slate-600 mt-[4px]">{current.summary}</p>
           </div>
 
-          <div className="space-y-[0.85vw]">
+          <div className="space-y-[14px]">
             {current.sections.map((sec, idx) => (
-              <div key={idx} className="border border-slate-200 rounded-[0.6vw] p-[0.9vw] bg-slate-50/40">
-                <h5 className="text-[0.84vw] font-bold text-[#530000] mb-[0.45vw]">{sec.heading}</h5>
-                <ul className="space-y-[0.35vw]">
+              <div key={idx} className="border border-slate-200 rounded-[10px] p-[14px] bg-slate-50/40">
+                <h5 className="text-[13px] font-bold text-[#530000] mb-[7px]">{sec.heading}</h5>
+                <ul className="space-y-[6px]">
                   {sec.points.map((pt, pIdx) => (
-                    <li key={pIdx} className="flex items-start gap-[0.45vw] text-[0.79vw] text-slate-700 leading-relaxed">
-                      <CheckCircle2 className="w-[0.85vw] h-[0.85vw] text-emerald-600 shrink-0 mt-[0.18vw]" />
+                    <li key={pIdx} className="flex items-start gap-[7px] text-[13px] text-slate-700 leading-relaxed">
+                      <CheckCircle2 className="w-[14px] h-[14px] text-emerald-600 shrink-0 mt-[3px]" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -185,11 +185,11 @@ export const ProductionHelpModal = ({ isOpen, onClose, defaultTab = "nc" }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-[1.4vw] py-[0.75vw] border-t border-slate-200 bg-slate-50/70 flex justify-end shrink-0">
+        <div className="px-[22px] py-[12px] border-t border-slate-200 bg-slate-50/70 flex justify-end shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-[1.2vw] h-[2vw] bg-[#1E4B94] hover:bg-[#173a75] text-white font-semibold rounded-full text-[0.78vw] cursor-pointer transition-all"
+            className="px-[19px] h-[32px] bg-[#1E4B94] hover:bg-[#173a75] text-white font-semibold rounded-full text-[12px] cursor-pointer transition-all"
           >
             Got it
           </button>
@@ -207,9 +207,9 @@ export const ProductionHelpButton = ({ defaultTab = "nc", className = "" }) => {
         type="button"
         onClick={() => setOpen(true)}
         title="Open Production Help Guide"
-        className={`inline-flex items-center gap-[0.35vw] px-[0.75vw] py-[0.38vw] rounded-full border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-[0.78vw] font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
+        className={`inline-flex items-center gap-[6px] px-[12px] py-[6px] rounded-full border border-slate-300 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-700 hover:text-blue-700 text-[12px] font-semibold transition-all cursor-pointer shadow-2xs ${className}`}
       >
-        <HelpCircle className="w-[0.9vw] h-[0.9vw]" />
+        <HelpCircle className="w-[14px] h-[14px]" />
         <span>Help</span>
       </button>
       <ProductionHelpModal isOpen={open} onClose={() => setOpen(false)} defaultTab={defaultTab} />

@@ -61,10 +61,10 @@ const EngineerPicker = ({ dept, employees = [], selectedIds, otherLevelsIds = []
     <div className="relative" ref={pickerRef}>
       <div
         onClick={() => setOpen(!open)}
-        className={`min-h-[2.2vw] border rounded-[0.4vw] px-[0.6vw] py-[0.35vw] bg-white cursor-pointer flex items-center gap-[0.35vw] flex-wrap transition-all duration-200 ${open ? "border-blue-400 ring-2 ring-blue-100 shadow-sm" : "border-slate-400 hover:border-blue-300"}`}
+        className={`min-h-[35px] border rounded-[6px] px-[10px] py-[6px] bg-white cursor-pointer flex items-center gap-[6px] flex-wrap transition-all duration-200 ${open ? "border-blue-400 ring-2 ring-blue-100 shadow-sm" : "border-slate-400 hover:border-blue-300"}`}
       >
         {selectedEngs.length === 0 ? (
-          <span className="text-slate-400 text-[0.77vw] italic select-none flex-1">
+          <span className="text-slate-400 text-[12px] italic select-none flex-1">
             {deptEngs.length === 0
               ? "⚠ No engineers in this department"
               : "Auto-assign (least busy)"}
@@ -73,9 +73,9 @@ const EngineerPicker = ({ dept, employees = [], selectedIds, otherLevelsIds = []
           selectedEngs.map((eng) => (
             <span
               key={eng.userId}
-              className="flex items-center gap-[0.25vw] bg-blue-50 text-blue-700 border border-blue-200 rounded-full pl-[0.25vw] pr-[0.45vw] py-[0.1vw] text-[0.73vw] font-semibold"
+              className="flex items-center gap-[4px] bg-blue-50 text-blue-700 border border-blue-200 rounded-full pl-[4px] pr-[7px] py-[2px] text-[12px] font-semibold"
             >
-              <span className="w-[1.3vw] h-[1.3vw] rounded-full bg-blue-600 text-white flex items-center justify-center text-[0.55vw] font-bold flex-shrink-0">
+              <span className="w-[21px] h-[21px] rounded-full bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold flex-shrink-0">
                 {initials(eng.name)}
               </span>
               {eng.name}
@@ -85,62 +85,62 @@ const EngineerPicker = ({ dept, employees = [], selectedIds, otherLevelsIds = []
                   ev.stopPropagation();
                   toggle(eng.userId);
                 }}
-                className="hover:text-red-400 cursor-pointer ml-[0.05vw]"
+                className="hover:text-red-400 cursor-pointer ml-[1px]"
               >
-                <X className="w-[0.7vw] h-[0.7vw]" />
+                <X className="w-[11px] h-[11px]" />
               </button>
             </span>
           ))
         )}
         <ChevronDown
-          className={`w-[0.85vw] h-[0.85vw] text-slate-400 ml-auto flex-shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`w-[14px] h-[14px] text-slate-400 ml-auto flex-shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </div>
       {open && (
-        <div className="absolute top-full left-0 w-full mt-[0.3vw] bg-white border border-slate-400 rounded-[0.4vw] shadow-lg z-40 overflow-hidden">
+        <div className="absolute top-full left-0 w-full mt-[5px] bg-white border border-slate-400 rounded-[6px] shadow-lg z-40 overflow-hidden">
           {deptEngs.length > 3 && (
-            <div className="p-[0.5vw] border-b border-slate-400">
+            <div className="p-[8px] border-b border-slate-400">
               <div className="relative">
-                <Search className="absolute left-[0.5vw] top-1/2 -translate-y-1/2 w-[0.85vw] h-[0.85vw] text-slate-400" />
+                <Search className="absolute left-[8px] top-1/2 -translate-y-1/2 w-[14px] h-[14px] text-slate-400" />
                 <input
                   autoFocus
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search engineer..."
-                  className="w-full pl-[1.8vw] pr-[0.5vw] py-[0.4vw] text-[0.83vw] border border-slate-400 rounded-[0.3vw] outline-none focus:border-blue-400"
+                  className="w-full pl-[29px] pr-[8px] py-[6px] text-[13px] border border-slate-400 rounded-[5px] outline-none focus:border-blue-400"
                 />
               </div>
             </div>
           )}
           {deptEngs.length > 0 && (
-            <div className="flex gap-[0.5vw] px-[0.7vw] py-[0.4vw] border-b border-slate-400 bg-slate-50/50">
+            <div className="flex gap-[8px] px-[11px] py-[6px] border-b border-slate-400 bg-slate-50/50">
               <button
                 type="button"
                 onClick={() => onChange(deptEngs.map((e) => e.userId))}
-                className="text-[0.75vw] text-blue-600 hover:underline cursor-pointer font-semibold"
+                className="text-[12px] text-blue-600 hover:underline cursor-pointer font-semibold"
               >
                 Select all
               </button>
-              <span className="text-slate-300 text-[0.75vw]">|</span>
+              <span className="text-slate-300 text-[12px]">|</span>
               <button
                 type="button"
                 onClick={() => onChange([])}
-                className="text-[0.75vw] text-gray-800 hover:underline cursor-pointer"
+                className="text-[12px] text-gray-800 hover:underline cursor-pointer"
               >
                 Clear (auto)
               </button>
             </div>
           )}
-          <div className="max-h-[13vw] overflow-y-auto">
+          <div className="max-h-[208px] overflow-y-auto">
             {suggestions.length === 0 ? (
-              <div className="p-[1vw] text-center text-slate-400 text-[0.8vw]">
+              <div className="p-[16px] text-center text-slate-400 text-[13px]">
                 {deptEngs.length === 0
                   ? `No engineers in "${dept}"`
                   : "All available engineers are assigned to other levels"}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="p-[1vw] text-center text-slate-400 text-[0.8vw]">
+              <div className="p-[16px] text-center text-slate-400 text-[13px]">
                 No results
               </div>
             ) : (
@@ -150,38 +150,38 @@ const EngineerPicker = ({ dept, employees = [], selectedIds, otherLevelsIds = []
                   <div
                     key={eng.userId}
                     onClick={() => toggle(eng.userId)}
-                    className={`flex items-center gap-[0.6vw] px-[0.7vw] py-[0.55vw] cursor-pointer transition-colors border-b border-slate-50 last:border-0 ${selected ? "bg-blue-50/70" : "hover:bg-slate-50"}`}
+                    className={`flex items-center gap-[10px] px-[11px] py-[9px] cursor-pointer transition-colors border-b border-slate-50 last:border-0 ${selected ? "bg-blue-50/70" : "hover:bg-slate-50"}`}
                   >
                     <div
-                      className={`w-[1vw] h-[1vw] rounded-[0.2vw] border-2 flex items-center justify-center flex-shrink-0 ${selected ? "bg-blue-600 border-blue-600" : "border-slate-400"}`}
+                      className={`w-[16px] h-[16px] rounded-[3px] border-2 flex items-center justify-center flex-shrink-0 ${selected ? "bg-blue-600 border-blue-600" : "border-slate-400"}`}
                     >
                       {selected && (
-                        <CheckCircle className="w-[0.65vw] h-[0.65vw] text-white" />
+                        <CheckCircle className="w-[10px] h-[10px] text-white" />
                       )}
                     </div>
-                    <div className="w-[1.8vw] h-[1.8vw] rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center flex-shrink-0">
-                      <span className="text-white text-[0.65vw] font-bold">
+                    <div className="w-[29px] h-[29px] rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center flex-shrink-0">
+                      <span className="text-white text-[11px] font-bold">
                         {initials(eng.name)}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[0.85vw] font-semibold text-slate-700 truncate">
+                      <div className="text-[14px] font-semibold text-slate-700 truncate">
                         {eng.name}
                       </div>
-                      <div className="text-[0.72vw] text-slate-400 font-mono">
+                      <div className="text-[12px] text-slate-400 font-mono">
                         {eng.userId}
                       </div>
                     </div>
                     {selected && (
-                      <CheckCircle className="w-[0.9vw] h-[0.9vw] text-blue-500 flex-shrink-0" />
+                      <CheckCircle className="w-[14px] h-[14px] text-blue-500 flex-shrink-0" />
                     )}
                   </div>
                 );
               })
             )}
           </div>
-          <div className="px-[0.7vw] py-[0.5vw] border-t border-slate-400 bg-slate-50/50 flex justify-between items-center">
-            <span className="text-[0.73vw] text-slate-400">
+          <div className="px-[11px] py-[8px] border-t border-slate-400 bg-slate-50/50 flex justify-between items-center">
+            <span className="text-[12px] text-slate-400">
               {selectedEngs.length === 0
                 ? "Auto-assign (load balanced)"
                 : `${selectedEngs.length} selected`}
@@ -189,7 +189,7 @@ const EngineerPicker = ({ dept, employees = [], selectedIds, otherLevelsIds = []
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-[0.75vw] bg-blue-600 text-white px-[0.7vw] py-[0.3vw] rounded-[0.3vw] cursor-pointer font-semibold hover:bg-blue-700"
+              className="text-[12px] bg-blue-600 text-white px-[11px] py-[5px] rounded-[5px] cursor-pointer font-semibold hover:bg-blue-700"
             >
               Done
             </button>
@@ -221,11 +221,11 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
     return `${hours}h ${mins}m`;
   };
   return (
-    <div className="flex items-center gap-[0.5vw]">
-      <Clock className="w-[0.85vw] h-[0.85vw] text-slate-400 flex-shrink-0" />
-      <div className="flex items-center gap-[0.3vw]">
-        <span className="text-[0.75vw] text-gray-800">Escalate after:</span>
-        <div className="flex items-center gap-[0.2vw]">
+    <div className="flex items-center gap-[8px]">
+      <Clock className="w-[14px] h-[14px] text-slate-400 flex-shrink-0" />
+      <div className="flex items-center gap-[5px]">
+        <span className="text-[12px] text-gray-800">Escalate after:</span>
+        <div className="flex items-center gap-[3px]">
           <input
             type="number"
             list="hours-suggestions"
@@ -244,16 +244,16 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
               if (val > 24) val = 24;
               onChange(val, mins);
             }}
-            className="w-[3.5vw] border border-slate-400 rounded-[0.3vw] px-[0.4vw] py-[0.25vw] text-[0.8vw] font-semibold text-slate-700 bg-white outline-none focus:border-blue-400 cursor-text"
+            className="w-[56px] border border-slate-400 rounded-[5px] px-[6px] py-[4px] text-[13px] font-semibold text-slate-700 bg-white outline-none focus:border-blue-400 cursor-text"
           />
-          <span className="text-[0.8vw] text-slate-600 font-semibold">h</span>
+          <span className="text-[13px] text-slate-600 font-semibold">h</span>
           <datalist id="hours-suggestions">
             {[0, 1, 2, 3, 4, 6, 8, 12, 24].map((h) => (
               <option key={h} value={h} />
             ))}
           </datalist>
         </div>
-        <div className="flex items-center gap-[0.2vw] ml-[0.2vw]">
+        <div className="flex items-center gap-[3px] ml-[3px]">
           <input
             type="number"
             list="mins-suggestions"
@@ -272,9 +272,9 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
               if (val > 60) val = 60;
               onChange(hours, val);
             }}
-            className="w-[3.5vw] border border-slate-400 rounded-[0.3vw] px-[0.4vw] py-[0.25vw] text-[0.8vw] font-semibold text-slate-700 bg-white outline-none focus:border-blue-400 cursor-text"
+            className="w-[56px] border border-slate-400 rounded-[5px] px-[6px] py-[4px] text-[13px] font-semibold text-slate-700 bg-white outline-none focus:border-blue-400 cursor-text"
           />
-          <span className="text-[0.8vw] text-slate-600 font-semibold">m</span>
+          <span className="text-[13px] text-slate-600 font-semibold">m</span>
           <datalist id="mins-suggestions">
             {[0, 5, 15, 30, 45].map((m) => (
               <option key={m} value={m} />
@@ -283,7 +283,7 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
         </div>
       </div>
       {/* Quick presets */}
-      <div className="flex gap-[0.25vw]">
+      <div className="flex gap-[4px]">
         {DURATION_PRESETS.map((p) => {
           const isActive = p.hours === hours && p.mins === mins;
           return (
@@ -291,7 +291,7 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
               key={p.label}
               type="button"
               onClick={() => onChange(p.hours, p.mins)}
-              className={`text-[0.67vw] px-[0.45vw] py-[0.18vw] rounded-[0.25vw] border cursor-pointer transition-all ${isActive ? "bg-blue-600 text-white border-blue-600" : "border-slate-400 text-gray-800 hover:border-blue-300 hover:text-blue-600"}`}
+              className={`text-[11px] px-[7px] py-[3px] rounded-[4px] border cursor-pointer transition-all ${isActive ? "bg-blue-600 text-white border-blue-600" : "border-slate-400 text-gray-800 hover:border-blue-300 hover:text-blue-600"}`}
             >
               {p.label}
             </button>
@@ -336,15 +336,15 @@ export const StepCard = ({
       onDragEnter={onDragEnter}
       onDragEnd={onDragEnd}
       onDragOver={(e) => e.preventDefault()}
-      className={`border rounded-[0.5vw] bg-white overflow-visible transition-all duration-200 ${isDragOver ? "border-blue-400 shadow-md ring-2 ring-blue-100" : "border-slate-400 hover:border-blue-200 shadow-sm"}`}
+      className={`border rounded-[8px] bg-white overflow-visible transition-all duration-200 ${isDragOver ? "border-blue-400 shadow-md ring-2 ring-blue-100" : "border-slate-400 hover:border-blue-200 shadow-sm"}`}
     >
       {/* Header row */}
-      <div className="flex items-center gap-[0.5vw] px-[0.7vw] py-[0.45vw] bg-slate-50/70 border-b border-slate-400">
-        <GripVertical className="w-[1vw] h-[1vw] text-slate-300 cursor-grab active:cursor-grabbing flex-shrink-0 hover:text-slate-400" />
+      <div className="flex items-center gap-[8px] px-[11px] py-[7px] bg-slate-50/70 border-b border-slate-400">
+        <GripVertical className="w-[16px] h-[16px] text-slate-300 cursor-grab active:cursor-grabbing flex-shrink-0 hover:text-slate-400" />
         <div
-          className={`w-[1.6vw] h-[1.6vw] rounded-full ${LEVEL_COLORS[index] || "bg-slate-500"} flex items-center justify-center flex-shrink-0 shadow-sm`}
+          className={`w-[26px] h-[26px] rounded-full ${LEVEL_COLORS[index] || "bg-slate-500"} flex items-center justify-center flex-shrink-0 shadow-sm`}
         >
-          <span className="text-white text-[0.63vw] font-bold">
+          <span className="text-white text-[11px] font-bold">
             L{index + 1}
           </span>
         </div>
@@ -366,18 +366,18 @@ export const StepCard = ({
           />
         </div>
         {hasWarning && (
-          <span className="text-[0.67vw] text-amber-700 bg-amber-50 border border-amber-200 px-[0.4vw] py-[0.1vw] rounded-full flex items-center gap-[0.2vw] whitespace-nowrap">
-            <AlertTriangle className="w-[0.65vw] h-[0.65vw]" /> 0 engineers
+          <span className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-[6px] py-[2px] rounded-full flex items-center gap-[3px] whitespace-nowrap">
+            <AlertTriangle className="w-[10px] h-[10px]" /> 0 engineers
           </span>
         )}
-        <div className="flex flex-col gap-[0.05vw] flex-shrink-0">
+        <div className="flex flex-col gap-[1px] flex-shrink-0">
           <button
             type="button"
             onClick={onMoveUp}
             disabled={index === 0}
             className="text-slate-300 hover:text-blue-500 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
           >
-            <ChevronUp className="w-[0.85vw] h-[0.85vw]" />
+            <ChevronUp className="w-[14px] h-[14px]" />
           </button>
           <button
             type="button"
@@ -385,7 +385,7 @@ export const StepCard = ({
             disabled={index === total - 1}
             className="text-slate-300 hover:text-blue-500 disabled:opacity-20 cursor-pointer disabled:cursor-not-allowed"
           >
-            <ChevronDown className="w-[0.85vw] h-[0.85vw]" />
+            <ChevronDown className="w-[14px] h-[14px]" />
           </button>
         </div>
         <button
@@ -393,14 +393,14 @@ export const StepCard = ({
           onClick={onRemove}
           className="text-slate-300 hover:text-red-400 cursor-pointer flex-shrink-0"
         >
-          <X className="w-[1vw] h-[1vw]" />
+          <X className="w-[16px] h-[16px]" />
         </button>
       </div>
 
       {/* Engineers row */}
-      <div className="px-[0.8vw] py-[0.5vw] flex items-start gap-[0.5vw] border-b border-slate-400">
-        <div className="text-[0.75vw] text-gray-800 font-semibold whitespace-nowrap mt-[0.55vw] flex-shrink-0 flex items-center gap-[0.25vw] w-[4.5vw]">
-          <Users className="w-[0.8vw] h-[0.8vw]" /> Engineers
+      <div className="px-[13px] py-[8px] flex items-start gap-[8px] border-b border-slate-400">
+        <div className="text-[12px] text-gray-800 font-semibold whitespace-nowrap mt-[9px] flex-shrink-0 flex items-center gap-[4px] w-[72px]">
+          <Users className="w-[13px] h-[13px]" /> Engineers
         </div>
         <div className="flex-1">
           <EngineerPicker
@@ -411,15 +411,15 @@ export const StepCard = ({
             onChange={(ids) => onUpdate({ ...step, engineerIds: ids })}
           />
           {step.engineerIds?.length === 0 && deptEngs.length > 0 && (
-            <p className="text-[0.69vw] text-slate-400 mt-[0.2vw] flex items-center gap-[0.25vw]">
-              <Info className="w-[0.65vw] h-[0.65vw]" /> Auto-assign (least-busy
+            <p className="text-[11px] text-slate-400 mt-[3px] flex items-center gap-[4px]">
+              <Info className="w-[10px] h-[10px]" /> Auto-assign (least-busy
               from {deptEngs.length})
             </p>
           )}
         </div>
       </div>
       {/* Duration / SLA row */}
-      <div className="px-[0.8vw] py-[0.45vw] bg-slate-50/40">
+      <div className="px-[13px] py-[7px] bg-slate-50/40">
         <DurationPicker
           hours={durHours}
           mins={durMins}
@@ -477,9 +477,9 @@ const FlowEditor = ({ steps, departments, employees = [], onChange }) => {
     setDragOver(null);
   };
   return (
-    <div className="flex flex-col gap-[0.5vw]">
+    <div className="flex flex-col gap-[8px]">
       {steps.length === 0 ? (
-        <div className="text-center py-[1.5vw] text-slate-400 text-[0.83vw] border-2 border-dashed border-slate-400 rounded-[0.4vw] bg-slate-50/50">
+        <div className="text-center py-[24px] text-slate-400 text-[13px] border-2 border-dashed border-slate-400 rounded-[6px] bg-slate-50/50">
           No levels yet — add at least one escalation level
         </div>
       ) : (
@@ -508,12 +508,12 @@ const FlowEditor = ({ steps, departments, employees = [], onChange }) => {
           type="button"
           onClick={() => setShowPicker(!showPicker)}
           disabled={availableToAdd.length === 0}
-          className="w-full flex items-center justify-center gap-[0.4vw] border-2 border-dashed border-blue-200 text-blue-600 hover:bg-blue-50/50 hover:border-blue-300 rounded-[0.4vw] py-[0.6vw] text-[0.83vw] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+          className="w-full flex items-center justify-center gap-[6px] border-2 border-dashed border-blue-200 text-blue-600 hover:bg-blue-50/50 hover:border-blue-300 rounded-[6px] py-[10px] text-[13px] font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-all"
         >
-          <Plus className="w-[0.9vw] h-[0.9vw]" /> Add Escalation Level
+          <Plus className="w-[14px] h-[14px]" /> Add Escalation Level
         </button>
         {showPicker && (
-          <div className="absolute top-full left-0 w-full mt-[0.3vw] bg-white border border-slate-400 shadow-lg rounded-[0.4vw] z-20 overflow-hidden">
+          <div className="absolute top-full left-0 w-full mt-[5px] bg-white border border-slate-400 shadow-lg rounded-[6px] z-20 overflow-hidden">
             {availableToAdd.map((dept) => {
               const cnt = loadEmployees().filter(
                 (e) => (e.department || "").trim().toLowerCase() === (dept || "").trim().toLowerCase(),
@@ -522,13 +522,13 @@ const FlowEditor = ({ steps, departments, employees = [], onChange }) => {
                 <div
                   key={dept}
                   onClick={() => addStep(dept)}
-                  className="flex items-center justify-between px-[0.8vw] py-[0.65vw] hover:bg-blue-50/60 cursor-pointer border-b border-slate-50 last:border-0"
+                  className="flex items-center justify-between px-[13px] py-[10px] hover:bg-blue-50/60 cursor-pointer border-b border-slate-50 last:border-0"
                 >
-                  <span className="text-[0.87vw] font-semibold text-slate-700">
+                  <span className="text-[14px] font-semibold text-slate-700">
                     {dept}
                   </span>
                   <span
-                    className={`text-[0.67vw] px-[0.45vw] py-[0.12vw] rounded-full font-semibold ${cnt === 0 ? "bg-amber-50 text-amber-600 border border-amber-200" : "bg-slate-100 text-gray-800"}`}
+                    className={`text-[11px] px-[7px] py-[2px] rounded-full font-semibold ${cnt === 0 ? "bg-amber-50 text-amber-600 border border-amber-200" : "bg-slate-100 text-gray-800"}`}
                   >
                     {cnt} eng
                   </span>
@@ -553,17 +553,17 @@ const ChainPreview = ({ steps, employees = [] }) => {
     return `${h}h ${m}m`;
   };
   return (
-    <div className="bg-slate-50/80 border border-slate-400 rounded-[0.5vw] p-[0.8vw]">
-      <h4 className="text-[0.83vw] font-bold text-slate-700 mb-[0.6vw] flex items-center gap-[0.3vw]">
-        <ArrowRight className="w-[0.85vw] h-[0.85vw] text-blue-500" />{" "}
+    <div className="bg-slate-50/80 border border-slate-400 rounded-[8px] p-[13px]">
+      <h4 className="text-[13px] font-bold text-slate-700 mb-[10px] flex items-center gap-[5px]">
+        <ArrowRight className="w-[14px] h-[14px] text-blue-500" />{" "}
         Escalation Chain Preview
       </h4>
       {steps.length === 0 ? (
-        <span className="text-[0.77vw] text-slate-400 italic">
+        <span className="text-[12px] text-slate-400 italic">
           No levels configured
         </span>
       ) : (
-        <div className="flex flex-col gap-[0.5vw]">
+        <div className="flex flex-col gap-[8px]">
           {steps.map((step, i) => {
             const deptEngs = employees.filter(
               (e) => 
@@ -575,46 +575,46 @@ const ChainPreview = ({ steps, employees = [] }) => {
             );
             const dur = fmtDur(step.durationHours ?? 2, step.durationMins ?? 0);
             return (
-              <div key={i} className="flex items-start gap-[0.5vw]">
+              <div key={i} className="flex items-start gap-[8px]">
                 <div className="flex flex-col items-center">
                   <div
-                    className={`w-[1.5vw] h-[1.5vw] rounded-full ${LEVEL_COLORS[i] || "bg-slate-500"} flex items-center justify-center flex-shrink-0 shadow-sm`}
+                    className={`w-[24px] h-[24px] rounded-full ${LEVEL_COLORS[i] || "bg-slate-500"} flex items-center justify-center flex-shrink-0 shadow-sm`}
                   >
-                    <span className="text-white text-[0.57vw] font-bold">
+                    <span className="text-white text-[11px] font-bold">
                       L{i + 1}
                     </span>
                   </div>
                   {i < steps.length - 1 && (
                     <div className="flex flex-col items-center">
-                      <div className="w-[0.12vw] h-[0.4vw] bg-blue-200" />
+                      <div className="w-[2px] h-[6px] bg-blue-200" />
                       {dur && (
-                        <span className="text-[0.57vw] text-blue-500 bg-blue-50 border border-blue-100 px-[0.3vw] py-[0.05vw] rounded-full font-semibold">
+                        <span className="text-[11px] text-blue-500 bg-blue-50 border border-blue-100 px-[5px] py-[1px] rounded-full font-semibold">
                           {dur}
                         </span>
                       )}
-                      <div className="w-[0.12vw] h-[0.4vw] bg-blue-200" />
+                      <div className="w-[2px] h-[6px] bg-blue-200" />
                     </div>
                   )}
                 </div>
-                <div className="flex-1 bg-white rounded-[0.3vw] border border-slate-400 px-[0.55vw] py-[0.3vw]">
+                <div className="flex-1 bg-white rounded-[5px] border border-slate-400 px-[9px] py-[5px]">
                   <div className="flex items-center justify-between">
-                    <div className="text-[0.8vw] font-bold text-slate-700">
+                    <div className="text-[13px] font-bold text-slate-700">
                       {step.dept}
                     </div>
                     {dur && (
-                      <span className="text-[0.63vw] text-amber-600 bg-amber-50 border border-amber-100 px-[0.35vw] py-[0.05vw] rounded flex items-center gap-[0.2vw]">
-                        <Clock className="w-[0.55vw] h-[0.55vw]" /> {dur}
+                      <span className="text-[11px] text-amber-600 bg-amber-50 border border-amber-100 px-[6px] py-[1px] rounded flex items-center gap-[3px]">
+                        <Clock className="w-[9px] h-[9px]" /> {dur}
                       </span>
                     )}
                   </div>
                   {selEngs.length > 0 ? (
-                    <div className="flex gap-[0.25vw] flex-wrap mt-[0.2vw]">
+                    <div className="flex gap-[4px] flex-wrap mt-[3px]">
                       {selEngs.map((eng) => (
                         <span
                           key={eng.userId}
-                          className="flex items-center gap-[0.2vw] text-[0.67vw] bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-[0.4vw] py-[0.05vw]"
+                          className="flex items-center gap-[3px] text-[11px] bg-blue-50 text-blue-700 border border-blue-100 rounded-full px-[6px] py-[1px]"
                         >
-                          <span className="w-[1vw] h-[1vw] rounded-full bg-blue-600 text-white flex items-center justify-center text-[0.5vw] font-bold">
+                          <span className="w-[16px] h-[16px] rounded-full bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold">
                             {initials(eng.name)}
                           </span>
                           {eng.name.split(" ")[0]}
@@ -622,7 +622,7 @@ const ChainPreview = ({ steps, employees = [] }) => {
                       ))}
                     </div>
                   ) : (
-                    <span className="text-[0.67vw] text-slate-400 italic">
+                    <span className="text-[11px] text-slate-400 italic">
                       {deptEngs.length === 0
                         ? "⚠ No engineers"
                         : `Auto from ${deptEngs.length}`}
@@ -632,11 +632,11 @@ const ChainPreview = ({ steps, employees = [] }) => {
               </div>
             );
           })}
-          <div className="flex items-center gap-[0.5vw]">
-            <div className="w-[1.5vw] h-[1.5vw] rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-              <CheckCircle className="w-[0.85vw] h-[0.85vw] text-blue-500" />
+          <div className="flex items-center gap-[8px]">
+            <div className="w-[24px] h-[24px] rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+              <CheckCircle className="w-[14px] h-[14px] text-blue-500" />
             </div>
-            <span className="text-[0.72vw] text-slate-400 italic">
+            <span className="text-[12px] text-slate-400 italic">
               Resolved
             </span>
           </div>
@@ -873,33 +873,33 @@ const [expandedType, setExpandedType] = useState(null);
   return (
     <div className="flex-1 flex flex-col min-h-0 h-full overflow-hidden">
       {/* Top Header - Fixed */}
-      <div className="flex-shrink-0 flex items-center justify-between px-[1.2vw] py-[0.7vw] border-b border-slate-400 bg-gradient-to-r from-blue-50/60 to-white">
-        <div className="flex items-center gap-[0.8vw]">
-          <div className="w-[1.8vw] h-[1.8vw] rounded-[0.4vw] bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center flex-shrink-0">
-            <PhoneCall className="w-[0.9vw] h-[0.9vw] text-white" />
+      <div className="flex-shrink-0 flex items-center justify-between px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-blue-50/60 to-white">
+        <div className="flex items-center gap-[13px]">
+          <div className="w-[29px] h-[29px] rounded-[6px] bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center flex-shrink-0">
+            <PhoneCall className="w-[14px] h-[14px] text-white" />
           </div>
           <div>
-            <h2 className="text-[0.95vw] font-bold text-slate-900 flex items-center gap-[0.5vw]">
+            <h2 className="text-[15px] font-bold text-slate-900 flex items-center gap-[8px]">
               Call Escalation Flows
               {hasChanges && (
-                <span className="text-[0.65vw] text-amber-700 bg-amber-50 border border-amber-200 px-[0.4vw] py-[0.1vw] rounded-[0.3vw] uppercase tracking-wider font-bold">
+                <span className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-[6px] py-[2px] rounded-[5px] uppercase tracking-wider font-bold">
                   Pending Changes
                 </span>
               )}
             </h2>
-            <p className="text-[0.75vw] text-gray-800">
+            <p className="text-[12px] text-gray-800">
               Define per-level escalation paths, engineers & SLA durations
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-[0.5vw]">
+        <div className="flex items-center gap-[8px]">
           <button
             onClick={() => onRefresh && onRefresh("escalation", true)}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-[0.35vw] text-[0.77vw] font-medium text-slate-700 bg-white border border-slate-400 hover:bg-slate-50 hover:text-blue-600 rounded-[0.35vw] px-[0.75vw] py-[0.38vw] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
+            className="inline-flex items-center gap-[6px] text-[12px] font-medium text-slate-700 bg-white border border-slate-400 hover:bg-slate-50 hover:text-blue-600 rounded-[6px] px-[12px] py-[6px] transition-all cursor-pointer shadow-2xs disabled:opacity-50"
             title="Refresh latest data from server"
           >
-            <RefreshCw className={`w-[0.75vw] h-[0.75vw] ${isRefreshing ? "animate-spin text-blue-600" : ""}`} />
+            <RefreshCw className={`w-[12px] h-[12px] ${isRefreshing ? "animate-spin text-blue-600" : ""}`} />
             <span>{isRefreshing ? "Refreshing..." : "Refresh"}</span>
           </button>
           {(canWrite || canUpdate) && (
@@ -907,24 +907,24 @@ const [expandedType, setExpandedType] = useState(null);
               <button
                 type="button"
                 onClick={handleResetAll}
-                className="inline-flex items-center gap-[0.35vw] text-[0.77vw] font-medium text-slate-700 bg-white border border-slate-400 hover:bg-slate-50 hover:text-slate-900 rounded-[0.35vw] px-[0.75vw] py-[0.38vw] transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-[6px] text-[12px] font-medium text-slate-700 bg-white border border-slate-400 hover:bg-slate-50 hover:text-slate-900 rounded-[6px] px-[12px] py-[6px] transition-all cursor-pointer shadow-2xs"
               >
-                <RotateCcw className="w-[0.75vw] h-[0.75vw] text-slate-500" />
+                <RotateCcw className="w-[12px] h-[12px] text-slate-500" />
                 <span>Reset All</span>
               </button>
               <button
                 type="button"
                 onClick={handleSave}
-                className={`inline-flex items-center gap-[0.35vw] text-[0.79vw] font-semibold rounded-[0.35vw] px-[0.95vw] py-[0.38vw] transition-all cursor-pointer shadow-2xs ${
+                className={`inline-flex items-center gap-[6px] text-[13px] font-semibold rounded-[6px] px-[15px] py-[6px] transition-all cursor-pointer shadow-2xs ${
                   saved
                     ? "bg-emerald-600 text-white"
                     : "bg-blue-600 hover:bg-blue-700 text-white"
                 }`}
               >
                 {saved ? (
-                  <CheckCircle className="w-[0.8vw] h-[0.8vw]" />
+                  <CheckCircle className="w-[13px] h-[13px]" />
                 ) : (
-                  <Save className="w-[0.8vw] h-[0.8vw]" />
+                  <Save className="w-[13px] h-[13px]" />
                 )}
                 <span>{saved ? "Saved!" : "Save Flows"}</span>
               </button>
@@ -934,56 +934,56 @@ const [expandedType, setExpandedType] = useState(null);
       </div>
 
       {/* Sub Navigation Bar for Escalation Mode - Fixed */}
-      <div className="flex-shrink-0 flex items-center justify-between px-[1.2vw] py-[0.35vw] bg-slate-50/90 border-b border-slate-400">
-        <div className="flex items-center gap-[0.2vw] bg-slate-200/70 p-[0.2vw] rounded-[0.45vw] border border-slate-400">
+      <div className="flex-shrink-0 flex items-center justify-between px-[19px] py-[6px] bg-slate-50/90 border-b border-slate-400">
+        <div className="flex items-center gap-[3px] bg-slate-200/70 p-[3px] rounded-[7px] border border-slate-400">
           <button
             type="button"
             onClick={() => setActiveSubTab("forward")}
-            className={`inline-flex items-center gap-[0.35vw] px-[0.85vw] py-[0.32vw] rounded-[0.35vw] text-[0.79vw] font-semibold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-[6px] px-[14px] py-[5px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
               activeSubTab === "forward"
                 ? "bg-white text-blue-700 shadow-2xs border border-slate-400/80"
                 : "text-slate-600 hover:text-slate-900 hover:bg-white/50"
             }`}
           >
-            <Clock className={`w-[0.75vw] h-[0.75vw] ${activeSubTab === "forward" ? "text-blue-600" : "text-slate-500"}`} />
+            <Clock className={`w-[12px] h-[12px] ${activeSubTab === "forward" ? "text-blue-600" : "text-slate-500"}`} />
             <span>Service Call SLA & Forward Levels</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveSubTab("reverse")}
-            className={`inline-flex items-center gap-[0.35vw] px-[0.85vw] py-[0.32vw] rounded-[0.35vw] text-[0.79vw] font-semibold transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-[6px] px-[14px] py-[5px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
               activeSubTab === "reverse"
                 ? "bg-white text-indigo-700 shadow-2xs border border-slate-400/80"
                 : "text-slate-600 hover:text-slate-900 hover:bg-white/50"
             }`}
           >
-            <RotateCcw className={`w-[0.75vw] h-[0.75vw] ${activeSubTab === "reverse" ? "text-indigo-600" : "text-slate-500"}`} />
+            <RotateCcw className={`w-[12px] h-[12px] ${activeSubTab === "reverse" ? "text-indigo-600" : "text-slate-500"}`} />
             <span>Reverse Escalation Rules</span>
           </button>
         </div>
-        <div className="text-[0.77vw] text-slate-500 font-medium">
+        <div className="text-[12px] text-slate-500 font-medium">
           {activeSubTab === "forward"
             ? "Configure tiered departments, engineer assignment & step timeouts"
             : "Configure return SLA timers and timeout behaviors when sending back calls"}
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto min-h-0 p-[1.2vw] flex flex-col gap-[1vw]">
+      <div className="flex-1 overflow-y-auto min-h-0 p-[19px] flex flex-col gap-[16px]">
         {activeSubTab === "reverse" ? (
           /* ── REVERSE ESCALATION DEDICATED VIEW (TABLE VIEW) ── */
-          <div className="bg-white border border-slate-400 rounded-[0.4vw] shadow-2xs flex flex-col">
+          <div className="bg-white border border-slate-400 rounded-[6px] shadow-2xs flex flex-col">
             <div className="overflow-visible">
               <table className="w-full border-collapse border border-slate-400 text-left font-sans text-slate-800">
                 <thead>
-                  <tr className="bg-slate-100 border-b border-slate-400 text-[0.77vw] font-bold text-slate-700 tracking-wider">
-                    <th className="py-[0.65vw] px-[1vw] w-[4vw] text-center border-r border-slate-400 whitespace-nowrap">S.No</th>
-                    <th className="py-[0.65vw] px-[1.2vw] w-[14vw] border-r border-slate-400 whitespace-nowrap">Customer / Party Type</th>
-                    <th className="py-[0.65vw] px-[1vw] w-[8vw] text-center border-r border-slate-400 whitespace-nowrap">Status</th>
-                    <th className="py-[0.65vw] px-[1.2vw] w-[24vw] border-r border-slate-400 whitespace-nowrap">Return SLA Timer (Grace Period)</th>
-                    <th className="py-[0.65vw] px-[1.2vw] whitespace-nowrap">Timeout Action (If Not Attended)</th>
+                  <tr className="bg-slate-100 border-b border-slate-400 text-[12px] font-bold text-slate-700 tracking-wider">
+                    <th className="py-[10px] px-[16px] w-[64px] text-center border-r border-slate-400 whitespace-nowrap">S.No</th>
+                    <th className="py-[10px] px-[19px] w-[224px] border-r border-slate-400 whitespace-nowrap">Customer / Party Type</th>
+                    <th className="py-[10px] px-[16px] w-[128px] text-center border-r border-slate-400 whitespace-nowrap">Status</th>
+                    <th className="py-[10px] px-[19px] w-full max-w-[384px] border-r border-slate-400 whitespace-nowrap">Return SLA Timer (Grace Period)</th>
+                    <th className="py-[10px] px-[19px] whitespace-nowrap">Timeout Action (If Not Attended)</th>
                   </tr>
                 </thead>
-                <tbody className="text-[0.83vw]">
+                <tbody className="text-[13px]">
                   {partyTypes.map((type, tIdx) => {
                     const color = TYPE_COLORS[tIdx % TYPE_COLORS.length];
                     const rev = getReverseConfig(type.name, "Default");
@@ -997,18 +997,18 @@ const [expandedType, setExpandedType] = useState(null);
                         }`}
                       >
                         {/* S.No */}
-                        <td className="py-[0.75vw] px-[1vw] text-center text-slate-500 font-semibold text-[0.8vw] border-r border-slate-400">
+                        <td className="py-[12px] px-[16px] text-center text-slate-500 font-semibold text-[13px] border-r border-slate-400">
                           {tIdx + 1}
                         </td>
 
                         {/* Customer / Party Type */}
-                        <td className="py-[0.75vw] px-[1.2vw] border-r border-slate-400">
-                          <div className="flex items-center gap-[0.4vw]">
-                            <span className="font-bold text-slate-900 text-[0.87vw]">
+                        <td className="py-[12px] px-[19px] border-r border-slate-400">
+                          <div className="flex items-center gap-[6px]">
+                            <span className="font-bold text-slate-900 text-[14px]">
                               {type.name}
                             </span>
                             {type.code && (
-                              <span className="text-[0.75vw] text-slate-400 font-mono font-medium">
+                              <span className="text-[12px] text-slate-400 font-mono font-medium">
                                 ({type.code})
                               </span>
                             )}
@@ -1016,26 +1016,26 @@ const [expandedType, setExpandedType] = useState(null);
                         </td>
 
                         {/* Status Toggle - Pure Clean Checkbox + Plain Text (No Pill) */}
-                        <td className="py-[0.75vw] px-[1vw] text-center border-r border-slate-400">
-                          <label className="inline-flex items-center justify-center gap-[0.4vw] cursor-pointer select-none">
+                        <td className="py-[12px] px-[16px] text-center border-r border-slate-400">
+                          <label className="inline-flex items-center justify-center gap-[6px] cursor-pointer select-none">
                             <input
                               type="checkbox"
                               checked={isEnabled}
                               onChange={(e) =>
                                 updateReverseConfig(type.name, "Default", { enabled: e.target.checked })
                               }
-                              className="rounded border-slate-400 text-blue-600 focus:ring-blue-500 w-[0.95vw] h-[0.95vw] cursor-pointer"
+                              className="rounded border-slate-400 text-blue-600 focus:ring-blue-500 w-[15px] h-[15px] cursor-pointer"
                             />
-                            <span className={`text-[0.81vw] font-semibold ${isEnabled ? "text-slate-800" : "text-slate-400"}`}>
+                            <span className={`text-[13px] font-semibold ${isEnabled ? "text-slate-800" : "text-slate-400"}`}>
                               {isEnabled ? "Enabled" : "Disabled"}
                             </span>
                           </label>
                         </td>
 
                         {/* Return SLA Timer */}
-                        <td className="py-[0.75vw] px-[1.2vw] border-r border-slate-400 whitespace-nowrap">
-                          <div className={`flex items-center gap-[0.6vw] whitespace-nowrap ${!isEnabled ? "pointer-events-none" : ""}`}>
-                            <div className="flex items-center gap-[0.25vw]">
+                        <td className="py-[12px] px-[19px] border-r border-slate-400 whitespace-nowrap">
+                          <div className={`flex items-center gap-[10px] whitespace-nowrap ${!isEnabled ? "pointer-events-none" : ""}`}>
+                            <div className="flex items-center gap-[4px]">
                               <input
                                 type="number"
                                 min="0"
@@ -1047,12 +1047,12 @@ const [expandedType, setExpandedType] = useState(null);
                                   })
                                 }
                                 disabled={!isEnabled}
-                                className="w-[3.6vw] border border-slate-400 rounded-[0.3vw] px-[0.4vw] py-[0.25vw] text-[0.85vw] font-mono text-center font-bold text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-400 outline-none bg-white disabled:bg-slate-100"
+                                className="w-[58px] border border-slate-400 rounded-[5px] px-[6px] py-[4px] text-[14px] font-mono text-center font-bold text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-400 outline-none bg-white disabled:bg-slate-100"
                               />
-                              <span className="text-[0.77vw] text-slate-600 font-medium">hrs</span>
+                              <span className="text-[12px] text-slate-600 font-medium">hrs</span>
                             </div>
 
-                            <div className="flex items-center gap-[0.25vw]">
+                            <div className="flex items-center gap-[4px]">
                               <input
                                 type="number"
                                 min="0"
@@ -1064,20 +1064,20 @@ const [expandedType, setExpandedType] = useState(null);
                                   })
                                 }
                                 disabled={!isEnabled}
-                                className="w-[3.6vw] border border-slate-400 rounded-[0.3vw] px-[0.4vw] py-[0.25vw] text-[0.85vw] font-mono text-center font-bold text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-400 outline-none bg-white disabled:bg-slate-100"
+                                className="w-[58px] border border-slate-400 rounded-[5px] px-[6px] py-[4px] text-[14px] font-mono text-center font-bold text-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-400 outline-none bg-white disabled:bg-slate-100"
                               />
-                              <span className="text-[0.77vw] text-slate-600 font-medium">mins</span>
+                              <span className="text-[12px] text-slate-600 font-medium">mins</span>
                             </div>
 
-                            <span className="text-[0.75vw] text-slate-400 italic ml-[0.4vw] whitespace-nowrap inline-block">
+                            <span className="text-[12px] text-slate-400 italic ml-[6px] whitespace-nowrap inline-block">
                               (Halts on attend)
                             </span>
                           </div>
                         </td>
 
                         {/* Timeout Action */}
-                        <td className="py-[0.75vw] px-[1.2vw]">
-                          <div className={`max-w-[26vw] ${!isEnabled ? "pointer-events-none" : ""}`}>
+                        <td className="py-[12px] px-[19px]">
+                          <div className={`max-w-[416px] ${!isEnabled ? "pointer-events-none" : ""}`}>
                             <CustomDropdown
                               size="sm"
                               value={rev.onTimeout || "same_person"}
@@ -1090,7 +1090,7 @@ const [expandedType, setExpandedType] = useState(null);
                                 { value: "critical", label: "Mark as Critical Unresolved (Trigger Admin Alert)" },
                               ]}
                               disabled={!isEnabled}
-                              triggerClassName="w-full !rounded-[0.3vw] text-[0.79vw] font-medium border-slate-400 text-slate-800 bg-white"
+                              triggerClassName="w-full !rounded-[5px] text-[13px] font-medium border-slate-400 text-slate-800 bg-white"
                             />
                           </div>
                         </td>
@@ -1103,12 +1103,12 @@ const [expandedType, setExpandedType] = useState(null);
           </div>
         
         ) : partyTypes.length === 0 ? (
-          <div className="bg-slate-50 border border-slate-400 rounded-[0.6vw] p-[3vw] text-center">
-            <Shield className="w-[3vw] h-[3vw] text-slate-300 mx-auto mb-[1vw]" />
-            <p className="text-slate-400 text-[1.05vw]">
+          <div className="bg-slate-50 border border-slate-400 rounded-[10px] p-[48px] text-center">
+            <Shield className="w-[48px] h-[48px] text-slate-300 mx-auto mb-[16px]" />
+            <p className="text-slate-400 text-[17px]">
               No party types configured
             </p>
-            <p className="text-slate-300 text-[0.85vw] mt-[0.3vw]">
+            <p className="text-slate-300 text-[14px] mt-[5px]">
               Add categories in the Party Types tab first
             </p>
           </div>
@@ -1122,20 +1122,20 @@ const [expandedType, setExpandedType] = useState(null);
             return (
               <div
                 key={type.id}
-                className={`bg-white border ${color.border} rounded-[0.6vw] shadow-sm overflow-visible transition-all hover:shadow-md`}
+                className={`bg-white border ${color.border} rounded-[10px] shadow-sm overflow-visible transition-all hover:shadow-md`}
               >
                 <div
-                  className={`flex items-center justify-between p-[1vw] cursor-pointer select-none ${color.headerBg} ${isExpanded ? `border-b ${color.border}` : ""} rounded-t-[0.6vw]`}
+                  className={`flex items-center justify-between p-[16px] cursor-pointer select-none ${color.headerBg} ${isExpanded ? `border-b ${color.border}` : ""} rounded-t-[10px]`}
                   onClick={() => setExpandedType(isExpanded ? null : type.id)}
                 >
-                  <div className="flex items-center gap-[0.8vw] flex-1 min-w-0">
+                  <div className="flex items-center gap-[13px] flex-1 min-w-0">
                     <Shield
-                      className={`w-[1.2vw] h-[1.2vw] flex-shrink-0 ${color.accent}`}
+                      className={`w-[19px] h-[19px] flex-shrink-0 ${color.accent}`}
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-[0.55vw] flex-wrap">
+                      <div className="flex items-center gap-[9px] flex-wrap">
                         <span
-                          className={`text-[0.85vw] font-bold px-[0.7vw] py-[0.25vw] rounded-[0.4vw] ${color.badge} shadow-sm border border-slate-400/20`}
+                          className={`text-[14px] font-bold px-[11px] py-[4px] rounded-[6px] ${color.badge} shadow-sm border border-slate-400/20`}
                         >
                           {type.name}
                         </span>
@@ -1143,29 +1143,29 @@ const [expandedType, setExpandedType] = useState(null);
                       {/* High-fidelity minimalism: No metadata in collapsed state */}
                     </div>
                   </div>
-                    <div className="flex items-center gap-[0.6vw] flex-shrink-0">
+                    <div className="flex items-center gap-[10px] flex-shrink-0">
                       {isExpanded ? (
-                        <ChevronUp className="w-[1.1vw] h-[1.1vw] text-slate-400" />
+                        <ChevronUp className="w-[18px] h-[18px] text-slate-400" />
                       ) : (
-                        <ChevronDown className="w-[1.1vw] h-[1.1vw] text-slate-400" />
+                        <ChevronDown className="w-[18px] h-[18px] text-slate-400" />
                       )}
                     </div>
                   </div>
                 {isExpanded && (
-                  <div className="flex border-t border-slate-400 min-h-[25vw] max-h-[35vw]">
+                  <div className="flex border-t border-slate-400 min-h-[400px] max-h-[560px]">
                     {/* Left Side: Segment Selector Sidebar */}
-                    <div className="w-[12vw] bg-slate-50/50 border-r border-slate-400 p-[0.6vw] flex flex-col gap-[0.4vw] overflow-y-auto">
-                      <p className="text-[0.7vw] font-bold text-slate-400 uppercase tracking-widest px-[0.4vw] mb-[0.2vw]">Product Segments</p>
+                    <div className="w-[192px] bg-slate-50/50 border-r border-slate-400 p-[10px] flex flex-col gap-[6px] overflow-y-auto">
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest px-[6px] mb-[3px]">Product Segments</p>
                       
                       <button 
                         onClick={() => setSelectedSegment(prev => ({...prev, [type.id]: "Default"}))}
-                        className={`flex items-center justify-between px-[0.8vw] py-[0.6vw] rounded-[0.4vw] text-[0.8vw] font-bold transition-all ${curSeg === "Default" ? "bg-white text-blue-600 shadow-sm border border-blue-100 italic" : "text-gray-800 hover:bg-slate-200/50 hover:text-slate-700"}`}
+                        className={`flex items-center justify-between px-[13px] py-[10px] rounded-[6px] text-[13px] font-bold transition-all ${curSeg === "Default" ? "bg-white text-blue-600 shadow-sm border border-blue-100 italic" : "text-gray-800 hover:bg-slate-200/50 hover:text-slate-700"}`}
                       >
                         Default SLA
-                        {curSeg === "Default" && <ChevronRight className="w-[0.8vw] h-[0.8vw]" />}
+                        {curSeg === "Default" && <ChevronRight className="w-[13px] h-[13px]" />}
                       </button>
 
-                      <div className="h-px bg-slate-200 my-[0.2vw]" />
+                      <div className="h-px bg-slate-200 my-[3px]" />
 
                       {segments.map(s => {
                         const isSel = curSeg === s.name;
@@ -1173,11 +1173,11 @@ const [expandedType, setExpandedType] = useState(null);
                           <button 
                             key={s.id}
                             onClick={() => setSelectedSegment(prev => ({...prev, [type.id]: s.name}))}
-                            className={`flex flex-col px-[0.8vw] py-[0.65vw] rounded-[0.4vw] transition-all text-left border ${isSel ? "bg-white border-blue-200 text-blue-700 shadow-sm ring-2 ring-blue-50" : "border-transparent text-gray-800 hover:bg-slate-200/40 hover:text-slate-700"}`}
+                            className={`flex flex-col px-[13px] py-[10px] rounded-[6px] transition-all text-left border ${isSel ? "bg-white border-blue-200 text-blue-700 shadow-sm ring-2 ring-blue-50" : "border-transparent text-gray-800 hover:bg-slate-200/40 hover:text-slate-700"}`}
                           >
-                            <span className="text-[0.85vw] font-bold flex items-center justify-between">
+                            <span className="text-[14px] font-bold flex items-center justify-between">
                               {s.name}
-                              {isSel && <div className="w-[0.5vw] h-[0.5vw] rounded-full bg-blue-600" />}
+                              {isSel && <div className="w-[8px] h-[8px] rounded-full bg-blue-600" />}
                             </span>
                           </button>
                         );
@@ -1185,15 +1185,15 @@ const [expandedType, setExpandedType] = useState(null);
                     </div>
 
                     {/* Right Side: Flow Editor Content */}
-                    <div className="flex-1 p-[1.2vw] bg-white overflow-y-auto">
-                      <div className="flex items-center justify-between mb-[1vw]">
+                    <div className="flex-1 p-[19px] bg-white overflow-y-auto">
+                      <div className="flex items-center justify-between mb-[16px]">
                          <div>
-                            <h4 className="text-[0.95vw] font-bold text-slate-800 flex items-center gap-[0.4vw]">
+                            <h4 className="text-[15px] font-bold text-slate-800 flex items-center gap-[6px]">
                               Configuring Flow for <span className="text-blue-600 underline decoration-blue-200 decoration-2 underline-offset-4">{curSeg === "Default" ? `All ${type.name} Segments` : curSeg}</span>
                             </h4>
 
                          </div>
-                         <div className="flex items-center gap-[0.5vw]">
+                         <div className="flex items-center gap-[8px]">
                             <button
                               type="button"
                               onClick={async (e) => {
@@ -1204,15 +1204,15 @@ const [expandedType, setExpandedType] = useState(null);
                                 });
                                 if (confirmed) resetType(type.name, curSeg);
                               }}
-                              className="text-[0.73vw] text-slate-400 hover:text-slate-700 border border-slate-400 hover:border-slate-400 bg-white px-[0.6vw] py-[0.3vw] rounded-[0.3vw] cursor-pointer flex items-center gap-[0.3vw] transition-all font-bold"
+                              className="text-[12px] text-slate-400 hover:text-slate-700 border border-slate-400 hover:border-slate-400 bg-white px-[10px] py-[5px] rounded-[5px] cursor-pointer flex items-center gap-[5px] transition-all font-bold"
                             >
                                 Reset Segment
                             </button>
                          </div>
                       </div>
 
-                      <div className="grid grid-cols-5 gap-[1.5vw]">
-                        <div className="col-span-3 flex flex-col gap-[1vw]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-[24px]">
+                        <div className="col-span-3 flex flex-col gap-[16px]">
                           <FlowEditor
                             steps={steps}
                             departments={departments}
@@ -1221,28 +1221,28 @@ const [expandedType, setExpandedType] = useState(null);
                           />
 
                         </div>
-                        <div className="col-span-2 flex flex-col gap-[0.8vw]">
+                        <div className="col-span-2 flex flex-col gap-[13px]">
                           <ChainPreview steps={steps} employees={employees} />
-                          <div className="bg-slate-50/80 border border-slate-400 rounded-[0.5vw] p-[0.7vw]">
-                            <h4 className="text-[0.77vw] font-bold text-slate-600 mb-[0.4vw]">
+                          <div className="bg-slate-50/80 border border-slate-400 rounded-[8px] p-[11px]">
+                            <h4 className="text-[12px] font-bold text-slate-600 mb-[6px]">
                               Legend
                             </h4>
-                            <div className="flex flex-col gap-[0.3vw] text-[0.73vw] text-gray-800">
-                              <div className="flex items-center gap-[0.35vw]">
-                                <UserCheck className="w-[0.75vw] h-[0.75vw] text-blue-500" />{" "}
+                            <div className="flex flex-col gap-[5px] text-[12px] text-gray-800">
+                              <div className="flex items-center gap-[6px]">
+                                <UserCheck className="w-[12px] h-[12px] text-blue-500" />{" "}
                                 Selected engineers tried first (round-robin)
                               </div>
-                              <div className="flex items-center gap-[0.35vw]">
-                                <Users className="w-[0.75vw] h-[0.75vw] text-slate-400" />{" "}
+                              <div className="flex items-center gap-[6px]">
+                                <Users className="w-[12px] h-[12px] text-slate-400" />{" "}
                                 Empty = auto (least busy in dept)
                               </div>
-                              <div className="flex items-center gap-[0.35vw]">
-                                <Clock className="w-[0.75vw] h-[0.75vw] text-amber-400" />{" "}
+                              <div className="flex items-center gap-[6px]">
+                                <Clock className="w-[12px] h-[12px] text-amber-400" />{" "}
                                 Duration = SLA before auto-escalating to next
                                 level
                               </div>
-                              <div className="flex items-center gap-[0.35vw]">
-                                <AlertTriangle className="w-[0.75vw] h-[0.75vw] text-amber-400" />{" "}
+                              <div className="flex items-center gap-[6px]">
+                                <AlertTriangle className="w-[12px] h-[12px] text-amber-400" />{" "}
                                 Warning = no engineers in that dept
                               </div>
                             </div>
@@ -1259,15 +1259,15 @@ const [expandedType, setExpandedType] = useState(null);
       </div>
 
       {hasChanges && (
-        <div className="flex-shrink-0 bg-white border-t border-amber-200 p-[0.8vw] flex items-center justify-between shadow-lg">
-          <span className="text-[0.83vw] text-amber-700 flex items-center gap-[0.4vw]">
-            <AlertTriangle className="w-[0.9vw] h-[0.9vw]" /> Unsaved Changes — Please save to apply these updates
+        <div className="flex-shrink-0 bg-white border-t border-amber-200 p-[13px] flex items-center justify-between shadow-lg">
+          <span className="text-[13px] text-amber-700 flex items-center gap-[6px]">
+            <AlertTriangle className="w-[14px] h-[14px]" /> Unsaved Changes — Please save to apply these updates
           </span>
           <button
             onClick={handleSave}
-            className="flex items-center gap-[0.5vw] bg-blue-600 hover:bg-blue-700 text-white px-[1.5vw] py-[0.6vw] rounded-[0.4vw] font-semibold cursor-pointer text-[0.9vw] transition-all shadow-sm"
+            className="flex items-center gap-[8px] bg-blue-600 hover:bg-blue-700 text-white px-[24px] py-[10px] rounded-[6px] font-semibold cursor-pointer text-[14px] transition-all shadow-sm"
           >
-            <Save className="w-[1vw] h-[1vw]" /> Save Now
+            <Save className="w-[16px] h-[16px]" /> Save Now
           </button>
         </div>
       )}

@@ -36,7 +36,7 @@ export default function ConfirmDeleteModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center p-[1vw]">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center p-[16px]">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -56,18 +56,18 @@ export default function ConfirmDeleteModal({
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[26vw] bg-white rounded-[0.9vw] shadow-2xl border border-slate-200/90 overflow-hidden z-10 flex flex-col font-sans"
+            className="relative w-full max-w-[416px] bg-white rounded-[14px] shadow-2xl border border-slate-200/90 overflow-hidden z-10 flex flex-col font-sans"
           >
             {/* Header Banner */}
-            <div className="p-[1.2vw] pb-[0.8vw] flex items-start gap-[0.9vw]">
-              <div className="w-[2.4vw] h-[2.4vw] rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0 shadow-xs">
-                <AlertTriangle className="w-[1.2vw] h-[1.2vw] text-rose-600" />
+            <div className="p-[19px] pb-[13px] flex items-start gap-[14px]">
+              <div className="w-[38px] h-[38px] rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0 shadow-xs">
+                <AlertTriangle className="w-[19px] h-[19px] text-rose-600" />
               </div>
-              <div className="flex-1 min-w-0 pr-[0.5vw]">
-                <h3 className="text-[1vw] font-bold text-slate-850 leading-snug">
+              <div className="flex-1 min-w-0 pr-[8px]">
+                <h3 className="text-[16px] font-bold text-slate-850 leading-snug">
                   {title}
                 </h3>
-                <p className="text-[0.83vw] text-slate-500 mt-[0.2vw] leading-relaxed">
+                <p className="text-[13px] text-slate-500 mt-[3px] leading-relaxed">
                   {message || (
                     <>
                       Are you sure you want to delete{" "}
@@ -95,29 +95,29 @@ export default function ConfirmDeleteModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-[0.35vw] text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-[0.4vw] transition-colors cursor-pointer shrink-0"
+                  className="p-[6px] text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-[6px] transition-colors cursor-pointer shrink-0"
                   aria-label="Close dialog"
                 >
-                  <X className="w-[1vw] h-[1vw]" />
+                  <X className="w-[16px] h-[16px]" />
                 </button>
               )}
             </div>
 
             {/* Warning Callout */}
-            <div className="mx-[1.2vw] mb-[1vw] px-[0.8vw] py-[0.5vw] bg-rose-50/60 rounded-[0.5vw] border border-rose-150 flex items-center gap-[0.5vw]">
-              <span className="w-[0.4vw] h-[0.4vw] rounded-full bg-rose-500 shrink-0" />
-              <span className="text-[0.77vw] font-semibold text-rose-800">
+            <div className="mx-[19px] mb-[16px] px-[13px] py-[8px] bg-rose-50/60 rounded-[8px] border border-rose-150 flex items-center gap-[8px]">
+              <span className="w-[6px] h-[6px] rounded-full bg-rose-500 shrink-0" />
+              <span className="text-[12px] font-semibold text-rose-800">
                 All associated product records and history will be permanently removed.
               </span>
             </div>
 
             {/* Actions Footer */}
-            <div className="px-[1.2vw] py-[0.8vw] bg-slate-50/80 border-t border-slate-150 flex items-center justify-end gap-[0.6vw]">
+            <div className="px-[19px] py-[13px] bg-slate-50/80 border-t border-slate-150 flex items-center justify-end gap-[10px]">
               <button
                 type="button"
                 disabled={isLoading}
                 onClick={onClose}
-                className="px-[1vw] py-[0.45vw] text-[0.85vw] font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-200/70 border border-slate-300/80 bg-white rounded-[0.5vw] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-[16px] py-[7px] text-[14px] font-bold text-slate-600 hover:text-slate-800 hover:bg-slate-200/70 border border-slate-300/80 bg-white rounded-[8px] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -125,12 +125,12 @@ export default function ConfirmDeleteModal({
                 type="button"
                 disabled={isLoading}
                 onClick={onConfirm}
-                className="px-[1.1vw] py-[0.45vw] text-[0.85vw] font-bold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-[0.5vw] transition-all shadow-sm hover:shadow-md flex items-center gap-[0.4vw] cursor-pointer disabled:opacity-60"
+                className="px-[18px] py-[7px] text-[14px] font-bold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-[8px] transition-all shadow-sm hover:shadow-md flex items-center gap-[6px] cursor-pointer disabled:opacity-60"
               >
                 {isLoading ? (
-                  <span className="inline-block w-[0.85vw] h-[0.85vw] border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span className="inline-block w-[14px] h-[14px] border-2 border-white/30 border-t-white rounded-full animate-spin" />
                 ) : (
-                  <Trash2 className="w-[0.85vw] h-[0.85vw]" />
+                  <Trash2 className="w-[14px] h-[14px]" />
                 )}
                 <span>{isLoading ? "Deleting..." : "Delete Permanently"}</span>
               </button>

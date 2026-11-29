@@ -366,7 +366,7 @@ const ProductionEditableProductTable = ({
         <div 
           data-fill-handle="true"
           onMouseDown={handleFillHandleMouseDown}
-          className="absolute bottom-[-5px] right-[-5px] w-[0.6vw] h-[0.6vw] bg-blue-600 border-2 border-white cursor-crosshair z-[60] shadow-sm rounded-sm"
+          className="absolute bottom-[-5px] right-[-5px] w-[10px] h-[10px] bg-blue-600 border-2 border-white cursor-crosshair z-[60] shadow-sm rounded-sm"
         />
       );
     }
@@ -448,31 +448,31 @@ const ProductionEditableProductTable = ({
   return (
     <div 
       ref={tableContainerRef}
-      className={`w-full overflow-x-auto overflow-y-auto max-h-[52vh] table-scrollbar border border-slate-300 rounded-[0.8vw] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] bg-white mb-[1vw] relative ${isFilling ? "select-none" : ""}`}
+      className={`w-full overflow-x-auto overflow-y-auto max-h-[52vh] table-scrollbar border border-slate-300 rounded-[13px] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] bg-white mb-[16px] relative ${isFilling ? "select-none" : ""}`}
     >
-      <table className="w-full border-collapse text-[0.85vw]">
-        <thead className="bg-[#E9EDF7] sticky top-0 z-20 border-b border-slate-300 text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider shadow-sm">
+      <table className="w-full border-collapse text-[14px]">
+        <thead className="bg-[#E9EDF7] sticky top-0 z-20 border-b border-slate-300 text-slate-700 font-bold text-[13px] uppercase tracking-wider shadow-sm">
           <tr>
-            {!isReadOnly && <th className="w-[3vw] py-[0.7vw] px-[0.4vw] border-b border-r border-slate-300 bg-[#E9EDF7]"></th>}
-            <th className="w-[3.5vw] py-[0.7vw] px-[0.4vw] text-center text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">#</th>
-            <th className="min-w-[18vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Product Description</th>
-            <th className="min-w-[12vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Code</th>
-            <th className="w-[10vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Product Segment</th>
-            <th className="w-[11vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Board Type <span className="text-rose-500">*</span></th>
-            <th className="w-[11vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Problem Type <span className="text-rose-500">*</span></th>
-            <th className="w-[8vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">NC Type <span className="text-rose-500">*</span></th>
-            <th className="w-[14vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Problem Description <span className="text-rose-500">*</span></th>
-            <th className="w-[8vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Repeat</th>
-            <th className="w-[9vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Delay Time(in mins)</th>
-            <th className="w-[11vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Designators</th>
-            <th className="w-[9vw] py-[0.7vw] px-[0.7vw] text-center text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Board Image</th>
-            <th className="w-[11vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Detection Stage <span className="text-rose-500">*</span></th>
-            <th className="w-[11vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Inspected By</th>
-            <th className="w-[8vw] min-w-[7.5vw] py-[0.7vw] px-[0.7vw] text-center text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Qty</th>
-            <th className="w-[14vw] min-w-[13vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Batch / SN</th>
-            <th className="w-[11vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Disposition</th>
-            <th className="w-[16vw] py-[0.7vw] px-[0.7vw] text-left text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Route / Raised To</th>
-            {!isReadOnly && <th className="sticky right-0 w-[6vw] py-[0.7vw] px-[0.7vw] text-center text-slate-700 font-bold text-[0.79vw] uppercase tracking-wider whitespace-nowrap bg-[#E9EDF7] z-30 border-l border-b border-slate-300 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">Actions</th>}
+            {!isReadOnly && <th className="w-[48px] py-[11px] px-[6px] border-b border-r border-slate-300 bg-[#E9EDF7]"></th>}
+            <th className="w-[56px] py-[11px] px-[6px] text-center text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">#</th>
+            <th className="min-w-[288px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Product Description</th>
+            <th className="min-w-[192px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Code</th>
+            <th className="w-[160px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Product Segment</th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Board Type <span className="text-rose-500">*</span></th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Problem Type <span className="text-rose-500">*</span></th>
+            <th className="w-[128px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">NC Type <span className="text-rose-500">*</span></th>
+            <th className="w-[224px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Problem Description <span className="text-rose-500">*</span></th>
+            <th className="w-[128px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Repeat</th>
+            <th className="w-[144px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Delay Time(in mins)</th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Designators</th>
+            <th className="w-[144px] py-[11px] px-[11px] text-center text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Board Image</th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Detection Stage <span className="text-rose-500">*</span></th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Inspected By</th>
+            <th className="w-[128px] min-w-[120px] py-[11px] px-[11px] text-center text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Qty</th>
+            <th className="w-[224px] min-w-[208px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Batch / SN</th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Disposition</th>
+            <th className="w-[256px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Route / Raised To</th>
+            {!isReadOnly && <th className="sticky right-0 w-[96px] py-[11px] px-[11px] text-center text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap bg-[#E9EDF7] z-30 border-l border-b border-slate-300 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">Actions</th>}
           </tr>
         </thead>
         <DragDropContext onDragEnd={onDragEnd}>
@@ -493,17 +493,17 @@ const ProductionEditableProductTable = ({
                         className={`border-b border-slate-300 last:border-0 hover:bg-blue-50/30 transition-colors ${snapshot.isDragging ? "bg-white shadow-lg ring-1 ring-blue-200 z-50 table" : ""}`}
                       >
                         {!isReadOnly && (
-                          <td className="py-[0.6vw] px-[0.5vw] text-center align-middle" {...provided.dragHandleProps}>
-                            <GripVertical className="w-[1vw] h-[1vw] text-gray-700 cursor-grab active:cursor-grabbing" />
+                          <td className="py-[10px] px-[8px] text-center align-middle" {...provided.dragHandleProps}>
+                            <GripVertical className="w-[16px] h-[16px] text-gray-700 cursor-grab active:cursor-grabbing" />
                           </td>
                         )}
-                        <td className="py-[0.6vw] px-[0.5vw] text-center align-middle font-medium text-black border-r border-b border-slate-300">
+                        <td className="py-[10px] px-[8px] text-center align-middle font-medium text-black border-r border-b border-slate-300">
                           {index + 1}
                         </td>
                         
                         {/* 0. Product Description */}
                         <td 
-                          className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 0)}`}
+                          className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 0)}`}
                           onMouseDown={(e) => handleCellMouseDown(index, 0, e)}
                           onMouseEnter={() => handleCellMouseEnter(index, 0)}
                           onDoubleClick={(e) => openDropdown(prod._pid, e.currentTarget)}
@@ -526,19 +526,19 @@ const ProductionEditableProductTable = ({
                               onKeyDown={(e) => handleDropdownKeyDown(e, prod._pid)}
                               placeholder={customerCode ? "Search or enter description..." : "Select customer first"}
                               disabled={!customerCode || isReadOnly}
-                              className="w-full bg-transparent border-none rounded-[0.3vw] py-[0.4vw] px-[0.6vw] outline-none transition-all text-black font-medium disabled:bg-transparent cursor-text description-input text-[0.85vw]"
+                              className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[10px] outline-none transition-all text-black font-medium disabled:bg-transparent cursor-text description-input text-[14px]"
                             />
                             {!isReadOnly && customerCode && (
-                              <Search className="w-[0.8vw] h-[0.8vw] text-gray-700 absolute right-[0.6vw] pointer-events-none group-focus-within:text-blue-500" />
+                              <Search className="w-[13px] h-[13px] text-gray-700 absolute right-[10px] pointer-events-none group-focus-within:text-blue-500" />
                             )}
                           </div>
                           {renderFillHandle(index, 0)}
                           
                           {activeDropdown?.id === prod._pid && (
                             <DropdownPortal targetRect={activeDropdown.rect}>
-                              <div className="bg-white border-2 border-blue-500 shadow-2xl rounded-[0.4vw] max-h-[15vw] overflow-y-auto table-scrollbar dropdown-container">
+                              <div className="bg-white border-2 border-blue-500 shadow-2xl rounded-[6px] max-h-[240px] overflow-y-auto table-scrollbar dropdown-container">
                                 {!customerCode ? (
-                                    <div className="p-[1vw] text-center text-red-500 font-medium text-[0.85vw]">Please select a customer first.</div>
+                                    <div className="p-[16px] text-center text-red-500 font-medium text-[14px]">Please select a customer first.</div>
                                 ) : filteredProds.length > 0 ? (
                                   filteredProds.map((p, i) => (
                                     <div
@@ -548,14 +548,14 @@ const ProductionEditableProductTable = ({
                                           e.stopPropagation();
                                           selectProduct(prod._pid, p);
                                       }}
-                                      className={`p-[0.6vw] cursor-pointer border-b border-slate-300 last:border-0 transition-colors ${selectedIndex === i ? "bg-blue-600 text-white" : "hover:bg-blue-100"}`}
+                                      className={`p-[10px] cursor-pointer border-b border-slate-300 last:border-0 transition-colors ${selectedIndex === i ? "bg-blue-600 text-white" : "hover:bg-blue-100"}`}
                                     >
-                                      <div className={`font-semibold text-[0.85vw] ${selectedIndex === i ? "text-white" : "text-gray-900"}`}>{p.itemDescription || p.productDescription}</div>
-                                      <div className={`text-[0.75vw] ${selectedIndex === i ? "text-blue-100" : "text-gray-500"}`}>{p.itemCode || p.productCode} {p.productSegment ? `· ${p.productSegment}` : ''}</div>
+                                      <div className={`font-semibold text-[14px] ${selectedIndex === i ? "text-white" : "text-gray-900"}`}>{p.itemDescription || p.productDescription}</div>
+                                      <div className={`text-[12px] ${selectedIndex === i ? "text-blue-100" : "text-gray-500"}`}>{p.itemCode || p.productCode} {p.productSegment ? `· ${p.productSegment}` : ''}</div>
                                     </div>
                                   ))
                                 ) : (
-                                  <div className="p-[1vw] text-center text-gray-500 font-medium text-[0.85vw]">No products found for this customer</div>
+                                  <div className="p-[16px] text-center text-gray-500 font-medium text-[14px]">No products found for this customer</div>
                                 )}
                               </div>
                             </DropdownPortal>
@@ -563,9 +563,9 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 1. Code (Read-only, auto applied from DB) */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 1)}`} onMouseDown={(e) => handleCellMouseDown(index, 1, e)} onMouseEnter={() => handleCellMouseEnter(index, 1)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 1)}`} onMouseDown={(e) => handleCellMouseDown(index, 1, e)} onMouseEnter={() => handleCellMouseEnter(index, 1)}>
                           <div 
-                            className="text-black px-[0.4vw] py-[0.4vw] rounded-[0.3vw] font-mono font-medium text-[0.83vw] truncate select-text cursor-default" 
+                            className="text-black px-[6px] py-[6px] rounded-[5px] font-mono font-medium text-[13px] truncate select-text cursor-default" 
                             title={prod.productCode || ""}
                           >
                             {prod.productCode || "—"}
@@ -574,9 +574,9 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 2. Product Segment (Read-only, auto applied from DB) */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 2)}`} onMouseDown={(e) => handleCellMouseDown(index, 2, e)} onMouseEnter={() => handleCellMouseEnter(index, 2)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 2)}`} onMouseDown={(e) => handleCellMouseDown(index, 2, e)} onMouseEnter={() => handleCellMouseEnter(index, 2)}>
                           <div 
-                            className="text-black px-[0.4vw] py-[0.4vw] rounded-[0.3vw] font-medium text-[0.83vw] truncate select-text cursor-default" 
+                            className="text-black px-[6px] py-[6px] rounded-[5px] font-medium text-[13px] truncate select-text cursor-default" 
                             title={prod.productSegment || prod.productType || ""}
                           >
                             {prod.productSegment || prod.productType || "—"}
@@ -585,7 +585,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 3. Board Type */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 3)}`} onMouseDown={(e) => handleCellMouseDown(index, 3, e)} onMouseEnter={() => handleCellMouseEnter(index, 3)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 3)}`} onMouseDown={(e) => handleCellMouseDown(index, 3, e)} onMouseEnter={() => handleCellMouseEnter(index, 3)}>
                           <CustomDropdown
                             value={prod.boardType || ""}
                             onChange={(val) => handleUpdate(prod._pid, "boardType", val)}
@@ -594,8 +594,8 @@ const ProductionEditableProductTable = ({
                             size="sm"
                             options={boardTypeOptions}
                             usePortal={true}
-                            maxHeight="10.5vw"
-                            triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.83vw] ${
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
                               isReadOnly
                                 ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
                                 : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
@@ -606,7 +606,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 4. Problem Type */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 4)}`} onMouseDown={(e) => handleCellMouseDown(index, 4, e)} onMouseEnter={() => handleCellMouseEnter(index, 4)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 4)}`} onMouseDown={(e) => handleCellMouseDown(index, 4, e)} onMouseEnter={() => handleCellMouseEnter(index, 4)}>
                           <CustomDropdown
                             value={prod.problemType || ""}
                             onChange={(val) => handleUpdate(prod._pid, "problemType", val)}
@@ -615,8 +615,8 @@ const ProductionEditableProductTable = ({
                             size="sm"
                             options={problemTypeDropdownOptions}
                             usePortal={true}
-                            maxHeight="10.5vw"
-                            triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.83vw] ${
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
                               isReadOnly
                                 ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
                                 : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
@@ -627,7 +627,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 5. NC Type */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 5)}`} onMouseDown={(e) => handleCellMouseDown(index, 5, e)} onMouseEnter={() => handleCellMouseEnter(index, 5)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 5)}`} onMouseDown={(e) => handleCellMouseDown(index, 5, e)} onMouseEnter={() => handleCellMouseEnter(index, 5)}>
                           <CustomDropdown
                             value={prod.ncType || "Internal"}
                             onChange={(val) => {
@@ -656,8 +656,8 @@ const ProductionEditableProductTable = ({
                             size="sm"
                             options={ncTypeOptions}
                             usePortal={true}
-                            maxHeight="10.5vw"
-                            triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.83vw] ${
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
                               isReadOnly
                                 ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
                                 : "bg-transparent border-transparent hover:border-slate-300 font-semibold text-blue-600"
@@ -668,7 +668,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 6. Problem Description */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 6)}`} onMouseDown={(e) => handleCellMouseDown(index, 6, e)} onMouseEnter={() => handleCellMouseEnter(index, 6)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 6)}`} onMouseDown={(e) => handleCellMouseDown(index, 6, e)} onMouseEnter={() => handleCellMouseEnter(index, 6)}>
                           <input 
                             type="text" 
                             autoComplete="off" 
@@ -679,18 +679,18 @@ const ProductionEditableProductTable = ({
                             }} 
                             placeholder="Problem Description" 
                             disabled={isReadOnly} 
-                            className="w-full bg-transparent border-none rounded-[0.3vw] py-[0.4vw] px-[0.6vw] outline-none transition-all text-slate-900 font-medium text-[0.85vw] disabled:bg-transparent" 
+                            className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[10px] outline-none transition-all text-slate-900 font-medium text-[14px] disabled:bg-transparent" 
                           />
                           {renderFillHandle(index, 6)}
                         </td>
 
                         {/* 7. Repeatability (Auto-calculated number based on Segment + Board Type + Problem Type + NC Type + Problem Description) */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all text-center ${getCellClass(index, 7)}`} onMouseDown={(e) => handleCellMouseDown(index, 7, e)} onMouseEnter={() => handleCellMouseEnter(index, 7)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all text-center ${getCellClass(index, 7)}`} onMouseDown={(e) => handleCellMouseDown(index, 7, e)} onMouseEnter={() => handleCellMouseEnter(index, 7)}>
                           <div 
-                            className="text-slate-800 font-medium text-[0.83vw] py-[0.4vw] px-[0.4vw] text-center select-text cursor-default"
+                            className="text-slate-800 font-medium text-[13px] py-[6px] px-[6px] text-center select-text cursor-default"
                             title="Auto-calculated repeatability count for matching Segment, Board Type, Problem Type, NC Type & Description"
                           >
-                            <span className={`inline-block px-[0.55vw] py-[0.1vw] rounded-[0.3vw] font-mono ${
+                            <span className={`inline-block px-[9px] py-[2px] rounded-[5px] font-mono ${
                               Number(prod.repeatability) > 0 
                                 ? "bg-amber-50 text-amber-700 border border-amber-200 font-semibold" 
                                 : "bg-slate-50 text-slate-600 border border-slate-300"
@@ -702,55 +702,55 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 8. Delay Time(in mins) */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 8)}`} onMouseDown={(e) => handleCellMouseDown(index, 8, e)} onMouseEnter={() => handleCellMouseEnter(index, 8)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 8)}`} onMouseDown={(e) => handleCellMouseDown(index, 8, e)} onMouseEnter={() => handleCellMouseEnter(index, 8)}>
                           <input
                             type="number"
                             min="0"
                             value={prod.delayTime !== undefined ? prod.delayTime : ""}
                             onChange={(e) => handleUpdate(prod._pid, "delayTime", e.target.value)}
                             disabled={isReadOnly}
-                            className="w-full bg-transparent border-none rounded-[0.3vw] py-[0.4vw] px-[0.2vw] outline-none transition-all text-slate-900 font-medium text-[0.85vw] text-center disabled:bg-transparent"
+                            className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[3px] outline-none transition-all text-slate-900 font-medium text-[14px] text-center disabled:bg-transparent"
                             placeholder="0"
                           />
                           {renderFillHandle(index, 8)}
                         </td>
 
                         {/* 9. Designators */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 9)}`} onMouseDown={(e) => handleCellMouseDown(index, 9, e)} onMouseEnter={() => handleCellMouseEnter(index, 9)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 9)}`} onMouseDown={(e) => handleCellMouseDown(index, 9, e)} onMouseEnter={() => handleCellMouseEnter(index, 9)}>
                           <input
                             type="text"
                             value={prod.designators || ""}
                             onChange={(e) => handleUpdate(prod._pid, "designators", e.target.value)}
                             disabled={isReadOnly}
-                            className="w-full bg-transparent border-none rounded-[0.3vw] py-[0.4vw] px-[0.2vw] outline-none transition-all text-slate-900 font-medium text-[0.85vw] disabled:bg-transparent"
+                            className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[3px] outline-none transition-all text-slate-900 font-medium text-[14px] disabled:bg-transparent"
                             placeholder="Designator..."
                           />
                           {renderFillHandle(index, 9)}
                         </td>
 
                         {/* 10. Board Image */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 10)}`} onMouseDown={(e) => handleCellMouseDown(index, 10, e)} onMouseEnter={() => handleCellMouseEnter(index, 10)}>
-                           <div className="flex flex-col items-center justify-center gap-[0.4vw]">
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 10)}`} onMouseDown={(e) => handleCellMouseDown(index, 10, e)} onMouseEnter={() => handleCellMouseEnter(index, 10)}>
+                           <div className="flex flex-col items-center justify-center gap-[6px]">
                              {prod.boardImage && (
                                <div className="relative group">
                                  <img 
                                    src={prod.boardImage.startsWith('data:') || prod.boardImage.startsWith('blob:') ? prod.boardImage : `${import.meta.env.VITE_API_URL}${prod.boardImage}`} 
                                    alt="Board" 
-                                   className="w-[2.2vw] h-[2.2vw] object-cover rounded-[0.3vw] border border-slate-300"
+                                   className="w-[35px] h-[35px] object-cover rounded-[5px] border border-slate-300"
                                  />
                                  {!isReadOnly && (
                                    <button 
                                      onClick={(e) => { e.stopPropagation(); handleUpdate(prod._pid, "boardImage", ""); handleUpdate(prod._pid, "_boardImageFile", null); }}
-                                     className="absolute -top-[0.4vw] -right-[0.4vw] bg-red-500 text-white rounded-full p-[0.1vw] opacity-0 group-hover:opacity-100 transition-opacity"
+                                     className="absolute -top-[6px] -right-[6px] bg-red-500 text-white rounded-full p-[2px] opacity-0 group-hover:opacity-100 transition-opacity"
                                    >
-                                     <X className="w-[0.6vw] h-[0.6vw]" />
+                                     <X className="w-[10px] h-[10px]" />
                                    </button>
                                  )}
                                </div>
                              )}
                              {!isReadOnly && !prod.boardImage && (
-                               <label className="cursor-pointer hover:text-blue-600 transition-colors flex items-center justify-center p-[0.2vw]">
-                                 <Plus className="w-[1.1vw] h-[1.1vw] text-slate-500 hover:text-blue-600" />
+                               <label className="cursor-pointer hover:text-blue-600 transition-colors flex items-center justify-center p-[3px]">
+                                 <Plus className="w-[18px] h-[18px] text-slate-500 hover:text-blue-600" />
                                  <input 
                                    type="file" 
                                    className="hidden" 
@@ -774,7 +774,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 11. Detection Stage */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 11)}`} onMouseDown={(e) => handleCellMouseDown(index, 11, e)} onMouseEnter={() => handleCellMouseEnter(index, 11)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 11)}`} onMouseDown={(e) => handleCellMouseDown(index, 11, e)} onMouseEnter={() => handleCellMouseEnter(index, 11)}>
                           <CustomDropdown
                             value={prod.stage || ""}
                             onChange={(val) => handleUpdate(prod._pid, "stage", val)}
@@ -783,8 +783,8 @@ const ProductionEditableProductTable = ({
                             size="sm"
                             options={stageOptions.map(s => ({ value: s, label: s }))}
                             usePortal={true}
-                            maxHeight="10.5vw"
-                            triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.83vw] ${
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
                               isReadOnly
                                 ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
                                 : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
@@ -795,7 +795,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 12. Inspected By */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 12)}`} onMouseDown={(e) => handleCellMouseDown(index, 12, e)} onMouseEnter={() => handleCellMouseEnter(index, 12)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 12)}`} onMouseDown={(e) => handleCellMouseDown(index, 12, e)} onMouseEnter={() => handleCellMouseEnter(index, 12)}>
                           <CustomDropdown
                             value={prod.inspectedBy || ""}
                             onChange={(val) => {
@@ -810,8 +810,8 @@ const ProductionEditableProductTable = ({
                             searchable={true}
                             searchPlaceholder="Search employee..."
                             usePortal={true}
-                            maxHeight="12vw"
-                            triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.83vw] ${
+                            maxHeight="192px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
                               isReadOnly
                                 ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
                                 : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
@@ -822,20 +822,20 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 13. Qty */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 13)}`} onMouseDown={(e) => handleCellMouseDown(index, 13, e)} onMouseEnter={() => handleCellMouseEnter(index, 13)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 13)}`} onMouseDown={(e) => handleCellMouseDown(index, 13, e)} onMouseEnter={() => handleCellMouseEnter(index, 13)}>
                           <input 
                             type="number" 
                             min="1" 
                             value={prod.qty} 
                             onChange={(e) => handleUpdate(prod._pid, "qty", e.target.value)} 
                             disabled={isReadOnly} 
-                            className="w-full bg-transparent border-none rounded-[0.3vw] py-[0.4vw] px-[0.6vw] outline-none transition-all text-slate-900 font-medium text-[0.85vw] text-center disabled:bg-transparent" 
+                            className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[10px] outline-none transition-all text-slate-900 font-medium text-[14px] text-center disabled:bg-transparent" 
                           />
                           {renderFillHandle(index, 13)}
                         </td>
 
                         {/* 14. Batch / SN */}
-                        <td className={`py-[0.6vw] px-[0.8vw] relative transition-all ${getCellClass(index, 14)}`} onMouseDown={(e) => handleCellMouseDown(index, 14, e)} onMouseEnter={() => handleCellMouseEnter(index, 14)}>
+                        <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 14)}`} onMouseDown={(e) => handleCellMouseDown(index, 14, e)} onMouseEnter={() => handleCellMouseEnter(index, 14)}>
                           <div className="relative flex items-center group">
                             <input 
                               type="text" 
@@ -847,11 +847,11 @@ const ProductionEditableProductTable = ({
                               }} 
                               placeholder="Batch / SN" 
                               disabled={isReadOnly} 
-                              className="w-full bg-transparent border-none rounded-[0.3vw] py-[0.4vw] px-[0.6vw] pr-[2.2vw] outline-none transition-all text-black font-medium text-[0.85vw] disabled:bg-transparent" 
+                              className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[10px] pr-[35px] outline-none transition-all text-black font-medium text-[14px] disabled:bg-transparent" 
                             />
                             {!isReadOnly && (
-                              <button type="button" className="absolute right-[0.4vw] p-[0.3vw] text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded transition-all">
-                                <ScanBarcode className="w-[1vw] h-[1vw]" />
+                              <button type="button" className="absolute right-[6px] p-[5px] text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded transition-all">
+                                <ScanBarcode className="w-[16px] h-[16px]" />
                               </button>
                             )}
                           </div>
@@ -859,7 +859,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 15. Disposition */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 15)}`} onMouseDown={(e) => handleCellMouseDown(index, 15, e)} onMouseEnter={() => handleCellMouseEnter(index, 15)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 15)}`} onMouseDown={(e) => handleCellMouseDown(index, 15, e)} onMouseEnter={() => handleCellMouseEnter(index, 15)}>
                           <CustomDropdown
                             value={prod.disposition || ""}
                             onChange={(val) => handleUpdate(prod._pid, "disposition", val)}
@@ -868,8 +868,8 @@ const ProductionEditableProductTable = ({
                             size="sm"
                             options={dispositionDropdownOptions}
                             usePortal={true}
-                            maxHeight="10.5vw"
-                            triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.83vw] ${
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
                               isReadOnly
                                 ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
                                 : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
@@ -880,23 +880,23 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 16. Route / Raised To */}
-                        <td className={`py-[0.6vw] px-[0.4vw] relative transition-all ${getCellClass(index, 16)}`} onMouseDown={(e) => handleCellMouseDown(index, 16, e)} onMouseEnter={() => handleCellMouseEnter(index, 16)}>
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 16)}`} onMouseDown={(e) => handleCellMouseDown(index, 16, e)} onMouseEnter={() => handleCellMouseEnter(index, 16)}>
                           {prod.ncType === "Internal" ? (
-                            <div className="px-[0.6vw] py-[0.3vw] bg-slate-100 text-slate-500 rounded-[0.3vw] text-[0.78vw] font-medium text-center">
+                            <div className="px-[10px] py-[5px] bg-slate-100 text-slate-500 rounded-[5px] text-[12px] font-medium text-center">
                               Same Person
                             </div>
                           ) : (
-                            <div className="flex flex-col gap-[0.25vw]">
+                            <div className="flex flex-col gap-[4px]">
                               {/* Compact Mode Toggle for External NC */}
                               {!isReadOnly && (
-                                <div className="inline-flex bg-slate-100 p-[0.15vw] rounded-[0.3vw] border border-slate-200 w-full">
+                                <div className="inline-flex bg-slate-100 p-[2px] rounded-[5px] border border-slate-200 w-full">
                                   <button
                                     type="button"
                                     onClick={() => {
                                       handleUpdate(prod._pid, "externalRoutingType", "Employee");
                                       handleUpdate(prod._pid, "targetZone", "");
                                     }}
-                                    className={`flex-1 py-[0.15vw] text-[0.7vw] font-semibold rounded-[0.2vw] transition-all ${
+                                    className={`flex-1 py-[2px] text-[11px] font-semibold rounded-[3px] transition-all ${
                                       (prod.externalRoutingType || "Employee") === "Employee"
                                         ? "bg-white text-blue-700 shadow-2xs"
                                         : "text-slate-500 hover:text-slate-700"
@@ -911,7 +911,7 @@ const ProductionEditableProductTable = ({
                                       handleUpdate(prod._pid, "raisedTo", "");
                                       handleUpdate(prod._pid, "raisedToName", "");
                                     }}
-                                    className={`flex-1 py-[0.15vw] text-[0.7vw] font-semibold rounded-[0.2vw] transition-all ${
+                                    className={`flex-1 py-[2px] text-[11px] font-semibold rounded-[3px] transition-all ${
                                       prod.externalRoutingType === "Zone"
                                         ? "bg-white text-blue-700 shadow-2xs"
                                         : "text-slate-500 hover:text-slate-700"
@@ -944,8 +944,8 @@ const ProductionEditableProductTable = ({
                                   size="sm"
                                   options={zoneOptions.filter(z => z.value !== (prod.zone || prod.stage))}
                                   usePortal={true}
-                                  maxHeight="12vw"
-                                  triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.8vw] font-semibold text-blue-700 bg-blue-50/50 border-blue-200`}
+                                  maxHeight="192px"
+                                  triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] font-semibold text-blue-700 bg-blue-50/50 border-blue-200`}
                                   className="w-full"
                                 />
                               ) : (
@@ -975,8 +975,8 @@ const ProductionEditableProductTable = ({
                                   searchable={true}
                                   searchPlaceholder="Search staff..."
                                   usePortal={true}
-                                  maxHeight="12vw"
-                                  triggerClassName={`!py-[0.25vw] !h-[1.9vw] !rounded-[0.3vw] text-[0.8vw]`}
+                                  maxHeight="192px"
+                                  triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px]`}
                                   className="w-full"
                                 />
                               )}
@@ -986,10 +986,10 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {!isReadOnly && (
-                          <td className="sticky right-0 py-[0.6vw] px-[0.8vw] border-r border-b border-slate-300 bg-white z-10 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">
-                            <div className="flex items-center justify-start gap-[0.5vw]">
-                              <button type="button" onClick={() => onDuplicate(prod)} className="p-[0.4vw] text-blue-500 hover:bg-blue-100 rounded-[0.3vw] transition-colors" title="Duplicate row"><Copy className="w-[1vw] h-[1vw]" /></button>
-                              <button type="button" onClick={() => onRemove(prod._pid)} className="p-[0.4vw] text-red-500 hover:bg-red-100 rounded-[0.3vw] transition-colors" title="Delete row"><Trash2 className="w-[1vw] h-[1vw]" /></button>
+                          <td className="sticky right-0 py-[10px] px-[13px] border-r border-b border-slate-300 bg-white z-10 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">
+                            <div className="flex items-center justify-start gap-[8px]">
+                              <button type="button" onClick={() => onDuplicate(prod)} className="p-[6px] text-blue-500 hover:bg-blue-100 rounded-[5px] transition-colors" title="Duplicate row"><Copy className="w-[16px] h-[16px]" /></button>
+                              <button type="button" onClick={() => onRemove(prod._pid)} className="p-[6px] text-red-500 hover:bg-red-100 rounded-[5px] transition-colors" title="Delete row"><Trash2 className="w-[16px] h-[16px]" /></button>
                             </div>
                           </td>
                         )}
@@ -1000,7 +1000,7 @@ const ProductionEditableProductTable = ({
                 
                 {isFilling && selection && selection.endRow >= products.length && (
                    <tr className="bg-blue-50/20 border-b-2 border-blue-400">
-                     <td colSpan={19} className="py-[1vw] text-center text-blue-700 font-bold italic text-[0.85vw] bg-blue-100/50">
+                     <td colSpan={19} className="py-[16px] text-center text-blue-700 font-bold italic text-[14px] bg-blue-100/50">
                         + Release mouse to add {selection.endRow - products.length + 1} new duplicate rows
                      </td>
                    </tr>

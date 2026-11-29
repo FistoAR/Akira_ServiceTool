@@ -37,7 +37,7 @@ const CustomDropdown = ({
   size = "md", // "sm" | "md" | "lg"
   align = "left", // "left" | "right"
   placement = "auto", // "bottom" | "top" | "auto"
-  maxHeight = "16vw",
+  maxHeight = "256px",
   renderOption,
   renderValue,
   isOpen: controlledIsOpen,
@@ -251,32 +251,32 @@ const CustomDropdown = ({
   // Size variations
   const sizeClasses = {
     sm: {
-      trigger: "py-[0.25vw] px-[0.55vw] text-[0.77vw] rounded-[0.3vw] min-h-[1.7vw]",
-      icon: "w-[0.8vw] h-[0.8vw]",
-      arrow: "w-[0.75vw] h-[0.75vw]",
-      option: "py-[0.25vw] px-[0.55vw] text-[0.77vw]",
-      badge: "text-[0.67vw] px-[0.3vw] py-[0.05vw]",
+      trigger: "py-[4px] px-[9px] text-[12px] rounded-[5px] min-h-[27px]",
+      icon: "w-[13px] h-[13px]",
+      arrow: "w-[12px] h-[12px]",
+      option: "py-[4px] px-[9px] text-[12px]",
+      badge: "text-[11px] px-[5px] py-[1px]",
     },
     md: {
-      trigger: "py-[0.38vw] px-[0.75vw] text-[0.83vw] rounded-[0.35vw] min-h-[2.1vw]",
-      icon: "w-[0.95vw] h-[0.95vw]",
-      arrow: "w-[0.85vw] h-[0.85vw]",
-      option: "py-[0.38vw] px-[0.65vw] text-[0.83vw]",
-      badge: "text-[0.71vw] px-[0.4vw] py-[0.08vw]",
+      trigger: "py-[6px] px-[12px] text-[13px] rounded-[6px] min-h-[34px]",
+      icon: "w-[15px] h-[15px]",
+      arrow: "w-[14px] h-[14px]",
+      option: "py-[6px] px-[10px] text-[13px]",
+      badge: "text-[11px] px-[6px] py-[1px]",
     },
     lg: {
-      trigger: "py-[0.5vw] px-[0.9vw] text-[0.9vw] rounded-[0.4vw] min-h-[2.5vw]",
-      icon: "w-[1.1vw] h-[1.1vw]",
-      arrow: "w-[1vw] h-[1vw]",
-      option: "py-[0.5vw] px-[0.8vw] text-[0.9vw]",
-      badge: "text-[0.77vw] px-[0.5vw] py-[0.1vw]",
+      trigger: "py-[8px] px-[14px] text-[14px] rounded-[6px] min-h-[40px]",
+      icon: "w-[18px] h-[18px]",
+      arrow: "w-[16px] h-[16px]",
+      option: "py-[8px] px-[13px] text-[14px]",
+      badge: "text-[12px] px-[8px] py-[2px]",
     },
   }[size] || {
-    trigger: "py-[0.38vw] px-[0.75vw] text-[0.83vw] rounded-[0.35vw]",
-    icon: "w-[0.95vw] h-[0.95vw]",
-    arrow: "w-[0.85vw] h-[0.85vw]",
-    option: "py-[0.38vw] px-[0.65vw] text-[0.83vw]",
-    badge: "text-[0.71vw] px-[0.4vw] py-[0.08vw]",
+    trigger: "py-[6px] px-[12px] text-[13px] rounded-[6px]",
+    icon: "w-[15px] h-[15px]",
+    arrow: "w-[14px] h-[14px]",
+    option: "py-[6px] px-[10px] text-[13px]",
+    badge: "text-[11px] px-[6px] py-[1px]",
   };
 
   const handleSelect = (opt) => {
@@ -319,13 +319,13 @@ const CustomDropdown = ({
     <div className={`relative flex flex-col ${className}`} ref={containerRef}>
       {/* Optional Label */}
       {label && (
-        <label className="text-[0.81vw] font-medium text-gray-700 mb-[0.25vw] flex items-center justify-between">
+        <label className="text-[13px] font-medium text-gray-700 mb-[4px] flex items-center justify-between">
           <span>{label}</span>
           {multiple && clearable && Array.isArray(value) && value.length > 0 && (
             <button
               type="button"
               onClick={handleClear}
-              className="text-[0.73vw] text-blue-600 hover:text-blue-800 cursor-pointer font-medium underline"
+              className="text-[12px] text-blue-600 hover:text-blue-800 cursor-pointer font-medium underline"
             >
               Clear
             </button>
@@ -341,7 +341,7 @@ const CustomDropdown = ({
         onClick={() => !disabled && setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
         data-custom-dropdown-trigger="true"
-        className={`w-full bg-white border-[1.5px] flex items-center justify-between gap-[0.5vw] text-left transition-all shadow-none select-none cursor-pointer custom-dropdown-trigger ${
+        className={`w-full bg-white border-[1.5px] flex items-center justify-between gap-[8px] text-left transition-all shadow-none select-none cursor-pointer custom-dropdown-trigger ${
           sizeClasses.trigger
         } ${
           disabled
@@ -353,7 +353,7 @@ const CustomDropdown = ({
             : "border-slate-400 hover:border-slate-500 text-gray-800"
         } ${triggerClassName}`}
       >
-        <div className="flex items-center gap-[0.45vw] truncate flex-1 min-w-0">
+        <div className="flex items-center gap-[7px] truncate flex-1 min-w-0">
           {/* Leading Icon */}
           {icon && (
             <Icon
@@ -378,12 +378,12 @@ const CustomDropdown = ({
               )}
             </span>
           ) : selectedOptions ? (
-            <div className="flex items-center gap-[0.4vw] truncate">
+            <div className="flex items-center gap-[6px] truncate">
               {selectedOptions.image && (
                 <img
                   src={selectedOptions.image}
                   alt=""
-                  className="w-[1.2vw] h-[1.2vw] rounded-full object-cover border border-gray-200 flex-shrink-0"
+                  className="w-[19px] h-[19px] rounded-full object-cover border border-gray-200 flex-shrink-0"
                 />
               )}
               {selectedOptions.icon && (
@@ -411,14 +411,14 @@ const CustomDropdown = ({
         </div>
 
         {/* Trailing Controls: Clear button and Caret */}
-        <div className="flex items-center gap-[0.3vw] flex-shrink-0">
+        <div className="flex items-center gap-[5px] flex-shrink-0">
           {clearable && !disabled && (multiple ? (value && value.length > 0) : (value !== undefined && value !== "" && value !== null)) && (
             <span
               onClick={handleClear}
-              className="p-[0.1vw] hover:bg-gray-100 rounded-full text-gray-400 hover:text-gray-600 transition-colors"
+              className="p-[2px] hover:bg-gray-100 rounded-full text-gray-400 hover:text-gray-600 transition-colors"
               title="Clear selection"
             >
-              <Icon icon="solar:close-circle-bold" className="w-[0.85vw] h-[0.85vw]" />
+              <Icon icon="solar:close-circle-bold" className="w-[14px] h-[14px]" />
             </span>
           )}
           <Icon
@@ -433,7 +433,7 @@ const CustomDropdown = ({
       {/* Helper / Error Text */}
       {(error || helperText) && (
         <span
-          className={`text-[0.75vw] mt-[0.2vw] ${
+          className={`text-[12px] mt-[3px] ${
             error ? "text-rose-500 font-medium" : "text-gray-500"
           }`}
         >
@@ -455,15 +455,15 @@ const CustomDropdown = ({
               minWidth: menuCoords.width,
               zIndex: 99999,
             } : undefined}
-            className={`${usePortal ? "fixed" : `absolute ${actualPlacement === "top" ? "bottom-full mb-[0.3vw]" : "top-full mt-[0.3vw]"} ${align === "right" ? "right-0" : "left-0"} w-full`} z-[99999] min-w-[12vw] bg-white border border-gray-200 rounded-[0.45vw] shadow-xl py-[0.3vw] animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
+            className={`${usePortal ? "fixed" : `absolute ${actualPlacement === "top" ? "bottom-full mb-[5px]" : "top-full mt-[5px]"} ${align === "right" ? "right-0" : "left-0"} w-full`} z-[99999] min-w-[192px] bg-white border border-gray-200 rounded-[7px] shadow-xl py-[5px] animate-in fade-in-50 zoom-in-95 duration-100 ${menuClassName}`}
           >
           {/* Search Box */}
           {searchable && (
-            <div className="px-[0.5vw] py-[0.35vw] border-b border-gray-100">
+            <div className="px-[8px] py-[6px] border-b border-gray-100">
               <div className="relative flex items-center">
                 <Icon
                   icon="solar:magnifer-linear"
-                  className="w-[0.9vw] h-[0.9vw] text-gray-400 absolute left-[0.55vw] pointer-events-none"
+                  className="w-[14px] h-[14px] text-gray-400 absolute left-[9px] pointer-events-none"
                 />
                 <input
                   ref={searchInputRef}
@@ -472,23 +472,23 @@ const CustomDropdown = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder={searchPlaceholder}
-                  className="w-full pl-[1.8vw] pr-[0.6vw] py-[0.3vw] text-[0.81vw] border border-gray-200 rounded-[0.3vw] outline-none focus:border-blue-500 bg-gray-50/50"
+                  className="w-full pl-[29px] pr-[10px] py-[5px] text-[13px] border border-gray-200 rounded-[5px] outline-none focus:border-blue-500 bg-gray-50/50"
                   onClick={(e) => e.stopPropagation()}
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-[0.4vw] text-gray-400 hover:text-gray-600"
+                    className="absolute right-[6px] text-gray-400 hover:text-gray-600"
                   >
-                    <Icon icon="solar:close-circle-bold" className="w-[0.75vw] h-[0.75vw]" />
+                    <Icon icon="solar:close-circle-bold" className="w-[12px] h-[12px]" />
                   </button>
                 )}
               </div>
 
               {/* Multi-select Quick Actions */}
               {multiple && (
-                <div className="flex items-center justify-between pt-[0.3vw] px-[0.2vw] text-[0.75vw]">
+                <div className="flex items-center justify-between pt-[5px] px-[3px] text-[12px]">
                   <button
                     type="button"
                     onClick={handleSelectAll}
@@ -513,7 +513,7 @@ const CustomDropdown = ({
           {/* Options List */}
           <div
             ref={optionsListRef}
-            className="overflow-y-auto table-scrollbar space-y-[0.1vw] px-[0.3vw]"
+            className="overflow-y-auto table-scrollbar space-y-[2px] px-[5px]"
             style={{ maxHeight }}
           >
             {filteredOptions.length > 0 ? (
@@ -527,7 +527,7 @@ const CustomDropdown = ({
                     data-dropdown-item
                     onClick={() => handleSelect(opt)}
                     onMouseEnter={() => setHighlightedIndex(idx)}
-                    className={`flex items-center justify-between gap-[0.4vw] rounded-[0.3vw] transition-colors cursor-pointer ${
+                    className={`flex items-center justify-between gap-[6px] rounded-[5px] transition-colors cursor-pointer ${
                       sizeClasses.option
                     } ${
                       opt.disabled
@@ -543,14 +543,14 @@ const CustomDropdown = ({
                       renderOption(opt, { selected, isHighlighted })
                     ) : (
                       <>
-                        <div className="flex items-center gap-[0.45vw] truncate flex-1 min-w-0">
+                        <div className="flex items-center gap-[7px] truncate flex-1 min-w-0">
                           {/* Checkbox for multi-select */}
                           {multiple && (
                             <input
                               type="checkbox"
                               checked={selected}
                               onChange={() => {}}
-                              className="w-[0.85vw] h-[0.85vw] rounded border-gray-300 text-blue-600 pointer-events-none cursor-pointer"
+                              className="w-[14px] h-[14px] rounded border-gray-300 text-blue-600 pointer-events-none cursor-pointer"
                             />
                           )}
 
@@ -559,7 +559,7 @@ const CustomDropdown = ({
                             <img
                               src={opt.image}
                               alt=""
-                              className="w-[1.25vw] h-[1.25vw] rounded-full object-cover border border-gray-200 flex-shrink-0"
+                              className="w-[20px] h-[20px] rounded-full object-cover border border-gray-200 flex-shrink-0"
                             />
                           )}
 
@@ -575,7 +575,7 @@ const CustomDropdown = ({
                           <div className="flex flex-col truncate">
                             <span className="truncate">{opt.label}</span>
                             {opt.description && (
-                              <span className="text-[0.71vw] text-gray-400 font-medium truncate">
+                              <span className="text-[11px] text-gray-400 font-medium truncate">
                                 {opt.description}
                               </span>
                             )}
@@ -583,7 +583,7 @@ const CustomDropdown = ({
                         </div>
 
                         {/* Trailing: Badge or Checkmark */}
-                        <div className="flex items-center gap-[0.3vw] flex-shrink-0">
+                        <div className="flex items-center gap-[5px] flex-shrink-0">
                           {opt.badge && (
                             <span
                               className={`rounded font-medium ${sizeClasses.badge} ${
@@ -608,7 +608,7 @@ const CustomDropdown = ({
                 );
               })
             ) : (
-              <div className="py-[0.8vw] px-[0.6vw] text-center text-gray-400 text-[0.81vw]">
+              <div className="py-[13px] px-[10px] text-center text-gray-400 text-[13px]">
                 No options found
               </div>
             )}

@@ -253,8 +253,8 @@ export default function Dashboard() {
   if (loading) {
     return (
       <div className="w-full h-[90vh] flex flex-col items-center justify-center text-slate-500">
-        <RefreshCw className="w-[2.4vw] h-[2.4vw] animate-spin text-indigo-500 mb-[0.8vw]" />
-        <p className="text-[0.85vw] font-semibold">Syncing dashboard…</p>
+        <RefreshCw className="w-[38px] h-[38px] animate-spin text-indigo-500 mb-[13px]" />
+        <p className="text-[14px] font-semibold">Syncing dashboard…</p>
       </div>
     );
   }
@@ -262,18 +262,18 @@ export default function Dashboard() {
   const totalRegisteredCalls = stats.totalCalls || calls.length;
 
   return (
-    <div className="w-full h-full flex-1 min-h-0 flex flex-col overflow-hidden px-[0.8vw] pt-[0.5vw] pb-[0.5vw] font-sans text-slate-800">
+    <div className="w-full h-full flex-1 min-h-0 flex flex-col overflow-hidden px-[13px] pt-[8px] pb-[8px] font-sans text-slate-800">
       {/* Header */}
-      <header className="flex items-center justify-between mb-[0.6vw] flex-shrink-0">
+      <header className="flex items-center justify-between mb-[10px] flex-shrink-0">
         <div>
-          <h1 className="text-[1.15vw] font-bold tracking-tight leading-tight text-slate-900">
+          <h1 className="text-[18px] font-bold tracking-tight leading-tight text-slate-900">
             {getGreeting()},{" "}
             <span className="text-indigo-600 font-bold">
               {loggedInUser?.name || "User"}
             </span>
           </h1>
-          <p className="text-[0.73vw] font-medium text-slate-500 mt-[0.1vw] flex items-center gap-[0.35vw]">
-            <Calendar className="w-[0.75vw] h-[0.75vw] text-slate-400" />
+          <p className="text-[12px] font-medium text-slate-500 mt-[2px] flex items-center gap-[6px]">
+            <Calendar className="w-[12px] h-[12px] text-slate-400" />
             {new Date().toLocaleDateString(undefined, {
               weekday: "long",
               month: "long",
@@ -286,11 +286,11 @@ export default function Dashboard() {
 
         <button
           onClick={fetchData}
-          className="group flex items-center gap-[0.35vw] text-[0.73vw] font-semibold text-slate-700
+          className="group flex items-center gap-[6px] text-[12px] font-semibold text-slate-700
             bg-white border border-slate-200 hover:border-indigo-300 hover:text-indigo-600
-            rounded-full px-[0.7vw] py-[0.25vw] transition-all cursor-pointer shadow-xs"
+            rounded-full px-[11px] py-[4px] transition-all cursor-pointer shadow-xs"
         >
-          <span className="w-[0.45vw] h-[0.45vw] rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-[7px] h-[7px] rounded-full bg-emerald-500 animate-pulse" />
           <span>Live • {lastSync.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
         </button>
       </header>
