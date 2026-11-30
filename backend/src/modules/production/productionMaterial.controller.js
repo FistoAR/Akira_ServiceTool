@@ -150,6 +150,23 @@ exports.saveZoneMapping = async (req, res) => {
 
     // Support batch assigning multiple users: users: [{ userId, userName, userEmail, department, roleInZone }]
     if (users && Array.isArray(users) && users.length > 0) {
+      const leadUser = users.find(u => Boolean(u.isDefaultReceiver));
+      if (leadUser) {
+        // Enforce only 1 lead per zone
+        await ProductionZoneMapping.updateMany(
+          { zone: trimmedZone, isDefaultReceiver: true },
+          { $set: { isDefaultReceiver: false } }
+        );
+        await Zone.findOneAndUpdate(
+          { name: trimmedZone },
+          {
+            defaultReceiverRole: leadUser.roleInZone || targetRole,
+            defaultReceiverUserId: String(leadUser.userId).trim(),
+            defaultReceiverUserName: leadUser.userName || leadUser.userId
+          }
+        );
+      }
+
       const ops = users.map(u => ({
         updateOne: {
           filter: { userId: String(u.userId).trim() },
@@ -188,6 +205,14 @@ exports.saveZoneMapping = async (req, res) => {
     }
 
     const cleanUserId = String(userId).trim();
+
+    // Enforce only 1 lead per zone: if assigning as lead, demote any existing lead in this zone
+    if (isDefaultReceiver) {
+      await ProductionZoneMapping.updateMany(
+        { zone: trimmedZone, isDefaultReceiver: true, userId: { $ne: cleanUserId } },
+        { $set: { isDefaultReceiver: false } }
+      );
+    }
 
     // 1 person will be assigned to 1 zone only
     const mapping = await ProductionZoneMapping.findOneAndUpdate(
@@ -586,6 +611,17 @@ exports.claimProduct = async (req, res) => {
     const product = inward.products.find(p => p._pid === productId);
     if (!product) return res.status(404).json({ message: 'Product not found' });
 
+    // Major NC Rule: Verification and Validation must be done by two different Supervisors
+    if (product.ncCategory === 'Major') {
+      const verifierId = report?.verifiedBy || product.report?.verifiedBy;
+      const validatorId = validatedBy || report?.validatedBy;
+      if (validationStatus && verifierId && validatorId && String(verifierId).trim() === String(validatorId).trim()) {
+        return res.status(400).json({
+          message: 'For Major NC, Validation must be performed by a different Supervisor than the one who did Verification.'
+        });
+      }
+    }
+
     product.assignedTo = userId;
     product.assignedToName = userName;
     product.status = 'Assigned';
@@ -609,6 +645,17 @@ exports.updateProductReport = async (req, res) => {
 
     const product = inward.products.find(p => p._pid === productId);
     if (!product) return res.status(404).json({ message: 'Product not found' });
+
+    // Major NC Rule: Verification and Validation must be done by two different Supervisors
+    if (product.ncCategory === 'Major') {
+      const verifierId = report?.verifiedBy || product.report?.verifiedBy;
+      const validatorId = validatedBy || report?.validatedBy;
+      if (validationStatus && verifierId && validatorId && String(verifierId).trim() === String(validatorId).trim()) {
+        return res.status(400).json({
+          message: 'For Major NC, Validation must be performed by a different Supervisor than the one who did Verification.'
+        });
+      }
+    }
 
     product.report = report;
     product.status = report.status || 'Updated';
@@ -649,6 +696,17 @@ exports.updateFinalStatus = async (req, res) => {
 
     const product = inward.products.find(p => p._pid === productId);
     if (!product) return res.status(404).json({ message: 'Product not found' });
+
+    // Major NC Rule: Verification and Validation must be done by two different Supervisors
+    if (product.ncCategory === 'Major') {
+      const verifierId = report?.verifiedBy || product.report?.verifiedBy;
+      const validatorId = validatedBy || report?.validatedBy;
+      if (validationStatus && verifierId && validatorId && String(verifierId).trim() === String(validatorId).trim()) {
+        return res.status(400).json({
+          message: 'For Major NC, Validation must be performed by a different Supervisor than the one who did Verification.'
+        });
+      }
+    }
 
     if (finalStatus !== undefined) product.finalStatus = finalStatus;
     if (finalStatusRemarks !== undefined) product.finalStatusRemarks = finalStatusRemarks;

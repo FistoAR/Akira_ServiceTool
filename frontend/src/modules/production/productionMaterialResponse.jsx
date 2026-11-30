@@ -635,6 +635,8 @@ export default function ProductionMaterialResponse() {
     { key: "product", label: "Product Manifest", align: "text-left", minW: "min-w-[224px]" },
     { key: "zone", label: "Zone", align: "text-center", minW: "min-w-[128px]" },
     { key: "ncType", label: "NC Type", align: "text-center", minW: "min-w-[96px]" },
+    { key: "ncCategory", label: "NC Category", align: "text-center", minW: "min-w-[112px]" },
+    { key: "causedStage", label: "Caused Stage", align: "text-center", minW: "min-w-[128px]" },
     { key: "workDoneBy", label: "Work Done By", align: "text-left", minW: "min-w-[160px]" },
     { key: "fourMCategory", label: "4M Category *", align: "text-left", minW: "min-w-[160px]" },
     { key: "rootCause", label: "Root Cause *", align: "text-left", minW: "min-w-[192px]" },
@@ -1042,6 +1044,20 @@ export default function ProductionMaterialResponse() {
                                   : "bg-slate-100 text-slate-700 border border-slate-200"
                               }`}>
                                 {product.ncType || "—"}
+                              </span>
+                            </td>
+
+                            {/* 5b. NC Category */}
+                            <td className="py-[10px] px-[11px] border-r border-b border-slate-300 text-center">
+                              <span className="text-[12px] font-semibold text-slate-700">
+                                {product.ncCategory || "—"}
+                              </span>
+                            </td>
+
+                            {/* 5c. Caused Stage */}
+                            <td className="py-[10px] px-[11px] border-r border-b border-slate-300 text-center">
+                              <span className="text-[12px] font-medium text-slate-700">
+                                {product.causedStage || "—"}
                               </span>
                             </td>
 

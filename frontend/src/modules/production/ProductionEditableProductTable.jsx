@@ -21,6 +21,7 @@ const COLUMN_FIELDS = [
   "boardType",
   "problemType",
   "ncType",
+  "ncCategory",
   "problem",
   "repeatability",
   "delayTime",
@@ -415,6 +416,12 @@ const ProductionEditableProductTable = ({
     { value: "Field Return", label: "Field Return" }
   ], []);
 
+  const ncCategoryOptions = useMemo(() => [
+    { value: "Major", label: "Major" },
+    { value: "Minor", label: "Minor" },
+    { value: "Critical", label: "Critical" }
+  ], []);
+
   const repeatabilityOptions = useMemo(() => [
     { value: "No", label: "No" },
     { value: "Yes", label: "Yes" }
@@ -461,12 +468,14 @@ const ProductionEditableProductTable = ({
             <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Board Type <span className="text-rose-500">*</span></th>
             <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Problem Type <span className="text-rose-500">*</span></th>
             <th className="w-[128px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">NC Type <span className="text-rose-500">*</span></th>
+            <th className="w-[144px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">NC Category</th>
             <th className="w-[224px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Problem Description <span className="text-rose-500">*</span></th>
             <th className="w-[128px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Repeat</th>
             <th className="w-[144px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Delay Time(in mins)</th>
             <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Designators</th>
             <th className="w-[144px] py-[11px] px-[11px] text-center text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Board Image</th>
             <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Detection Stage <span className="text-rose-500">*</span></th>
+            <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Caused Stage <span className="text-rose-500">*</span></th>
             <th className="w-[176px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Inspected By</th>
             <th className="w-[128px] min-w-[120px] py-[11px] px-[11px] text-center text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Qty</th>
             <th className="w-[224px] min-w-[208px] py-[11px] px-[11px] text-left text-slate-700 font-bold text-[13px] uppercase tracking-wider whitespace-nowrap border-r border-b border-slate-300 bg-[#E9EDF7]">Batch / SN</th>
@@ -667,6 +676,26 @@ const ProductionEditableProductTable = ({
                           {renderFillHandle(index, 5)}
                         </td>
 
+                        {/* 5b. NC Category */}
+                        <td className="py-[10px] px-[6px] relative transition-all border-r border-slate-200">
+                          <CustomDropdown
+                            value={prod.ncCategory || ""}
+                            onChange={(val) => handleUpdate(prod._pid, "ncCategory", val)}
+                            disabled={isReadOnly}
+                            placeholder="Select Category"
+                            size="sm"
+                            options={ncCategoryOptions}
+                            usePortal={true}
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
+                              isReadOnly
+                                ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
+                                : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
+                            }`}
+                            className="w-full"
+                          />
+                        </td>
+
                         {/* 6. Problem Description */}
                         <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 6)}`} onMouseDown={(e) => handleCellMouseDown(index, 6, e)} onMouseEnter={() => handleCellMouseEnter(index, 6)}>
                           <input 
@@ -794,6 +823,26 @@ const ProductionEditableProductTable = ({
                           {renderFillHandle(index, 11)}
                         </td>
 
+                        {/* 11b. Caused Stage (shares same master as Detection Stage) */}
+                        <td className="py-[10px] px-[6px] relative transition-all border-r border-b border-slate-300">
+                          <CustomDropdown
+                            value={prod.causedStage || ""}
+                            onChange={(val) => handleUpdate(prod._pid, "causedStage", val)}
+                            disabled={isReadOnly}
+                            placeholder="Select Caused Stage"
+                            size="sm"
+                            options={stageOptions.map(s => ({ value: s, label: s }))}
+                            usePortal={true}
+                            maxHeight="168px"
+                            triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] ${
+                              isReadOnly
+                                ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
+                                : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
+                            }`}
+                            className="w-full"
+                          />
+                        </td>
+
                         {/* 12. Inspected By */}
                         <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 12)}`} onMouseDown={(e) => handleCellMouseDown(index, 12, e)} onMouseEnter={() => handleCellMouseEnter(index, 12)}>
                           <CustomDropdown
@@ -887,99 +936,27 @@ const ProductionEditableProductTable = ({
                             </div>
                           ) : (
                             <div className="flex flex-col gap-[4px]">
-                              {/* Compact Mode Toggle for External NC */}
-                              {!isReadOnly && (
-                                <div className="inline-flex bg-slate-100 p-[2px] rounded-[5px] border border-slate-200 w-full">
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      handleUpdate(prod._pid, "externalRoutingType", "Employee");
-                                      handleUpdate(prod._pid, "targetZone", "");
-                                    }}
-                                    className={`flex-1 py-[2px] text-[11px] font-semibold rounded-[3px] transition-all ${
-                                      (prod.externalRoutingType || "Employee") === "Employee"
-                                        ? "bg-white text-blue-700 shadow-2xs"
-                                        : "text-slate-500 hover:text-slate-700"
-                                    }`}
-                                  >
-                                    Staff
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      handleUpdate(prod._pid, "externalRoutingType", "Zone");
-                                      handleUpdate(prod._pid, "raisedTo", "");
-                                      handleUpdate(prod._pid, "raisedToName", "");
-                                    }}
-                                    className={`flex-1 py-[2px] text-[11px] font-semibold rounded-[3px] transition-all ${
-                                      prod.externalRoutingType === "Zone"
-                                        ? "bg-white text-blue-700 shadow-2xs"
-                                        : "text-slate-500 hover:text-slate-700"
-                                    }`}
-                                  >
-                                    Zone
-                                  </button>
-                                </div>
-                              )}
-
-                              {/* Route Mode A: Target Zone Dropdown */}
-                              {prod.externalRoutingType === "Zone" ? (
-                                <CustomDropdown
-                                  value={prod.targetZone || ""}
-                                  onChange={(val) => {
-                                    handleUpdate(prod._pid, "targetZone", val);
-                                    // Auto-link default receiver if known
-                                    const zTargetMembers = (zoneMappings || []).filter(zm => zm.zone === val);
-                                    const defaultContact = zTargetMembers.find(m => m.isDefaultReceiver || m.roleInZone === "Manual Testing") || zTargetMembers[0];
-                                    if (defaultContact) {
-                                      handleUpdate(prod._pid, "raisedTo", defaultContact.userId);
-                                      handleUpdate(prod._pid, "raisedToName", `${defaultContact.userName} (${defaultContact.roleInZone || 'Lead'})`);
-                                    } else {
-                                      handleUpdate(prod._pid, "raisedTo", "");
-                                      handleUpdate(prod._pid, "raisedToName", `Zone: ${val}`);
-                                    }
-                                  }}
-                                  disabled={isReadOnly}
-                                  placeholder="Select Target Zone..."
-                                  size="sm"
-                                  options={zoneOptions.filter(z => z.value !== (prod.zone || prod.stage))}
-                                  usePortal={true}
-                                  maxHeight="192px"
-                                  triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px] font-semibold text-blue-700 bg-blue-50/50 border-blue-200`}
-                                  className="w-full"
-                                />
-                              ) : (
-                                /* Route Mode B: Same-Zone Staff Dropdown */
-                                <CustomDropdown
-                                  value={prod.raisedTo || ""}
-                                  onChange={(val) => {
-                                    const emp = employees.find(emp => (emp.userId || emp._id) === val);
-                                    handleUpdate(prod._pid, "raisedTo", val);
-                                    handleUpdate(prod._pid, "raisedToName", emp?.name || val);
-                                  }}
-                                  disabled={isReadOnly}
-                                  placeholder="Select Same-Zone Staff..."
-                                  size="sm"
-                                  options={(() => {
-                                    const currentZone = (prod.zone || prod.stage || "").trim();
-                                    if (currentZone && Array.isArray(zoneMappings) && zoneMappings.length > 0) {
-                                      const zoneUsers = zoneMappings.filter(m => (m.zone || "").trim() === currentZone);
-                                      const allowedUserIds = new Set(zoneUsers.map(m => String(m.userId).trim()));
-                                      const zoneEmployees = (employees || []).filter(e => allowedUserIds.has(String(e.userId || e._id).trim()));
-                                      if (zoneEmployees.length > 0) {
-                                        return zoneEmployees.map(e => ({ value: e.userId || e._id, label: e.name || e.userId }));
-                                      }
-                                    }
-                                    return employeeDropdownOptions;
-                                  })()}
-                                  searchable={true}
-                                  searchPlaceholder="Search staff..."
-                                  usePortal={true}
-                                  maxHeight="192px"
-                                  triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[13px]`}
-                                  className="w-full"
-                                />
-                              )}
+                              <CustomDropdown
+                                value={prod.targetZone || ""}
+                                onChange={(val) => {
+                                  handleUpdate(prod._pid, "externalRoutingType", "Zone");
+                                  handleUpdate(prod._pid, "targetZone", val);
+                                  handleUpdate(prod._pid, "raisedTo", "");
+                                  handleUpdate(prod._pid, "raisedToName", "");
+                                }}
+                                disabled={isReadOnly}
+                                placeholder="Select Target Zone..."
+                                size="sm"
+                                options={zoneOptions.filter(z => z.value !== (prod.zone || prod.stage))}
+                                usePortal={true}
+                                maxHeight="168px"
+                                triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[12px] ${
+                                  isReadOnly
+                                    ? "cursor-not-allowed bg-transparent border-transparent text-slate-500"
+                                    : "bg-transparent border-transparent hover:border-slate-300 font-medium text-slate-900"
+                                }`}
+                                className="w-full"
+                              />
                             </div>
                           )}
                           {renderFillHandle(index, 16)}

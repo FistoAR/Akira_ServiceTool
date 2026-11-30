@@ -526,8 +526,16 @@ export const ProductionDetailsModal = ({ entry, product, onClose }) => {
                                   <span className="font-bold text-slate-900 text-[13px] mt-[2px] block">{p.stage || "—"}</span>
                                 </div>
                                 <div className="border border-slate-200 rounded-[6px] p-[9px] bg-slate-50/70">
+                                  <span className="text-[#530000] block text-[11px] font-semibold uppercase">Caused Stage</span>
+                                  <span className="font-bold text-slate-900 text-[13px] mt-[2px] block">{p.causedStage || "—"}</span>
+                                </div>
+                                <div className="border border-slate-200 rounded-[6px] p-[9px] bg-slate-50/70">
                                   <span className="text-[#530000] block text-[11px] font-semibold uppercase">NC Type</span>
                                   <span className="font-semibold text-slate-900 text-[13px] mt-[2px] block">{p.ncType || "Internal"}</span>
+                                </div>
+                                <div className="border border-slate-200 rounded-[6px] p-[9px] bg-slate-50/70">
+                                  <span className="text-[#530000] block text-[11px] font-semibold uppercase">NC Category</span>
+                                  <span className="font-semibold text-slate-900 text-[13px] mt-[2px] block">{p.ncCategory || "—"}</span>
                                 </div>
                                 <div className="border border-slate-200 rounded-[6px] p-[9px] bg-slate-50/70">
                                   <span className="text-[#530000] block text-[11px] font-semibold uppercase">Serial / Batch No</span>

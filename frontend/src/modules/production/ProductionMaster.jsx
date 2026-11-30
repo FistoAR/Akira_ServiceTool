@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import axios from "axios";
+import * as XLSX from "xlsx";
 import { ProductionHelpButton } from "./ProductionHelpModal";
 import { 
   Plus, 
@@ -20,7 +21,9 @@ import {
   Star,
   Settings,
   Briefcase,
-  ChevronRight
+  ChevronRight,
+  Upload,
+  Download
 } from "lucide-react";
 import { useNotification } from "../../components/NotificationContext";
 import CustomDropdown from "../../components/CustomDropdown";
@@ -84,10 +87,20 @@ const ProductionMaster = () => {
   // TAB 2: ASSIGN EMPLOYEES STATE
   // -------------------------------------------------------------
   const [assignSubTab, setAssignSubTab] = useState("assign"); // "assign" or "view"
+  const [employeeSubTab, setEmployeeSubTab] = useState("list"); // "add" or "list"
   const [selectedZone, setSelectedZone] = useState("");
   const [selectedRoleInZone, setSelectedRoleInZone] = useState("");
   const [selectedUserIds, setSelectedUserIds] = useState([]);
-  const [isDefaultReceiverCheck, setIsDefaultReceiverCheck] = useState(false);
+  const [isDefaultReceiverCheck, setIsDefaultReceiverCheck] = useState(true);
+  const excelInputRef = useRef(null);
+  const [isUploadingExcel, setIsUploadingExcel] = useState(false);
+  const [isManualAddModalOpen, setIsManualAddModalOpen] = useState(false);
+  const [manualAddForm, setManualAddForm] = useState({
+    userId: "",
+    zone: "",
+    roleInZone: "Manual Testing"
+  });
+  const [isSavingManualAdd, setIsSavingManualAdd] = useState(false);
   const [empSearch, setEmpSearch] = useState("");
   const [empDeptFilter, setEmpDeptFilter] = useState("All");
   const [isSavingAssignment, setIsSavingAssignment] = useState(false);
@@ -401,6 +414,11 @@ const ProductionMaster = () => {
   }, [employees, empSearch, empDeptFilter]);
 
   const toggleEmployeeSelect = (uid) => {
+    if (isDefaultReceiverCheck) {
+      // Only 1 Lead per zone
+      setSelectedUserIds(prev => (prev.includes(uid) ? [] : [uid]));
+      return;
+    }
     setSelectedUserIds(prev => 
       prev.includes(uid) ? prev.filter(id => id !== uid) : [...prev, uid]
     );
@@ -452,13 +470,152 @@ const ProductionMaster = () => {
 
       toast(`Successfully assigned ${selectedUserIds.length} employee(s) to ${selectedZone} as ${selectedRoleInZone}`, "success");
       setSelectedUserIds([]);
-      setIsDefaultReceiverCheck(false);
+      setIsDefaultReceiverCheck(true);
       setAssignSubTab("view");
     } catch (err) {
       toast(err.response?.data?.message || "Failed to save zone assignments", "error");
     } finally {
       setIsSavingAssignment(false);
     }
+  };
+
+  const handleExcelUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setIsUploadingExcel(true);
+    try {
+      const data = await file.arrayBuffer();
+      const wb = XLSX.read(data, { type: "array" });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+
+      if (!rows.length) {
+        toast("Excel file is empty", "warning");
+        return;
+      }
+
+      // Group rows by zone
+      const byZone = {};
+      for (const row of rows) {
+        const uid = String(row.userId || row["Employee ID"] || row["Emp ID"] || row.ID || "").trim();
+        const uname = String(row.userName || row["Employee Name"] || row.Name || uid).trim();
+        const z = String(row.zone || row.Zone || assignedZoneFilter !== "All" ? assignedZoneFilter : selectedZone || "").trim();
+        if (!uid || !z) continue;
+
+        const role = String(row.roleInZone || row.Role || row.Station || "Manual Testing").trim();
+        const email = String(row.userEmail || row.Email || "").trim();
+        const dept = String(row.department || row.Department || "").trim();
+        const isLeadRaw = String(row.isLead || row.Lead || row.isDefaultReceiver || "").toLowerCase();
+        const isLead = isLeadRaw === "true" || isLeadRaw === "yes" || isLeadRaw === "1";
+
+        if (!byZone[z]) byZone[z] = [];
+        byZone[z].push({
+          userId: uid,
+          userName: uname,
+          userEmail: email,
+          department: dept,
+          roleInZone: role,
+          isDefaultReceiver: isLead
+        });
+      }
+
+      const zoneKeys = Object.keys(byZone);
+      if (zoneKeys.length === 0) {
+        toast("No valid rows found. Ensure columns include Employee ID (userId) and Zone.", "warning");
+        return;
+      }
+
+      let totalAdded = 0;
+      for (const z of zoneKeys) {
+        await axios.post(`${API_URL}/production-material/zone-mappings`, {
+          zone: z,
+          users: byZone[z],
+          assignedBy: currentUser.userId || currentUser._id || "Admin",
+          assignedByName: currentUser.name || "Administrator"
+        });
+        totalAdded += byZone[z].length;
+      }
+
+      await fetchData();
+      toast(`Imported ${totalAdded} employee(s) across ${zoneKeys.length} zone(s)`, "success");
+    } catch (err) {
+      toast(err.response?.data?.message || "Failed to import Excel file", "error");
+    } finally {
+      setIsUploadingExcel(false);
+      if (excelInputRef.current) excelInputRef.current.value = "";
+    }
+  };
+
+  const handleDownloadTemplate = () => {
+    const templateRows = [
+      {
+        "Employee ID": "EMP001",
+        "Employee Name": "John Doe",
+        "Email": "john@example.com",
+        "Department": "Production",
+        "Zone": zones[0]?.name || "Zone 1",
+        "Station / Role": "Manual Testing",
+        "Zone Lead": "No"
+      }
+    ];
+    const ws = XLSX.utils.json_to_sheet(templateRows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template");
+    XLSX.writeFile(wb, "Production_Zone_Employees_Template.xlsx");
+    toast("Downloaded Excel upload template", "success");
+  };
+
+  const handleManualAddEmployee = async (e) => {
+    e.preventDefault();
+    if (!manualAddForm.userId || !manualAddForm.zone) {
+      return toast("Please select both Employee and Zone", "warning");
+    }
+    setIsSavingManualAdd(true);
+    try {
+      const emp = employees.find(em => (em.userId || em._id) === manualAddForm.userId);
+      await axios.post(`${API_URL}/production-material/zone-mappings`, {
+        zone: manualAddForm.zone,
+        roleInZone: manualAddForm.roleInZone || "Manual Testing",
+        isDefaultReceiver: false,
+        userId: manualAddForm.userId,
+        userName: emp?.name || manualAddForm.userId,
+        userEmail: emp?.email || "",
+        department: emp?.department || "",
+        assignedBy: currentUser.userId || currentUser._id || "Admin",
+        assignedByName: currentUser.name || "Administrator"
+      });
+      await fetchData();
+      toast(`Added ${emp?.name || manualAddForm.userId} to ${manualAddForm.zone}`, "success");
+      setIsManualAddModalOpen(false);
+      setManualAddForm({ userId: "", zone: zones[0]?.name || "", roleInZone: "Manual Testing" });
+    } catch (err) {
+      toast(err.response?.data?.message || "Failed to add employee", "error");
+    } finally {
+      setIsSavingManualAdd(false);
+    }
+  };
+
+  const handleExcelExport = () => {
+    const listToExport = filteredMappings.length > 0 ? filteredMappings : zoneMappings;
+    if (!listToExport.length) {
+      toast("No zone employees to export", "warning");
+      return;
+    }
+    const exportData = listToExport.map((m, idx) => ({
+      "S.No": idx + 1,
+      "Employee ID": m.userId || "",
+      "Employee Name": m.userName || "",
+      "Email": m.userEmail || "",
+      "Department": m.department || "",
+      "Zone": m.zone || "",
+      "Station / Role": m.roleInZone || "",
+      "Zone Lead": m.isDefaultReceiver ? "Yes" : "No"
+    }));
+    const ws = XLSX.utils.json_to_sheet(exportData);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Zone Employees");
+    XLSX.writeFile(wb, `Production_Zone_Employees_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    toast(`Exported ${exportData.length} employee(s) to Excel`, "success");
   };
 
   const handleSaveEditAssignment = async (e) => {
@@ -561,18 +718,6 @@ const ProductionMaster = () => {
             </button>
 
             <button
-              onClick={() => setActiveTab("roles")}
-              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
-                activeTab === "roles"
-                  ? "bg-blue-600 text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
-              }`}
-            >
-              <Briefcase className="w-[14px] h-[14px]" />
-              Roles per Zone
-            </button>
-
-            <button
               onClick={() => setActiveTab("assign")}
               className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                 activeTab === "assign"
@@ -580,8 +725,20 @@ const ProductionMaster = () => {
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
               }`}
             >
+              <Star className="w-[14px] h-[14px]" />
+              Zone Leads
+            </button>
+
+            <button
+              onClick={() => setActiveTab("employees")}
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+                activeTab === "employees"
+                  ? "bg-blue-600 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+              }`}
+            >
               <Users className="w-[14px] h-[14px]" />
-              Assign Employees ({zoneMappings.length})
+              Employee ({zoneMappings.length})
             </button>
           </div>
 
@@ -1023,10 +1180,10 @@ const ProductionMaster = () => {
                   <div>
                     <h3 className="text-[16px] font-bold text-slate-800 flex items-center gap-[6px]">
                       <MapPin className="w-[16px] h-[16px] text-blue-600" />
-                      Zone & Role Assignment
+                      Zone Lead Assignment
                     </h3>
                     <p className="text-[12px] text-slate-500 font-medium mt-[3px]">
-                      Select target zone and specific station role for employees.
+                      Only one Lead per zone. The Lead receives NC Register &amp; Response Page reports.
                     </p>
                   </div>
 
@@ -1050,49 +1207,6 @@ const ProductionMaster = () => {
                         triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-semibold text-slate-800 bg-slate-50 border-slate-300"
                       />
                     )}
-                  </div>
-
-                  {/* Station / Role In Zone Dropdown (STRICTLY POPULATED FOR THIS ZONE) */}
-                  <div className="space-y-[5px]">
-                    <div className="flex items-center justify-between">
-                      <label className="text-[13px] font-semibold text-slate-700 uppercase tracking-wider">
-                        Station / Role inside {selectedZone || "Zone"} <span className="text-red-500">*</span>
-                      </label>
-                      <button 
-                        type="button" 
-                        onClick={() => {
-                          setSelectedZoneForRoles(selectedZone);
-                          setActiveTab("roles");
-                        }} 
-                        className="text-[12px] text-blue-600 hover:underline font-semibold flex items-center gap-[3px]"
-                      >
-                        <Settings className="w-[11px] h-[11px]" />
-                        Customize {selectedZone} Roles
-                      </button>
-                    </div>
-                    <CustomDropdown
-                      value={selectedRoleInZone}
-                      onChange={(val) => setSelectedRoleInZone(val)}
-                      options={rolesForAssignZone.map(r => ({ value: r, label: r }))}
-                      placeholder="Select Role..."
-                      usePortal={true}
-                      maxHeight="224px"
-                      triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-semibold text-slate-800 bg-slate-50 border-slate-300"
-                    />
-                  </div>
-
-                  {/* Default Receiver Checkbox */}
-                  <div className="bg-slate-50 border border-slate-200 rounded-[7px] p-[11px] flex items-start gap-[8px]">
-                    <input
-                      type="checkbox"
-                      id="defaultReceiverCheck"
-                      checked={isDefaultReceiverCheck}
-                      onChange={(e) => setIsDefaultReceiverCheck(e.target.checked)}
-                      className="mt-[2px] w-[14px] h-[14px] text-blue-600 rounded cursor-pointer"
-                    />
-                    <label htmlFor="defaultReceiverCheck" className="text-[12px] text-slate-700 cursor-pointer">
-                      <strong>Designated Intake Contact:</strong> Set this employee as primary receiver when cross-zone tickets are sent to <strong>{selectedZone || "this zone"}</strong>.
-                    </label>
                   </div>
 
                   {/* Selected Info Card */}
@@ -1296,9 +1410,9 @@ const ProductionMaster = () => {
           {/* Sub Tab: VIEW ASSIGNED EMPLOYEES TABLE */}
           {assignSubTab === "view" && (
             <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
-              <div className="bg-white border border-slate-200 rounded-[10px] p-[14px] shadow-2xs flex items-center justify-between gap-[16px]">
-                <div className="flex items-center gap-[13px] flex-1">
-                  <div className="relative w-[288px]">
+              <div className="bg-white border border-slate-200 rounded-[10px] p-[12px] shadow-2xs flex flex-wrap items-center justify-between gap-[12px]">
+                <div className="flex items-center gap-[10px] flex-1 min-w-[260px]">
+                  <div className="relative w-[220px]">
                     <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
@@ -1341,13 +1455,61 @@ const ProductionMaster = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-[16px]">
+                <div className="flex items-center gap-[8px] shrink-0">
+                  <input
+                    ref={excelInputRef}
+                    type="file"
+                    accept=".xlsx,.xls,.csv"
+                    onChange={handleExcelUpload}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleDownloadTemplate}
+                    className="flex items-center gap-[5px] px-[10px] py-[6px] bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-[6px] text-[12px] font-semibold transition-all shadow-2xs cursor-pointer"
+                    title="Download Excel Upload Template"
+                  >
+                    <Download className="w-[13px] h-[13px]" />
+                    Template
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => excelInputRef.current?.click()}
+                    disabled={isUploadingExcel}
+                    className="flex items-center gap-[6px] px-[12px] py-[6px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                  >
+                    <Upload className="w-[14px] h-[14px]" />
+                    {isUploadingExcel ? "Uploading..." : "Excel Upload"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExcelExport}
+                    className="flex items-center gap-[6px] px-[12px] py-[6px] bg-slate-700 hover:bg-slate-800 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
+                  >
+                    <Download className="w-[14px] h-[14px]" />
+                    Excel Export
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setManualAddForm({
+                        userId: "",
+                        zone: assignedZoneFilter !== "All" ? assignedZoneFilter : (zones[0]?.name || ""),
+                        roleInZone: "Manual Testing"
+                      });
+                      setIsManualAddModalOpen(true);
+                    }}
+                    className="flex items-center gap-[6px] px-[12px] py-[6px] bg-indigo-600 hover:bg-indigo-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
+                  >
+                    <Plus className="w-[14px] h-[14px]" />
+                    Add Employee
+                  </button>
                   <button
                     onClick={() => setAssignSubTab("assign")}
                     className="flex items-center gap-[6px] px-[14px] py-[6px] bg-blue-600 hover:bg-blue-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
                   >
                     <UserPlus className="w-[14px] h-[14px]" />
-                    + Assign More Employees
+                    + Assign Zone Lead
                   </button>
                   <div className="h-[32px] w-[1px] bg-slate-200" />
                   <div className="text-right">
@@ -1489,6 +1651,232 @@ const ProductionMaster = () => {
       {/* ────────────────────────────────────────────────────────── */}
       {/* TAB 3: INSIDE MASTER (EMPTY / PLACEHOLDER FOR NOW)        */}
       {/* ────────────────────────────────────────────────────────── */}
+      {/* ========================================================= */}
+      {/* TAB: EMPLOYEE (ADD / UPLOAD & EMPLOYEE LIST)              */}
+      {/* ========================================================= */}
+      {activeTab === "employees" && (
+        <div className="flex-1 flex flex-col overflow-hidden bg-slate-50/40">
+          {/* Sub-Tab Bar */}
+          <div className="bg-white border-b border-slate-200 px-[24px] py-[10px] flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-[8px]">
+              <button
+                onClick={() => setEmployeeSubTab("add")}
+                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+                  employeeSubTab === "add"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                <UserPlus className="w-[14px] h-[14px]" />
+                Add / Upload
+              </button>
+              <button
+                onClick={() => setEmployeeSubTab("list")}
+                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+                  employeeSubTab === "list"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                <Users className="w-[14px] h-[14px]" />
+                Employee List ({zoneMappings.length})
+              </button>
+            </div>
+          </div>
+
+          {/* Sub-Tab 1: ADD / UPLOAD */}
+          {employeeSubTab === "add" && (
+            <div className="flex-1 p-[24px] overflow-y-auto">
+              <div className="max-w-[960px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+                {/* Card 1: Custom Add Employee */}
+                <div className="bg-white border border-slate-200 rounded-[10px] p-[20px] shadow-2xs flex flex-col justify-between">
+                  <div className="space-y-[14px]">
+                    <div>
+                      <h3 className="text-[15px] font-bold text-slate-800 flex items-center gap-[8px]">
+                        <UserPlus className="w-[16px] h-[16px] text-indigo-600" />
+                        Custom Add Employee
+                      </h3>
+                      <p className="text-[12px] text-slate-500 mt-[2px]">
+                        Manually assign an employee to a production zone.
+                      </p>
+                    </div>
+                    <form onSubmit={handleManualAddEmployee} className="space-y-[14px]">
+                      <div className="space-y-[5px]">
+                        <label className="text-[12px] font-semibold text-slate-700 uppercase">Employee *</label>
+                        <CustomDropdown
+                          value={manualAddForm.userId}
+                          onChange={(val) => setManualAddForm(prev => ({ ...prev, userId: val }))}
+                          options={employees.map(emp => ({
+                            value: emp.userId || emp._id,
+                            label: `${emp.name || emp.userId} (${emp.userId || emp._id})`
+                          }))}
+                          placeholder="Select Employee..."
+                          usePortal={true}
+                          maxHeight="220px"
+                          triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
+                        />
+                      </div>
+                      <div className="space-y-[5px]">
+                        <label className="text-[12px] font-semibold text-slate-700 uppercase">Zone *</label>
+                        <CustomDropdown
+                          value={manualAddForm.zone}
+                          onChange={(val) => setManualAddForm(prev => ({ ...prev, zone: val }))}
+                          options={zones.map(z => ({ value: z.name, label: z.name }))}
+                          placeholder="Select Zone..."
+                          usePortal={true}
+                          maxHeight="220px"
+                          triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
+                        />
+                      </div>
+                      <button
+                        type="submit"
+                        disabled={isSavingManualAdd}
+                        className="w-full py-[9px] rounded-[7px] bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50 flex items-center justify-center gap-[6px]"
+                      >
+                        <Plus className="w-[14px] h-[14px]" />
+                        {isSavingManualAdd ? "Adding..." : "Add Employee to Zone"}
+                      </button>
+                    </form>
+                  </div>
+                </div>
+
+                {/* Card 2: Excel Upload */}
+                <div className="bg-white border border-slate-200 rounded-[10px] p-[20px] shadow-2xs flex flex-col justify-between">
+                  <div className="space-y-[14px]">
+                    <div>
+                      <h3 className="text-[15px] font-bold text-slate-800 flex items-center gap-[8px]">
+                        <Upload className="w-[16px] h-[16px] text-emerald-600" />
+                        Excel Upload
+                      </h3>
+                      <p className="text-[12px] text-slate-500 mt-[2px]">
+                        Bulk import employees into zones using an Excel (.xlsx, .xls, .csv) file.
+                      </p>
+                    </div>
+                    <div className="border-2 border-dashed border-slate-200 rounded-[8px] p-[24px] text-center bg-slate-50/60 space-y-[12px]">
+                      <input
+                        ref={excelInputRef}
+                        type="file"
+                        accept=".xlsx,.xls,.csv"
+                        onChange={handleExcelUpload}
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => excelInputRef.current?.click()}
+                        disabled={isUploadingExcel}
+                        className="inline-flex items-center gap-[6px] px-[16px] py-[8px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[6px] text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50"
+                      >
+                        <Upload className="w-[14px] h-[14px]" />
+                        {isUploadingExcel ? "Uploading..." : "Choose Excel File & Upload"}
+                      </button>
+                      <p className="text-[11px] text-slate-400">
+                        Columns: Employee ID, Employee Name, Email, Department, Zone, Zone Lead
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleDownloadTemplate}
+                    className="mt-[14px] w-full py-[8px] rounded-[7px] border border-slate-300 text-slate-700 hover:bg-slate-50 text-[13px] font-semibold flex items-center justify-center gap-[6px] cursor-pointer"
+                  >
+                    <Download className="w-[14px] h-[14px]" />
+                    Download Excel Template
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Sub-Tab 2: EMPLOYEE LIST (TABLE VIEW + EXPORT EXCEL) */}
+          {employeeSubTab === "list" && (
+            <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
+              <div className="bg-white border border-slate-200 rounded-[10px] p-[12px] shadow-2xs flex flex-wrap items-center justify-between gap-[12px]">
+                <div className="flex items-center gap-[10px] flex-1 min-w-[260px]">
+                  <div className="relative w-[240px]">
+                    <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      placeholder="Search employee, zone..."
+                      value={assignedSearch}
+                      onChange={(e) => setAssignedSearch(e.target.value)}
+                      className="w-full pl-[35px] pr-[13px] py-[6px] bg-slate-50 border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
+                    />
+                  </div>
+                  <div className="w-[180px]">
+                    <CustomDropdown
+                      value={assignedZoneFilter}
+                      onChange={(val) => setAssignedZoneFilter(val)}
+                      options={[{ value: "All", label: "All Zones" }, ...zones.map(z => ({ value: z.name, label: z.name }))]}
+                      size="sm"
+                      triggerClassName="!py-[6px] !h-[34px] !rounded-[6px] text-[13px] font-medium bg-slate-50 border-slate-200"
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-[10px] shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleExcelExport}
+                    className="flex items-center gap-[6px] px-[14px] py-[7px] bg-slate-700 hover:bg-slate-800 text-white rounded-[6px] text-[13px] font-semibold shadow-xs cursor-pointer"
+                  >
+                    <Download className="w-[14px] h-[14px]" />
+                    Export Excel
+                  </button>
+                  <div className="h-[28px] w-[1px] bg-slate-200" />
+                  <div className="text-right">
+                    <div className="text-[11px] font-semibold uppercase text-slate-400">Total</div>
+                    <div className="text-[16px] font-bold text-blue-600">{filteredMappings.length}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex-1 bg-white border border-slate-200 rounded-[10px] shadow-2xs overflow-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 z-10">
+                    <tr>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">Employee</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">ID</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">Department</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">Zone</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase text-center">Lead</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-[13px]">
+                    {filteredMappings.map((m) => (
+                      <tr key={m._id || m.userId} className="hover:bg-slate-50/70">
+                        <td className="py-[10px] px-[14px] font-semibold text-slate-800">{m.userName}</td>
+                        <td className="py-[10px] px-[14px] text-slate-600 font-mono text-[12px]">{m.userId}</td>
+                        <td className="py-[10px] px-[14px] text-slate-600">{m.department || "—"}</td>
+                        <td className="py-[10px] px-[14px]">
+                          <span className="inline-block px-[8px] py-[2px] rounded bg-blue-50 text-blue-700 border border-blue-200 text-[12px] font-semibold">
+                            {m.zone}
+                          </span>
+                        </td>
+                        <td className="py-[10px] px-[14px] text-center">
+                          {m.isDefaultReceiver ? (
+                            <span className="inline-block px-[8px] py-[2px] rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">
+                              ★ Zone Lead
+                            </span>
+                          ) : (
+                            <span className="text-slate-400 text-[12px]">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                    {filteredMappings.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="py-[32px] text-center text-slate-400 text-[13px]">
+                          No employees found.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {activeTab === "master" && (
         <div className="flex-1 p-[32px] flex items-center justify-center">
           <div className="bg-white border border-slate-200 rounded-[13px] p-[48px] max-w-[512px] text-center shadow-sm space-y-[16px]">
@@ -1663,6 +2051,84 @@ const ProductionMaster = () => {
                   className="px-[19px] py-[7px] rounded-[7px] bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-semibold shadow-xs hover:shadow-md transition-all cursor-pointer"
                 >
                   Update Staff
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Manual Add Employee to Zone Modal */}
+      {isManualAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-[16px]">
+          <div className="bg-white rounded-[12px] shadow-xl border border-slate-200 w-full max-w-[440px] overflow-hidden">
+            <div className="px-[20px] py-[14px] border-b border-slate-200 flex items-center justify-between bg-slate-50">
+              <h3 className="text-[15px] font-bold text-slate-800 flex items-center gap-[8px]">
+                <UserPlus className="w-[16px] h-[16px] text-indigo-600" />
+                Add Employee to Zone
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsManualAddModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-[18px] h-[18px]" />
+              </button>
+            </div>
+            <form onSubmit={handleManualAddEmployee} className="p-[20px] space-y-[14px]">
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Employee *</label>
+                <CustomDropdown
+                  value={manualAddForm.userId}
+                  onChange={(val) => setManualAddForm(prev => ({ ...prev, userId: val }))}
+                  options={employees.map(emp => ({
+                    value: emp.userId || emp._id,
+                    label: `${emp.name || emp.userId} (${emp.userId || emp._id})`
+                  }))}
+                  placeholder="Select Employee..."
+                  usePortal={true}
+                  maxHeight="220px"
+                  triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
+                />
+              </div>
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Zone *</label>
+                <CustomDropdown
+                  value={manualAddForm.zone}
+                  onChange={(val) => setManualAddForm(prev => ({ ...prev, zone: val }))}
+                  options={zones.map(z => ({ value: z.name, label: z.name }))}
+                  placeholder="Select Zone..."
+                  usePortal={true}
+                  maxHeight="220px"
+                  triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
+                />
+              </div>
+              <div className="space-y-[5px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Station / Role</label>
+                <CustomDropdown
+                  value={manualAddForm.roleInZone}
+                  onChange={(val) => setManualAddForm(prev => ({ ...prev, roleInZone: val }))}
+                  options={(zones.find(z => z.name === manualAddForm.zone)?.roles || DEFAULT_STATION_ROLES).map(r => ({ value: r, label: r }))}
+                  placeholder="Select Role..."
+                  usePortal={true}
+                  maxHeight="220px"
+                  triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
+                />
+              </div>
+              <div className="pt-[10px] flex items-center justify-end gap-[10px] border-t border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => setIsManualAddModalOpen(false)}
+                  className="px-[14px] py-[7px] rounded-[6px] border border-slate-300 text-slate-600 text-[13px] font-semibold hover:bg-slate-50 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSavingManualAdd}
+                  className="px-[16px] py-[7px] rounded-[6px] bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50"
+                >
+                  {isSavingManualAdd ? "Adding..." : "Add Employee"}
                 </button>
               </div>
             </form>

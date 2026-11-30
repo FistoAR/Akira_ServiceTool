@@ -90,9 +90,9 @@ const emptyProduct = () => {
 
   return {
     _pid: `p-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    productCode: "", productDescription: "", category: "", boardType: "", productType: "", productSegment: "", problemType: "", ncType: "Internal", problem: "", problemDescription: "",
+    productCode: "", productDescription: "", category: "", boardType: "", productType: "", productSegment: "", problemType: "", ncType: "Internal", ncCategory: "", problem: "", problemDescription: "",
     repeatability: "0", delayTime: "", designators: "", boardImage: "",
-    qty: "1", stage: defaultZone || DEFAULT_STAGE_OPTIONS[0],
+    qty: "1", stage: defaultZone || DEFAULT_STAGE_OPTIONS[0], causedStage: "",
     department: defaultDept, zone: defaultZone,
     serialNumber: "", identification: "", inspectedBy: defaultInspectedBy, inspectedByName: defaultInspectedByName,
     assignedTo: defaultInspectedBy, assignedToName: defaultInspectedByName,
@@ -1760,6 +1760,7 @@ const InwardForm = ({ initialData, employees, onSave, onBack, stageOptions, disp
     if (!base.customerName || !base.customerCode) { toast("Customer Name is mandatory. Please select a customer.", "error"); return; }
     if (products.length === 0) { toast("At least one product is required", "warning"); return; }
     if (products.some(p => !p.stage || !String(p.stage).trim())) { toast("Detection Stage is mandatory for all items", "error"); return; }
+    if (products.some(p => !p.causedStage || !String(p.causedStage).trim())) { toast("Caused Stage is mandatory for all items", "error"); return; }
     if (products.some(p => !p.productDescription)) { toast("All products must have a description", "error"); return; }
     if (products.some(p => !p.boardType || !String(p.boardType).trim())) { toast("Board Type is mandatory for all items", "error"); return; }
     if (products.some(p => !p.problemType || !String(p.problemType).trim())) { toast("Problem Type is mandatory for all items", "error"); return; }
