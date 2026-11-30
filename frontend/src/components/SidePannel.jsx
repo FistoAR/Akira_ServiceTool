@@ -457,7 +457,7 @@ export default function Sidebar() {
                     <div
                       className={`overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                         isSubMenuOpen && !isCollapsed
-                          ? "max-h-[60vh] opacity-100"
+                          ? "max-h-[1200px] opacity-100"
                           : "max-h-0 opacity-0"
                       }`}
                     >

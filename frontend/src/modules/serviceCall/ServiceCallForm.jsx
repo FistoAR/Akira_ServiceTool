@@ -514,7 +514,11 @@ const ServiceCallForm = ({
             (p.serialNumber && p.serialNumber.trim()) ||
             (p.callDescription && p.callDescription.trim());
 
-          if (rowHasData) {
+          const hasProductSpecificData =
+            (p.productModel && p.productModel.trim()) ||
+            (p.serialNumber && p.serialNumber.trim());
+
+          if (hasProductSpecificData) {
             if (!p.productModel || !p.productModel.trim()) {
               newErrors[`product_${i}_productModel`] = `Please select Product Model for Product #${i + 1}.`;
             }

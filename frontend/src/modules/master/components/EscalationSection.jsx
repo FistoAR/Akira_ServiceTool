@@ -228,7 +228,6 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
         <div className="flex items-center gap-[3px]">
           <input
             type="number"
-            list="hours-suggestions"
             value={hours}
             min={0}
             max={24}
@@ -256,7 +255,6 @@ const DurationPicker = ({ hours = 0, mins = 0, onChange }) => {
         <div className="flex items-center gap-[3px] ml-[3px]">
           <input
             type="number"
-            list="mins-suggestions"
             value={mins}
             min={0}
             max={60}
@@ -654,6 +652,8 @@ const EscalationSection = ({ partyTypes, segments, flows, setFlows, departments,
   const { toast, confirm } = useNotification();
     const [activeSubTab, setActiveSubTab] = useState("forward"); // "forward" | "reverse"
 const [expandedType, setExpandedType] = useState(null);
+  const [addedSegments, setAddedSegments] = useState({}); // { [typeName]: [segName, ...] }
+  const [addSegSelect, setAddSegSelect] = useState({}); // { [typeId]: segName }
   const [selectedSegment, setSelectedSegment] = useState({}); // { partyTypeId: segmentName }
   const [saved, setSaved] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
@@ -1167,21 +1167,102 @@ const [expandedType, setExpandedType] = useState(null);
 
                       <div className="h-px bg-slate-200 my-[3px]" />
 
-                      {segments.map(s => {
-                        const isSel = curSeg === s.name;
-                        return (
-                          <button 
-                            key={s.id}
-                            onClick={() => setSelectedSegment(prev => ({...prev, [type.id]: s.name}))}
-                            className={`flex flex-col px-[13px] py-[10px] rounded-[6px] transition-all text-left border ${isSel ? "bg-white border-blue-200 text-blue-700 shadow-sm ring-2 ring-blue-50" : "border-transparent text-gray-800 hover:bg-slate-200/40 hover:text-slate-700"}`}
-                          >
-                            <span className="text-[14px] font-bold flex items-center justify-between">
-                              {s.name}
-                              {isSel && <div className="w-[8px] h-[8px] rounded-full bg-blue-600" />}
-                            </span>
-                          </button>
+                      {(() => {
+                        const typeAdded = addedSegments[type.name] || [];
+                        const hasSegData = (segName) => {
+                          const arr = flows?.[getFlowKey(type.name, segName)];
+                          return Array.isArray(arr) && arr.length > 0;
+                        };
+                        const visibleSegs = segments.filter(
+                          (s) => hasSegData(s.name) || typeAdded.includes(s.name)
                         );
-                      })}
+                        const unconfiguredSegs = segments.filter(
+                          (s) => !hasSegData(s.name) && !typeAdded.includes(s.name)
+                        );
+                        return (
+                          <>
+                            {visibleSegs.map((s) => {
+                              const isSel = curSeg === s.name;
+                              return (
+                                <div
+                                  key={s.id}
+                                  onClick={() => setSelectedSegment((prev) => ({ ...prev, [type.id]: s.name }))}
+                                  className={`flex items-center justify-between px-[13px] py-[10px] rounded-[6px] transition-all text-left border cursor-pointer ${
+                                    isSel
+                                      ? "bg-white border-blue-200 text-blue-700 shadow-sm ring-2 ring-blue-50"
+                                      : "border-transparent text-gray-800 hover:bg-slate-200/40 hover:text-slate-700"
+                                  }`}
+                                >
+                                  <span className="text-[14px] font-bold truncate">{s.name}</span>
+                                  <div className="flex items-center gap-[6px] shrink-0">
+                                    {isSel && <div className="w-[8px] h-[8px] rounded-full bg-blue-600" />}
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setFlows((prev) => {
+                                          const next = { ...prev };
+                                          delete next[getFlowKey(type.name, s.name)];
+                                          return next;
+                                        });
+                                        setAddedSegments((prev) => ({
+                                          ...prev,
+                                          [type.name]: (prev[type.name] || []).filter((n) => n !== s.name),
+                                        }));
+                                        if (curSeg === s.name) {
+                                          setSelectedSegment((prev) => ({ ...prev, [type.id]: "Default" }));
+                                        }
+                                      }}
+                                      title={`Remove ${s.name} segment`}
+                                      className="p-[2px] rounded text-rose-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                                    >
+                                      <Trash2 className="w-[12px] h-[12px]" />
+                                    </button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                            {unconfiguredSegs.length > 0 && (
+                              <div className="mt-[6px] pt-[6px] border-t border-slate-200 space-y-[5px]">
+                                <CustomDropdown
+                                  value={addSegSelect[type.id] || ""}
+                                  onChange={(val) =>
+                                    setAddSegSelect((prev) => ({ ...prev, [type.id]: val }))
+                                  }
+                                  placeholder="+ Add Segment..."
+                                  size="sm"
+                                  searchable={true}
+                                  searchPlaceholder="Search segment..."
+                                  usePortal={true}
+                                  maxHeight="14vw"
+                                  options={unconfiguredSegs.map((s) => ({
+                                    value: s.name,
+                                    label: s.name,
+                                  }))}
+                                />
+                                {addSegSelect[type.id] && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const segName = addSegSelect[type.id];
+                                      if (!segName) return;
+                                      setAddedSegments((prev) => ({
+                                        ...prev,
+                                        [type.name]: [...(prev[type.name] || []), segName],
+                                      }));
+                                      setSelectedSegment((prev) => ({ ...prev, [type.id]: segName }));
+                                      setAddSegSelect((prev) => ({ ...prev, [type.id]: "" }));
+                                    }}
+                                    className="w-full py-[4px] rounded-[5px] bg-blue-600 hover:bg-blue-700 text-white text-[12px] font-semibold cursor-pointer"
+                                  >
+                                    Add {addSegSelect[type.id]}
+                                  </button>
+                                )}
+                              </div>
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
 
                     {/* Right Side: Flow Editor Content */}

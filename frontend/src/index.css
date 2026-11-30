@@ -52,6 +52,17 @@ html {
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1200px) {
+  #root {
+    transform: scale(0.78);
+    transform-origin: top left;
+    width: 128.21vw !important;
+    height: 128.21vh !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+}
+
 /* index.css - Add these animations */
 
 @keyframes slideIn {

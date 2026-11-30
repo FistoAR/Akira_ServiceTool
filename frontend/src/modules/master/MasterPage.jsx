@@ -212,7 +212,7 @@ const SystemSettingsPage = () => {
   return (
     <div className="w-full flex-1 min-h-0 flex flex-col font-sans text-[14px] pr-[6px] pb-[5px]">
        
-        <div className="flex-1 bg-white border border-slate-400 rounded-[10px] shadow-sm mb-[16px] overflow-hidden flex flex-col">
+        <div className="flex-1 min-h-0 bg-white border border-slate-400 rounded-[10px] shadow-sm mb-[6px] pb-[10px] overflow-hidden flex flex-col">
           {/* ── Tab: Categories ── */}
           {activeTab === "categories" && (
             <div className="flex-1 flex flex-col overflow-hidden">
@@ -278,8 +278,8 @@ const SystemSettingsPage = () => {
 
           {/* ── Tab: Product Segments ── */}
           {activeTab === "segments" && (
-            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
-              <div className="flex items-center gap-[13px] px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-teal-50 to-white flex-shrink-0">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0">
+              <div className="sticky top-0 z-10 flex items-center gap-[13px] px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-teal-50 to-white flex-shrink-0">
                 <div className="w-[29px] h-[29px] rounded-[6px] bg-gradient-to-br from-teal-600 to-teal-700 flex items-center justify-center flex-shrink-0">
                   <Icon icon="solar:box-bold-duotone" className="w-[18px] h-[18px] text-white" />
                 </div>
@@ -302,7 +302,7 @@ const SystemSettingsPage = () => {
 
           {/* ── Tab: 4M Categories ── */}
           {activeTab === "four-m" && (
-            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0">
               <div className="flex items-center gap-[13px] px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-cyan-50 to-white flex-shrink-0">
                 <div className="w-[29px] h-[29px] rounded-[6px] bg-gradient-to-br from-cyan-600 to-cyan-700 flex items-center justify-center flex-shrink-0">
                   <Icon icon="solar:widget-2-bold-duotone" className="w-[18px] h-[18px] text-white" />
@@ -326,7 +326,7 @@ const SystemSettingsPage = () => {
 
           {/* ── Tab: Units ── */}
           {activeTab === "units" && (
-            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0">
               <div className="flex items-center gap-[13px] px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-emerald-50 to-white flex-shrink-0">
                 <div className="w-[29px] h-[29px] rounded-[6px] bg-gradient-to-br from-emerald-600 to-emerald-700 flex items-center justify-center flex-shrink-0">
                   <Icon icon="solar:tuning-2-bold-duotone" className="w-[18px] h-[18px] text-white" />
@@ -350,7 +350,7 @@ const SystemSettingsPage = () => {
 
           {/* ── Tab: Sites ── */}
           {activeTab === "sites" && (
-            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0">
               <div className="flex items-center gap-[13px] px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-blue-50 to-white flex-shrink-0">
                 <div className="w-[29px] h-[29px] rounded-[6px] bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center flex-shrink-0">
                   <Icon icon="solar:map-point-wave-bold-duotone" className="w-[18px] h-[18px] text-white" />
@@ -374,7 +374,7 @@ const SystemSettingsPage = () => {
 
           {/* ── Tab: Escalation ── */}
           {activeTab === "escalation" && (
-            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0">
               {isLoading ? <TabContentLoader /> : (
                 <EscalationSection
                   partyTypes={partyTypes}
@@ -405,7 +405,7 @@ const SystemSettingsPage = () => {
 
           {/* ── Tab: Employees ── */}
           {activeTab === "employees" && (
-            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
+            <div className="flex-1 flex flex-col overflow-y-auto min-h-0">
               <div className="flex items-center gap-[13px] px-[19px] py-[11px] border-b border-slate-400 bg-gradient-to-r from-purple-50 to-white flex-shrink-0">
                 <div className="w-[29px] h-[29px] rounded-[6px] bg-gradient-to-br from-purple-600 to-purple-700 flex items-center justify-center flex-shrink-0">
                   <Icon icon="solar:users-group-rounded-bold-duotone" className="w-[18px] h-[18px] text-white" />
