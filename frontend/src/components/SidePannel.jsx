@@ -220,6 +220,7 @@ export default function Sidebar() {
         { path: "/productionMaterial/master", label: "Production Master", show: hasAccess("productionMaster") || hasAccess("prodNC") },
         { path: "/productionMaterial", label: "Production NC", show: hasAccess("prodNC") },
         { path: "/productionMaterialResponse", label: "Production Response", show: hasAccess("productionMaterialResponse") },
+        { path: "/productionMaterial/verification-validation", label: "Verification & Validation", show: hasAccess("verificationValidation") },
         { path: "/productionMaterial/reports", label: "Reports", show: hasAccess("prodReports") },
       ].filter(sub => sub.show),
     },

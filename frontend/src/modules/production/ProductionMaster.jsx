@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import axios from "axios";
-import * as XLSX from "xlsx";
+import * as XLSX from "xlsx-js-style";
 import { ProductionHelpButton } from "./ProductionHelpModal";
 import { 
   Plus, 
@@ -23,7 +23,8 @@ import {
   Briefcase,
   ChevronRight,
   Upload,
-  Download
+  Download,
+  FileSpreadsheet
 } from "lucide-react";
 import { useNotification } from "../../components/NotificationContext";
 import CustomDropdown from "../../components/CustomDropdown";
@@ -87,7 +88,22 @@ const ProductionMaster = () => {
   // TAB 2: ASSIGN EMPLOYEES STATE
   // -------------------------------------------------------------
   const [assignSubTab, setAssignSubTab] = useState("assign"); // "assign" or "view"
-  const [employeeSubTab, setEmployeeSubTab] = useState("list"); // "add" or "list"
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [uploadModalZone, setUploadModalZone] = useState("");
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [uploadPreviewRows, setUploadPreviewRows] = useState(null);
+  const [previewPage, setPreviewPage] = useState(1);
+  const [uploadResult, setUploadResult] = useState(null);
+  const [selectedEmpIds, setSelectedEmpIds] = useState([]);
+  const [lastCheckedEmpId, setLastCheckedEmpId] = useState(null);
+  const [isBulkDeleting, setIsBulkDeleting] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState(null);
+  const [employeePage, setEmployeePage] = useState(1);
+  const [paginatedEmployees, setPaginatedEmployees] = useState([]);
+  const [employeeTotal, setEmployeeTotal] = useState(0);
+  const [employeeTotalPages, setEmployeeTotalPages] = useState(1);
+  const [zoneOffsets, setZoneOffsets] = useState({});
+  const [isLoadingEmployees, setIsLoadingEmployees] = useState(false);
   const [selectedZone, setSelectedZone] = useState("");
   const [selectedRoleInZone, setSelectedRoleInZone] = useState("");
   const [selectedUserIds, setSelectedUserIds] = useState([]);
@@ -109,6 +125,29 @@ const ProductionMaster = () => {
   const [assignedSearch, setAssignedSearch] = useState("");
   const [assignedZoneFilter, setAssignedZoneFilter] = useState("All");
   const [assignedRoleFilter, setAssignedRoleFilter] = useState("All");
+
+  const fetchPaginatedEmployees = async (page = employeePage, zone = assignedZoneFilter, search = assignedSearch) => {
+    setIsLoadingEmployees(true);
+    try {
+      const res = await axios.get(`${API_URL}/production-material/zone-mappings`, {
+        params: { page, limit: 20, zone, search }
+      });
+      setPaginatedEmployees(res.data?.data || []);
+      setEmployeeTotal(res.data?.total || 0);
+      setEmployeeTotalPages(res.data?.totalPages || 1);
+      setZoneOffsets(res.data?.zoneOffsets || {});
+    } catch (err) {
+      console.error("Failed to fetch paginated employees:", err);
+    } finally {
+      setIsLoadingEmployees(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab === "employees") {
+      fetchPaginatedEmployees(employeePage, assignedZoneFilter, assignedSearch);
+    }
+  }, [activeTab, employeePage, assignedZoneFilter, assignedSearch]);
 
   // Edit single employee assignment modal
   const [editingAssignment, setEditingAssignment] = useState(null);
@@ -479,10 +518,16 @@ const ProductionMaster = () => {
     }
   };
 
+  const resetUploadModal = () => {
+    setShowUploadModal(false);
+    setUploadPreviewRows(null);
+    setPreviewPage(1);
+    setUploadResult(null);
+  };
+
   const handleExcelUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setIsUploadingExcel(true);
     try {
       const data = await file.arrayBuffer();
       const wb = XLSX.read(data, { type: "array" });
@@ -494,55 +539,127 @@ const ProductionMaster = () => {
         return;
       }
 
-      // Group rows by zone
-      const byZone = {};
-      for (const row of rows) {
+      const targetZone = String(uploadModalZone || (assignedZoneFilter !== "All" ? assignedZoneFilter : selectedZone) || "").trim();
+      const existingInZone = new Set(
+        zoneMappings
+          .filter((m) => m.zone === targetZone)
+          .map((m) => String(m.userId || "").trim().toLowerCase())
+      );
+      const existingOtherZone = new Map(
+        zoneMappings
+          .filter((m) => m.zone !== targetZone)
+          .map((m) => [String(m.userId || "").trim().toLowerCase(), m.zone])
+      );
+      const seenInFile = new Set();
+
+      const validated = rows.map((row, idx) => {
         const uid = String(row.userId || row["Employee ID"] || row["Emp ID"] || row.ID || "").trim();
         const uname = String(row.userName || row["Employee Name"] || row.Name || uid).trim();
-        const z = String(row.zone || row.Zone || assignedZoneFilter !== "All" ? assignedZoneFilter : selectedZone || "").trim();
-        if (!uid || !z) continue;
-
-        const role = String(row.roleInZone || row.Role || row.Station || "Manual Testing").trim();
+        const z = String(uploadModalZone || row.zone || row.Zone || targetZone).trim();
+        const role = String(row.Stage || row.stage || row.roleInZone || row.Role || row.Station || "Manual Testing").trim();
         const email = String(row.userEmail || row.Email || "").trim();
         const dept = String(row.department || row.Department || "").trim();
-        const isLeadRaw = String(row.isLead || row.Lead || row.isDefaultReceiver || "").toLowerCase();
-        const isLead = isLeadRaw === "true" || isLeadRaw === "yes" || isLeadRaw === "1";
 
-        if (!byZone[z]) byZone[z] = [];
-        byZone[z].push({
+        let status = "valid";
+        let reason = "Ready";
+        const uidLower = uid.toLowerCase();
+
+        if (!uid) {
+          status = "error";
+          reason = "Missing Employee ID";
+        } else if (seenInFile.has(uidLower)) {
+          status = "duplicate";
+          reason = "Duplicate in file";
+        } else if (existingInZone.has(uidLower)) {
+          status = "duplicate";
+          reason = `Already in ${z}`;
+        } else if (existingOtherZone.has(uidLower)) {
+          status = "move";
+          reason = `Will move from ${existingOtherZone.get(uidLower)}`;
+        }
+
+        if (uid) seenInFile.add(uidLower);
+
+        return {
+          rowNum: idx + 1,
           userId: uid,
           userName: uname,
           userEmail: email,
           department: dept,
           roleInZone: role,
-          isDefaultReceiver: isLead
-        });
-      }
-
-      const zoneKeys = Object.keys(byZone);
-      if (zoneKeys.length === 0) {
-        toast("No valid rows found. Ensure columns include Employee ID (userId) and Zone.", "warning");
-        return;
-      }
-
-      let totalAdded = 0;
-      for (const z of zoneKeys) {
-        await axios.post(`${API_URL}/production-material/zone-mappings`, {
           zone: z,
-          users: byZone[z],
-          assignedBy: currentUser.userId || currentUser._id || "Admin",
-          assignedByName: currentUser.name || "Administrator"
+          isDefaultReceiver: false,
+          status,
+          reason
+        };
+      });
+
+      setUploadResult(null);
+      setPreviewPage(1);
+      setUploadPreviewRows(validated);
+    } catch (err) {
+      toast("Failed to read Excel file", "error");
+    } finally {
+      if (excelInputRef.current) excelInputRef.current.value = "";
+    }
+  };
+
+  const handleConfirmExcelUpload = async () => {
+    if (!uploadPreviewRows) return;
+    const validRows = uploadPreviewRows.filter((r) => r.status === "valid" || r.status === "move");
+    const skippedCount = uploadPreviewRows.length - validRows.length;
+
+    if (validRows.length === 0) {
+      toast("No valid rows to upload", "warning");
+      return;
+    }
+
+    setIsUploadingExcel(true);
+    let succeeded = 0;
+    let failed = 0;
+
+    try {
+      const byZone = {};
+      for (const r of validRows) {
+        if (!byZone[r.zone]) byZone[r.zone] = [];
+        byZone[r.zone].push({
+          userId: r.userId,
+          userName: r.userName,
+          userEmail: r.userEmail,
+          department: r.department,
+          roleInZone: r.roleInZone,
+          isDefaultReceiver: false
         });
-        totalAdded += byZone[z].length;
+      }
+
+      for (const z of Object.keys(byZone)) {
+        try {
+          await axios.post(`${API_URL}/production-material/zone-mappings`, {
+            zone: z,
+            users: byZone[z],
+            assignedBy: currentUser.userId || currentUser._id || "Admin",
+            assignedByName: currentUser.name || "Administrator"
+          });
+          succeeded += byZone[z].length;
+        } catch (err) {
+          failed += byZone[z].length;
+        }
       }
 
       await fetchData();
-      toast(`Imported ${totalAdded} employee(s) across ${zoneKeys.length} zone(s)`, "success");
-    } catch (err) {
-      toast(err.response?.data?.message || "Failed to import Excel file", "error");
+      setEmployeePage(1);
+      await fetchPaginatedEmployees(1, assignedZoneFilter, assignedSearch);
+      setUploadResult({
+        total: validRows.length,
+        succeeded,
+        failed,
+        skipped: skippedCount
+      });
+      if (succeeded > 0) {
+        toast(`Uploaded ${succeeded} employee(s) successfully`, "success");
+      }
     } finally {
       setIsUploadingExcel(false);
-      if (excelInputRef.current) excelInputRef.current.value = "";
     }
   };
 
@@ -551,14 +668,73 @@ const ProductionMaster = () => {
       {
         "Employee ID": "EMP001",
         "Employee Name": "John Doe",
-        "Email": "john@example.com",
-        "Department": "Production",
-        "Zone": zones[0]?.name || "Zone 1",
-        "Station / Role": "Manual Testing",
-        "Zone Lead": "No"
+        "Email": "john.doe@example.com",
+        "Stage": "Manual Testing"
+      },
+      {
+        "Employee ID": "EMP002",
+        "Employee Name": "Priya Sharma",
+        "Email": "priya.sharma@example.com",
+        "Stage": "Assembly"
+      },
+      {
+        "Employee ID": "EMP003",
+        "Employee Name": "Karthik R",
+        "Email": "karthik.r@example.com",
+        "Stage": "Final Inspection"
       }
     ];
+    const headers = Object.keys(templateRows[0]);
     const ws = XLSX.utils.json_to_sheet(templateRows);
+
+    // Auto-adjust column widths based on header and sample row content
+    ws["!cols"] = headers.map((header) => {
+      const maxLen = Math.max(
+        header.length,
+        ...templateRows.map((row) => String(row[header] ?? "").length)
+      );
+      return { wch: maxLen + 6 };
+    });
+
+    // Set row heights
+    ws["!rows"] = [{ hpt: 26 }, { hpt: 20 }];
+
+    // Style header row
+    headers.forEach((_, colIdx) => {
+      const cellRef = XLSX.utils.encode_cell({ r: 0, c: colIdx });
+      if (ws[cellRef]) {
+        ws[cellRef].s = {
+          fill: { fgColor: { rgb: "1E40AF" } },
+          font: { bold: true, color: { rgb: "FFFFFF" }, sz: 11 },
+          alignment: { horizontal: "center", vertical: "center" },
+          border: {
+            top: { style: "thin", color: { rgb: "1E3A8A" } },
+            bottom: { style: "thin", color: { rgb: "1E3A8A" } },
+            left: { style: "thin", color: { rgb: "3B82F6" } },
+            right: { style: "thin", color: { rgb: "3B82F6" } },
+          },
+        };
+      }
+    });
+
+    // Style sample data row
+    headers.forEach((_, colIdx) => {
+      const cellRef = XLSX.utils.encode_cell({ r: 1, c: colIdx });
+      if (ws[cellRef]) {
+        ws[cellRef].s = {
+          fill: { fgColor: { rgb: "F8FAFC" } },
+          font: { color: { rgb: "334155" }, sz: 10 },
+          alignment: { vertical: "center" },
+          border: {
+            top: { style: "thin", color: { rgb: "E2E8F0" } },
+            bottom: { style: "thin", color: { rgb: "E2E8F0" } },
+            left: { style: "thin", color: { rgb: "E2E8F0" } },
+            right: { style: "thin", color: { rgb: "E2E8F0" } },
+          },
+        };
+      }
+    });
+
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Template");
     XLSX.writeFile(wb, "Production_Zone_Employees_Template.xlsx");
@@ -596,7 +772,7 @@ const ProductionMaster = () => {
   };
 
   const handleExcelExport = () => {
-    const listToExport = filteredMappings.length > 0 ? filteredMappings : zoneMappings;
+    const listToExport = filteredAssignedMappings.length > 0 ? filteredAssignedMappings : zoneMappings;
     if (!listToExport.length) {
       toast("No zone employees to export", "warning");
       return;
@@ -645,14 +821,38 @@ const ProductionMaster = () => {
     }
   };
 
-  const handleDeleteAssignment = async (id, name) => {
-    if (!window.confirm(`Are you sure you want to remove zone assignment for ${name}?`)) return;
+  const handleDeleteAssignment = (id, name) => {
+    setDeleteConfirm({ type: "single", id, name });
+  };
+
+  const handleBulkDeleteEmployees = () => {
+    if (selectedEmpIds.length === 0) return;
+    setDeleteConfirm({ type: "bulk", count: selectedEmpIds.length });
+  };
+
+  const executeDeleteConfirm = async () => {
+    if (!deleteConfirm) return;
+    setIsBulkDeleting(true);
     try {
-      await axios.delete(`${API_URL}/production-material/zone-mappings/${id}`);
-      setZoneMappings(prev => prev.filter(m => m._id !== id));
-      toast("Zone assignment removed", "success");
+      if (deleteConfirm.type === "single") {
+        await axios.delete(`${API_URL}/production-material/zone-mappings/${deleteConfirm.id}`);
+        setZoneMappings((prev) => prev.filter((m) => m._id !== deleteConfirm.id));
+        setSelectedEmpIds((prev) => prev.filter((id) => id !== deleteConfirm.id));
+        toast("Zone assignment removed", "success");
+      } else {
+        await Promise.all(
+          selectedEmpIds.map((id) => axios.delete(`${API_URL}/production-material/zone-mappings/${id}`))
+        );
+        setZoneMappings((prev) => prev.filter((m) => !selectedEmpIds.includes(m._id)));
+        toast(`Removed ${selectedEmpIds.length} employee(s)`, "success");
+        setSelectedEmpIds([]);
+      }
+      setDeleteConfirm(null);
+      fetchPaginatedEmployees(employeePage, assignedZoneFilter, assignedSearch);
     } catch (err) {
-      toast("Failed to remove assignment", "error");
+      toast("Failed to remove assignment(s)", "error");
+    } finally {
+      setIsBulkDeleting(false);
     }
   };
 
@@ -707,7 +907,7 @@ const ProductionMaster = () => {
           <div className="flex items-center bg-slate-100 p-[4px] rounded-[8px] border border-slate-200 shadow-inner">
             <button
               onClick={() => setActiveTab("zones")}
-              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
                 activeTab === "zones"
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -719,7 +919,7 @@ const ProductionMaster = () => {
 
             <button
               onClick={() => setActiveTab("assign")}
-              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
                 activeTab === "assign"
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -731,7 +931,7 @@ const ProductionMaster = () => {
 
             <button
               onClick={() => setActiveTab("employees")}
-              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
                 activeTab === "employees"
                   ? "bg-blue-600 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
@@ -1656,139 +1856,6 @@ const ProductionMaster = () => {
       {/* ========================================================= */}
       {activeTab === "employees" && (
         <div className="flex-1 flex flex-col overflow-hidden bg-slate-50/40">
-          {/* Sub-Tab Bar */}
-          <div className="bg-white border-b border-slate-200 px-[24px] py-[10px] flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-[8px]">
-              <button
-                onClick={() => setEmployeeSubTab("add")}
-                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
-                  employeeSubTab === "add"
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100"
-                }`}
-              >
-                <UserPlus className="w-[14px] h-[14px]" />
-                Add / Upload
-              </button>
-              <button
-                onClick={() => setEmployeeSubTab("list")}
-                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
-                  employeeSubTab === "list"
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100"
-                }`}
-              >
-                <Users className="w-[14px] h-[14px]" />
-                Employee List ({zoneMappings.length})
-              </button>
-            </div>
-          </div>
-
-          {/* Sub-Tab 1: ADD / UPLOAD */}
-          {employeeSubTab === "add" && (
-            <div className="flex-1 p-[24px] overflow-y-auto">
-              <div className="max-w-[960px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-[20px]">
-                {/* Card 1: Custom Add Employee */}
-                <div className="bg-white border border-slate-200 rounded-[10px] p-[20px] shadow-2xs flex flex-col justify-between">
-                  <div className="space-y-[14px]">
-                    <div>
-                      <h3 className="text-[15px] font-bold text-slate-800 flex items-center gap-[8px]">
-                        <UserPlus className="w-[16px] h-[16px] text-indigo-600" />
-                        Custom Add Employee
-                      </h3>
-                      <p className="text-[12px] text-slate-500 mt-[2px]">
-                        Manually assign an employee to a production zone.
-                      </p>
-                    </div>
-                    <form onSubmit={handleManualAddEmployee} className="space-y-[14px]">
-                      <div className="space-y-[5px]">
-                        <label className="text-[12px] font-semibold text-slate-700 uppercase">Employee *</label>
-                        <CustomDropdown
-                          value={manualAddForm.userId}
-                          onChange={(val) => setManualAddForm(prev => ({ ...prev, userId: val }))}
-                          options={employees.map(emp => ({
-                            value: emp.userId || emp._id,
-                            label: `${emp.name || emp.userId} (${emp.userId || emp._id})`
-                          }))}
-                          placeholder="Select Employee..."
-                          usePortal={true}
-                          maxHeight="220px"
-                          triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
-                        />
-                      </div>
-                      <div className="space-y-[5px]">
-                        <label className="text-[12px] font-semibold text-slate-700 uppercase">Zone *</label>
-                        <CustomDropdown
-                          value={manualAddForm.zone}
-                          onChange={(val) => setManualAddForm(prev => ({ ...prev, zone: val }))}
-                          options={zones.map(z => ({ value: z.name, label: z.name }))}
-                          placeholder="Select Zone..."
-                          usePortal={true}
-                          maxHeight="220px"
-                          triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] bg-slate-50 border-slate-300"
-                        />
-                      </div>
-                      <button
-                        type="submit"
-                        disabled={isSavingManualAdd}
-                        className="w-full py-[9px] rounded-[7px] bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50 flex items-center justify-center gap-[6px]"
-                      >
-                        <Plus className="w-[14px] h-[14px]" />
-                        {isSavingManualAdd ? "Adding..." : "Add Employee to Zone"}
-                      </button>
-                    </form>
-                  </div>
-                </div>
-
-                {/* Card 2: Excel Upload */}
-                <div className="bg-white border border-slate-200 rounded-[10px] p-[20px] shadow-2xs flex flex-col justify-between">
-                  <div className="space-y-[14px]">
-                    <div>
-                      <h3 className="text-[15px] font-bold text-slate-800 flex items-center gap-[8px]">
-                        <Upload className="w-[16px] h-[16px] text-emerald-600" />
-                        Excel Upload
-                      </h3>
-                      <p className="text-[12px] text-slate-500 mt-[2px]">
-                        Bulk import employees into zones using an Excel (.xlsx, .xls, .csv) file.
-                      </p>
-                    </div>
-                    <div className="border-2 border-dashed border-slate-200 rounded-[8px] p-[24px] text-center bg-slate-50/60 space-y-[12px]">
-                      <input
-                        ref={excelInputRef}
-                        type="file"
-                        accept=".xlsx,.xls,.csv"
-                        onChange={handleExcelUpload}
-                        className="hidden"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => excelInputRef.current?.click()}
-                        disabled={isUploadingExcel}
-                        className="inline-flex items-center gap-[6px] px-[16px] py-[8px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[6px] text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50"
-                      >
-                        <Upload className="w-[14px] h-[14px]" />
-                        {isUploadingExcel ? "Uploading..." : "Choose Excel File & Upload"}
-                      </button>
-                      <p className="text-[11px] text-slate-400">
-                        Columns: Employee ID, Employee Name, Email, Department, Zone, Zone Lead
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleDownloadTemplate}
-                    className="mt-[14px] w-full py-[8px] rounded-[7px] border border-slate-300 text-slate-700 hover:bg-slate-50 text-[13px] font-semibold flex items-center justify-center gap-[6px] cursor-pointer"
-                  >
-                    <Download className="w-[14px] h-[14px]" />
-                    Download Excel Template
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Sub-Tab 2: EMPLOYEE LIST (TABLE VIEW + EXPORT EXCEL) */}
-          {employeeSubTab === "list" && (
             <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
               <div className="bg-white border border-slate-200 rounded-[10px] p-[12px] shadow-2xs flex flex-wrap items-center justify-between gap-[12px]">
                 <div className="flex items-center gap-[10px] flex-1 min-w-[260px]">
@@ -1813,6 +1880,25 @@ const ProductionMaster = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-[10px] shrink-0">
+                  {selectedEmpIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleBulkDeleteEmployees}
+                      disabled={isBulkDeleting}
+                      className="flex items-center gap-[6px] px-[14px] py-[7px] bg-red-600 hover:bg-red-700 text-white rounded-[6px] text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-[14px] h-[14px]" />
+                      {isBulkDeleting ? "Deleting..." : `Delete Selected (${selectedEmpIds.length})`}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowUploadModal(true)}
+                    className="flex items-center gap-[6px] px-[14px] py-[7px] bg-blue-600 hover:bg-blue-700 text-white rounded-[6px] text-[13px] font-semibold shadow-xs cursor-pointer"
+                  >
+                    <Upload className="w-[14px] h-[14px]" />
+                    Upload Employees
+                  </button>
                   <button
                     type="button"
                     onClick={handleExcelExport}
@@ -1824,47 +1910,234 @@ const ProductionMaster = () => {
                   <div className="h-[28px] w-[1px] bg-slate-200" />
                   <div className="text-right">
                     <div className="text-[11px] font-semibold uppercase text-slate-400">Total</div>
-                    <div className="text-[16px] font-bold text-blue-600">{filteredMappings.length}</div>
+                    <div className="text-[16px] font-bold text-blue-600">{filteredAssignedMappings.length}</div>
                   </div>
                 </div>
               </div>
 
+              {selectedEmpIds.length > 0 && (
+                <div className="bg-blue-50 border border-blue-200 rounded-[8px] px-[14px] py-[8px] flex flex-wrap items-center justify-between gap-[10px] text-[12.5px] text-blue-900 shrink-0">
+                  <div className="flex flex-wrap items-center gap-[8px]">
+                    <span className="font-semibold">{selectedEmpIds.length} employee(s) selected.</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const pageIds = paginatedEmployees.filter((m) => !m.isDefaultReceiver).map((m) => m._id);
+                        setSelectedEmpIds(pageIds);
+                      }}
+                      className="text-blue-700 hover:text-blue-900 font-semibold underline underline-offset-2 cursor-pointer"
+                    >
+                      Current Page ({paginatedEmployees.filter((m) => !m.isDefaultReceiver).length})
+                    </button>
+                    {(() => {
+                      const activeZone = assignedZoneFilter !== "All" ? assignedZoneFilter : paginatedEmployees[0]?.zone;
+                      if (!activeZone) return null;
+                      const zoneIds = zoneMappings.filter((m) => !m.isDefaultReceiver && m.zone === activeZone).map((m) => m._id);
+                      if (zoneIds.length === 0) return null;
+                      return (
+                        <>
+                          <span className="text-blue-300">•</span>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedEmpIds(zoneIds)}
+                            className="text-blue-700 hover:text-blue-900 font-semibold underline underline-offset-2 cursor-pointer"
+                          >
+                            All in {activeZone} ({zoneIds.length})
+                          </button>
+                        </>
+                      );
+                    })()}
+                    <span className="text-blue-300">•</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const allIds = filteredAssignedMappings.filter((m) => !m.isDefaultReceiver).map((m) => m._id);
+                        setSelectedEmpIds(allIds);
+                      }}
+                      className="text-blue-700 hover:text-blue-900 font-semibold underline underline-offset-2 cursor-pointer"
+                    >
+                      All Overall ({filteredAssignedMappings.filter((m) => !m.isDefaultReceiver).length})
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedEmpIds([])}
+                    className="px-[12px] py-[4px] bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-[6px] text-[12px] font-semibold shadow-2xs cursor-pointer"
+                  >
+                    Clear Selection
+                  </button>
+                </div>
+              )}
+
               <div className="flex-1 bg-white border border-slate-200 rounded-[10px] shadow-2xs overflow-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 z-10">
+                  <thead className="bg-slate-800 text-white border-b border-slate-700 sticky top-0 z-20">
                     <tr>
-                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">Employee</th>
-                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">ID</th>
-                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">Department</th>
-                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase">Zone</th>
-                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-600 uppercase text-center">Lead</th>
+                      <th className="py-[10px] px-[12px] text-center w-[42px] border-r border-slate-700">
+                        <input
+                          type="checkbox"
+                          checked={
+                            paginatedEmployees.some((m) => !m.isDefaultReceiver) &&
+                            paginatedEmployees
+                              .filter((m) => !m.isDefaultReceiver)
+                              .every((m) => selectedEmpIds.includes(m._id))
+                          }
+                          onChange={(e) => {
+                            const pageIds = paginatedEmployees
+                              .filter((m) => !m.isDefaultReceiver)
+                              .map((m) => m._id);
+                            setSelectedEmpIds((prev) =>
+                              e.target.checked
+                                ? Array.from(new Set([...prev, ...pageIds]))
+                                : prev.filter((id) => !pageIds.includes(id))
+                            );
+                          }}
+                          className="w-[14px] h-[14px] rounded border-slate-500 text-blue-500 cursor-pointer"
+                          title="Select all on current page"
+                        />
+                      </th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase w-[70px] border-r border-slate-700">S.No.</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase border-r border-slate-700">Employee</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase border-r border-slate-700">ID</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase border-r border-slate-700">Zone</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase border-r border-slate-700">Stage</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase text-center border-r border-slate-700">Lead</th>
+                      <th className="py-[10px] px-[14px] text-[12px] font-bold text-slate-100 uppercase text-center w-[100px]">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-[13px]">
-                    {filteredMappings.map((m) => (
-                      <tr key={m._id || m.userId} className="hover:bg-slate-50/70">
-                        <td className="py-[10px] px-[14px] font-semibold text-slate-800">{m.userName}</td>
-                        <td className="py-[10px] px-[14px] text-slate-600 font-mono text-[12px]">{m.userId}</td>
-                        <td className="py-[10px] px-[14px] text-slate-600">{m.department || "—"}</td>
-                        <td className="py-[10px] px-[14px]">
-                          <span className="inline-block px-[8px] py-[2px] rounded bg-blue-50 text-blue-700 border border-blue-200 text-[12px] font-semibold">
-                            {m.zone}
-                          </span>
-                        </td>
-                        <td className="py-[10px] px-[14px] text-center">
-                          {m.isDefaultReceiver ? (
-                            <span className="inline-block px-[8px] py-[2px] rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">
-                              ★ Zone Lead
-                            </span>
-                          ) : (
-                            <span className="text-slate-400 text-[12px]">—</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                    {filteredMappings.length === 0 && (
+                  <tbody className="divide-y divide-slate-200 text-[13px]">
+                    {(() => {
+                      if (isLoadingEmployees) {
+                        return Array.from({ length: 8 }).map((_, i) => (
+                          <tr key={`skeleton-${i}`} className="animate-pulse">
+                            <td className="py-[12px] px-[12px] border-r border-slate-200"><div className="h-[14px] w-[14px] bg-slate-200 rounded mx-auto" /></td>
+                            <td className="py-[12px] px-[14px] border-r border-slate-200"><div className="h-[14px] w-[24px] bg-slate-200 rounded" /></td>
+                            <td className="py-[12px] px-[14px] border-r border-slate-200"><div className="h-[14px] w-[120px] bg-slate-200 rounded" /></td>
+                            <td className="py-[12px] px-[14px] border-r border-slate-200"><div className="h-[14px] w-[80px] bg-slate-200 rounded" /></td>
+                            <td className="py-[12px] px-[14px] border-r border-slate-200"><div className="h-[20px] w-[64px] bg-slate-200 rounded" /></td>
+                            <td className="py-[12px] px-[14px] border-r border-slate-200"><div className="h-[14px] w-[96px] bg-slate-200 rounded" /></td>
+                            <td className="py-[12px] px-[14px] border-r border-slate-200"><div className="h-[14px] w-[24px] bg-slate-200 rounded mx-auto" /></td>
+                            <td className="py-[12px] px-[14px]"><div className="h-[14px] w-[44px] bg-slate-200 rounded mx-auto" /></td>
+                          </tr>
+                        ));
+                      }
+                      const groupedByZone = paginatedEmployees.reduce((acc, m) => {
+                        const z = m.zone || "Unassigned";
+                        if (!acc[z]) acc[z] = [];
+                        acc[z].push(m);
+                        return acc;
+                      }, {});
+                      return Object.entries(groupedByZone).map(([zoneName, members]) => {
+                        const sortedMembers = [...members].sort((a, b) => (b.isDefaultReceiver ? 1 : 0) - (a.isDefaultReceiver ? 1 : 0));
+                        return (
+                          <React.Fragment key={zoneName}>
+                            <tr className="sticky top-[37px] z-10 bg-blue-50/95 border-y border-blue-200/80">
+                              <td colSpan={8} className="py-[8px] px-[14px]">
+                                <div className="flex items-center justify-between">
+                                  <div className="flex items-center gap-[8px]">
+                                    <MapPin className="w-[14px] h-[14px] text-blue-600" />
+                                    <span className="text-[13px] font-bold text-blue-900">{zoneName}</span>
+                                  </div>
+                                  <span className="text-[11px] font-semibold text-blue-700 bg-white px-[8px] py-[2px] rounded-full border border-blue-200">
+                                    {sortedMembers.length} {sortedMembers.length === 1 ? "Employee" : "Employees"}
+                                  </span>
+                                </div>
+                              </td>
+                            </tr>
+                            {sortedMembers.map((m, idx) => (
+                              <tr key={m._id || m.userId} className={`hover:bg-slate-50/70 ${m.isDefaultReceiver ? "bg-amber-50/30" : selectedEmpIds.includes(m._id) ? "bg-blue-50/40" : ""}`}>
+                                <td className="py-[10px] px-[12px] text-center border-r border-slate-200">
+                                  {!m.isDefaultReceiver ? (
+                                    <input
+                                      type="checkbox"
+                                      checked={selectedEmpIds.includes(m._id)}
+                                      onChange={() => {}}
+                                      onClick={(e) => {
+                                        const isChecked = !selectedEmpIds.includes(m._id);
+                                        if (e.shiftKey && lastCheckedEmpId) {
+                                          const selectableIds = filteredAssignedMappings
+                                            .filter((item) => !item.isDefaultReceiver)
+                                            .map((item) => item._id);
+                                          const startIdx = selectableIds.indexOf(lastCheckedEmpId);
+                                          const endIdx = selectableIds.indexOf(m._id);
+                                          if (startIdx !== -1 && endIdx !== -1) {
+                                            const [min, max] = [Math.min(startIdx, endIdx), Math.max(startIdx, endIdx)];
+                                            const rangeIds = selectableIds.slice(min, max + 1);
+                                            setSelectedEmpIds((prev) =>
+                                              isChecked
+                                                ? Array.from(new Set([...prev, ...rangeIds]))
+                                                : prev.filter((id) => !rangeIds.includes(id))
+                                            );
+                                            setLastCheckedEmpId(m._id);
+                                            return;
+                                          }
+                                        }
+                                        setSelectedEmpIds((prev) =>
+                                          isChecked
+                                            ? [...prev, m._id]
+                                            : prev.filter((id) => id !== m._id)
+                                        );
+                                        setLastCheckedEmpId(m._id);
+                                      }}
+                                      className="w-[14px] h-[14px] rounded border-slate-300 text-blue-600 cursor-pointer"
+                                    />
+                                  ) : (
+                                    <span className="text-slate-300 text-[12px]">—</span>
+                                  )}
+                                </td>
+                                <td className="py-[10px] px-[14px] text-slate-500 font-medium border-r border-slate-200">{(zoneOffsets[zoneName] || 0) + idx + 1}</td>
+                                <td className="py-[10px] px-[14px] font-semibold text-slate-800 border-r border-slate-200">{m.userName}</td>
+                                <td className="py-[10px] px-[14px] text-slate-600 font-mono text-[12px] border-r border-slate-200">{m.userId}</td>
+                                <td className="py-[10px] px-[14px] border-r border-slate-200">
+                                  <span className="inline-block px-[8px] py-[2px] rounded bg-blue-50 text-blue-700 border border-blue-200 text-[12px] font-semibold">
+                                    {m.zone}
+                                  </span>
+                                </td>
+                                <td className="py-[10px] px-[14px] text-slate-800 font-medium border-r border-slate-200">
+                                  {m.roleInZone || "—"}
+                                </td>
+                                <td className="py-[10px] px-[14px] text-center border-r border-slate-200">
+                                  {m.isDefaultReceiver ? (
+                                    <span className="inline-block px-[8px] py-[2px] rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">
+                                      ★ Zone Lead
+                                    </span>
+                                  ) : (
+                                    <span className="text-slate-400 text-[12px]">—</span>
+                                  )}
+                                </td>
+                                <td className="py-[10px] px-[14px] text-center">
+                                  {!m.isDefaultReceiver ? (
+                                    <div className="flex items-center justify-center gap-[6px]">
+                                      <button
+                                        type="button"
+                                        onClick={() => setEditingAssignment(m)}
+                                        title="Edit employee"
+                                        className="p-[5px] rounded-[6px] text-slate-500 hover:text-blue-600 hover:bg-blue-50 cursor-pointer"
+                                      >
+                                        <Edit3 className="w-[14px] h-[14px]" />
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleDeleteAssignment(m._id, m.userName)}
+                                        title="Delete employee"
+                                        className="p-[5px] rounded-[6px] text-slate-500 hover:text-red-600 hover:bg-red-50 cursor-pointer"
+                                      >
+                                        <Trash2 className="w-[14px] h-[14px]" />
+                                      </button>
+                                    </div>
+                                  ) : (
+                                    <span className="text-slate-300 text-[12px]">—</span>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </React.Fragment>
+                        );
+                      });
+                    })()}
+                    {!isLoadingEmployees && paginatedEmployees.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="py-[32px] text-center text-slate-400 text-[13px]">
+                        <td colSpan={8} className="py-[32px] text-center text-slate-400 text-[13px]">
                           No employees found.
                         </td>
                       </tr>
@@ -1872,8 +2145,370 @@ const ProductionMaster = () => {
                   </tbody>
                 </table>
               </div>
+
+              {employeeTotal > 20 && (
+                <div className="bg-white border border-slate-200 rounded-[10px] px-[16px] py-[10px] shadow-2xs flex items-center justify-between text-[12.5px] text-slate-600 shrink-0">
+                  <span>
+                    Showing {((employeePage - 1) * 20) + 1}–{Math.min(employeePage * 20, employeeTotal)} of {employeeTotal} employees
+                  </span>
+                  <div className="flex items-center gap-[8px]">
+                    <button
+                      type="button"
+                      onClick={() => setEmployeePage((p) => Math.max(1, p - 1))}
+                      disabled={employeePage <= 1 || isLoadingEmployees}
+                      className="px-[12px] py-[5px] rounded-[6px] border border-slate-300 bg-white hover:bg-slate-50 font-semibold disabled:opacity-40 cursor-pointer"
+                    >
+                      Prev
+                    </button>
+                    <span className="px-[6px] font-semibold text-slate-700">
+                      Page {employeePage} / {employeeTotalPages}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setEmployeePage((p) => Math.min(employeeTotalPages, p + 1))}
+                      disabled={employeePage >= employeeTotalPages || isLoadingEmployees}
+                      className="px-[12px] py-[5px] rounded-[6px] border border-slate-300 bg-white hover:bg-slate-50 font-semibold disabled:opacity-40 cursor-pointer"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </div>
+              )}
+          </div>
+        </div>
+      )}
+
+      {deleteConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-[16px]">
+          <div className="bg-white rounded-[14px] border border-slate-300 shadow-2xl w-full max-w-[420px] overflow-hidden">
+            <div className="p-[22px] flex items-start gap-[14px]">
+              <div className="w-[40px] h-[40px] rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
+                <Trash2 className="w-[18px] h-[18px] text-red-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-[15px] font-bold text-slate-800">
+                  {deleteConfirm.type === "single" ? "Remove Employee" : "Remove Selected Employees"}
+                </h3>
+                <p className="text-[13px] text-slate-600 mt-[4px] leading-relaxed">
+                  {deleteConfirm.type === "single"
+                    ? <>Are you sure you want to remove <strong className="text-slate-800">{deleteConfirm.name}</strong> from this zone?</>
+                    : <>Are you sure you want to remove <strong className="text-slate-800">{deleteConfirm.count}</strong> selected employee(s)?</>}
+                </p>
+              </div>
             </div>
-          )}
+            <div className="px-[22px] py-[14px] bg-slate-50/80 border-t border-slate-200 flex items-center justify-end gap-[10px]">
+              <button
+                type="button"
+                onClick={() => setDeleteConfirm(null)}
+                disabled={isBulkDeleting}
+                className="px-[16px] py-[8px] bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-[7px] text-[13px] font-semibold cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={executeDeleteConfirm}
+                disabled={isBulkDeleting}
+                className="px-[16px] py-[8px] bg-red-600 hover:bg-red-700 text-white rounded-[7px] text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50"
+              >
+                {isBulkDeleting ? "Removing..." : "Remove"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showUploadModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-[16px]">
+          <div className={`bg-white rounded-[14px] border border-slate-300 shadow-2xl w-full transition-all ${uploadPreviewRows && !uploadResult ? "max-w-[780px]" : "max-w-[560px]"}`}>
+            {/* Header */}
+            <div className="px-[22px] py-[16px] border-b border-slate-200 flex items-center justify-between bg-white rounded-t-[14px]">
+              <div className="flex items-center gap-[12px]">
+                <div className="w-[36px] h-[36px] rounded-[9px] bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                  <FileSpreadsheet className="w-[18px] h-[18px] text-emerald-600" />
+                </div>
+                <div>
+                  <h3 className="text-[15px] font-bold text-slate-800 leading-tight">
+                    {uploadResult ? "Upload Summary" : uploadPreviewRows ? `Preview Employees (${uploadModalZone})` : "Upload Employees"}
+                  </h3>
+                  <p className="text-[12px] text-slate-500 mt-[1px]">
+                    {uploadResult
+                      ? "Summary of your bulk employee import"
+                      : uploadPreviewRows
+                        ? "Review validated rows before confirming upload"
+                        : "Bulk assign employees to production zones"}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={resetUploadModal}
+                className="p-[6px] rounded-[7px] text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-[18px] h-[18px]" />
+              </button>
+            </div>
+
+            {/* Step 1: Select Zone & File */}
+            {!uploadPreviewRows && !uploadResult && (
+              <>
+                <div className="p-[22px] space-y-[16px]">
+                  <div className="space-y-[6px]">
+                    <label className="text-[12px] font-semibold text-slate-700 uppercase">Select Zone *</label>
+                    <CustomDropdown
+                      value={uploadModalZone}
+                      onChange={(val) => setUploadModalZone(val)}
+                      options={[{ value: "", label: "Choose a Zone..." }, ...zones.map(z => ({ value: z.name, label: z.name }))]}
+                      size="sm"
+                      triggerClassName="!h-[38px] !rounded-[8px] text-[13px] font-medium bg-slate-50 border-slate-200"
+                    />
+                  </div>
+
+                  <label
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      if (uploadModalZone) setIsDraggingFile(true);
+                    }}
+                    onDragLeave={() => setIsDraggingFile(false)}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      setIsDraggingFile(false);
+                      if (!uploadModalZone) {
+                        toast("Please select a Zone first", "warning");
+                        return;
+                      }
+                      const file = e.dataTransfer.files?.[0];
+                      if (file) {
+                        handleExcelUpload({ target: { files: [file] } });
+                      }
+                    }}
+                    onClick={(e) => {
+                      if (!uploadModalZone) {
+                        e.preventDefault();
+                        toast("Please select a Zone first", "warning");
+                      }
+                    }}
+                    className={`flex flex-col items-center justify-center border-2 border-dashed rounded-[12px] py-[36px] px-[24px] transition-colors ${
+                      !uploadModalZone
+                        ? "border-slate-300 bg-slate-50 cursor-not-allowed"
+                        : isDraggingFile
+                          ? "border-blue-500 bg-blue-50/70 cursor-pointer"
+                          : "border-blue-300 hover:border-blue-500 bg-blue-50/20 hover:bg-blue-50/40 cursor-pointer"
+                    }`}
+                  >
+                    <div className="w-[48px] h-[48px] rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center mb-[12px]">
+                      <Upload className="w-[22px] h-[22px] text-blue-600" />
+                    </div>
+                    <span className="text-[13.5px] font-semibold text-slate-800 text-center">
+                      {uploadModalZone ? "Drag & drop your Excel file here" : "Select a Zone above to enable upload"}
+                    </span>
+                    <span className="text-[12px] text-slate-500 mt-[4px]">
+                      or <span className="text-blue-600 font-semibold underline underline-offset-2">click to browse</span> from your computer
+                    </span>
+                    <span className="mt-[10px] px-[10px] py-[3px] rounded-full bg-white border border-slate-200 text-[11px] font-medium text-slate-500">
+                      Supports .xlsx, .xls, .csv
+                    </span>
+                    <input
+                      type="file"
+                      accept=".xlsx,.xls,.csv"
+                      disabled={!uploadModalZone}
+                      onChange={(e) => {
+                        if (e.target.files?.[0]) {
+                          handleExcelUpload(e);
+                        }
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+
+                  <div className="p-[12px] bg-slate-50 border border-slate-200/80 rounded-[8px] flex flex-wrap items-center gap-[6px] text-[12px] text-slate-600">
+                    <span className="font-medium text-slate-500 mr-[2px]">Expected columns:</span>
+                    <span className="px-[7px] py-[2px] rounded bg-white border border-slate-200 font-semibold text-slate-700 text-[11px]">Employee ID</span>
+                    <span className="px-[7px] py-[2px] rounded bg-white border border-slate-200 font-semibold text-slate-700 text-[11px]">Employee Name</span>
+                    <span className="px-[7px] py-[2px] rounded bg-white border border-slate-200 font-semibold text-slate-700 text-[11px]">Email</span>
+                    <span className="px-[7px] py-[2px] rounded bg-white border border-slate-200 font-semibold text-slate-700 text-[11px]">Stage</span>
+                  </div>
+                </div>
+
+                <div className="px-[22px] py-[14px] bg-slate-50/80 border-t border-slate-200 rounded-b-[14px] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={handleDownloadTemplate}
+                    className="px-[14px] py-[8px] bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-[7px] text-[13px] font-semibold flex items-center gap-[6px] shadow-2xs cursor-pointer"
+                  >
+                    <Download className="w-[14px] h-[14px] text-emerald-600" />
+                    Download Excel Template
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetUploadModal}
+                    className="px-[16px] py-[8px] bg-slate-200/70 hover:bg-slate-200 text-slate-700 rounded-[7px] text-[13px] font-semibold cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </>
+            )}
+
+            {/* Step 2: Preview Table */}
+            {uploadPreviewRows && !uploadResult && (
+              <>
+                <div className="p-[22px] space-y-[14px]">
+                  <div className="flex flex-wrap items-center gap-[10px] text-[12px]">
+                    <span className="px-[10px] py-[4px] rounded-full bg-slate-100 text-slate-700 font-semibold">
+                      Total: {uploadPreviewRows.length}
+                    </span>
+                    <span className="px-[10px] py-[4px] rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">
+                      New: {uploadPreviewRows.filter((r) => r.status === "valid").length}
+                    </span>
+                    {uploadPreviewRows.some((r) => r.status === "move") && (
+                      <span className="px-[10px] py-[4px] rounded-full bg-orange-50 text-orange-700 border border-orange-200 font-semibold">
+                        Will Move: {uploadPreviewRows.filter((r) => r.status === "move").length}
+                      </span>
+                    )}
+                    <span className="px-[10px] py-[4px] rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-semibold">
+                      Duplicates / Invalid: {uploadPreviewRows.filter((r) => r.status === "duplicate" || r.status === "error").length}
+                    </span>
+                  </div>
+
+                  {uploadPreviewRows.some((r) => r.status === "move") && (
+                    <div className="p-[12px] rounded-[8px] bg-orange-50 border border-orange-200 flex items-start gap-[10px] text-[12.5px] text-orange-800">
+                      <AlertCircle className="w-[16px] h-[16px] text-orange-600 shrink-0 mt-[1px]" />
+                      <span>
+                        <strong>{uploadPreviewRows.filter((r) => r.status === "move").length} employee(s)</strong> are already assigned to another zone and will be <strong>moved to {uploadModalZone}</strong> when you confirm.
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="max-h-[320px] overflow-auto border border-slate-200 rounded-[8px]">
+                    <table className="w-full text-left border-collapse text-[12.5px]">
+                      <thead className="bg-slate-50 border-b border-slate-200 sticky top-0">
+                        <tr>
+                          <th className="py-[8px] px-[10px] font-bold text-slate-600 border-r border-slate-200">#</th>
+                          <th className="py-[8px] px-[10px] font-bold text-slate-600 border-r border-slate-200">Employee ID</th>
+                          <th className="py-[8px] px-[10px] font-bold text-slate-600 border-r border-slate-200">Name</th>
+                          <th className="py-[8px] px-[10px] font-bold text-slate-600 border-r border-slate-200">Stage</th>
+                          <th className="py-[8px] px-[10px] font-bold text-slate-600">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {uploadPreviewRows
+                          .slice((previewPage - 1) * 5, previewPage * 5)
+                          .map((r) => (
+                          <tr key={r.rowNum} className={r.status !== "valid" ? "bg-amber-50/40" : ""}>
+                            <td className="py-[7px] px-[10px] text-slate-500 border-r border-slate-200">{r.rowNum}</td>
+                            <td className="py-[7px] px-[10px] font-mono text-slate-700 border-r border-slate-200">{r.userId || "—"}</td>
+                            <td className="py-[7px] px-[10px] font-semibold text-slate-800 border-r border-slate-200">{r.userName || "—"}</td>
+                            <td className="py-[7px] px-[10px] text-slate-600 border-r border-slate-200">{r.roleInZone}</td>
+                            <td className="py-[7px] px-[10px]">
+                              {r.status === "valid" ? (
+                                <span className="inline-block px-[8px] py-[2px] rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">
+                                  {r.reason}
+                                </span>
+                              ) : r.status === "move" ? (
+                                <span className="inline-block px-[8px] py-[2px] rounded bg-orange-50 text-orange-700 border border-orange-200 text-[11px] font-semibold">
+                                  {r.reason}
+                                </span>
+                              ) : (
+                                <span className="inline-block px-[8px] py-[2px] rounded bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-semibold">
+                                  {r.reason}
+                                </span>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {uploadPreviewRows.length > 5 && (
+                    <div className="flex items-center justify-between pt-[4px] text-[12px] text-slate-600">
+                      <span>
+                        Showing {(previewPage - 1) * 5 + 1}–{Math.min(previewPage * 5, uploadPreviewRows.length)} of {uploadPreviewRows.length}
+                      </span>
+                      <div className="flex items-center gap-[6px]">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewPage((p) => Math.max(1, p - 1))}
+                          disabled={previewPage === 1}
+                          className="px-[10px] py-[4px] rounded-[6px] border border-slate-300 bg-white hover:bg-slate-50 font-semibold disabled:opacity-40 cursor-pointer"
+                        >
+                          Prev
+                        </button>
+                        <span className="px-[8px] font-semibold text-slate-700">
+                          Page {previewPage} / {Math.ceil(uploadPreviewRows.length / 5)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewPage((p) => Math.min(Math.ceil(uploadPreviewRows.length / 5), p + 1))}
+                          disabled={previewPage >= Math.ceil(uploadPreviewRows.length / 5)}
+                          className="px-[10px] py-[4px] rounded-[6px] border border-slate-300 bg-white hover:bg-slate-50 font-semibold disabled:opacity-40 cursor-pointer"
+                        >
+                          Next
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="px-[22px] py-[14px] bg-slate-50/80 border-t border-slate-200 rounded-b-[14px] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setUploadPreviewRows(null)}
+                    className="px-[14px] py-[8px] bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-[7px] text-[13px] font-semibold cursor-pointer"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleConfirmExcelUpload}
+                    disabled={isUploadingExcel || uploadPreviewRows.filter((r) => r.status === "valid" || r.status === "move").length === 0}
+                    className="px-[16px] py-[8px] bg-blue-600 hover:bg-blue-700 text-white rounded-[7px] text-[13px] font-semibold shadow-xs cursor-pointer disabled:opacity-50"
+                  >
+                    {isUploadingExcel
+                      ? "Uploading..."
+                      : `Confirm Upload (${uploadPreviewRows.filter((r) => r.status === "valid" || r.status === "move").length})`}
+                  </button>
+                </div>
+              </>
+            )}
+
+            {/* Step 3: Upload Summary */}
+            {uploadResult && (
+              <>
+                <div className="p-[22px] space-y-[16px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-[10px]">
+                    <div className="p-[12px] rounded-[10px] bg-slate-50 border border-slate-200 text-center">
+                      <div className="text-[11px] font-semibold uppercase text-slate-500">Uploaded</div>
+                      <div className="text-[20px] font-bold text-slate-800 mt-[2px]">{uploadResult.total}</div>
+                    </div>
+                    <div className="p-[12px] rounded-[10px] bg-emerald-50 border border-emerald-200 text-center">
+                      <div className="text-[11px] font-semibold uppercase text-emerald-700">Successful</div>
+                      <div className="text-[20px] font-bold text-emerald-700 mt-[2px]">{uploadResult.succeeded}</div>
+                    </div>
+                    <div className="p-[12px] rounded-[10px] bg-red-50 border border-red-200 text-center">
+                      <div className="text-[11px] font-semibold uppercase text-red-700">Failed</div>
+                      <div className="text-[20px] font-bold text-red-700 mt-[2px]">{uploadResult.failed}</div>
+                    </div>
+                    <div className="p-[12px] rounded-[10px] bg-amber-50 border border-amber-200 text-center">
+                      <div className="text-[11px] font-semibold uppercase text-amber-700">Skipped</div>
+                      <div className="text-[20px] font-bold text-amber-700 mt-[2px]">{uploadResult.skipped}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-[22px] py-[14px] bg-slate-50/80 border-t border-slate-200 rounded-b-[14px] flex justify-end">
+                  <button
+                    type="button"
+                    onClick={resetUploadModal}
+                    className="px-[18px] py-[8px] bg-blue-600 hover:bg-blue-700 text-white rounded-[7px] text-[13px] font-semibold cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
 

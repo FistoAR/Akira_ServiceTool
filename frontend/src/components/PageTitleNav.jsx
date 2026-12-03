@@ -18,6 +18,7 @@ export function usePageTitle() {
     "/productionMaterial": "Production NC",
     "/productionMaterial/master": "Production Master",
     "/productionMaterialResponse": "Production NC Response",
+    "/productionMaterial/verification-validation": "Verification & Validation",
     "/productionMaterial/reports": "Production Material Reports",
     "/masterPage": "Master Access",
     "/troubleshoot": "Troubleshoot"

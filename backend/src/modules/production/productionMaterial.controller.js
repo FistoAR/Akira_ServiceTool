@@ -776,3 +776,52 @@ exports.updateFinalStatus = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+exports.updateVerificationValidation = async (req, res) => {
+  try {
+    const { id, productId } = req.params;
+    const { type, status, remarks, userId, userName } = req.body;
+
+    if (!['verification', 'validation'].includes(type)) {
+      return res.status(400).json({ message: 'Invalid type. Must be verification or validation.' });
+    }
+    if (!['Approved', 'Rejected'].includes(status)) {
+      return res.status(400).json({ message: 'Invalid status. Must be Approved or Rejected.' });
+    }
+
+    const inward = await ProductionMaterial.findById(id);
+    if (!inward) return res.status(404).json({ message: 'Production NC record not found' });
+
+    const product = inward.products.id(productId);
+    if (!product) return res.status(404).json({ message: 'Product not found' });
+
+    if (!product.report) product.report = {};
+
+    if (type === 'verification') {
+      product.report.verificationStatus = status;
+      product.report.verificationRemarks = remarks || '';
+      product.verificationRemarks = remarks || '';
+      product.report.verifiedBy = userId || '';
+      product.report.verifiedByName = userName || '';
+      product.report.closingDate = new Date();
+    } else if (type === 'validation') {
+      product.validationStatus = status;
+      product.validationRemarks = remarks || '';
+      product.validatedBy = userId || '';
+      product.validatedByName = userName || '';
+      product.validatedDate = new Date();
+
+      product.report.validationStatus = status;
+      product.report.validationRemarks = remarks || '';
+      product.report.validatedBy = userId || '';
+      product.report.validatedByName = userName || '';
+      product.report.validatedDate = new Date();
+    }
+
+    inward.markModified('products');
+    await inward.save();
+    res.json(inward);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

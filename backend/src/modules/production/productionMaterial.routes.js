@@ -24,6 +24,7 @@ router.delete('/:id', productionMaterialController.deleteInward);
 router.patch('/:id/claim-product', productionMaterialController.claimProduct);
 router.patch('/:id/product/:productId/report', productionMaterialController.updateProductReport);
 router.patch('/:id/product/:productId/final-status', productionMaterialController.updateFinalStatus);
+router.patch('/:id/product/:productId/verification-validation', productionMaterialController.updateVerificationValidation);
 
 module.exports = router;
 

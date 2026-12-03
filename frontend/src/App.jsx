@@ -16,6 +16,7 @@ import ServiceMaterial from "./modules/serviceMaterial/ServiceMaterial.jsx";
 import ProductionMaterial from "./modules/production/ProductionMaterial.jsx";
 import ProductionMaterialResponse from "./modules/production/productionMaterialResponse.jsx";
 import ProductionMaster from "./modules/production/ProductionMaster.jsx";
+import VerificationValidation from "./modules/production/VerificationValidation.jsx";
 import ServiceMaterialResponse from "./modules/serviceMaterial/serviceMaterialResponse.jsx";
 import Troubleshoot from "./modules/troubleshoot";
 import ServiceCallResponse from "./modules/serviceCall/serviceCallResponse";
@@ -210,6 +211,14 @@ function MainLayout() {
             element={
               <ProtectedRoute requiredModules={["productionMaterialResponse"]}>
                 <ProductionMaterialResponse />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="productionMaterial/verification-validation"
+            element={
+              <ProtectedRoute requiredModules={["verificationValidation"]}>
+                <VerificationValidation />
               </ProtectedRoute>
             }
           />

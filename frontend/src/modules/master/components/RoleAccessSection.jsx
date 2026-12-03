@@ -191,6 +191,7 @@ const RoleAccessSection = ({ employees = [], setEmployees }) => {
         write: false,
         update: false,
         delete: false,
+        ...(mod.id === "verificationValidation" ? { verification: false, validation: false } : {}),
       };
     });
 
@@ -199,14 +200,27 @@ const RoleAccessSection = ({ employees = [], setEmployees }) => {
       modules.forEach((mod) => {
         if (userPerms[mod.id]) {
           const p = userPerms[mod.id];
-          const hasAny = p.read || p.write || p.update || p.delete;
-          initialMatrix[mod.id] = {
-            enabled: p.enabled ?? hasAny,
-            read: p.read ?? true,
-            write: p.write ?? false,
-            update: p.update ?? p.write ?? false,
-            delete: p.delete ?? false,
-          };
+          if (mod.id === "verificationValidation") {
+            const hasAny = !!(p.verification || p.validation);
+            initialMatrix[mod.id] = {
+              enabled: p.enabled ?? hasAny,
+              read: false,
+              write: false,
+              update: false,
+              delete: false,
+              verification: p.verification ?? false,
+              validation: p.validation ?? false,
+            };
+          } else {
+            const hasAny = p.read || p.write || p.update || p.delete;
+            initialMatrix[mod.id] = {
+              enabled: p.enabled ?? hasAny,
+              read: p.read ?? true,
+              write: p.write ?? false,
+              update: p.update ?? p.write ?? false,
+              delete: p.delete ?? false,
+            };
+          }
         }
       });
     } else if (selectedEmployeesList.length > 1) {
@@ -245,10 +259,13 @@ const RoleAccessSection = ({ employees = [], setEmployees }) => {
       const nextVal = !current[type];
       const updated = { ...current, [type]: nextVal };
 
-      // If write, update, or delete is enabled -> automatically enable read and enabled
+      // If write, update, delete, verification, or validation is enabled -> automatically enable enabled (and read for standard)
       if (nextVal && (type === "write" || type === "update" || type === "delete")) {
         updated.enabled = true;
         updated.read = true;
+      }
+      if (nextVal && (type === "verification" || type === "validation")) {
+        updated.enabled = true;
       }
 
       // If read is disabled while write/update/delete are active -> disable write, update, and delete too
@@ -715,7 +732,34 @@ const RoleAccessSection = ({ employees = [], setEmployees }) => {
 
         {/* Right: Granular Actions (Pill Chips) */}
         <div className="flex-shrink-0">
-          {isRoleAccessMod ? (
+          {mod.id === "verificationValidation" ? (
+            /* Verification & Validation: Verification and Validation buttons only */
+            <div
+              className={`flex items-center gap-[6px] transition-opacity ${
+                mState.enabled && !containsProtectedAdmin
+                  ? "opacity-100"
+                  : "opacity-30 pointer-events-none"
+              }`}
+            >
+              {[
+                { key: "verification", label: "Verification" },
+                { key: "validation", label: "Validation" },
+              ].map((btn) => (
+                <button
+                  key={btn.key}
+                  type="button"
+                  onClick={() => togglePermission(mod.id, btn.key)}
+                  className={`px-[10px] py-[3px] text-[12px] font-semibold rounded-[5px] transition-all cursor-pointer border ${
+                    mState[btn.key]
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-300 shadow-2xs"
+                      : "bg-white text-gray-400 border-slate-400 hover:border-slate-400 hover:text-gray-600"
+                  } ${modDiscrepancy?.[btn.key] ? "ring-2 ring-amber-400" : ""}`}
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
+          ) : isRoleAccessMod ? (
             /* Role Access only: Read and Edit */
             <div
               className={`flex items-center gap-[6px] transition-opacity ${

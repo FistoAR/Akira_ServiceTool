@@ -436,6 +436,7 @@ exports.getModules = async (req, res) => {
     { id: "prodNC", label: "Production NC", group: "production-material", subGroup: "admin", desc: "File production non-conformance reports" },
     { id: "productionMaster", label: "Production Master", group: "production-material", subGroup: "admin", desc: "Manage Zones and employee zone assignments" },
     { id: "prodReports", label: "NC Reports", group: "production-material", subGroup: "admin", desc: "NC analytics and logs" },
+    { id: "verificationValidation", label: "Verification & Validation", group: "production-material", subGroup: "admin", desc: "Verify and validate completed Major production NC reports" },
     // User Pages
     { id: "productionMaterialResponse", label: "Production Response Workspace", group: "production-material", subGroup: "user", desc: "Production floor rework and unit verification" },
 
