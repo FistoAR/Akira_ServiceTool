@@ -3765,7 +3765,7 @@ export default function ProductionMaterial() {
                                                   <span>Validate</span>
                                                 </button>
                                               )
-                                            ) : (!isInternalNC && Boolean(prod.targetZone) && (isZoneLeadForTarget || isCurrentUserAdmin) && prod.zoneValidationStatus) ? (
+                                            ) : (!isInternalNC && Boolean(prod.targetZone) && (isZoneLeadForTarget || isCurrentUserAdmin) && prod.zoneValidationStatus && prod.zoneValidationStatus !== "Pending") ? (
                                               <div className="inline-flex items-center justify-center gap-[5px]">
                                                 <button
                                                   type="button"
@@ -3862,16 +3862,7 @@ export default function ProductionMaterial() {
                                                 );
                                               })()}
                                               {/* Navigate to Production Response — only if raised to current user/zone (or admin) */}
-                                              {isProdReportPutable(prod) && (() => {
-                                                let _u = {};
-                                                try { _u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}"); } catch { _u = {}; }
-                                                const _uid = String(_u?.userId || _u?._id || "");
-                                                const _isRowCreator = _uid && (String(row.creatorUserId || "") === _uid || row.creatorName === _u?.name);
-                                                if (isInternalNC) {
-                                                  return Boolean((prod.raisedTo && String(prod.raisedTo) === _uid) || _isRowCreator);
-                                                }
-                                                return Boolean(prod.raisedTo && String(prod.raisedTo) === _uid);
-                                              })() && (
+                                              {isProdReportPutable(prod) && (
                                                 <button
                                                   type="button"
                                                   onClick={() => navigate("/productionMaterialResponse", { state: { filterTerm: prod.serialNumber || prod._pid || row.refNoInternal || "", zoneScope } })}

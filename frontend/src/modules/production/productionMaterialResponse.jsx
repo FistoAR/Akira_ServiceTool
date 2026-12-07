@@ -234,11 +234,24 @@ export default function ProductionMaterialResponse() {
     let _u = {};
     try { _u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}"); } catch { _u = {}; }
     const myId = String(_u?.userId || _u?._id || "");
+    const myZone = (_u?.zone || "").trim();
+    const isMyZoneLead = Boolean(
+      myId &&
+      myZone &&
+      (employees || []).some(
+        (zm) => String(zm.userId) === myId && zm.isDefaultReceiver && (zm.zone || "").trim() === myZone
+      )
+    );
     return list.filter(({ product }) => {
       const targetId = String(product.raisedTo || product.assignedTo || "");
-      return myId && targetId === myId;
+      if (myId && targetId === myId) return true;
+      const nc = (product.ncType || "").trim().toLowerCase();
+      if ((nc === "external" || nc === "field visit" || nc === "field return") && isMyZoneLead && (product.targetZone || "").trim() === myZone) {
+        return true;
+      }
+      return false;
     });
-  }, [entries]);
+  }, [entries, employees]);
 
   const counts = useMemo(() => {
     let _u = {};
@@ -409,12 +422,22 @@ export default function ProductionMaterialResponse() {
       entry.creatorUserId === currentUserId || 
       (currentUser?.name && product.inspectedByName === currentUser.name)
     ));
+    const currentZone = (currentUser?.zone || "").trim();
+    const isTargetZoneLead = Boolean(
+      currentUserId &&
+      currentZone &&
+      (product.targetZone || "").trim() === currentZone &&
+      (employees || []).some(
+        (zm) => String(zm.userId) === String(currentUserId) && zm.isDefaultReceiver && (zm.zone || "").trim() === currentZone
+      )
+    );
     const isRaisedTo = Boolean(currentUserId && (
       product.raisedTo === currentUserId || 
       product.assignedTo === currentUserId || 
-      (currentUser?.name && (product.raisedToName === currentUser.name || product.assignedToName === currentUser.name))
+      (currentUser?.name && (product.raisedToName === currentUser.name || product.assignedToName === currentUser.name)) ||
+      isTargetZoneLead
     ));
-    const isExternalOrFieldReturn = product.ncType === "External" || product.ncType === "Field Return";
+    const isExternalOrFieldReturn = product.ncType === "External" || product.ncType === "Field Return" || product.ncType === "Field Visit";
     const canValidate = isExternalOrFieldReturn ? isFinder : (isFinder || isRaisedTo);
     const canVerify = isExternalOrFieldReturn ? isRaisedTo : (isFinder || isRaisedTo);
     const canEditGeneral = true;
