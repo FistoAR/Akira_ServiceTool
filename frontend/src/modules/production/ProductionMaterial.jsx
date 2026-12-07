@@ -17,6 +17,7 @@ import CustomDropdown from "../../components/CustomDropdown";
 import AutocompleteInput from "../../components/AutocompleteInput";
 import ProductionDetailsModal from "./ProductionDetailsModal";
 import { ProductionHelpButton } from "./ProductionHelpModal";
+import ConfirmDeleteModal from "../../components/ConfirmDeleteModal";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -1765,7 +1766,7 @@ const InwardForm = ({ initialData, employees, onSave, onBack, stageOptions, disp
     if (products.some(p => !p.boardType || !String(p.boardType).trim())) { toast("Board Type is mandatory for all items", "error"); return; }
     if (products.some(p => !p.problemType || !String(p.problemType).trim())) { toast("Problem Type is mandatory for all items", "error"); return; }
     if (products.some(p => !p.ncType || !String(p.ncType).trim())) { toast("NC Type is mandatory for all items", "error"); return; }
-    if (products.some(p => !p.problemDescription || !String(p.problemDescription).trim())) { toast("Problem Description is mandatory for all items", "error"); return; }
+    if (products.some(p => !String(p.problemDescription ?? p.problem ?? "").trim())) { toast("Problem Description is mandatory for all items", "error"); return; }
     onSave({ ...base, products });
   };
 
@@ -2605,17 +2606,70 @@ export default function ProductionMaterial() {
   const toggleSelectPage = () => { const s = new Set(selectedItems); const pageSelected = paginatedData.length > 0 && paginatedData.every(r => s.has(r.id)); if (pageSelected) paginatedData.forEach(r => s.delete(r.id)); else paginatedData.forEach(r => s.add(r.id)); setSelectedItems(s); };
   const isPageSelected = paginatedData.length > 0 && paginatedData.every(r => selectedItems.has(r.id));
 
-  const handleBulkDelete = async () => {
+  const [deleteConfirm, setDeleteConfirm] = useState({
+    isOpen: false,
+    mode: "single",
+    row: null,
+    title: "Delete Registration",
+    message: "",
+  });
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const hasRowReportData = (row) =>
+    (row?.products || []).some((p) => {
+      const r = p?.report || {};
+      return Boolean(
+        (r.status && r.status !== "Pending") ||
+        r.workDoneBy ||
+        r.fourMCategory ||
+        r.rootCause ||
+        r.correctiveActionDetails ||
+        r.materialChangeDetails ||
+        r.completedDate ||
+        (p.verificationStatus && p.verificationStatus !== "Pending") ||
+        (r.verificationStatus && r.verificationStatus !== "Pending") ||
+        (p.validationStatus && p.validationStatus !== "Pending") ||
+        (r.validationStatus && r.validationStatus !== "Pending")
+      );
+    });
+
+  const handleBulkDelete = () => {
     if (selectedItems.size === 0) return;
-    if (window.confirm(`Delete ${selectedItems.size} entries?`)) {
-      try {
-        await Promise.all(Array.from(selectedItems).map(id => axios.delete(`${API_URL}/production-material/${id}`)));
-        setData(prev => prev.filter(e => !selectedItems.has(e.id)));
+    const selectedRows = data.filter((e) => selectedItems.has(e.id));
+    const anyHasReport = selectedRows.some(hasRowReportData);
+    setDeleteConfirm({
+      isOpen: true,
+      mode: "bulk",
+      row: null,
+      title: anyHasReport ? "Response Data Exists" : "Delete Selected Entries",
+      message: anyHasReport
+        ? `Response data is already put for one or more of the ${selectedItems.size} selected entries. Do you really want to delete them?`
+        : `Do you want to delete ${selectedItems.size} selected entries?`,
+    });
+  };
+
+  const executeConfirmDelete = async () => {
+    setIsDeleting(true);
+    try {
+      if (deleteConfirm.mode === "bulk") {
+        await Promise.all(
+          Array.from(selectedItems).map((id) =>
+            axios.delete(`${API_URL}/production-material/${id}`)
+          )
+        );
+        setData((prev) => prev.filter((e) => !selectedItems.has(e.id)));
         setSelectedItems(new Set());
         toast("Deleted successfully", "success");
-      } catch (err) {
-        toast("Delete failed", "error");
+      } else if (deleteConfirm.row) {
+        await axios.delete(`${API_URL}/production-material/${deleteConfirm.row.id}`);
+        setData((prev) => prev.filter((e) => e.id !== deleteConfirm.row.id));
+        toast("Registration deleted", "success");
       }
+      setDeleteConfirm((prev) => ({ ...prev, isOpen: false, row: null }));
+    } catch {
+      toast("Delete failed", "error");
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -2680,6 +2734,14 @@ export default function ProductionMaterial() {
 
   return (
     <>
+      <ConfirmDeleteModal
+        isOpen={deleteConfirm.isOpen}
+        onClose={() => !isDeleting && setDeleteConfirm((prev) => ({ ...prev, isOpen: false, row: null }))}
+        onConfirm={executeConfirmDelete}
+        title={deleteConfirm.title}
+        message={deleteConfirm.message}
+        isLoading={isDeleting}
+      />
       <AnimatePresence>
         {showMasterData && (
           <MasterDataModal
@@ -3215,7 +3277,10 @@ export default function ProductionMaterial() {
                                   return isRowRegisteredByMe;
                                 }
                                 if (nc === "External" || nc === "Field Return" || nc === "Field Visit") {
-                                  return currentUid && (p.raisedTo === currentUid || p.assignedTo === currentUid);
+                                  let _uZone = "";
+                                  try { _uZone = (JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}")?.zone || "").trim(); } catch { _uZone = ""; }
+                                  const isTargetZoneLead = p.targetZone && _uZone && p.targetZone.trim() === _uZone && zoneMappings.some(m => String(m.userId) === currentUid && m.isDefaultReceiver);
+                                  return Boolean(currentUid && (p.raisedTo === currentUid || p.assignedTo === currentUid || isTargetZoneLead));
                                 }
                                 return false;
                               };
@@ -3389,7 +3454,7 @@ export default function ProductionMaterial() {
                                           <Eye className="w-[13px] h-[13px]" />
                                         </button>
 
-                                        {rowCanUpdate && (
+                                        {rowCanUpdate && !hasRowReportData(row) && (
                                           <button
                                             type="button"
                                             onClick={() => {
@@ -3406,16 +3471,17 @@ export default function ProductionMaterial() {
                                         {rowCanDelete && (
                                           <button
                                             type="button"
-                                            onClick={async () => {
-                                              if (window.confirm("Delete this registration?")) {
-                                                try {
-                                                  await axios.delete(`${API_URL}/production-material/${row.id}`);
-                                                  setData((prev) => prev.filter((e) => e.id !== row.id));
-                                                  toast("Registration deleted", "success");
-                                                } catch {
-                                                  toast("Delete failed", "error");
-                                                }
-                                              }
+                                            onClick={() => {
+                                              const hasReport = hasRowReportData(row);
+                                              setDeleteConfirm({
+                                                isOpen: true,
+                                                mode: "single",
+                                                row,
+                                                title: hasReport ? "Response Data Exists" : "Delete Registration",
+                                                message: hasReport
+                                                  ? "Response data is put for this registration. Do you really want to delete it?"
+                                                  : "Do you want to delete this registration?",
+                                              });
                                             }}
                                             title="Delete Registration"
                                             className="w-[27px] h-[27px] flex items-center justify-center bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-300 hover:border-rose-300 rounded-full shadow-2xs cursor-pointer transition-colors"
@@ -3774,6 +3840,8 @@ export default function ProductionMaterial() {
                                             <div className="flex items-center justify-center gap-[6px]">
                                               {/* Zone Incharge: Allocate to responsible person in target zone (hidden once completed) */}
                                               {zoneScope === "received" && prod.targetZone && prod.report?.status !== "Completed" && (() => {
+                                                const _ncTypeLower = (prod.ncType || "").trim().toLowerCase();
+                                                if (_ncTypeLower === "external" || _ncTypeLower === "field visit") return null;
                                                 let _u = {};
                                                 try { _u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}"); } catch { _u = {}; }
                                                 if ((_u?.zone || "").trim() !== prod.targetZone.trim()) return null;

@@ -99,6 +99,8 @@ const ProductionMaster = () => {
   const [isBulkDeleting, setIsBulkDeleting] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [employeePage, setEmployeePage] = useState(1);
+  const [zoneLeadPage, setZoneLeadPage] = useState(1);
+  const ZONE_LEAD_PAGE_SIZE = 10;
   const [paginatedEmployees, setPaginatedEmployees] = useState([]);
   const [employeeTotal, setEmployeeTotal] = useState(0);
   const [employeeTotalPages, setEmployeeTotalPages] = useState(1);
@@ -132,16 +134,46 @@ const ProductionMaster = () => {
       const res = await axios.get(`${API_URL}/production-material/zone-mappings`, {
         params: { page, limit: 20, zone, search }
       });
-      setPaginatedEmployees(res.data?.data || []);
-      setEmployeeTotal(res.data?.total || 0);
-      setEmployeeTotalPages(res.data?.totalPages || 1);
-      setZoneOffsets(res.data?.zoneOffsets || {});
+      if (Array.isArray(res.data)) {
+        let list = res.data;
+        if (zone && zone !== "All") {
+          list = list.filter((m) => m.zone === zone);
+        }
+        if (search && search.trim()) {
+          const s = search.toLowerCase();
+          list = list.filter(
+            (m) =>
+              (m.userName || "").toLowerCase().includes(s) ||
+              (m.userId || "").toLowerCase().includes(s) ||
+              (m.zone || "").toLowerCase().includes(s) ||
+              (m.roleInZone || "").toLowerCase().includes(s) ||
+              (m.department || "").toLowerCase().includes(s)
+          );
+        }
+        const total = list.length;
+        const totalPages = Math.max(1, Math.ceil(total / 20));
+        const safePage = Math.min(page, totalPages);
+        const start = (safePage - 1) * 20;
+        setPaginatedEmployees(list.slice(start, start + 20));
+        setEmployeeTotal(total);
+        setEmployeeTotalPages(totalPages);
+        setZoneOffsets({});
+      } else {
+        setPaginatedEmployees(res.data?.data || []);
+        setEmployeeTotal(res.data?.total || 0);
+        setEmployeeTotalPages(res.data?.totalPages || 1);
+        setZoneOffsets(res.data?.zoneOffsets || {});
+      }
     } catch (err) {
       console.error("Failed to fetch paginated employees:", err);
     } finally {
       setIsLoadingEmployees(false);
     }
   };
+
+  useEffect(() => {
+    setEmployeePage(1);
+  }, [assignedZoneFilter, assignedSearch]);
 
   useEffect(() => {
     if (activeTab === "employees") {
@@ -878,6 +910,31 @@ const ProductionMaster = () => {
   }, [zoneMappings, assignedZoneFilter, assignedRoleFilter, assignedSearch]);
 
   // All distinct roles across all zones for filter dropdown
+  const zoneLeadMappings = useMemo(
+    () => zoneMappings.filter((m) => Boolean(m.isDefaultReceiver)),
+    [zoneMappings]
+  );
+
+  const filteredZoneLeadMappings = useMemo(
+    () => filteredAssignedMappings.filter((m) => Boolean(m.isDefaultReceiver)),
+    [filteredAssignedMappings]
+  );
+
+  const zoneLeadTotalPages = Math.max(
+    1,
+    Math.ceil(filteredZoneLeadMappings.length / ZONE_LEAD_PAGE_SIZE)
+  );
+
+  const paginatedZoneLeadMappings = useMemo(() => {
+    const safePage = Math.min(zoneLeadPage, zoneLeadTotalPages);
+    const start = (safePage - 1) * ZONE_LEAD_PAGE_SIZE;
+    return filteredZoneLeadMappings.slice(start, start + ZONE_LEAD_PAGE_SIZE);
+  }, [filteredZoneLeadMappings, zoneLeadPage, zoneLeadTotalPages]);
+
+  useEffect(() => {
+    setZoneLeadPage(1);
+  }, [assignedZoneFilter, assignedRoleFilter, assignedSearch]);
+
   const allDistinctRoles = useMemo(() => {
     const set = new Set();
     zones.forEach(z => {
@@ -961,14 +1018,14 @@ const ProductionMaster = () => {
         <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
           <div className="bg-white border border-slate-200 rounded-[10px] p-[14px] shadow-2xs flex items-center justify-between gap-[16px]">
             <div className="flex items-center gap-[13px] flex-1">
-              <div className="relative w-full max-w-[320px]">
-                <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
+              <div className="relative w-full sm:w-[320px]">
+                <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-600" />
                 <input
                   type="text"
                   placeholder="Search zone by name or description..."
                   value={zoneSearch}
                   onChange={(e) => setZoneSearch(e.target.value)}
-                  className="w-full pl-[35px] pr-[13px] py-[6px] bg-slate-50 border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
+                  className="w-full pl-[35px] pr-[13px] py-[6px] bg-[#efefef] border border-slate-300 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-500 outline-none focus:border-blue-500 focus:bg-white transition-all"
                 />
                 {zoneSearch && (
                   <button onClick={() => setZoneSearch("")} className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -1341,13 +1398,13 @@ const ProductionMaster = () => {
         <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
           {/* Sub Navigation Bar for Assign Tab */}
           <div className="bg-white border-b border-slate-200 px-[24px] py-[10px] flex items-center justify-between">
-            <div className="flex items-center gap-[8px]">
+            <div className="flex items-center bg-slate-100 p-[4px] rounded-[8px] border border-slate-200 shadow-inner">
               <button
                 onClick={() => setAssignSubTab("assign")}
                 className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                   assignSubTab === "assign"
-                    ? "bg-blue-600 text-white shadow-2xs"
-                    : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                 }`}
               >
                 <UserPlus className="w-[14px] h-[14px]" />
@@ -1357,12 +1414,12 @@ const ProductionMaster = () => {
                 onClick={() => setAssignSubTab("view")}
                 className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                   assignSubTab === "view"
-                    ? "bg-blue-600 text-white shadow-2xs"
-                    : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
                 }`}
               >
                 <Users className="w-[14px] h-[14px]" />
-                View Assigned Staff ({zoneMappings.length})
+                View Zone Leads ({zoneLeadMappings.length})
               </button>
             </div>
 
@@ -1612,14 +1669,14 @@ const ProductionMaster = () => {
             <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
               <div className="bg-white border border-slate-200 rounded-[10px] p-[12px] shadow-2xs flex flex-wrap items-center justify-between gap-[12px]">
                 <div className="flex items-center gap-[10px] flex-1 min-w-[260px]">
-                  <div className="relative w-[220px]">
-                    <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
+                  <div className="relative w-full sm:w-[320px]">
+                    <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-600" />
                     <input
                       type="text"
                       placeholder="Search employee, zone, role..."
                       value={assignedSearch}
                       onChange={(e) => setAssignedSearch(e.target.value)}
-                      className="w-full pl-[35px] pr-[13px] py-[6px] bg-slate-50 border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
+                      className="w-full pl-[35px] pr-[13px] py-[6px] bg-[#efefef] border border-slate-300 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-500 outline-none focus:border-blue-500 focus:bg-white transition-all"
                     />
                     {assignedSearch && (
                       <button onClick={() => setAssignedSearch("")} className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -1629,7 +1686,7 @@ const ProductionMaster = () => {
                   </div>
 
                   <div className="flex items-center gap-[6px]">
-                    <span className="text-[12px] font-semibold text-slate-500 uppercase tracking-wider">Zone:</span>
+                    <span className="text-[12px] font-semibold text-black uppercase tracking-wider">Zone:</span>
                     <div className="w-[176px]">
                       <CustomDropdown
                         value={assignedZoneFilter}
@@ -1642,7 +1699,7 @@ const ProductionMaster = () => {
                   </div>
 
                   <div className="flex items-center gap-[6px]">
-                    <span className="text-[12px] font-semibold text-slate-500 uppercase tracking-wider">Role:</span>
+                    <span className="text-[12px] font-semibold text-black uppercase tracking-wider">Role:</span>
                     <div className="w-[176px]">
                       <CustomDropdown
                         value={assignedRoleFilter}
@@ -1656,54 +1713,6 @@ const ProductionMaster = () => {
                 </div>
 
                 <div className="flex items-center gap-[8px] shrink-0">
-                  <input
-                    ref={excelInputRef}
-                    type="file"
-                    accept=".xlsx,.xls,.csv"
-                    onChange={handleExcelUpload}
-                    className="hidden"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleDownloadTemplate}
-                    className="flex items-center gap-[5px] px-[10px] py-[6px] bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-[6px] text-[12px] font-semibold transition-all shadow-2xs cursor-pointer"
-                    title="Download Excel Upload Template"
-                  >
-                    <Download className="w-[13px] h-[13px]" />
-                    Template
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => excelInputRef.current?.click()}
-                    disabled={isUploadingExcel}
-                    className="flex items-center gap-[6px] px-[12px] py-[6px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer disabled:opacity-50"
-                  >
-                    <Upload className="w-[14px] h-[14px]" />
-                    {isUploadingExcel ? "Uploading..." : "Excel Upload"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleExcelExport}
-                    className="flex items-center gap-[6px] px-[12px] py-[6px] bg-slate-700 hover:bg-slate-800 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
-                  >
-                    <Download className="w-[14px] h-[14px]" />
-                    Excel Export
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setManualAddForm({
-                        userId: "",
-                        zone: assignedZoneFilter !== "All" ? assignedZoneFilter : (zones[0]?.name || ""),
-                        roleInZone: "Manual Testing"
-                      });
-                      setIsManualAddModalOpen(true);
-                    }}
-                    className="flex items-center gap-[6px] px-[12px] py-[6px] bg-indigo-600 hover:bg-indigo-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
-                  >
-                    <Plus className="w-[14px] h-[14px]" />
-                    Add Employee
-                  </button>
                   <button
                     onClick={() => setAssignSubTab("assign")}
                     className="flex items-center gap-[6px] px-[14px] py-[6px] bg-blue-600 hover:bg-blue-700 text-white rounded-[6px] text-[13px] font-semibold transition-all shadow-xs cursor-pointer"
@@ -1713,8 +1722,8 @@ const ProductionMaster = () => {
                   </button>
                   <div className="h-[32px] w-[1px] bg-slate-200" />
                   <div className="text-right">
-                    <div className="text-[11px] font-semibold uppercase text-slate-400">Total Staff</div>
-                    <div className="text-[17px] font-bold text-blue-600">{zoneMappings.length}</div>
+                    <div className="text-[11px] font-semibold uppercase text-slate-400">Total Zone Leads</div>
+                    <div className="text-[17px] font-bold text-blue-600">{zoneLeadMappings.length}</div>
                   </div>
                 </div>
               </div>
@@ -1741,16 +1750,16 @@ const ProductionMaster = () => {
                             Loading assigned staff...
                           </td>
                         </tr>
-                      ) : filteredAssignedMappings.length === 0 ? (
+                      ) : filteredZoneLeadMappings.length === 0 ? (
                         <tr>
                           <td colSpan={7} className="py-[64px] text-center text-slate-400 text-[14px]">
                             <AlertCircle className="w-[26px] h-[26px] mx-auto mb-[6px] text-slate-300" />
-                            No employee zone assignments found.
+                            No zone leads found.
                           </td>
                         </tr>
                       ) : (
                         Object.entries(
-                          filteredAssignedMappings.reduce((acc, m) => {
+                          paginatedZoneLeadMappings.reduce((acc, m) => {
                             const z = m.zone || "Unassigned";
                             if (!acc[z]) acc[z] = [];
                             acc[z].push(m);
@@ -1838,9 +1847,40 @@ const ProductionMaster = () => {
                   </table>
                 </div>
 
-                <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex items-center justify-between text-[12px] text-slate-500 font-medium">
-                  <span>Showing {filteredAssignedMappings.length} of {zoneMappings.length} employee mapping(s)</span>
-                  <span>Employees can be assigned to exactly 1 zone & role</span>
+                <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex flex-wrap items-center justify-between gap-2 text-[12px] text-slate-500 font-medium">
+                  <span>
+                    Showing{" "}
+                    {filteredZoneLeadMappings.length === 0
+                      ? 0
+                      : (Math.min(zoneLeadPage, zoneLeadTotalPages) - 1) * ZONE_LEAD_PAGE_SIZE + 1}
+                    –{Math.min(Math.min(zoneLeadPage, zoneLeadTotalPages) * ZONE_LEAD_PAGE_SIZE, filteredZoneLeadMappings.length)}{" "}
+                    of {filteredZoneLeadMappings.length} zone lead(s)
+                  </span>
+                  {filteredZoneLeadMappings.length > ZONE_LEAD_PAGE_SIZE ? (
+                    <div className="flex items-center gap-[8px]">
+                      <button
+                        type="button"
+                        onClick={() => setZoneLeadPage((p) => Math.max(1, p - 1))}
+                        disabled={zoneLeadPage <= 1}
+                        className="px-[10px] py-[4px] rounded-[6px] border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                      >
+                        Prev
+                      </button>
+                      <span className="px-[4px] font-semibold text-slate-700">
+                        Page {Math.min(zoneLeadPage, zoneLeadTotalPages)} / {zoneLeadTotalPages}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setZoneLeadPage((p) => Math.min(zoneLeadTotalPages, p + 1))}
+                        disabled={zoneLeadPage >= zoneLeadTotalPages}
+                        className="px-[10px] py-[4px] rounded-[6px] border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  ) : (
+                    <span>Only 1 Zone Lead per zone</span>
+                  )}
                 </div>
               </div>
             </div>
@@ -1859,14 +1899,14 @@ const ProductionMaster = () => {
             <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">
               <div className="bg-white border border-slate-200 rounded-[10px] p-[12px] shadow-2xs flex flex-wrap items-center justify-between gap-[12px]">
                 <div className="flex items-center gap-[10px] flex-1 min-w-[260px]">
-                  <div className="relative w-[240px]">
-                    <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-400" />
+                  <div className="relative w-full sm:w-[320px]">
+                    <Search className="w-[14px] h-[14px] absolute left-[11px] top-1/2 -translate-y-1/2 text-slate-600" />
                     <input
                       type="text"
                       placeholder="Search employee, zone..."
                       value={assignedSearch}
                       onChange={(e) => setAssignedSearch(e.target.value)}
-                      className="w-full pl-[35px] pr-[13px] py-[6px] bg-slate-50 border border-slate-200 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-400 outline-none focus:border-blue-500 focus:bg-white transition-all"
+                      className="w-full pl-[35px] pr-[13px] py-[6px] bg-[#efefef] border border-slate-300 rounded-[6px] text-[13px] text-slate-800 placeholder-slate-500 outline-none focus:border-blue-500 focus:bg-white transition-all"
                     />
                   </div>
                   <div className="w-[180px]">
@@ -1891,6 +1931,15 @@ const ProductionMaster = () => {
                       {isBulkDeleting ? "Deleting..." : `Delete Selected (${selectedEmpIds.length})`}
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={handleDownloadTemplate}
+                    className="flex items-center gap-[5px] px-[12px] py-[7px] bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-[6px] text-[13px] font-semibold transition-all shadow-2xs cursor-pointer"
+                    title="Download Excel Upload Template"
+                  >
+                    <Download className="w-[14px] h-[14px]" />
+                    Template
+                  </button>
                   <button
                     type="button"
                     onClick={() => setShowUploadModal(true)}
@@ -2110,7 +2159,12 @@ const ProductionMaster = () => {
                                     <div className="flex items-center justify-center gap-[6px]">
                                       <button
                                         type="button"
-                                        onClick={() => setEditingAssignment(m)}
+                                        onClick={() => {
+                                          setEditingAssignment(m);
+                                          setEditSelectedZone(m.zone || "");
+                                          setEditSelectedRole(m.roleInZone || "Manual Testing");
+                                          setEditIsDefaultReceiver(Boolean(m.isDefaultReceiver));
+                                        }}
                                         title="Edit employee"
                                         className="p-[5px] rounded-[6px] text-slate-500 hover:text-blue-600 hover:bg-blue-50 cursor-pointer"
                                       >
@@ -2660,18 +2714,20 @@ const ProductionMaster = () => {
                 />
               </div>
 
-              <div className="bg-slate-50 border border-slate-200 rounded-[7px] p-[10px] flex items-start gap-[8px]">
-                <input
-                  type="checkbox"
-                  id="editDefaultReceiverCheck"
-                  checked={editIsDefaultReceiver}
-                  onChange={(e) => setEditIsDefaultReceiver(e.target.checked)}
-                  className="mt-[2px] w-[14px] h-[14px] text-blue-600 rounded cursor-pointer"
-                />
-                <label htmlFor="editDefaultReceiverCheck" className="text-[12px] text-slate-700 cursor-pointer">
-                  <strong>Designated Receiver:</strong> Primary contact for incoming cross-zone NCs.
-                </label>
-              </div>
+              {activeTab !== "employees" && (
+                <div className="bg-slate-50 border border-slate-200 rounded-[7px] p-[10px] flex items-start gap-[8px]">
+                  <input
+                    type="checkbox"
+                    id="editDefaultReceiverCheck"
+                    checked={editIsDefaultReceiver}
+                    onChange={(e) => setEditIsDefaultReceiver(e.target.checked)}
+                    className="mt-[2px] w-[14px] h-[14px] text-blue-600 rounded cursor-pointer"
+                  />
+                  <label htmlFor="editDefaultReceiverCheck" className="text-[12px] text-slate-700 cursor-pointer">
+                    <strong>Designated Receiver:</strong> Primary contact for incoming cross-zone NCs.
+                  </label>
+                </div>
+              )}
 
               <div className="flex items-center justify-end gap-[10px] pt-[10px] border-t border-slate-200">
                 <button

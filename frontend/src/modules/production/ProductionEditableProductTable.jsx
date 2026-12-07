@@ -446,11 +446,23 @@ const ProductionEditableProductTable = ({
       const u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}");
       myZone = (u?.zone || "").trim();
     } catch { myZone = ""; }
+    const source = (zoneMappings || []).filter((zm) => zm.userId);
     const filtered = myZone
-      ? (employees || []).filter(e => (e.zone || "").trim() === myZone)
-      : (employees || []);
-    return filtered.map(e => ({ value: e.userId || e._id, label: e.name || e.userId }));
-  }, [employees]);
+      ? source.filter((zm) => (zm.zone || "").trim() === myZone)
+      : source;
+    const seen = new Set();
+    const options = [];
+    filtered.forEach((zm) => {
+      if (!seen.has(zm.userId)) {
+        seen.add(zm.userId);
+        options.push({
+          value: zm.userId,
+          label: zm.userName || zm.userId,
+        });
+      }
+    });
+    return options;
+  }, [zoneMappings]);
 
   return (
     <div 
@@ -677,7 +689,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 5b. NC Category */}
-                        <td className="py-[10px] px-[6px] relative transition-all border-r border-slate-200">
+                        <td className="py-[10px] px-[6px] relative transition-all border-r border-b border-slate-200">
                           <CustomDropdown
                             value={prod.ncCategory || ""}
                             onChange={(val) => handleUpdate(prod._pid, "ncCategory", val)}
@@ -848,9 +860,10 @@ const ProductionEditableProductTable = ({
                           <CustomDropdown
                             value={prod.inspectedBy || ""}
                             onChange={(val) => {
+                              const zm = zoneMappings.find(z => z.userId === val);
                               const emp = employees.find(emp => (emp.userId || emp._id) === val);
                               handleUpdate(prod._pid, "inspectedBy", val);
-                              handleUpdate(prod._pid, "inspectedByName", emp?.name || "");
+                              handleUpdate(prod._pid, "inspectedByName", zm?.userName || emp?.name || "");
                             }}
                             disabled={isReadOnly}
                             placeholder="Select"

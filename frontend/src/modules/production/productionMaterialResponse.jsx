@@ -159,9 +159,29 @@ export default function ProductionMaterialResponse() {
     }
   }, []);
 
-  const employeeOptions = useMemo(() => 
-    (employees || []).map(e => ({ value: e.userId || e.id || e._id, label: e.name })), 
-  [employees]);
+  const employeeOptions = useMemo(() => {
+    let myZone = "";
+    try {
+      const u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}");
+      myZone = (u?.zone || "").trim();
+    } catch { myZone = ""; }
+    const source = (employees || []).filter((zm) => zm.userId);
+    const filtered = myZone
+      ? source.filter((zm) => (zm.zone || "").trim() === myZone)
+      : source;
+    const seen = new Set();
+    const options = [];
+    filtered.forEach((zm) => {
+      if (!seen.has(zm.userId)) {
+        seen.add(zm.userId);
+        options.push({
+          value: zm.userId,
+          label: zm.userName || zm.userId,
+        });
+      }
+    });
+    return options;
+  }, [employees]);
 
   const fourMOptions = useMemo(() => 
     (fourMCategories || []).map(c => ({ value: c.name || c._id || c, label: c.name || c })),
@@ -184,11 +204,11 @@ export default function ProductionMaterialResponse() {
 
       const [matRes, empRes, catRes] = await Promise.all([
         axios.get(`${API_URL}/production-material?${queryParams.toString()}`),
-        axios.get(`${API_URL}/auth/employees`),
+        axios.get(`${API_URL}/production-material/zone-mappings`),
         axios.get(`${API_URL}/master/four-m-categories`)
       ]);
       setEntries(matRes.data.map(e => ({ ...e, id: e._id })));
-      setEmployees(empRes.data);
+      setEmployees(Array.isArray(empRes.data) ? empRes.data : (empRes.data?.data || []));
       setFourMCategories(catRes.data);
     } catch (err) {
       console.error("Data fetch failed:", err);
@@ -548,13 +568,19 @@ export default function ProductionMaterialResponse() {
       return false;
     }
 
-    const derivedStatus = draft.verificationStatus === "Verified" ? "Completed" 
+    const wasCompleted = (product.report?.status || "").trim() === "Completed";
+    const reopenedFromCompleted = wasCompleted && (draft.status || "").trim() !== "Completed";
+
+    const derivedStatus = reopenedFromCompleted
+      ? (draft.status || "Pending")
+      : draft.verificationStatus === "Verified" ? "Completed" 
       : draft.verificationStatus === "Rejected" ? "Not Repairable" 
       : draft.validationStatus === "Validated" ? "Completed" 
       : (draft.status || "Under Testing");
 
     const finalReport = {
       ...draft,
+      ...(reopenedFromCompleted ? { verificationStatus: "Pending", validationStatus: "Pending" } : {}),
       correctiveAction: draft.correctiveActionDetails,
       closedDate: draft.closingDate || draft.completedDate,
       partsReplacement: draft.materialChangeDetails,
@@ -890,7 +916,11 @@ export default function ProductionMaterialResponse() {
                       const cfg = STATUS_CONFIG[status] || STATUS_CONFIG["Open"];
                       const isExpanded = !!expandedCustomerDetails[entry.customerName];
                       const draft = getDraft(product._pid, product);
-                      const hc = (field, val) => handleDraftChange(product._pid, product, field, val);
+                      const isRowLocked = (product.report?.status || "").trim() === "Completed" && !editingRows[product._pid];
+                      const hc = (field, val) => {
+                        if (isRowLocked) return;
+                        handleDraftChange(product._pid, product, field, val);
+                      };
                       const perms = getRecordPermissions(entry, product);
 
                       return (
@@ -1073,6 +1103,7 @@ export default function ProductionMaterialResponse() {
                                   usePortal={true}
                                   placeholder="Select employee"
                                   searchable={true}
+                                  disabled={isRowLocked}
                                   value={draft.workDoneBy}
                                   onChange={(val) => {
                                     const opt = employeeOptions.find(e => e.value === val);
@@ -1179,7 +1210,13 @@ export default function ProductionMaterialResponse() {
                               <input
                                 type="text"
                                 value={draft.materialCost}
-                                onChange={(e) => hc("materialCost", e.target.value)}
+                                inputMode="decimal"
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  if (val === "" || /^\d*\.?\d*$/.test(val)) {
+                                    hc("materialCost", val);
+                                  }
+                                }}
                                 className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium placeholder:text-slate-400 shadow-2xs text-right min-w-[112px]"
                                 placeholder="Cost..."
                               />
@@ -1423,18 +1460,21 @@ export default function ProductionMaterialResponse() {
 
                             {/* 19. Action Save / Edit Button */}
                             <td className="py-[10px] px-[11px] text-center border-b border-slate-300 sticky right-0 bg-white z-20 shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]">
-                              {(draft.validationStatus === "Validated" && draft.verificationStatus === "Verified") ? (
-                                <span className="text-[12px] font-semibold text-emerald-700 bg-emerald-50 px-[8px] py-[3px] rounded border border-emerald-200">
-                                  Completed
-                                </span>
-                              ) : product.status === "Completed" && !editingRows[product._pid] ? (
-                                <button
-                                  type="button"
-                                  onClick={() => setEditingRows(prev => ({ ...prev, [product._pid]: true }))}
-                                  className="inline-flex items-center gap-[4px] px-[11px] py-[6px] rounded-[6px] text-[13px] font-semibold bg-amber-50 text-amber-700 border border-amber-300 hover:bg-amber-100 cursor-pointer transition-all"
-                                >
-                                  <span>Edit</span>
-                                </button>
+                              {(product.report?.status || "").trim() === "Completed" && !editingRows[product._pid] ? (
+                                <div className="inline-flex items-center gap-[6px]">
+                                  <span className="inline-flex items-center gap-[4px] text-[12px] font-semibold text-emerald-700 bg-emerald-50 px-[8px] py-[3px] rounded-full border border-emerald-200">
+                                    <CheckCircle className="w-[12px] h-[12px]" />
+                                    Completed
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingRows(prev => ({ ...prev, [product._pid]: true }))}
+                                    className="inline-flex items-center gap-[4px] px-[10px] py-[4px] rounded-[6px] text-[12px] font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 cursor-pointer shadow-2xs transition-all"
+                                  >
+                                    <Edit3 className="w-[12px] h-[12px]" />
+                                    <span>Edit</span>
+                                  </button>
+                                </div>
                               ) : (
                                 <button
                                   onClick={async () => {

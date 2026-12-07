@@ -152,11 +152,12 @@ exports.saveZoneMapping = async (req, res) => {
     if (users && Array.isArray(users) && users.length > 0) {
       const leadUser = users.find(u => Boolean(u.isDefaultReceiver));
       if (leadUser) {
-        // Enforce only 1 lead per zone
-        await ProductionZoneMapping.updateMany(
-          { zone: trimmedZone, isDefaultReceiver: true },
-          { $set: { isDefaultReceiver: false } }
-        );
+        // Enforce only 1 lead per zone (remove previous lead mapping from this zone)
+        await ProductionZoneMapping.deleteMany({
+          zone: trimmedZone,
+          isDefaultReceiver: true,
+          userId: { $ne: String(leadUser.userId).trim() }
+        });
         await Zone.findOneAndUpdate(
           { name: trimmedZone },
           {
