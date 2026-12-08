@@ -2466,19 +2466,23 @@ export default function ProductionMaterial() {
     });
 
     try {
+      let savedDoc = null;
       if (selectedRow?.id) {
         const res = await axios.put(`${API_URL}/production-material/${selectedRow.id}`, fd);
+        savedDoc = res.data;
         setData(prev => prev.map(d => d.id === selectedRow.id ? { ...res.data, id: res.data._id } : d));
       } else {
         const res = await axios.post(`${API_URL}/production-material`, fd);
+        savedDoc = res.data;
         setData(prev => [{ ...res.data, id: res.data._id }, ...prev]);
       }
-      const hasCrossZone = (payload?.products || []).some((p) => Boolean(p.targetZone));
+      const hasCrossZone = (savedDoc?.products || []).some((p) => Boolean(p.targetZone));
       setZoneScope(hasCrossZone ? "sent" : "same");
       setCurrentPage(1);
       setView("list"); setSelectedRow(null); toast("Registration Saved", "success");
     } catch (err) {
-      toast(err.response?.data?.message || "Save failed", "error");
+      console.error("Save error:", err);
+      toast(err.response?.data?.message || err.message || "Save failed", "error");
     }
   };
 
