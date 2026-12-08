@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import {
   Package, Clock, User, CheckCircle, AlertCircle, X, Eye, Send,
   FileText, Calendar, Hash, Tag, Wrench,
@@ -106,7 +106,21 @@ export default function ProductionMaterialResponse() {
   const [currentUser, setCurrentUser] = useState(null);
   const [infoSelected, setInfoSelected] = useState(null);
   const [filterStatus, setFilterStatus] = useState("All");
-  const [zoneScope, setZoneScope] = useState(location.state?.zoneScope || "same");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const ZONE_PARAM_TO_SCOPE = { same_zone: "same", zone_sent: "sent", zone_received: "received" };
+  const ZONE_SCOPE_TO_PARAM = { same: "same_zone", sent: "zone_sent", received: "zone_received" };
+  const [zoneScope, setZoneScope] = useState(
+    () => ZONE_PARAM_TO_SCOPE[searchParams.get("zone")] || location.state?.zoneScope || "same"
+  );
+
+  useEffect(() => {
+    const paramVal = ZONE_SCOPE_TO_PARAM[zoneScope] || "same_zone";
+    if (searchParams.get("zone") !== paramVal) {
+      const next = new URLSearchParams(searchParams);
+      next.set("zone", paramVal);
+      setSearchParams(next, { replace: true });
+    }
+  }, [zoneScope]);
   const [searchTerm, setSearchTerm] = useState(navFilter);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -242,15 +256,21 @@ export default function ProductionMaterialResponse() {
         (zm) => String(zm.userId) === myId && zm.isDefaultReceiver && (zm.zone || "").trim() === myZone
       )
     );
-    return list.filter(({ product }) => {
-      const targetId = String(product.raisedTo || product.assignedTo || "");
-      if (myId && targetId === myId) return true;
-      const nc = (product.ncType || "").trim().toLowerCase();
-      if ((nc === "external" || nc === "field visit" || nc === "field return") && isMyZoneLead && (product.targetZone || "").trim() === myZone) {
-        return true;
-      }
-      return false;
-    });
+    return list
+      .filter(({ product }) => {
+        const targetId = String(product.raisedTo || product.assignedTo || "");
+        if (myId && targetId === myId) return true;
+        const nc = (product.ncType || "").trim().toLowerCase();
+        if ((nc === "external" || nc === "field visit" || nc === "field return") && isMyZoneLead && (product.targetZone || "").trim() === myZone) {
+          return true;
+        }
+        return false;
+      })
+      .sort((a, b) => {
+        const da = new Date(a.entry.createdAt || a.entry.date || 0).getTime();
+        const db = new Date(b.entry.createdAt || b.entry.date || 0).getTime();
+        return db - da;
+      });
   }, [entries, employees]);
 
   const counts = useMemo(() => {
@@ -437,9 +457,10 @@ export default function ProductionMaterialResponse() {
       (currentUser?.name && (product.raisedToName === currentUser.name || product.assignedToName === currentUser.name)) ||
       isTargetZoneLead
     ));
+    const isMajorNC = (product.ncCategory || "").trim().toLowerCase() === "major";
     const isExternalOrFieldReturn = product.ncType === "External" || product.ncType === "Field Return" || product.ncType === "Field Visit";
-    const canValidate = isExternalOrFieldReturn ? isFinder : (isFinder || isRaisedTo);
-    const canVerify = isExternalOrFieldReturn ? isRaisedTo : (isFinder || isRaisedTo);
+    const canValidate = isMajorNC ? false : (isExternalOrFieldReturn ? isFinder : (isFinder || isRaisedTo));
+    const canVerify = isMajorNC ? false : (isExternalOrFieldReturn ? isRaisedTo : (isFinder || isRaisedTo));
     const canEditGeneral = true;
 
     return { canValidate, canVerify, canEditGeneral };
@@ -1151,6 +1172,7 @@ export default function ProductionMaterialResponse() {
                                   size="sm"
                                   usePortal={true}
                                   placeholder="Select"
+                                  disabled={isRowLocked}
                                   value={draft.fourMCategory}
                                   onChange={(val) => hc("fourMCategory", val)}
                                   options={fourMOptions}
@@ -1257,6 +1279,7 @@ export default function ProductionMaterialResponse() {
                                   size="sm"
                                   usePortal={true}
                                   placeholder="Select"
+                                  disabled={isRowLocked}
                                   value={draft.status}
                                   onChange={(val) => hc("status", val)}
                                   options={STATUS_OPTIONS.map(opt => ({ value: opt, label: opt }))}
@@ -1275,6 +1298,8 @@ export default function ProductionMaterialResponse() {
                               {draft.status === "Completed" ? (
                                 <input
                                   type="date"
+                                  disabled={isRowLocked}
+                                  max={new Date().toISOString().split("T")[0]}
                                   value={toInputDate(draft.completedDate)}
                                   onChange={(e) => hc("completedDate", e.target.value)}
                                   className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium shadow-2xs min-w-[128px]"
@@ -1294,7 +1319,7 @@ export default function ProductionMaterialResponse() {
                                   return (
                                     <div className="inline-flex items-center justify-center gap-[5px]">
                                       <span className={`text-[12px] font-semibold px-[8px] py-[2px] rounded border ${
-                                        draft.verificationStatus === "Verified"
+                                        draft.verificationStatus === "Verified" || draft.verificationStatus === "Approved"
                                           ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                           : draft.verificationStatus === "Rejected"
                                           ? "bg-rose-50 text-rose-700 border-rose-200"
@@ -1371,7 +1396,7 @@ export default function ProductionMaterialResponse() {
                                   return (
                                     <div className="inline-flex items-center justify-center gap-[5px]">
                                       <span className={`text-[12px] font-semibold px-[8px] py-[2px] rounded border ${
-                                        draft.validationStatus === "Validated"
+                                        draft.validationStatus === "Validated" || draft.validationStatus === "Approved"
                                           ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                           : draft.validationStatus === "Rejected"
                                           ? "bg-rose-50 text-rose-700 border-rose-200"
@@ -1448,6 +1473,8 @@ export default function ProductionMaterialResponse() {
                               {(product.status === "Completed" || draft.status === "Completed") ? (
                                 <input
                                   type="date"
+                                  disabled={isRowLocked}
+                                  max={new Date().toISOString().split("T")[0]}
                                   value={toInputDate(draft.closingDate)}
                                   onChange={(e) => hc("closingDate", e.target.value)}
                                   className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium shadow-2xs min-w-[128px]"
@@ -1499,7 +1526,8 @@ export default function ProductionMaterialResponse() {
                                   </button>
                                 </div>
                               ) : (
-                                <button
+                                <div className="inline-flex items-center gap-[5px]">
+                                  <button
                                   onClick={async () => {
                                     await saveRow(entry, product, draft);
                                     setEditingRows(prev => ({ ...prev, [product._pid]: false }));
@@ -1525,6 +1553,25 @@ export default function ProductionMaterialResponse() {
                                     </>
                                   )}
                                 </button>
+                                  {editingRows[product._pid] && (
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setEditingRows(prev => ({ ...prev, [product._pid]: false }));
+                                        setDrafts(prev => {
+                                          const next = { ...prev };
+                                          delete next[product._pid];
+                                          return next;
+                                        });
+                                      }}
+                                      title="Cancel Edit"
+                                      className="inline-flex items-center gap-[3px] px-[9px] py-[6px] rounded-[6px] text-[12px] font-semibold bg-white text-slate-600 border border-slate-300 hover:bg-slate-100 cursor-pointer transition-all"
+                                    >
+                                      <X className="w-[12px] h-[12px]" />
+                                      <span>Cancel</span>
+                                    </button>
+                                  )}
+                                </div>
                               )}
                             </td>
                           </tr>

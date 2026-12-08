@@ -15,14 +15,28 @@ export function usePageTitle() {
     "/serviceMaterial": "Service Material",
     "/serviceMaterialResponse": "Service Material Response",
     "/serviceMaterial/reports": "Service Material Reports",
-    "/productionMaterial": "Production NC",
-    "/productionMaterial/master": "Production Master",
-    "/productionMaterialResponse": "Production NC Response",
-    "/productionMaterial/verification-validation": "Verification & Validation",
-    "/productionMaterial/reports": "Production Material Reports",
+    "/productionNC": "Production NC",
+    "/productionNC/master": "Production Master",
+    "/productionNCResponse": "Production NC Response",
+    "/productionNC/verification-validation": "Verification & Validation",
+    "/productionNC/reports": "Production Material Reports",
     "/masterPage": "Master Access",
     "/troubleshoot": "Troubleshoot"
   };
+
+  if (location.pathname === "/productionNC/verification-validation") {
+    try {
+      const u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}");
+      const isAdmin = u?.role === "Admin" || u?.department === "Admin";
+      const vv = u?.permissions?.verificationValidation;
+      const canVerify = isAdmin || !!(vv?.enabled && vv?.verification);
+      const canValidate = isAdmin || !!(vv?.enabled && vv?.validation);
+      if (canVerify && canValidate) return "Verification & Validation";
+      if (canVerify) return "Verification";
+      if (canValidate) return "Validation";
+    } catch {}
+    return "Verification & Validation";
+  }
 
   return titles[location.pathname] || "Dashboard";
 }

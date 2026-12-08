@@ -13,8 +13,8 @@ import Dashboard from "./modules/dashboard";
 import Customers from "./modules/master/customers";
 import ServiceCall from "./modules/serviceCall/ServiceCall.jsx";
 import ServiceMaterial from "./modules/serviceMaterial/ServiceMaterial.jsx";
-import ProductionMaterial from "./modules/production/ProductionMaterial.jsx";
-import ProductionMaterialResponse from "./modules/production/productionMaterialResponse.jsx";
+import ProductionMaterial from "./modules/production/ProductionNC.jsx";
+import ProductionMaterialResponse from "./modules/production/productionNCResponse.jsx";
 import ProductionMaster from "./modules/production/ProductionMaster.jsx";
 import VerificationValidation from "./modules/production/VerificationValidation.jsx";
 import ServiceMaterialResponse from "./modules/serviceMaterial/serviceMaterialResponse.jsx";
@@ -28,7 +28,7 @@ import ServiceCallEscalations from "./modules/serviceCall/ServiceCallEscalations
 import { NotificationProvider } from "./components/NotificationContext";
 import { SocketProvider } from "./contexts/SocketContext";
 import ServiceMaterialReports from "./modules/serviceMaterial/ServiceMaterialReports.jsx";
-import ProductionMaterialReports from "./modules/production/ProductionMaterialReports.jsx";
+import ProductionMaterialReports from "./modules/production/ProductionNCReports.jsx";
 import ServiceCallReports from "./modules/serviceCall/ServiceCallReports.jsx";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -171,43 +171,43 @@ function MainLayout() {
             }
           />
           <Route
-            path="productionMaterial"
+            path="productionNC"
             element={
               <ProtectedRoute
                 requiredModules={["prodNC", "prodReports"]}
                 requireManagement={true}
-                fallbackToResponse="/productionMaterialResponse"
+                fallbackToResponse="/productionNCResponse"
               >
                 <ProductionMaterial />
               </ProtectedRoute>
             }
           />
           <Route
-            path="productionMaterial/master"
+            path="productionNC/master"
             element={
               <ProtectedRoute
                 requiredModules={["productionMaster", "prodNC"]}
                 requireManagement={true}
-                fallbackToResponse="/productionMaterialResponse"
+                fallbackToResponse="/productionNCResponse"
               >
                 <ProductionMaster />
               </ProtectedRoute>
             }
           />
           <Route
-            path="productionMaterial/reports"
+            path="productionNC/reports"
             element={
               <ProtectedRoute
                 requiredModules={["prodReports"]}
                 requireManagement={true}
-                fallbackToResponse="/productionMaterialResponse"
+                fallbackToResponse="/productionNCResponse"
               >
                 <ProductionMaterialReports />
               </ProtectedRoute>
             }
           />
           <Route
-            path="productionMaterialResponse"
+            path="productionNCResponse"
             element={
               <ProtectedRoute requiredModules={["productionMaterialResponse"]}>
                 <ProductionMaterialResponse />
@@ -215,7 +215,7 @@ function MainLayout() {
             }
           />
           <Route
-            path="productionMaterial/verification-validation"
+            path="productionNC/verification-validation"
             element={
               <ProtectedRoute requiredModules={["verificationValidation"]}>
                 <VerificationValidation />

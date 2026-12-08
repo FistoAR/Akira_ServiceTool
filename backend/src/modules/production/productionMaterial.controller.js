@@ -288,7 +288,8 @@ exports.getAllInwards = async (req, res) => {
     const queryRole = (req.query.role || req.user?.role || '').toLowerCase();
     const queryDept = (req.query.department || req.user?.department || '').toLowerCase();
 
-    const isOverarching = queryRole === 'admin' || queryRole === 'superuser' || queryRole === 'super admin' ||
+    const isOverarching = req.query.forVerificationValidation === 'true' ||
+      queryRole === 'admin' || queryRole === 'superuser' || queryRole === 'super admin' ||
       queryDept.includes('quality') || queryDept.includes('qa') || queryDept.includes('management') || queryDept.includes('admin');
 
     // Admin / Quality with overarching access see all records
@@ -460,10 +461,10 @@ exports.createInward = async (req, res) => {
               priority: "High",
               data: { inwardId: inward._id, productId: prod._pid, refNo: inward.refNoInternal }
             });
-          } else if (prod.ncType === 'External' && prod.targetZone) {
-            // Find default receiver or members of targetZone
+          } else if (['External', 'Field Return', 'Field Visit'].includes((prod.ncType || '').trim()) && prod.targetZone) {
+            // Find default receiver (Zone Lead) or members of targetZone
             const targetMembers = await ProductionZoneMapping.find({ zone: prod.targetZone }).lean();
-            const receiver = targetMembers.find(m => m.isDefaultReceiver || m.roleInZone === 'Manual Testing') || targetMembers[0];
+            const receiver = targetMembers.find(m => m.isDefaultReceiver) || targetMembers[0];
             if (receiver) {
               await notifyUser({
                 recipient: receiver.userId,
@@ -615,7 +616,8 @@ exports.claimProduct = async (req, res) => {
     // Major NC Rule: Verification and Validation must be done by two different Supervisors
     if (product.ncCategory === 'Major') {
       const verifierId = report?.verifiedBy || product.report?.verifiedBy;
-      const validatorId = validatedBy || report?.validatedBy;
+      const validatorId = report?.validatedBy;
+      const validationStatus = report?.validationStatus;
       if (validationStatus && verifierId && validatorId && String(verifierId).trim() === String(validatorId).trim()) {
         return res.status(400).json({
           message: 'For Major NC, Validation must be performed by a different Supervisor than the one who did Verification.'
@@ -650,7 +652,8 @@ exports.updateProductReport = async (req, res) => {
     // Major NC Rule: Verification and Validation must be done by two different Supervisors
     if (product.ncCategory === 'Major') {
       const verifierId = report?.verifiedBy || product.report?.verifiedBy;
-      const validatorId = validatedBy || report?.validatedBy;
+      const validatorId = report?.validatedBy;
+      const validationStatus = report?.validationStatus;
       if (validationStatus && verifierId && validatorId && String(verifierId).trim() === String(validatorId).trim()) {
         return res.status(400).json({
           message: 'For Major NC, Validation must be performed by a different Supervisor than the one who did Verification.'
@@ -658,8 +661,24 @@ exports.updateProductReport = async (req, res) => {
       }
     }
 
-    product.report = report;
-    product.status = report.status || 'Updated';
+    const prevHistory = Array.isArray(product.report?.history) ? product.report.history : [];
+    const newHistoryEntry = {
+      status: report?.status || 'Updated',
+      timestamp: new Date(),
+      updatedBy: report?.workDoneByName || report?.workDoneBy || 'Staff',
+      remarks: report?.correctiveActionDetails || report?.rootCause || '',
+      metadata: {
+        isEdit: Boolean(product.report?.status),
+        delayTime: report?.delayTime,
+        materialCost: report?.materialCost,
+        completedDate: report?.completedDate
+      }
+    };
+    product.report = {
+      ...report,
+      history: [...prevHistory, newHistoryEntry]
+    };
+    product.status = report?.status || 'Updated';
 
     inward.markModified('products');
     await inward.save();
@@ -701,7 +720,8 @@ exports.updateFinalStatus = async (req, res) => {
     // Major NC Rule: Verification and Validation must be done by two different Supervisors
     if (product.ncCategory === 'Major') {
       const verifierId = report?.verifiedBy || product.report?.verifiedBy;
-      const validatorId = validatedBy || report?.validatedBy;
+      const validatorId = report?.validatedBy;
+      const validationStatus = report?.validationStatus;
       if (validationStatus && verifierId && validatorId && String(verifierId).trim() === String(validatorId).trim()) {
         return res.status(400).json({
           message: 'For Major NC, Validation must be performed by a different Supervisor than the one who did Verification.'
@@ -712,7 +732,30 @@ exports.updateFinalStatus = async (req, res) => {
     if (finalStatus !== undefined) product.finalStatus = finalStatus;
     if (finalStatusRemarks !== undefined) product.finalStatusRemarks = finalStatusRemarks;
     if (finalStatusDate !== undefined) product.finalStatusDate = finalStatusDate;
-    if (finalStatusHistory !== undefined) product.finalStatusHistory = finalStatusHistory;
+    if (finalStatusHistory !== undefined) {
+      product.finalStatusHistory = finalStatusHistory;
+    } else {
+      const prevFinalHist = Array.isArray(product.finalStatusHistory) ? product.finalStatusHistory : [];
+      if (verificationStatus !== undefined) {
+        prevFinalHist.push({
+          status: `Verification: ${verificationStatus}`,
+          remarks: verificationRemarks || '',
+          updatedBy: req.body.verifiedByName || req.body.verifiedBy || 'Verifier',
+          timestamp: new Date()
+        });
+      }
+      if (validationStatus !== undefined) {
+        prevFinalHist.push({
+          status: `Validation: ${validationStatus === 'Validated' ? 'Accepted' : validationStatus}`,
+          remarks: validationRemarks || '',
+          updatedBy: validatedByName || validatedBy || 'Validator',
+          timestamp: new Date()
+        });
+      }
+      if (verificationStatus !== undefined || validationStatus !== undefined) {
+        product.finalStatusHistory = prevFinalHist;
+      }
+    }
     if (report !== undefined) product.report = report;
     if (verificationRemarks !== undefined) product.verificationRemarks = verificationRemarks;
     if (validationStatus !== undefined) product.validationStatus = validationStatus;
@@ -743,8 +786,15 @@ exports.updateFinalStatus = async (req, res) => {
       }
       product.status = 'Rework Rejected';
 
-      // Alert the rework technician (assignedTo) or target zone
-      const recipient = product.assignedTo || product.raisedTo;
+      // Alert the rework technician (assignedTo / raisedTo) or target zone lead
+      let recipient = product.assignedTo || product.raisedTo;
+      if (!recipient && product.targetZone) {
+        const zoneLead = await ProductionZoneMapping.findOne({
+          zone: product.targetZone,
+          isDefaultReceiver: true
+        }).lean();
+        if (zoneLead?.userId) recipient = zoneLead.userId;
+      }
       if (recipient) {
         await notifyUser({
           recipient,

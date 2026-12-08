@@ -87,7 +87,7 @@ const ProductionMaster = () => {
   // -------------------------------------------------------------
   // TAB 2: ASSIGN EMPLOYEES STATE
   // -------------------------------------------------------------
-  const [assignSubTab, setAssignSubTab] = useState("assign"); // "assign" or "view"
+  const [assignSubTab, setAssignSubTab] = useState("view"); // "assign" or "view"
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [uploadModalZone, setUploadModalZone] = useState("");
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -975,7 +975,10 @@ const ProductionMaster = () => {
             </button>
 
             <button
-              onClick={() => setActiveTab("assign")}
+              onClick={() => {
+                setActiveTab("assign");
+                setAssignSubTab("view");
+              }}
               className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
                 activeTab === "assign"
                   ? "bg-blue-600 text-white shadow-xs"
@@ -1400,17 +1403,6 @@ const ProductionMaster = () => {
           <div className="bg-white border-b border-slate-200 px-[24px] py-[10px] flex items-center justify-between">
             <div className="flex items-center bg-slate-100 p-[4px] rounded-[8px] border border-slate-200 shadow-inner">
               <button
-                onClick={() => setAssignSubTab("assign")}
-                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
-                  assignSubTab === "assign"
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
-                }`}
-              >
-                <UserPlus className="w-[14px] h-[14px]" />
-                Assign Employees to Zone & Role
-              </button>
-              <button
                 onClick={() => setAssignSubTab("view")}
                 className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
                   assignSubTab === "view"
@@ -1420,6 +1412,17 @@ const ProductionMaster = () => {
               >
                 <Users className="w-[14px] h-[14px]" />
                 View Zone Leads ({zoneLeadMappings.length})
+              </button>
+              <button
+                onClick={() => setAssignSubTab("assign")}
+                className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold transition-all cursor-pointer ${
+                  assignSubTab === "assign"
+                    ? "bg-blue-600 text-white shadow-xs"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+                }`}
+              >
+                <UserPlus className="w-[14px] h-[14px]" />
+                Assign Lead to Zone
               </button>
             </div>
 
@@ -1498,7 +1501,7 @@ const ProductionMaster = () => {
                               <span>{emp?.name || uid}</span>
                               <X 
                                 className="w-[11px] h-[11px] hover:text-rose-600 cursor-pointer" 
-                                onClick={() => toggleEmployeeSelect(uid)}
+                                onClick={() => setSelectedUserIds(prev => (prev.includes(uid) ? [] : [uid]))}
                               />
                             </span>
                           );
@@ -1524,7 +1527,7 @@ const ProductionMaster = () => {
                     onClick={() => setAssignSubTab("view")}
                     className="w-full py-[7px] rounded-[7px] border border-slate-300 text-slate-600 hover:bg-slate-100 text-[13px] font-medium transition-all"
                   >
-                    View Assigned Staff ({zoneMappings.length})
+                    View Zone Leads ({zoneLeadMappings.length})
                   </button>
                 </div>
               </div>
@@ -1564,13 +1567,6 @@ const ProductionMaster = () => {
                   </div>
 
                   <div className="flex items-center gap-[10px]">
-                    <button
-                      type="button"
-                      onClick={selectAllVisible}
-                      className="px-[13px] py-[6px] rounded-[6px] bg-white border border-slate-300 hover:bg-slate-50 text-blue-700 text-[12px] font-semibold transition-all cursor-pointer shadow-2xs"
-                    >
-                      + Select All Visible ({assignableEmployees.length})
-                    </button>
                     {selectedUserIds.length > 0 && (
                       <button
                         type="button"
@@ -1591,14 +1587,13 @@ const ProductionMaster = () => {
                     </div>
                   ) : (
                     <table className="w-full text-left border-collapse">
-                      <thead className="bg-slate-50 sticky top-0 z-10 border-b border-slate-300 text-[13px] font-bold text-slate-600 uppercase tracking-wider">
+                      <thead className="bg-[#E9EDF7] sticky top-0 z-10 border-b border-slate-300 text-[13px] font-bold text-slate-700 uppercase tracking-wider">
                         <tr>
                           <th className="py-[10px] px-[13px] w-[45px] border-r border-slate-200"></th>
                           <th className="py-[10px] px-[14px] border-r border-slate-200">Employee</th>
                           <th className="py-[10px] px-[14px] border-r border-slate-200">ID</th>
                           <th className="py-[10px] px-[14px] border-r border-slate-200">Department</th>
-                          <th className="py-[10px] px-[14px] border-r border-slate-200">Zone</th>
-                          <th className="py-[10px] px-[14px]">Station Role</th>
+                          <th className="py-[10px] px-[14px]">Zone</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 text-[14px]">
@@ -1610,7 +1605,7 @@ const ProductionMaster = () => {
                           return (
                             <tr
                               key={uid}
-                              onClick={() => toggleEmployeeSelect(uid)}
+                              onClick={() => setSelectedUserIds(prev => (prev.includes(uid) ? [] : [uid]))}
                               className={`cursor-pointer transition-colors ${
                                 isSelected ? "bg-blue-50/70" : "hover:bg-slate-50/80"
                               }`}
@@ -1632,20 +1627,6 @@ const ProductionMaster = () => {
                                   </span>
                                 ) : (
                                   <span className="text-[12px] text-slate-400">Unassigned</span>
-                                )}
-                              </td>
-                              <td className="py-[10px] px-[14px]">
-                                {existingMapping ? (
-                                  <div className="inline-flex items-center gap-[5px]">
-                                    <span className="text-[12px] font-medium px-[8px] py-[2px] rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-                                      {existingMapping.roleInZone || "Manual Testing"}
-                                    </span>
-                                    {existingMapping.isDefaultReceiver && (
-                                      <span title="Designated Intake Lead" className="text-[13px] text-amber-600 font-bold">★</span>
-                                    )}
-                                  </div>
-                                ) : (
-                                  <span className="text-[12px] text-slate-400">—</span>
                                 )}
                               </td>
                             </tr>

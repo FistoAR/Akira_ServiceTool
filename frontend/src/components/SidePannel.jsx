@@ -212,16 +212,16 @@ export default function Sidebar() {
       ].filter(sub => sub.show),
     },
     {
-      path: "/productionMaterial",
+      path: "/productionNC",
       label: "Production Material",
       icon: ProductionIcon,
       show: canManageProductionMaterial,
       subItems: [
-        { path: "/productionMaterial/master", label: "Production Master", show: hasAccess("productionMaster") || hasAccess("prodNC") },
-        { path: "/productionMaterial", label: "Production NC", show: hasAccess("prodNC") },
-        { path: "/productionMaterialResponse", label: "Production Response", show: hasAccess("productionMaterialResponse") },
-        { path: "/productionMaterial/verification-validation", label: "Verification & Validation", show: hasAccess("verificationValidation") },
-        { path: "/productionMaterial/reports", label: "Reports", show: hasAccess("prodReports") },
+        { path: "/productionNC/master", label: "Production Master", show: hasAccess("productionMaster") || hasAccess("prodNC") },
+        { path: "/productionNC", label: "Production NC", show: hasAccess("prodNC") },
+        { path: "/productionNCResponse", label: "Production Response", show: hasAccess("productionMaterialResponse") },
+        { path: "/productionNC/verification-validation", label: "Verification & Validation", show: hasAccess("verificationValidation") },
+        { path: "/productionNC/reports", label: "Reports", show: hasAccess("prodReports") },
       ].filter(sub => sub.show),
     },
     {

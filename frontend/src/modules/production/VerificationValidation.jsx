@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
+import XLSX from "xlsx-js-style";
 import { useNotification } from "../../components/NotificationContext";
 import {
   CheckCircle,
@@ -10,7 +11,15 @@ import {
   ClipboardCheck,
   Loader2,
   X,
+  Eye,
+  Download,
+  Calendar,
+  Filter,
+  RefreshCw,
+  Edit3,
 } from "lucide-react";
+import ProductionDetailsModal from "./ProductionDetailsModal";
+import CustomDropdown from "../../components/CustomDropdown";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
@@ -26,10 +35,20 @@ const VerificationValidation = () => {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [viewMode, setViewMode] = useState("queue"); // "queue" | "reports"
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
+  const [zoneFilter, setZoneFilter] = useState("All");
+  const [showFiltersPanel, setShowFiltersPanel] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const PAGE_SIZE = 10;
 
   // Modal state
   const [selectedItem, setSelectedItem] = useState(null);
+  const [detailsRow, setDetailsRow] = useState(null);
   const [remarks, setRemarks] = useState("");
+  const [decision, setDecision] = useState("Approved");
+  const [decisionDate, setDecisionDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [submitting, setSubmitting] = useState(false);
 
   const loggedInUser = useMemo(() => {
@@ -65,7 +84,9 @@ const VerificationValidation = () => {
   const fetchInwards = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(`${API_URL}/production-material`);
+      const res = await axios.get(`${API_URL}/production-material`, {
+        params: { forVerificationValidation: "true" },
+      });
       setInwards(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.error("Failed to fetch production NCs:", err);
@@ -96,7 +117,10 @@ const VerificationValidation = () => {
 
           items.push({
             inwardId: inward._id,
+            inward,
             refNoInternal: inward.refNoInternal,
+            customerName: inward.customerName,
+            jobOrderNo: inward.jobOrderNo,
             site: inward.site,
             zone: inward.zone,
             product,
@@ -120,6 +144,16 @@ const VerificationValidation = () => {
         return false;
       }
 
+      if (viewMode === "reports") {
+        const compDate = item.product?.report?.completedDate
+          ? new Date(item.product.report.completedDate).toISOString().slice(0, 10)
+          : "";
+        if (dateFrom && (!compDate || compDate < dateFrom)) return false;
+        if (dateTo && (!compDate || compDate > dateTo)) return false;
+        const itemZone = (item.product?.targetZone || item.product?.zone || item.zone || "").trim();
+        if (zoneFilter !== "All" && itemZone !== zoneFilter) return false;
+      }
+
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchRef = (item.refNoInternal || "").toLowerCase().includes(q);
@@ -141,7 +175,55 @@ const VerificationValidation = () => {
 
       return true;
     });
-  }, [completedMajorItems, activeTab, statusFilter, searchQuery]);
+  }, [completedMajorItems, activeTab, statusFilter, searchQuery, viewMode, dateFrom, dateTo, zoneFilter]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeTab, statusFilter, searchQuery, viewMode, dateFrom, dateTo, zoneFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filteredItems.slice(start, start + PAGE_SIZE);
+  }, [filteredItems, safePage]);
+
+  const distinctZones = useMemo(() => {
+    const s = new Set();
+    completedMajorItems.forEach((item) => {
+      const z = (item.product?.targetZone || item.product?.zone || item.zone || "").trim();
+      if (z) s.add(z);
+    });
+    return Array.from(s).sort();
+  }, [completedMajorItems]);
+
+  const handleExportReportsExcel = () => {
+    const rows = filteredItems.map((item, idx) => ({
+      "S.No": idx + 1,
+      "Ref No": item.refNoInternal || "",
+      "Customer": item.customerName || "",
+      "Job Order": item.jobOrderNo || "",
+      "Product": item.product?.productDescription || "",
+      "Serial / ID": item.product?.serialNumber || item.product?.identification || "",
+      "Zone": item.product?.targetZone || item.product?.zone || item.zone || "",
+      "NC Type": item.product?.ncType || "Internal",
+      "NC Category": item.product?.ncCategory || "Major",
+      "Completed By": item.product?.report?.workDoneByName || "",
+      "Completed Date": item.product?.report?.completedDate
+        ? new Date(item.product.report.completedDate).toLocaleDateString()
+        : "",
+      "Verification Status": item.verificationStatus || "Pending",
+      "Verified By": item.product?.report?.verifiedByName || "",
+      "Verification Remarks": item.product?.report?.verificationRemarks || "",
+      "Validation Status": item.validationStatus || "Pending",
+      "Validated By": item.product?.validatedByName || item.product?.report?.validatedByName || "",
+      "Validation Remarks": item.product?.validationRemarks || item.product?.report?.validationRemarks || "",
+    }));
+    const ws = XLSX.utils.json_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "V&V Reports");
+    XLSX.writeFile(wb, `Verification_Validation_Reports_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
 
   const handleOpenModal = (item) => {
     setSelectedItem(item);
@@ -152,6 +234,12 @@ const VerificationValidation = () => {
           item.product?.report?.validationRemarks ||
           "";
     setRemarks(existingRemarks);
+    const existingStatus =
+      activeTab === "verification"
+        ? item.verificationStatus
+        : item.validationStatus;
+    setDecision(existingStatus === "Rejected" ? "Rejected" : "Approved");
+    setDecisionDate(new Date().toISOString().slice(0, 10));
   };
 
   const handleDecision = async (status) => {
@@ -198,29 +286,9 @@ const VerificationValidation = () => {
 
   return (
     <div className="w-full h-full font-sans text-[14px] flex flex-col flex-1 min-h-0 space-y-4">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">
-            {hasBoth
-              ? "Verification & Validation"
-              : canVerify
-              ? "Verification"
-              : "Validation"}
-          </h1>
-          <p className="text-sm text-gray-500">
-            Completed Major Production NC registrations awaiting{" "}
-            {hasBoth
-              ? "verification & validation"
-              : canVerify
-              ? "verification"
-              : "validation"}
-            .
-          </p>
-        </div>
-
-        {/* Tabs only when both permissions are granted */}
-        {hasBoth && (
+      {/* Tabs only when both permissions are granted */}
+      {hasBoth && (
+        <div className="flex items-center justify-start">
           <div className="inline-flex bg-gray-100 p-1 rounded-lg border border-gray-200">
             <button
               type="button"
@@ -247,12 +315,12 @@ const VerificationValidation = () => {
               Validation
             </button>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between bg-white px-[11px] py-[6px] rounded-2xl sm:rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-[1.5px] border-slate-400 shrink-0">
-        <div className="relative flex-1 max-w-md">
+      {/* Search Toolbar + Centered Filter Pills + Right Mode Toggle */}
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white px-[11px] py-[6px] rounded-2xl lg:rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-[1.5px] border-slate-400 shrink-0">
+        <div className="relative w-full lg:w-[280px] shrink-0">
           <Search className="w-[14px] h-[14px] text-slate-400 absolute left-[14px] top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -263,119 +331,219 @@ const VerificationValidation = () => {
           />
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Centered 4 Filter Buttons */}
+        <div className="inline-flex items-center justify-center bg-slate-100/80 p-[4px] rounded-full border border-slate-300 gap-1 mx-auto">
           {["All", "Pending", "Approved", "Rejected"].map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border transition-all cursor-pointer ${
+              className={`px-[14px] py-[5px] text-[13px] font-semibold rounded-full transition-all cursor-pointer ${
                 statusFilter === st
-                  ? "bg-blue-50 text-blue-700 border-blue-300 shadow-2xs"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  ? "bg-[#1a56db] text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-white/70"
               }`}
             >
               {st}
             </button>
           ))}
         </div>
+
+        {/* Right End: Verify/Validate & Reports Toggle */}
+        <div className="inline-flex items-center bg-slate-100 p-[4px] rounded-full border border-slate-300 shrink-0 self-end lg:self-auto">
+          <button
+            type="button"
+            onClick={() => setViewMode("queue")}
+            className={`px-[14px] py-[5px] text-[13px] font-semibold rounded-full transition-all cursor-pointer ${
+              viewMode === "queue"
+                ? "bg-[#1a56db] text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            {hasBoth ? "Verify & Validate" : activeTab === "verification" ? "Verify" : "Validate"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("reports")}
+            className={`px-[14px] py-[5px] text-[13px] font-semibold rounded-full transition-all cursor-pointer ${
+              viewMode === "reports"
+                ? "bg-[#1a56db] text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            Reports
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
+        {viewMode === "reports" ? (
+          <div className="flex flex-wrap items-center gap-2 relative">
+            <div className="flex items-center gap-1.5 bg-white border border-slate-300 rounded-full px-3.5 h-[34px] text-xs shadow-2xs">
+              <span className="text-slate-500 font-medium">From</span>
+              <input
+                type="date"
+                value={dateFrom}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="bg-transparent outline-none text-slate-700 font-semibold cursor-pointer"
+              />
+              <span className="text-slate-400">→</span>
+              <span className="text-slate-500 font-medium">To</span>
+              <input
+                type="date"
+                value={dateTo}
+                min={dateFrom || undefined}
+                onChange={(e) => setDateTo(e.target.value)}
+                className="bg-transparent outline-none text-slate-700 font-semibold cursor-pointer"
+              />
+            </div>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setShowFiltersPanel((p) => !p)}
+                className={`inline-flex items-center gap-1.5 px-3.5 h-[34px] rounded-full border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+                  showFiltersPanel || zoneFilter !== "All"
+                    ? "bg-blue-50 text-blue-700 border-blue-300"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                }`}
+              >
+                <Filter className="w-3.5 h-3.5" />
+                <span>Filters</span>
+              </button>
+              {showFiltersPanel && (
+                <div className="absolute left-0 top-full mt-1.5 w-[220px] bg-white border border-slate-200 rounded-xl shadow-lg p-3 z-30 space-y-2">
+                  <div className="text-[11px] font-bold uppercase text-slate-500">Zone</div>
+                  <CustomDropdown
+                    value={zoneFilter}
+                    onChange={(val) => setZoneFilter(val)}
+                    options={[{ value: "All", label: "All Zones" }, ...distinctZones.map((z) => ({ value: z, label: z }))]}
+                    size="sm"
+                    triggerClassName="!h-[32px] !rounded-lg !text-xs !font-semibold !border-slate-300 !bg-white"
+                  />
+                  {(dateFrom || dateTo || zoneFilter !== "All") && (
+                    <button
+                      type="button"
+                      onClick={() => { setDateFrom(""); setDateTo(""); setZoneFilter("All"); setShowFiltersPanel(false); }}
+                      className="w-full py-1 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 cursor-pointer"
+                    >
+                      Clear All Filters
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleExportReportsExcel}
+              disabled={filteredItems.length === 0}
+              className="inline-flex items-center gap-1.5 px-4 h-[34px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-full text-xs font-semibold shadow-xs cursor-pointer disabled:opacity-40"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export Excel
+            </button>
+
+            <button
+              type="button"
+              onClick={fetchInwards}
+              title="Refresh"
+              className="w-[34px] h-[34px] flex items-center justify-center rounded-full bg-white border border-slate-300 text-slate-600 hover:text-blue-600 hover:bg-slate-50 shadow-2xs cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+            </button>
+          </div>
+        ) : (
+          <div />
+        )}
+        <div className="text-xs font-medium text-slate-500">
+          Showing <span className="font-bold text-slate-800 mx-1">{filteredItems.length}</span> entries
+        </div>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden flex-1 min-h-0 flex flex-col">
+      <div className="bg-white rounded-[8px] border border-slate-300 shadow-2xs overflow-hidden flex-1 min-h-0 flex flex-col">
         {loading ? (
-          <div className="flex items-center justify-center py-16 text-gray-500 gap-2">
-            <Loader2 className="w-5 h-5 animate-spin" />
-            <span className="text-sm">Loading Major NC records...</span>
+          <div className="p-4 space-y-3 animate-pulse">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="flex items-center gap-4 py-3 border-b border-slate-200 last:border-b-0">
+                <div className="w-8 h-4 bg-slate-200 rounded" />
+                <div className="w-32 h-4 bg-slate-200 rounded" />
+                <div className="flex-1 h-4 bg-slate-200 rounded" />
+                <div className="w-24 h-4 bg-slate-200 rounded" />
+                <div className="w-20 h-6 bg-slate-200 rounded-full" />
+                <div className="w-20 h-7 bg-slate-200 rounded-lg" />
+              </div>
+            ))}
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="py-16 text-center text-gray-500 text-sm">
             No completed Major Production NC records found.
           </div>
-        ) : (
-          <div className="overflow-x-auto">
+        ) : viewMode === "reports" ? (
+          <div className="overflow-x-auto flex-1">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-600 uppercase tracking-wider">
-                  <th className="py-3 px-4">Ref No</th>
-                  <th className="py-3 px-4">Product / Serial</th>
-                  <th className="py-3 px-4">NC Category</th>
-                  <th className="py-3 px-4">Completed By</th>
-                  <th className="py-3 px-4">Completed Date</th>
-                  <th className="py-3 px-4">
-                    {activeTab === "verification"
-                      ? "Verification Status"
-                      : "Validation Status"}
-                  </th>
-                  <th className="py-3 px-4 text-right">Action</th>
+                <tr className="bg-[#E9EDF7] border-b border-slate-300 text-[12px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="py-2.5 px-3 text-center border-r border-slate-300 w-[56px]">S.No</th>
+                  <th className="py-2.5 px-4 border-r border-slate-300">Ref / Customer</th>
+                  <th className="py-2.5 px-4 border-r border-slate-300">Product / Serial</th>
+                  <th className="py-2.5 px-4 border-r border-slate-300">Verification</th>
+                  <th className="py-2.5 px-4 border-r border-slate-300">Verification Remarks</th>
+                  <th className="py-2.5 px-4 border-r border-slate-300">Validation</th>
+                  <th className="py-2.5 px-4 border-r border-slate-300">Validation Remarks</th>
+                  <th className="py-2.5 px-4 text-center">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 text-sm">
-                {filteredItems.map((item) => {
-                  const status =
-                    activeTab === "verification"
-                      ? item.verificationStatus
-                      : item.validationStatus;
-                  const badgeClass =
-                    STATUS_BADGE[status] || STATUS_BADGE.Pending;
-
+              <tbody className="divide-y divide-slate-200 text-sm">
+                {paginatedItems.map((item, idx) => {
+                  const vStatus = item.verificationStatus || "Pending";
+                  const valStatus = item.validationStatus || "Pending";
                   return (
-                    <tr
-                      key={`${item.inwardId}-${item.product._id}`}
-                      className="hover:bg-gray-50/70 transition-colors"
-                    >
-                      <td className="py-3 px-4 font-semibold text-gray-900 whitespace-nowrap">
-                        {item.refNoInternal}
-                      </td>
-                      <td className="py-3 px-4">
-                        <div className="font-medium text-gray-900">
-                          {item.product.productDescription || "—"}
-                        </div>
-                        <div className="text-xs text-gray-500">
-                          S/N:{" "}
-                          {item.product.serialNumber ||
-                            item.product.identification ||
-                            "—"}
-                        </div>
-                      </td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
-                          {item.product.ncCategory || "Major"}
+                    <tr key={`rep-${item.inwardId}-${item.product._id}`} className="hover:bg-blue-50/30 transition-colors">
+                      <td className="py-3 px-3 text-center border-r border-b border-slate-300">
+                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 text-xs font-semibold text-gray-600">
+                          {idx + 1}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-gray-700">
-                        {item.product.report?.workDoneByName || "—"}
+                      <td className="py-3 px-4 whitespace-nowrap border-r border-b border-slate-300">
+                        <div className="font-semibold text-gray-900">{item.refNoInternal}</div>
+                        <div className="text-xs text-gray-500 truncate max-w-[180px]">{item.customerName || "—"}</div>
                       </td>
-                      <td className="py-3 px-4 text-gray-600 whitespace-nowrap">
-                        {item.product.report?.completedDate
-                          ? new Date(
-                              item.product.report.completedDate
-                            ).toLocaleDateString()
-                          : "—"}
+                      <td className="py-3 px-4 border-r border-b border-slate-300">
+                        <div className="font-medium text-gray-900">{item.product.productDescription || "—"}</div>
+                        <div className="text-xs text-gray-500">S/N: {item.product.serialNumber || item.product.identification || "—"}</div>
                       </td>
-                      <td className="py-3 px-4">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}`}
-                        >
-                          {status === "Approved" && (
-                            <CheckCircle className="w-3.5 h-3.5" />
-                          )}
-                          {status === "Rejected" && (
-                            <XCircle className="w-3.5 h-3.5" />
-                          )}
-                          {status === "Pending" && (
-                            <Clock className="w-3.5 h-3.5" />
-                          )}
-                          {status}
+                      <td className="py-3 px-4 border-r border-b border-slate-300">
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[vStatus] || STATUS_BADGE.Pending}`}>
+                          {vStatus}
                         </span>
+                        <div className="text-[11px] text-gray-500 mt-1">
+                          {item.product.report?.verifiedByName || "—"}
+                        </div>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3 px-4 text-xs text-gray-700 border-r border-b border-slate-300 max-w-[200px]">
+                        {item.product.report?.verificationRemarks || "—"}
+                      </td>
+                      <td className="py-3 px-4 border-r border-b border-slate-300">
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[valStatus] || STATUS_BADGE.Pending}`}>
+                          {valStatus}
+                        </span>
+                        <div className="text-[11px] text-gray-500 mt-1">
+                          {item.product.validatedByName || item.product.report?.validatedByName || "—"}
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-xs text-gray-700 border-r border-b border-slate-300 max-w-[200px]">
+                        {item.product.validationRemarks || item.product.report?.validationRemarks || "—"}
+                      </td>
+                      <td className="py-3 px-4 text-center border-b border-slate-300">
                         <button
                           type="button"
-                          onClick={() => handleOpenModal(item)}
-                          className="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer"
+                          onClick={() => setDetailsRow(item.inward)}
+                          title="View Details & History"
+                          className="p-1.5 rounded-full bg-white text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-slate-300 transition-colors cursor-pointer"
                         >
-                          Review
+                          <Eye className="w-4 h-4" />
                         </button>
                       </td>
                     </tr>
@@ -384,88 +552,365 @@ const VerificationValidation = () => {
               </tbody>
             </table>
           </div>
+        ) : (
+          <div className="overflow-x-auto flex-1">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#E9EDF7] sticky top-0 z-20">
+                <tr className="border-b border-slate-300 text-[12px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300 w-[64px]">S. No</th>
+                  <th colSpan={9} className="py-1.5 px-3 text-center border-r border-b border-slate-300">Product Manifest Details</th>
+                  <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Verification</th>
+                  <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Validation</th>
+                  <th rowSpan={2} className="py-2 px-3 text-center">Actions</th>
+                </tr>
+                <tr className="border-b border-slate-300 text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th className="py-1.5 px-3 border-r border-slate-300">Item Code</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">Description</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">Segment</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">NC Type</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">Detection Stage</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">Problem Description</th>
+                  <th className="py-1.5 px-3 text-center border-r border-slate-300">Qty</th>
+                  <th className="py-1.5 px-3 text-center border-r border-slate-300">Repeat</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">Serial/Batch</th>
+                </tr>
+              </thead>
+              <tbody className="text-[13px]">
+                {Object.entries(
+                  paginatedItems.reduce((acc, item) => {
+                    const cust = item.customerName || "Unknown Customer";
+                    if (!acc[cust]) acc[cust] = [];
+                    acc[cust].push(item);
+                    return acc;
+                  }, {})
+                ).map(([custName, custItems]) => {
+                  const byInward = custItems.reduce((acc, item) => {
+                    if (!acc[item.inwardId]) acc[item.inwardId] = { inward: item.inward, items: [] };
+                    acc[item.inwardId].items.push(item);
+                    return acc;
+                  }, {});
+                  const orderEntries = Object.values(byInward);
+
+                  return (
+                    <React.Fragment key={custName}>
+                      {/* Customer Group Header */}
+                      <tr className="bg-slate-50/90 border-b border-slate-300">
+                        <td colSpan={13} className="py-2 px-4">
+                          <div className="flex items-center justify-between">
+                            <span className="font-bold text-blue-700 text-[13px]">{custName}</span>
+                            <span className="text-[11px] font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-300">
+                              {orderEntries.length} {orderEntries.length === 1 ? "order" : "orders"}
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+
+                      {orderEntries.map(({ inward, items }, oIdx) => (
+                        <React.Fragment key={inward._id}>
+                          {/* Registration / JO Row */}
+                          <tr className="bg-white border-b border-slate-300">
+                            <td className="py-2 px-3 text-center font-semibold text-slate-700 border-r border-slate-300">
+                              {oIdx + 1}
+                            </td>
+                            <td colSpan={11} className="py-2 px-3 border-r border-slate-300">
+                              <div className="flex flex-wrap items-center gap-3 text-[12px]">
+                                <span className="font-semibold text-rose-700">
+                                  {inward.date ? new Date(inward.date).toLocaleDateString("en-GB").replace(/\//g, "-") : "—"}
+                                </span>
+                                <span className="text-slate-500 font-medium">
+                                  JO:{" "}
+                                  <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-200">
+                                    {inward.jobOrderNo || "—"}
+                                  </span>
+                                </span>
+                                <span className="text-slate-500 font-mono text-[11px]">
+                                  Ref: {inward.refNoInternal}
+                                </span>
+                              </div>
+                            </td>
+                            <td className="py-2 px-3 text-center">
+                              <button
+                                type="button"
+                                onClick={() => setDetailsRow(inward)}
+                                title="View Details & History"
+                                className="p-1.5 rounded-full bg-white text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-slate-300 transition-colors cursor-pointer"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                              </button>
+                            </td>
+                          </tr>
+
+                          {/* Product Manifest Rows */}
+                          {items.map((item, pIdx) => {
+                            const p = item.product;
+                            const vStatus = item.verificationStatus || "Pending";
+                            const valStatus = item.validationStatus || "Pending";
+                            return (
+                              <tr key={`${item.inwardId}-${p._id}`} className="hover:bg-blue-50/30 transition-colors border-b border-slate-300 bg-white">
+                                <td className="py-2.5 px-3 text-center text-xs font-medium text-slate-500 border-r border-slate-300">
+                                  {oIdx + 1}.{pIdx + 1}
+                                </td>
+                                <td className="py-2.5 px-3 font-mono text-xs text-slate-700 border-r border-slate-300 whitespace-nowrap">
+                                  {p.productCode || "—"}
+                                </td>
+                                <td className="py-2.5 px-3 font-medium text-slate-900 border-r border-slate-300">
+                                  {p.productDescription || "—"}
+                                </td>
+                                <td className="py-2.5 px-3 text-slate-700 border-r border-slate-300">
+                                  {p.segment || p.productSegment || "—"}
+                                </td>
+                                <td className="py-2.5 px-3 text-center border-r border-slate-300">
+                                  <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                    {p.ncType || "Internal"}
+                                  </span>
+                                  <div className="mt-1">
+                                    <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                                      {p.ncCategory || "Major"}
+                                    </span>
+                                  </div>
+                                </td>
+                                <td className="py-2.5 px-3 text-center text-slate-700 border-r border-slate-300">
+                                  {p.stage || p.detectionStage || "—"}
+                                </td>
+                                <td className="py-2.5 px-3 text-slate-700 border-r border-slate-300 max-w-[220px]">
+                                  {p.problemDescription || p.problem || "—"}
+                                </td>
+                                <td className="py-2.5 px-3 text-center font-semibold text-slate-800 border-r border-slate-300">
+                                  {p.qty ?? "—"}
+                                </td>
+                                <td className="py-2.5 px-3 text-center text-slate-700 border-r border-slate-300">
+                                  {p.repeatCount ?? 0}
+                                </td>
+                                <td className="py-2.5 px-3 font-mono text-xs text-slate-700 border-r border-slate-300">
+                                  {p.serialNumber || p.identification || "—"}
+                                </td>
+                                <td className="py-2.5 px-3 text-center border-r border-slate-300">
+                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[vStatus] || STATUS_BADGE.Pending}`}>
+                                    {vStatus}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 text-center border-r border-slate-300">
+                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[valStatus] || STATUS_BADGE.Pending}`}>
+                                    {valStatus}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 text-center">
+                                  <div className="inline-flex items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => setDetailsRow(inward)}
+                                      title="View Details & History"
+                                      className="p-1.5 rounded-full bg-white text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-slate-300 transition-colors cursor-pointer"
+                                    >
+                                      <Eye className="w-3.5 h-3.5" />
+                                    </button>
+                                    {(() => {
+                                      const currentTabStatus = activeTab === "verification" ? vStatus : valStatus;
+                                      if (currentTabStatus === "Approved") {
+                                        return (
+                                          <button
+                                            type="button"
+                                            onClick={() => handleOpenModal(item)}
+                                            className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors cursor-pointer shadow-2xs"
+                                          >
+                                            <Edit3 className="w-3.5 h-3.5" />
+                                            Edit
+                                          </button>
+                                        );
+                                      }
+                                      return (
+                                        <button
+                                          type="button"
+                                          onClick={() => handleOpenModal(item)}
+                                          className="px-3 py-1 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer"
+                                        >
+                                          Review
+                                        </button>
+                                      );
+                                    })()}
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </React.Fragment>
+                      ))}
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* Pagination Footer */}
+        {!loading && filteredItems.length > 0 && (
+          <div className="bg-slate-50 border-t border-slate-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 font-medium shrink-0">
+            <span>
+              Showing {(safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, filteredItems.length)} of {filteredItems.length} entries
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={safePage <= 1}
+                className="px-3 py-1 rounded-[6px] border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+              >
+                Prev
+              </button>
+              <span className="px-1 font-semibold text-slate-700">
+                Page {safePage} / {totalPages}
+              </span>
+              <button
+                type="button"
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={safePage >= totalPages}
+                className="px-3 py-1 rounded-[6px] border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+          </div>
         )}
       </div>
 
       {/* Review & Approval Modal */}
       {selectedItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden border border-gray-200">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-              <div>
-                <h2 className="text-base font-bold text-gray-900">
-                  {activeTab === "verification"
-                    ? "Verification Approval"
-                    : "Validation Approval"}
-                </h2>
-                <p className="text-xs text-gray-500">
-                  Ref: {selectedItem.refNoInternal} •{" "}
-                  {selectedItem.product.productDescription}
-                </p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-[16px] shadow-2xl max-w-[460px] w-full overflow-hidden border border-slate-200">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  {activeTab === "verification" ? (
+                    <ShieldCheck className="w-5 h-5" />
+                  ) : (
+                    <ClipboardCheck className="w-5 h-5" />
+                  )}
+                </div>
+                <div>
+                  <h2 className="text-[15px] font-bold text-slate-900">
+                    {activeTab === "verification" ? "Verification" : "Validation"}
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Accept or reject {activeTab} with remarks
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                className="p-1 text-gray-400 hover:text-gray-600 rounded-lg cursor-pointer"
+                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full cursor-pointer transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-5 space-y-4 text-sm">
-              <div className="grid grid-cols-2 gap-3 bg-gray-50 p-3 rounded-xl border border-gray-100">
-                <div>
-                  <span className="text-xs text-gray-500 block">
-                    Root Cause
-                  </span>
-                  <span className="font-medium text-gray-900">
-                    {selectedItem.product.report?.rootCause || "—"}
-                  </span>
+              <div className="bg-slate-50/70 p-3.5 rounded-[10px] border border-slate-200 space-y-1.5 text-[13px]">
+                <div className="flex items-start gap-2">
+                  <span className="w-24 shrink-0 font-semibold text-rose-900">Product</span>
+                  <span className="text-slate-500">:</span>
+                  <span className="font-semibold text-slate-900">{selectedItem.product.productDescription || "—"}</span>
                 </div>
-                <div>
-                  <span className="text-xs text-gray-500 block">
-                    Corrective Action
-                  </span>
-                  <span className="font-medium text-gray-900">
-                    {selectedItem.product.report?.correctiveAction || "—"}
-                  </span>
+                <div className="flex items-start gap-2">
+                  <span className="w-24 shrink-0 font-semibold text-rose-900">S/N</span>
+                  <span className="text-slate-500">:</span>
+                  <span className="font-mono text-slate-800">{selectedItem.product.serialNumber || selectedItem.product.identification || "—"}</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <span className="w-24 shrink-0 font-semibold text-rose-900">Job Order</span>
+                  <span className="text-slate-500">:</span>
+                  <span className="font-semibold text-blue-600">{selectedItem.jobOrderNo || "—"}</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
-                  Remarks
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  {activeTab === "verification" ? "Verified Date" : "Validated Date"}
+                </label>
+                <input
+                  type="date"
+                  value={decisionDate}
+                  max={new Date().toISOString().slice(0, 10)}
+                  onChange={(e) => setDecisionDate(e.target.value)}
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Decision <span className="text-rose-500">*</span>
+                </label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setDecision("Approved")}
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                      decision === "Approved"
+                        ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+                        : "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                    }`}
+                  >
+                    ✓ Accept
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDecision("Rejected")}
+                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                      decision === "Rejected"
+                        ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+                        : "bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100"
+                    }`}
+                  >
+                    ✕ Reject
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Remarks (optional)
                 </label>
                 <textarea
                   rows={3}
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
-                  placeholder="Enter verification / validation remarks..."
-                  className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  placeholder={`Enter ${activeTab} remarks...`}
+                  className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 px-5 py-3.5 bg-gray-50 border-t border-gray-100">
+            <div className="flex items-center justify-end gap-2.5 px-5 py-3.5 bg-slate-50 border-t border-slate-200">
               <button
                 type="button"
                 disabled={submitting}
-                onClick={() => handleDecision("Rejected")}
-                className="px-4 py-2 text-xs font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                onClick={() => setSelectedItem(null)}
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-full transition-colors cursor-pointer disabled:opacity-50"
               >
-                Reject
+                Cancel
               </button>
               <button
                 type="button"
                 disabled={submitting}
-                onClick={() => handleDecision("Approved")}
-                className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                onClick={() => handleDecision(decision)}
+                className="px-5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-full transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
               >
-                {submitting ? "Saving..." : "Approve"}
+                {submitting
+                  ? "Saving..."
+                  : activeTab === "verification"
+                  ? "Save Verification"
+                  : "Save Validation"}
               </button>
             </div>
           </div>
         </div>
+      )}
+      {detailsRow && (
+        <ProductionDetailsModal
+          entry={detailsRow}
+          onClose={() => setDetailsRow(null)}
+        />
       )}
     </div>
   );

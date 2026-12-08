@@ -1,7 +1,7 @@
 // @ts-nocheck
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactDOM from "react-dom";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search, X, Trash2, Save, ArrowLeft, ArrowRight, Plus, User, Package, ChevronDown,
   ChevronUp, Eye, Target, ClipboardList, Edit3, Clock, History, FileText, AlertCircle, CheckCircle, Wrench,
@@ -2473,6 +2473,9 @@ export default function ProductionMaterial() {
         const res = await axios.post(`${API_URL}/production-material`, fd);
         setData(prev => [{ ...res.data, id: res.data._id }, ...prev]);
       }
+      const hasCrossZone = (payload?.products || []).some((p) => Boolean(p.targetZone));
+      setZoneScope(hasCrossZone ? "sent" : "same");
+      setCurrentPage(1);
       setView("list"); setSelectedRow(null); toast("Registration Saved", "success");
     } catch (err) {
       toast("Save failed", "error");
@@ -2497,7 +2500,19 @@ export default function ProductionMaterial() {
     return Array.from(set);
   }, [data]);
 
-  const [zoneScope, setZoneScope] = useState("same");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const ZONE_PARAM_TO_SCOPE = { same_zone: "same", zone_sent: "sent", zone_received: "received" };
+  const ZONE_SCOPE_TO_PARAM = { same: "same_zone", sent: "zone_sent", received: "zone_received" };
+  const [zoneScope, setZoneScope] = useState(() => ZONE_PARAM_TO_SCOPE[searchParams.get("zone")] || "same");
+
+  useEffect(() => {
+    const paramVal = ZONE_SCOPE_TO_PARAM[zoneScope] || "same_zone";
+    if (searchParams.get("zone") !== paramVal) {
+      const next = new URLSearchParams(searchParams);
+      next.set("zone", paramVal);
+      setSearchParams(next, { replace: true });
+    }
+  }, [zoneScope]);
   const [allocateModal, setAllocateModal] = useState(null);
   const [zoneMappings, setZoneMappings] = useState([]);
 
@@ -3272,7 +3287,6 @@ export default function ProductionMaterial() {
                               // 2. If External or Field Return: current user is the raisedTo person
                               const isProdReportPutable = (p) => {
                                 const nc = (p.ncType || "Internal").trim();
-                                if (isCurrentUserAdmin) return true;
                                 if (nc === "Internal") {
                                   return isRowRegisteredByMe;
                                 }
@@ -3437,7 +3451,7 @@ export default function ProductionMaterial() {
                                         })() && (
                                           <button
                                             type="button"
-                                            onClick={() => navigate("/productionMaterialResponse", { state: { filterTerm: row.refNoInternal || row.jobOrderNo || "", zoneScope } })}
+                                            onClick={() => navigate("/productionNCResponse", { state: { filterTerm: row.refNoInternal || row.jobOrderNo || "", zoneScope } })}
                                             title="Open Production Response"
                                             className="w-[27px] h-[27px] flex items-center justify-center bg-indigo-50 hover:bg-indigo-100 text-indigo-700 hover:text-indigo-800 border border-indigo-200 hover:border-indigo-400 rounded-full shadow-2xs cursor-pointer transition-all"
                                           >
@@ -3524,7 +3538,10 @@ export default function ProductionMaterial() {
                                       // External / Field Visit / Field Return:
                                       //   - Verification enabled for the Raised To person (or Admin)
                                       //   - Validation enabled for the Creator / Registered person (or Admin)
-                                      const canPerformVerify = isInternalNC
+                                      const isMajorNC = (prod.ncCategory || "").trim().toLowerCase() === "major";
+                                      const canPerformVerify = isMajorNC
+                                        ? false
+                                        : isInternalNC
                                         ? (isCreatorOrAdmin || isRaisedToPerson)
                                         : (isRaisedToPerson || isCurrentUserAdmin);
 
@@ -3540,10 +3557,12 @@ export default function ProductionMaterial() {
                                           zoneMappings.some(m => String(m.userId) === _uidVal && m.isDefaultReceiver && (m.zone || "").trim() === prod.targetZone.trim())
                                         )
                                       );
-                                      const canPerformZoneLevel1 = !isInternalNC && Boolean(prod.targetZone) && isVerifiedAccepted && !isZoneLevel1Done && (isZoneLeadForTarget || isCurrentUserAdmin);
-                                      const canPerformValidate = isInternalNC
+                                      const canPerformZoneLevel1 = zoneScope !== "received" && !isInternalNC && Boolean(prod.targetZone) && isVerifiedAccepted && !isZoneLevel1Done && (isZoneLeadForTarget || isCurrentUserAdmin);
+                                      const canPerformValidate = isMajorNC
+                                        ? false
+                                        : isInternalNC
                                         ? (isCreatorOrAdmin || isRaisedToPerson)
-                                        : (isCreatorOrAdmin && isVerifiedAccepted && isZoneLevel1Done);
+                                        : (isCreatorOrAdmin && isVerifiedAccepted);
 
                                       const hasVerifyRemarks = Boolean(prod.verificationRemarks || prod.report?.verificationRemarks);
                                       const verifyText = prod.verificationRemarks || prod.report?.verificationRemarks || "";
@@ -3623,6 +3642,24 @@ export default function ProductionMaterial() {
                                             >
                                               {prod.ncType || "Internal"}
                                             </span>
+                                            {prod.ncCategory && (
+                                              <div className="mt-[4px]">
+                                                <span className={`inline-block px-[7px] py-[1px] rounded-full text-[11px] font-semibold border ${
+                                                  prod.ncCategory.trim().toLowerCase() === "major"
+                                                    ? "bg-rose-50 text-rose-700 border-rose-200"
+                                                    : "bg-slate-100 text-slate-600 border-slate-200"
+                                                }`}>
+                                                  {prod.ncCategory}
+                                                </span>
+                                              </div>
+                                            )}
+                                            {zoneScope === "sent" && prod.targetZone && (
+                                              <div className="mt-[4px]">
+                                                <span className="inline-block px-[7px] py-[1px] rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                                  → {prod.targetZone}
+                                                </span>
+                                              </div>
+                                            )}
                                           </td>
 
                                           {/* Detection Stage */}
@@ -3663,7 +3700,7 @@ export default function ProductionMaterial() {
                                           <td className="px-[11px] py-[9px] border-r border-slate-300 align-middle text-center font-medium">
                                             <div className="inline-flex items-center justify-center gap-[5px]">
                                               <span className={`inline-block px-[9px] py-[2px] rounded-full text-[12px] font-semibold border ${
-                                                (prod.verificationStatus || prod.report?.verificationStatus) === "Verified"
+                                                (prod.verificationStatus || prod.report?.verificationStatus) === "Verified" || (prod.verificationStatus || prod.report?.verificationStatus) === "Approved"
                                                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                                   : (prod.verificationStatus || prod.report?.verificationStatus) === "Rejected"
                                                   ? "bg-rose-50 text-rose-700 border-rose-200"
@@ -3688,7 +3725,7 @@ export default function ProductionMaterial() {
                                             {isInternalNC ? (
                                               <div className="inline-flex items-center justify-center gap-[5px]">
                                                 <span className={`inline-block px-[9px] py-[2px] rounded-full text-[12px] font-semibold border ${
-                                                  valStatus === "Validated"
+                                                  valStatus === "Validated" || valStatus === "Approved"
                                                     ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                                     : valStatus === "Rejected"
                                                     ? "bg-rose-50 text-rose-700 border-rose-200"
@@ -3724,13 +3761,13 @@ export default function ProductionMaterial() {
                                                 </button>
                                               </div>
                                             ) : canPerformValidate ? (
-                                              valStatus && valStatus !== "Pending" ? (
+                                              valStatus && valStatus !== "Pending" && !(valStatus === "Rejected" && isVerifiedAccepted && prod.report?.status === "Completed") ? (
                                                 <div className="inline-flex items-center justify-center gap-[5px]">
                                                   <button
                                                     type="button"
                                                     onClick={() => setShowValidation({ row, prod })}
                                                     className={`px-[11px] py-[4px] rounded-full text-[12px] font-semibold border transition-all shadow-2xs cursor-pointer inline-flex items-center gap-[5px] ${
-                                                      valStatus === "Validated"
+                                                      valStatus === "Validated" || valStatus === "Approved"
                                                         ? "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100/70"
                                                         : valStatus === "Rejected"
                                                         ? "bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100/70"
@@ -3742,7 +3779,13 @@ export default function ProductionMaterial() {
                                                     ) : valStatus === "Rejected" ? (
                                                       <X className="w-[12px] h-[12px]" />
                                                     ) : null}
-                                                    <span>{valStatus === "Validated" ? "Accepted" : valStatus}</span>
+                                                    <span>
+                                                      {valStatus === "Validated"
+                                                        ? "Accepted"
+                                                        : valStatus === "Rejected" && isVerifiedAccepted && prod.report?.status === "Completed"
+                                                        ? "Revalidate"
+                                                        : valStatus}
+                                                    </span>
                                                   </button>
                                                   <span className="relative group/valtip inline-flex items-center shrink-0">
                                                     <Info className="w-[14px] h-[14px] text-slate-400 hover:text-blue-600 transition-colors" />
@@ -3762,7 +3805,7 @@ export default function ProductionMaterial() {
                                                   title="Validate (Accept/Reject)"
                                                 >
                                                   <Plus className="w-[12px] h-[12px]" />
-                                                  <span>Validate</span>
+                                                  <span>{valStatus === "Rejected" ? "Revalidate" : "Validate"}</span>
                                                 </button>
                                               )
                                             ) : (!isInternalNC && Boolean(prod.targetZone) && (isZoneLeadForTarget || isCurrentUserAdmin) && prod.zoneValidationStatus && prod.zoneValidationStatus !== "Pending") ? (
@@ -3776,7 +3819,7 @@ export default function ProductionMaterial() {
                                                   }}
                                                   disabled={valStatus === "Validated"}
                                                   className={`px-[11px] py-[4px] rounded-full text-[12px] font-semibold border transition-all shadow-2xs inline-flex items-center gap-[5px] ${
-                                                    valStatus === "Validated" ? "cursor-default" : "cursor-pointer"
+                                                    valStatus === "Validated" || valStatus === "Approved" ? "cursor-default" : "cursor-pointer"
                                                   } ${
                                                     prod.zoneValidationStatus === "Validated"
                                                       ? "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100/70"
@@ -3805,7 +3848,7 @@ export default function ProductionMaterial() {
                                               valStatus ? (
                                                 <div
                                                   className={`inline-flex items-center gap-[5px] px-[11px] py-[3px] rounded-full text-[12px] font-semibold border ${
-                                                    valStatus === "Validated"
+                                                    valStatus === "Validated" || valStatus === "Approved"
                                                       ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                                                       : valStatus === "Rejected"
                                                       ? "bg-rose-50 text-rose-700 border-rose-200"
@@ -3838,34 +3881,11 @@ export default function ProductionMaterial() {
                                             }`}
                                           >
                                             <div className="flex items-center justify-center gap-[6px]">
-                                              {/* Zone Incharge: Allocate to responsible person in target zone (hidden once completed) */}
-                                              {zoneScope === "received" && prod.targetZone && prod.report?.status !== "Completed" && (() => {
-                                                const _ncTypeLower = (prod.ncType || "").trim().toLowerCase();
-                                                if (_ncTypeLower === "external" || _ncTypeLower === "field visit") return null;
-                                                let _u = {};
-                                                try { _u = JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}"); } catch { _u = {}; }
-                                                if ((_u?.zone || "").trim() !== prod.targetZone.trim()) return null;
-                                                const _uidAlloc = String(_u?.userId || _u?._id || "");
-                                                const isMyZoneLead = zoneMappings.some(m => String(m.userId) === _uidAlloc && m.isDefaultReceiver);
-                                                if (!isMyZoneLead && !isCurrentUserAdmin) return null;
-                                                const zoneStaff = (employees || []).filter(e => (e.zone || "").trim() === prod.targetZone.trim());
-                                                return (
-                                                  <button
-                                                    type="button"
-                                                    onClick={() => setAllocateModal({ row, prod, zoneStaff, selectedUid: prod.raisedTo || "", allocatorId: _u?.userId || _u?._id || "" })}
-                                                    className="inline-flex items-center gap-[4px] px-[9px] py-[3px] rounded-[5px] text-[12px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 cursor-pointer transition-all"
-                                                    title="Allocate to Zone Staff"
-                                                  >
-                                                    <UserPlus className="w-[12px] h-[12px]" />
-                                                    <span>{prod.raisedToName ? prod.raisedToName.split(" (")[0] : "Allocate"}</span>
-                                                  </button>
-                                                );
-                                              })()}
                                               {/* Navigate to Production Response — only if raised to current user/zone (or admin) */}
-                                              {isProdReportPutable(prod) && (
+                                              {zoneScope !== "sent" && isProdReportPutable(prod) && (
                                                 <button
                                                   type="button"
-                                                  onClick={() => navigate("/productionMaterialResponse", { state: { filterTerm: prod.serialNumber || prod._pid || row.refNoInternal || "", zoneScope } })}
+                                                  onClick={() => navigate("/productionNCResponse", { state: { filterTerm: prod.serialNumber || prod._pid || row.refNoInternal || "", zoneScope } })}
                                                   className="p-[6px] text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
                                                   title="Open Production Response"
                                                 >

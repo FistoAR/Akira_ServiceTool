@@ -173,7 +173,7 @@ export const ProductionDetailsModal = ({ entry, product, onClose }) => {
     }
   });
 
-  timelineEvents.sort((a, b) => new Date(a.time) - new Date(b.time));
+  timelineEvents.sort((a, b) => new Date(b.time) - new Date(a.time));
 
   return (
     <div className="fixed inset-0 z-[200] bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-[24px] animate-in fade-in duration-200">
