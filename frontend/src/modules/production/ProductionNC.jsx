@@ -2478,7 +2478,7 @@ export default function ProductionMaterial() {
       setCurrentPage(1);
       setView("list"); setSelectedRow(null); toast("Registration Saved", "success");
     } catch (err) {
-      toast("Save failed", "error");
+      toast(err.response?.data?.message || "Save failed", "error");
     }
   };
 
@@ -2490,7 +2490,7 @@ export default function ProductionMaterial() {
       setShowValidation(null);
       toast("Status Updated Successfully", "success");
     } catch (err) {
-      toast("Update failed", "error");
+      toast(err.response?.data?.message || "Update failed", "error");
     }
   };
 
