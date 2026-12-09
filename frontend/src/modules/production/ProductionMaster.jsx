@@ -183,6 +183,9 @@ const ProductionMaster = () => {
 
   // Edit single employee assignment modal
   const [editingAssignment, setEditingAssignment] = useState(null);
+  const [editUserName, setEditUserName] = useState("");
+  const [editUserId, setEditUserId] = useState("");
+  const [editUserEmail, setEditUserEmail] = useState("");
   const [editSelectedZone, setEditSelectedZone] = useState("");
   const [editSelectedRole, setEditSelectedRole] = useState("");
   const [editIsDefaultReceiver, setEditIsDefaultReceiver] = useState(false);
@@ -585,8 +588,9 @@ const ProductionMaster = () => {
       const seenInFile = new Set();
 
       const validated = rows.map((row, idx) => {
-        const uid = String(row.userId || row["Employee ID"] || row["Emp ID"] || row.ID || "").trim();
-        const uname = String(row.userName || row["Employee Name"] || row.Name || uid).trim();
+        const rawUid = String(row.userId || row["Employee ID"] || row["Emp ID"] || row.ID || "").trim();
+        const uname = String(row.userName || row["Employee Name"] || row.Name || rawUid).trim();
+        const uid = rawUid || (uname ? `EMP_${Date.now().toString().slice(-5)}_${idx + 1}` : "");
         const z = String(uploadModalZone || row.zone || row.Zone || targetZone).trim();
         const role = String(row.Stage || row.stage || row.roleInZone || row.Role || row.Station || "Manual Testing").trim();
         const email = String(row.userEmail || row.Email || "").trim();
@@ -596,9 +600,9 @@ const ProductionMaster = () => {
         let reason = "Ready";
         const uidLower = uid.toLowerCase();
 
-        if (!uid) {
+        if (!uid && !uname) {
           status = "error";
-          reason = "Missing Employee ID";
+          reason = "Missing Employee Name";
         } else if (seenInFile.has(uidLower)) {
           status = "duplicate";
           reason = "Duplicate in file";
@@ -833,9 +837,9 @@ const ProductionMaster = () => {
 
     try {
       const payload = {
-        userId: editingAssignment.userId,
-        userName: editingAssignment.userName,
-        userEmail: editingAssignment.userEmail || "",
+        userId: editUserId.trim() || editingAssignment.userId,
+        userName: editUserName.trim() || editingAssignment.userName,
+        userEmail: editUserEmail.trim(),
         department: editingAssignment.department || "",
         zone: editSelectedZone,
         roleInZone: editSelectedRole,
@@ -846,6 +850,9 @@ const ProductionMaster = () => {
 
       const res = await axios.post(`${API_URL}/production-material/zone-mappings`, payload);
       setZoneMappings(prev => prev.map(m => m.userId === editingAssignment.userId ? res.data : m));
+      if (activeTab === "employees") {
+        fetchPaginatedEmployees(employeePage, assignedZoneFilter, assignedSearch);
+      }
       toast("Employee zone assignment updated successfully", "success");
       setEditingAssignment(null);
     } catch (err) {
@@ -1801,6 +1808,9 @@ const ProductionMaster = () => {
                                 <button
                                   onClick={() => {
                                     setEditingAssignment(m);
+                                    setEditUserName(m.userName || "");
+                                    setEditUserId(m.userId || "");
+                                    setEditUserEmail(m.userEmail || "");
                                     setEditSelectedZone(m.zone);
                                     setEditSelectedRole(m.roleInZone || "Manual Testing");
                                     setEditIsDefaultReceiver(Boolean(m.isDefaultReceiver));
@@ -2142,6 +2152,9 @@ const ProductionMaster = () => {
                                         type="button"
                                         onClick={() => {
                                           setEditingAssignment(m);
+                                          setEditUserName(m.userName || "");
+                                          setEditUserId(m.userId || "");
+                                          setEditUserEmail(m.userEmail || "");
                                           setEditSelectedZone(m.zone || "");
                                           setEditSelectedRole(m.roleInZone || "Manual Testing");
                                           setEditIsDefaultReceiver(Boolean(m.isDefaultReceiver));
@@ -2655,12 +2668,38 @@ const ProductionMaster = () => {
             </div>
 
             <form onSubmit={handleSaveEditAssignment} className="p-[22px] space-y-[18px]">
-              <div className="space-y-[5px]">
-                <label className="text-[12px] font-semibold text-slate-500 uppercase">Employee</label>
-                <div className="p-[10px] bg-slate-100 border border-slate-200 rounded-[6px] flex items-center justify-between">
-                  <span className="text-[13px] font-bold text-slate-800">{editingAssignment.userName}</span>
-                  <span className="text-[12px] text-slate-500 font-mono">({editingAssignment.userId})</span>
+              <div className="grid grid-cols-2 gap-[10px]">
+                <div className="space-y-[4px]">
+                  <label className="text-[12px] font-semibold text-slate-700 uppercase">Employee Name</label>
+                  <input
+                    type="text"
+                    value={editUserName}
+                    onChange={(e) => setEditUserName(e.target.value)}
+                    placeholder="Employee Name"
+                    className="w-full px-[12px] py-[8px] bg-white border border-slate-300 rounded-[7px] text-[13px] text-slate-800 outline-none focus:border-blue-500"
+                  />
                 </div>
+                <div className="space-y-[4px]">
+                  <label className="text-[12px] font-semibold text-slate-700 uppercase">Employee ID</label>
+                  <input
+                    type="text"
+                    value={editUserId}
+                    onChange={(e) => setEditUserId(e.target.value)}
+                    placeholder="Employee ID"
+                    className="w-full px-[12px] py-[8px] bg-white border border-slate-300 rounded-[7px] text-[13px] font-mono text-slate-800 outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-[4px]">
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Email</label>
+                <input
+                  type="email"
+                  value={editUserEmail}
+                  onChange={(e) => setEditUserEmail(e.target.value)}
+                  placeholder="Email (optional)"
+                  className="w-full px-[12px] py-[8px] bg-white border border-slate-300 rounded-[7px] text-[13px] text-slate-800 outline-none focus:border-blue-500"
+                />
               </div>
 
               <div className="space-y-[5px]">
@@ -2683,15 +2722,13 @@ const ProductionMaster = () => {
               </div>
 
               <div className="space-y-[5px]">
-                <label className="text-[12px] font-semibold text-slate-700 uppercase">Station / Role In {editSelectedZone || "Zone"}</label>
-                <CustomDropdown
+                <label className="text-[12px] font-semibold text-slate-700 uppercase">Stage</label>
+                <input
+                  type="text"
                   value={editSelectedRole}
-                  onChange={(val) => setEditSelectedRole(val)}
-                  options={rolesForEditModalZone.map(r => ({ value: r, label: r }))}
-                  placeholder="Select Role..."
-                  usePortal={true}
-                  maxHeight="192px"
-                  triggerClassName="!py-[7px] !h-[37px] !rounded-[7px] text-[13px] font-medium"
+                  onChange={(e) => setEditSelectedRole(e.target.value)}
+                  placeholder="Enter Stage..."
+                  className="w-full px-[12px] py-[8px] bg-white border border-slate-300 rounded-[7px] text-[13px] text-slate-800 outline-none focus:border-blue-500"
                 />
               </div>
 

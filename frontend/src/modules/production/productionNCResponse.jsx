@@ -50,6 +50,7 @@ const STATUS_CONFIG = {
 
 const STATUS_OPTIONS = [
   "Pending",
+  "Hold",
   "Completed"
 ];
 
@@ -72,6 +73,7 @@ const STATUS_CHIPS = [
   { label: "All" },
   { label: "Repair in Progress" },
   { label: "Pending" },
+  { label: "Hold" },
   { label: "Not Repairable" },
   { label: "Under Testing" },
   { label: "Completed" },
@@ -306,6 +308,7 @@ export default function ProductionMaterialResponse() {
     const c = { 
       All: scoped.length,
       Pending: 0,
+      Hold: 0,
       Completed: 0,
     };
     scoped.forEach(({ product }) => {
@@ -870,7 +873,7 @@ export default function ProductionMaterialResponse() {
               })()}
             </div>
             <div className="inline-flex items-center p-[4px] bg-slate-100 rounded-full border-[1.5px] border-slate-400 status-pills-track gap-[6px] max-w-full overflow-x-auto min-w-0">
-              {STATUS_CHIPS.filter(({ label }) => ["All", "Pending", "Completed"].includes(label)).map(({ label }) => {
+              {STATUS_CHIPS.filter(({ label }) => ["All", "Pending", "Hold", "Completed"].includes(label)).map(({ label }) => {
                 const isActive = filterStatus === label;
                 const count = counts[label] ?? 0;
                 return (
@@ -1315,7 +1318,7 @@ export default function ProductionMaterialResponse() {
                               {(product.status === "Completed" || draft.status === "Completed") ? (() => {
                                 const bothAccepted = draft.validationStatus === "Validated" && draft.verificationStatus === "Verified";
                                 const isDecided = draft.verificationStatus === "Verified" || draft.verificationStatus === "Rejected";
-                                if (!perms.canVerify || isDecided) {
+                                if (!perms.canVerify || (isDecided && !editingRows[product._pid])) {
                                   return (
                                     <div className="inline-flex items-center justify-center gap-[5px]">
                                       <span className={`text-[12px] font-semibold px-[8px] py-[2px] rounded border ${
@@ -1392,7 +1395,7 @@ export default function ProductionMaterialResponse() {
                               {(product.status === "Completed" || draft.status === "Completed") ? (() => {
                                 const bothAccepted = draft.validationStatus === "Validated" && draft.verificationStatus === "Verified";
                                 const isDecided = draft.validationStatus === "Validated" || draft.validationStatus === "Rejected";
-                                if (!perms.canValidate || isDecided) {
+                                if (!perms.canValidate || (isDecided && !editingRows[product._pid])) {
                                   return (
                                     <div className="inline-flex items-center justify-center gap-[5px]">
                                       <span className={`text-[12px] font-semibold px-[8px] py-[2px] rounded border ${

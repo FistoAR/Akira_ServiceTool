@@ -736,9 +736,9 @@ exports.updateFinalStatus = async (req, res) => {
       product.finalStatusHistory = finalStatusHistory;
     } else {
       const prevFinalHist = Array.isArray(product.finalStatusHistory) ? product.finalStatusHistory : [];
-      if (verificationStatus !== undefined) {
+      if (req.body.verificationStatus !== undefined) {
         prevFinalHist.push({
-          status: `Verification: ${verificationStatus}`,
+          status: `Verification: ${req.body.verificationStatus}`,
           remarks: verificationRemarks || '',
           updatedBy: req.body.verifiedByName || req.body.verifiedBy || 'Verifier',
           timestamp: new Date()
@@ -752,7 +752,7 @@ exports.updateFinalStatus = async (req, res) => {
           timestamp: new Date()
         });
       }
-      if (verificationStatus !== undefined || validationStatus !== undefined) {
+      if (req.body.verificationStatus !== undefined || validationStatus !== undefined) {
         product.finalStatusHistory = prevFinalHist;
       }
     }

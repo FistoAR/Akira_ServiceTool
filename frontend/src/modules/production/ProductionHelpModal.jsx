@@ -15,33 +15,32 @@ const HELP_TABS = [
           "Click '+ New Registration' at the top right.",
           "Enter the Job Order Number and select a Customer.",
           "Add one or more items in the Manifest & Assembly Specs table. Mandatory fields (*) are Detection Stage, Board Type, Problem Type, NC Type, and Problem Description.",
-          "Under 'Route / Raised To', choose 'Staff' to assign within your own zone, or 'Zone' to send the NC to another zone.",
+          "For Internal NCs, it stays in your own zone ('Same Person'); for External, Field Visit, or Field Return NCs, select the Target Zone to route it to.",
           "Click 'Register Inward' to save."
         ]
       },
       {
-        heading: "2. Filtering & Searching",
+        heading: "2. Filtering, Searching & URL Sync",
         points: [
-          "Zone Scope pills: 'Same Zone' (created in your zone for your zone), 'Zone Sent' (created in your zone and sent to another zone), 'Zone Received' (sent to your zone from another zone). The count on each Zone Scope button indicates pending records only.",
+          "Zone Scope pills: 'Same Zone', 'Zone Sent' (shows → Target Zone badge), and 'Zone Received'. Switching tabs updates the URL (?zone=same_zone, ?zone=zone_sent, ?zone=zone_received).",
+          "After saving a registration, the page automatically opens 'Zone Sent' if any item targets another zone, or 'Same Zone' otherwise.",
           "Status pills: 'All', 'Pending', 'Rejected', and 'Completed' — counts update automatically based on your search and date filters.",
           "Use the search box to filter by Customer, Job Order, Ref No, Product, Serial/Batch No, or NC Type."
         ]
       },
       {
-        heading: "3. Zone Allocation & Reallocation",
+        heading: "3. Cross-Zone Handling & Permissions",
         points: [
-          "For 'Zone Received' items, the Zone Lead can allocate the item to a staff member in their zone.",
-          "Once the allocated staff marks the work as Completed, reallocation is locked.",
-          "If you reallocate an item while it is still Pending and the previous staff already entered report details, a warning will appear."
+          "For 'Zone Received' items (External, Field Visit, Field Return), the target Zone Lead handles the report directly via the right-arrow button.",
+          "Once a report/response is submitted, editing the registration is locked.",
+          "Deleting a registration uses a custom confirmation modal with double-verification if response data already exists."
         ]
       },
       {
-        heading: "4. Two-Level Validation (Cross-Zone NCs)",
+        heading: "4. Verification & Validation Rules",
         points: [
-          "After the assigned technician completes the work and it is Verified, cross-zone NCs go through two validation steps:",
-          "Level 1 (Target Zone Lead): Reviews the work and clicks Accept or Reject with date and remarks.",
-          "Level 2 (NC Creator / Raiser): Performs the final validation (Accept or Reject) after Level 1 is done.",
-          "For Same-Zone / Internal NCs, only the creator/raiser or admin validates."
+          "Minor NCs: Verified by the receiving Zone Lead / assigned staff and Validated by the NC Creator / Sender.",
+          "Major NCs (any NC Type): Once Status is Completed, both Verification and Validation are handled by authorized Supervisors in the Verification & Validation page."
         ]
       }
     ]
@@ -56,18 +55,17 @@ const HELP_TABS = [
       {
         heading: "1. Updating Work Details",
         points: [
-          "Find your assigned NC item using the Zone Scope pills, Status pills, Search, or Date filter. The count on each Zone Scope button indicates pending records only.",
-          "Select the 4M Category, enter Root Cause, Action Taken, Delay Time, and Material Cost.",
-          "Change Status to 'Completed' once the repair/rework is finished.",
-          "Note: Closing Date can only be entered after Status is set to 'Completed'."
+          "Find your assigned NC item using the Zone Scope pills (?zone=...), Status pills ('All', 'Pending', 'Hold', 'Completed'), Search, or Date filter.",
+          "Select the 4M Category, enter Root Cause, Corrective Action, Material Change, Delay Time, and Material Cost (numbers & decimals only).",
+          "Status can be set to 'Pending', 'Hold' (pauses work like Pending), or 'Completed' (Completed/Closing Dates are capped at today's date).",
+          "Once Status is 'Completed', the row locks. Click 'Edit' to unlock (or 'Cancel' to discard changes). Reopening a Completed row to Pending/Hold resets Verification & Validation."
         ]
       },
       {
         heading: "2. Verification & Validation",
         points: [
-          "Once Status is Completed, the Verification column shows Accept / Reject buttons for authorized verifiers.",
-          "Click Accept or Reject, choose the Verified Date, add optional remarks, and click Submit.",
-          "After Verification is Accepted, Validation becomes available to the authorized validator."
+          "For Minor NCs: Once Status is Completed, authorized verifiers/validators can Accept or Reject inline (or re-edit when unlocked via 'Edit').",
+          "For Major NCs: Inline Verification & Validation are disabled—Supervisors review them in the Verification & Validation page."
         ]
       },
       {
@@ -93,10 +91,34 @@ const HELP_TABS = [
         ]
       },
       {
-        heading: "2. Zone Mappings (Zone Leads)",
+        heading: "2. Zone Leads & Employee Upload",
         points: [
-          "Assign employees to zones and mark the Default Receiver (Zone Lead) for each zone.",
-          "When an NC is sent to another zone, the Default Receiver / Zone Lead is responsible for allocating it to zone staff and performing Level 1 validation."
+          "Zone Leads: View Zone Leads (10 per page) or use 'Assign Lead to Zone' (1 Lead per zone; assigning a new lead replaces the previous one).",
+          "Employee Tab: Bulk upload employees via Excel (Employee ID and Email are optional; IDs are auto-generated if omitted) and edit Name, ID, Email, Target Zone, or Stage."
+        ]
+      }
+    ]
+  },
+  {
+    id: "vv",
+    label: "Verification & Validation",
+    icon: CheckCircle2,
+    title: "Verification & Validation — How It Works",
+    summary: "Dedicated supervisor review queue and reporting for completed Major Production NC registrations.",
+    sections: [
+      {
+        heading: "1. Verify & Validate Queue",
+        points: [
+          "Displays all completed Major NC items in the Production NC grouped table format (10 per page).",
+          "Filter by 'All', 'Pending', 'Approved', or 'Rejected', or search by Ref No, Product, Serial, or Technician.",
+          "Click 'Review' (or 'Edit' for already Approved items) to Accept or Reject with date and remarks, or click the eye icon to view full details & audit timeline."
+        ]
+      },
+      {
+        heading: "2. Reports Mode",
+        points: [
+          "Switch to 'Reports' on the right end of the toolbar to view Verification & Validation remarks and audit details.",
+          "Filter by Date Range and Zone, and click 'Export Excel' to download the filtered report."
         ]
       }
     ]

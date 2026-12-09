@@ -144,7 +144,12 @@ export const ProductionDetailsModal = ({ entry, product, onClose }) => {
           time: h.timestamp || h.date,
           title: `Technical Update: ${h.status || "Status Change"} (${pName})`,
           by: h.updatedByName || h.updatedBy || prod.report?.workDoneByName || "Technical User",
-          detail: h.remark || "Status updated in technical report",
+          detail: [
+            h.remarks || h.remark,
+            h.metadata?.delayTime ? `Delay: ${h.metadata.delayTime}` : "",
+            h.metadata?.materialCost ? `Cost: ${h.metadata.materialCost}` : "",
+            h.metadata?.completedDate ? `Completed: ${String(h.metadata.completedDate).slice(0, 10)}` : "",
+          ].filter(Boolean).join(" • ") || "Status updated in technical report",
           type: "status"
         });
       });
