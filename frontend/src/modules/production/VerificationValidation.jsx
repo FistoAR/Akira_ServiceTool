@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import XLSX from "xlsx-js-style";
 import { useNotification } from "../../components/NotificationContext";
+import { isSupervisorFlow } from "./ncCategoryConfig";
 import {
   CheckCircle,
   XCircle,
@@ -17,6 +18,11 @@ import {
   Filter,
   RefreshCw,
   Edit3,
+  Info,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  ChevronLeft,
 } from "lucide-react";
 import ProductionDetailsModal from "./ProductionDetailsModal";
 import CustomDropdown from "../../components/CustomDropdown";
@@ -25,6 +31,8 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const STATUS_BADGE = {
   Approved: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  Verified: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  Validated: "bg-emerald-50 text-emerald-700 border-emerald-200",
   Rejected: "bg-red-50 text-red-700 border-red-200",
   Pending: "bg-amber-50 text-amber-700 border-amber-200",
 };
@@ -45,6 +53,12 @@ const VerificationValidation = () => {
 
   // Modal state
   const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [bulkSubmitting, setBulkSubmitting] = useState(false);
+  const [bulkModal, setBulkModal] = useState(null);
+  const [collapsedCustomers, setCollapsedCustomers] = useState({});
+  const [collapsedOrders, setCollapsedOrders] = useState({});
+  const [showOrderSummary, setShowOrderSummary] = useState({});
   const [detailsRow, setDetailsRow] = useState(null);
   const [remarks, setRemarks] = useState("");
   const [decision, setDecision] = useState("Approved");
@@ -107,7 +121,7 @@ const VerificationValidation = () => {
       (inward.products || []).forEach((product) => {
         const category = (product.ncCategory || "").trim().toLowerCase();
         const reportStatus = (product.report?.status || "").trim();
-        if (category === "major" && reportStatus === "Completed") {
+        if (isSupervisorFlow(product.ncType, product.ncCategory) && reportStatus === "Completed") {
           const verificationStatus =
             product.report?.verificationStatus || "Pending";
           const validationStatus =
@@ -223,6 +237,40 @@ const VerificationValidation = () => {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "V&V Reports");
     XLSX.writeFile(wb, `Verification_Validation_Reports_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
+
+  const handleBulkDecision = async (status, bulkRemarks = "") => {
+    if (selectedIds.length === 0) return;
+    try {
+      setBulkSubmitting(true);
+      await Promise.all(
+        selectedIds.map((key) => {
+          const [inwardId, productId] = key.split("::");
+          return axios.patch(
+            `${API_URL}/production-material/${inwardId}/product/${productId}/verification-validation`,
+            {
+              type: activeTab,
+              status,
+              remarks: bulkRemarks,
+              userId: loggedInUser?.userId || "",
+              userName: loggedInUser?.name || "",
+            }
+          );
+        })
+      );
+      toast(
+        `${selectedIds.length} item(s) ${status.toLowerCase()} for ${activeTab}`,
+        "success"
+      );
+      setSelectedIds([]);
+      setBulkModal(null);
+      fetchInwards();
+    } catch (err) {
+      console.error("Bulk update failed:", err);
+      toast("Failed to update selected items", "error");
+    } finally {
+      setBulkSubmitting(false);
+    }
   };
 
   const handleOpenModal = (item) => {
@@ -349,8 +397,29 @@ const VerificationValidation = () => {
           ))}
         </div>
 
-        {/* Right End: Verify/Validate & Reports Toggle */}
-        <div className="inline-flex items-center bg-slate-100 p-[4px] rounded-full border border-slate-300 shrink-0 self-end lg:self-auto">
+        {/* Right End: Bulk Actions + Verify/Validate & Reports Toggle */}
+        <div className="flex items-center gap-2 shrink-0 self-end lg:self-auto">
+          {selectedIds.length > 0 && viewMode === "queue" && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={bulkSubmitting}
+                onClick={() => setBulkModal({ status: "Approved", remarks: "" })}
+                className="px-3 h-[34px] rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-2xs disabled:opacity-50"
+              >
+                Approve ({selectedIds.length})
+              </button>
+              <button
+                type="button"
+                disabled={bulkSubmitting}
+                onClick={() => setBulkModal({ status: "Rejected", remarks: "" })}
+                className="px-3 h-[34px] rounded-full text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer shadow-2xs disabled:opacity-50"
+              >
+                Reject ({selectedIds.length})
+              </button>
+            </div>
+          )}
+          <div className="inline-flex items-center bg-slate-100 p-[4px] rounded-full border border-slate-300">
           <button
             type="button"
             onClick={() => setViewMode("queue")}
@@ -373,6 +442,7 @@ const VerificationValidation = () => {
           >
             Reports
           </button>
+          </div>
         </div>
       </div>
 
@@ -456,9 +526,6 @@ const VerificationValidation = () => {
         ) : (
           <div />
         )}
-        <div className="text-xs font-medium text-slate-500">
-          Showing <span className="font-bold text-slate-800 mx-1">{filteredItems.length}</span> entries
-        </div>
       </div>
 
       {/* Table */}
@@ -557,10 +624,36 @@ const VerificationValidation = () => {
             <table className="w-full text-left border-collapse">
               <thead className="bg-[#E9EDF7] sticky top-0 z-20">
                 <tr className="border-b border-slate-300 text-[12px] font-bold text-slate-700 uppercase tracking-wider">
+                  <th rowSpan={2} className="p-2 text-center border-r border-slate-300 w-10">
+                    <input
+                      type="checkbox"
+                      checked={(() => {
+                        const selectable = paginatedItems.filter((it) => {
+                          const st = activeTab === "verification" ? (it.verificationStatus || "Pending") : (it.validationStatus || "Pending");
+                          return !["Approved", "Verified", "Validated"].includes(st);
+                        });
+                        return selectable.length > 0 && selectable.every((it) => selectedIds.includes(`${it.inwardId}::${it.product._id}`));
+                      })()}
+                      onChange={(e) => {
+                        const pageKeys = paginatedItems
+                          .filter((it) => {
+                            const st = activeTab === "verification" ? (it.verificationStatus || "Pending") : (it.validationStatus || "Pending");
+                            return !["Approved", "Verified", "Validated"].includes(st);
+                          })
+                          .map((it) => `${it.inwardId}::${it.product._id}`);
+                        if (e.target.checked) {
+                          setSelectedIds((prev) => Array.from(new Set([...prev, ...pageKeys])));
+                        } else {
+                          setSelectedIds((prev) => prev.filter((k) => !pageKeys.includes(k)));
+                        }
+                      }}
+                      className="w-4 h-4 rounded border-slate-400 cursor-pointer accent-blue-600"
+                    />
+                  </th>
                   <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300 w-[64px]">S. No</th>
-                  <th colSpan={9} className="py-1.5 px-3 text-center border-r border-b border-slate-300">Product Manifest Details</th>
-                  <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Verification</th>
+                  <th colSpan={10} className="py-1.5 px-3 text-center border-r border-b border-slate-300">Product Manifest Details</th>
                   <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Validation</th>
+                  <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Verification</th>
                   <th rowSpan={2} className="py-2 px-3 text-center">Actions</th>
                 </tr>
                 <tr className="border-b border-slate-300 text-[11px] font-bold text-slate-700 uppercase tracking-wider">
@@ -568,6 +661,7 @@ const VerificationValidation = () => {
                   <th className="py-1.5 px-3 border-r border-slate-300">Description</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">Segment</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">NC Type</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">NC Category</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">Detection Stage</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">Problem Description</th>
                   <th className="py-1.5 px-3 text-center border-r border-slate-300">Qty</th>
@@ -594,59 +688,128 @@ const VerificationValidation = () => {
                   return (
                     <React.Fragment key={custName}>
                       {/* Customer Group Header */}
-                      <tr className="bg-slate-50/90 border-b border-slate-300">
-                        <td colSpan={13} className="py-2 px-4">
+                      <tr
+                        onClick={() => setCollapsedCustomers((prev) => ({ ...prev, [custName]: !prev[custName] }))}
+                        className="bg-[#E2E8F0] border-b border-slate-300 cursor-pointer select-none"
+                      >
+                        <td colSpan={15} className="py-2 px-4">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-blue-700 text-[13px]">{custName}</span>
-                            <span className="text-[11px] font-semibold text-slate-600 bg-white px-2.5 py-0.5 rounded-full border border-slate-300">
+                            <div className="flex items-center gap-2">
+                              {collapsedCustomers[custName] ? (
+                                <ChevronRight className="w-4 h-4 text-slate-600" />
+                              ) : (
+                                <ChevronDown className="w-4 h-4 text-slate-600" />
+                              )}
+                              <span className="font-bold text-[#1E4B94] text-[13px]">{custName}</span>
+                            </div>
+                            <span className="text-[11px] font-semibold text-slate-600">
                               {orderEntries.length} {orderEntries.length === 1 ? "order" : "orders"}
                             </span>
                           </div>
                         </td>
                       </tr>
 
-                      {orderEntries.map(({ inward, items }, oIdx) => (
+                      {!collapsedCustomers[custName] && orderEntries.map(({ inward, items }, oIdx) => (
                         <React.Fragment key={inward._id}>
                           {/* Registration / JO Row */}
-                          <tr className="bg-white border-b border-slate-300">
+                          <tr
+                            onClick={() => setCollapsedOrders((prev) => ({ ...prev, [inward._id]: !prev[inward._id] }))}
+                            className="bg-[#F1F5F9] border-b border-slate-300 cursor-pointer select-none"
+                          >
+                            <td className="border-r border-slate-300" />
                             <td className="py-2 px-3 text-center font-semibold text-slate-700 border-r border-slate-300">
                               {oIdx + 1}
                             </td>
-                            <td colSpan={11} className="py-2 px-3 border-r border-slate-300">
+                            <td colSpan={12} className="py-2 px-3 border-r border-slate-300">
                               <div className="flex flex-wrap items-center gap-3 text-[12px]">
-                                <span className="font-semibold text-rose-700">
+                                {collapsedOrders[inward._id] ? (
+                                  <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+                                ) : (
+                                  <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                                )}
+                                <span className="inline-flex items-center gap-1.5 font-semibold text-[#6E1E1E]">
+                                  <Calendar className="w-3.5 h-3.5 text-[#6E1E1E]" />
                                   {inward.date ? new Date(inward.date).toLocaleDateString("en-GB").replace(/\//g, "-") : "—"}
                                 </span>
                                 <span className="text-slate-500 font-medium">
                                   JO:{" "}
-                                  <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold border border-blue-200">
+                                  <span className="text-blue-600 font-semibold font-mono">
                                     {inward.jobOrderNo || "—"}
                                   </span>
                                 </span>
-                                <span className="text-slate-500 font-mono text-[11px]">
-                                  Ref: {inward.refNoInternal}
-                                </span>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowOrderSummary((prev) => ({ ...prev, [inward._id]: !prev[inward._id] }));
+                                  }}
+                                  className="p-0.5 rounded border border-slate-300 bg-white text-slate-500 hover:text-blue-600 cursor-pointer"
+                                  title="Toggle Summary"
+                                >
+                                  {showOrderSummary[inward._id] ? (
+                                    <ChevronLeft className="w-3.5 h-3.5" />
+                                  ) : (
+                                    <ChevronRight className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                                {showOrderSummary[inward._id] && (
+                                  <>
+                                    <span className="text-slate-600 font-medium">
+                                      Total Qty: <strong className="text-slate-800">{items.reduce((s, it) => s + (Number(it.product?.qty) || 0), 0)}</strong>
+                                    </span>
+                                    <span className="text-slate-400">|</span>
+                                    <span className="text-emerald-700 font-semibold">
+                                      Completed: {items.filter((it) => ["Approved", "Verified"].includes(it.verificationStatus) && ["Approved", "Validated"].includes(it.validationStatus)).length}
+                                    </span>
+                                    <span className="text-slate-400">|</span>
+                                    <span className="text-amber-700 font-semibold">
+                                      Pending: {items.filter((it) => !(["Approved", "Verified"].includes(it.verificationStatus) && ["Approved", "Validated"].includes(it.validationStatus))).length}
+                                    </span>
+                                  </>
+                                )}
                               </div>
                             </td>
-                            <td className="py-2 px-3 text-center">
+                            <td className="py-2 px-3 text-center" onClick={(e) => e.stopPropagation()}>
                               <button
                                 type="button"
                                 onClick={() => setDetailsRow(inward)}
-                                title="View Details & History"
-                                className="p-1.5 rounded-full bg-white text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-slate-300 transition-colors cursor-pointer"
+                                title="View Registration Info"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold text-slate-500 hover:text-blue-600 hover:bg-blue-50/70 transition-colors cursor-pointer"
                               >
-                                <Eye className="w-3.5 h-3.5" />
+                                <Info className="w-3.5 h-3.5" />
+                                <span>Products</span>
                               </button>
                             </td>
                           </tr>
 
                           {/* Product Manifest Rows */}
-                          {items.map((item, pIdx) => {
+                          {!collapsedOrders[inward._id] && items.map((item, pIdx) => {
                             const p = item.product;
                             const vStatus = item.verificationStatus || "Pending";
                             const valStatus = item.validationStatus || "Pending";
                             return (
                               <tr key={`${item.inwardId}-${p._id}`} className="hover:bg-blue-50/30 transition-colors border-b border-slate-300 bg-white">
+                                <td className="py-2.5 px-2 text-center border-r border-slate-300">
+                                  {(() => {
+                                    const currentTabSt = activeTab === "verification" ? vStatus : valStatus;
+                                    if (["Approved", "Verified", "Validated"].includes(currentTabSt)) {
+                                      return null;
+                                    }
+                                    return (
+                                      <input
+                                        type="checkbox"
+                                        checked={selectedIds.includes(`${item.inwardId}::${p._id}`)}
+                                        onChange={(e) => {
+                                          const key = `${item.inwardId}::${p._id}`;
+                                          setSelectedIds((prev) =>
+                                            e.target.checked ? [...prev, key] : prev.filter((k) => k !== key)
+                                          );
+                                        }}
+                                        className="w-4 h-4 rounded border-slate-400 cursor-pointer accent-blue-600"
+                                      />
+                                    );
+                                  })()}
+                                </td>
                                 <td className="py-2.5 px-3 text-center text-xs font-medium text-slate-500 border-r border-slate-300">
                                   {oIdx + 1}.{pIdx + 1}
                                 </td>
@@ -663,11 +826,13 @@ const VerificationValidation = () => {
                                   <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                                     {p.ncType || "Internal"}
                                   </span>
-                                  <div className="mt-1">
-                                    <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-                                      {p.ncCategory || "Major"}
-                                    </span>
-                                  </div>
+                                </td>
+                                <td className={`py-2.5 px-3 text-center border-r border-slate-300 font-semibold ${
+                                  (p.ncCategory || "").trim().toLowerCase() === "major"
+                                    ? "text-rose-700"
+                                    : "text-slate-700"
+                                }`}>
+                                  {p.ncCategory || "Major"}
                                 </td>
                                 <td className="py-2.5 px-3 text-center text-slate-700 border-r border-slate-300">
                                   {p.stage || p.detectionStage || "—"}
@@ -685,13 +850,17 @@ const VerificationValidation = () => {
                                   {p.serialNumber || p.identification || "—"}
                                 </td>
                                 <td className="py-2.5 px-3 text-center border-r border-slate-300">
-                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[vStatus] || STATUS_BADGE.Pending}`}>
-                                    {vStatus}
+                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[valStatus] || STATUS_BADGE.Pending}`}>
+                                    {["Approved", "Validated"].includes(valStatus) && <CheckCircle2 className="w-3 h-3" />}
+                                    {valStatus === "Rejected" && <X className="w-3 h-3" />}
+                                    {valStatus}
                                   </span>
                                 </td>
                                 <td className="py-2.5 px-3 text-center border-r border-slate-300">
-                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[valStatus] || STATUS_BADGE.Pending}`}>
-                                    {valStatus}
+                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[vStatus] || STATUS_BADGE.Pending}`}>
+                                    {["Approved", "Verified"].includes(vStatus) && <CheckCircle2 className="w-3 h-3" />}
+                                    {vStatus === "Rejected" && <X className="w-3 h-3" />}
+                                    {vStatus}
                                   </span>
                                 </td>
                                 <td className="py-2.5 px-3 text-center">
@@ -700,21 +869,21 @@ const VerificationValidation = () => {
                                       type="button"
                                       onClick={() => setDetailsRow(inward)}
                                       title="View Details & History"
-                                      className="p-1.5 rounded-full bg-white text-slate-600 hover:text-blue-600 hover:bg-blue-50 border border-slate-300 transition-colors cursor-pointer"
+                                      className="p-1.5 rounded-full text-slate-500 hover:text-blue-600 hover:bg-blue-50/70 transition-colors cursor-pointer"
                                     >
                                       <Eye className="w-3.5 h-3.5" />
                                     </button>
                                     {(() => {
                                       const currentTabStatus = activeTab === "verification" ? vStatus : valStatus;
-                                      if (currentTabStatus === "Approved") {
+                                      if (["Approved", "Verified", "Validated"].includes(currentTabStatus)) {
                                         return (
                                           <button
                                             type="button"
                                             onClick={() => handleOpenModal(item)}
-                                            className="inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors cursor-pointer shadow-2xs"
+                                            title="Edit"
+                                            className="p-1.5 rounded-full text-amber-600 hover:text-amber-700 hover:bg-amber-50 transition-colors cursor-pointer"
                                           >
                                             <Edit3 className="w-3.5 h-3.5" />
-                                            Edit
                                           </button>
                                         );
                                       }
@@ -775,6 +944,64 @@ const VerificationValidation = () => {
       </div>
 
       {/* Review & Approval Modal */}
+      {bulkModal && (
+        <div className="fixed inset-0 z-[200] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white w-full max-w-[460px] rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <div>
+                <h3 className="text-[16px] font-bold text-slate-800">
+                  Bulk {activeTab === "verification" ? "Verification" : "Validation"} — {bulkModal.status}
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Applying to {selectedIds.length} selected item(s)
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBulkModal(null)}
+                className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5">
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                Remarks (Optional)
+              </label>
+              <textarea
+                rows={4}
+                value={bulkModal.remarks}
+                onChange={(e) => setBulkModal((prev) => ({ ...prev, remarks: e.target.value }))}
+                placeholder="Enter remarks for all selected items..."
+                className="w-full rounded-lg border border-slate-300 p-2.5 text-sm text-slate-800 outline-none focus:border-blue-500 resize-none"
+                autoFocus
+              />
+            </div>
+            <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setBulkModal(null)}
+                className="px-4 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={bulkSubmitting}
+                onClick={() => handleBulkDecision(bulkModal.status, bulkModal.remarks)}
+                className={`px-4 py-1.5 rounded-lg text-xs font-semibold text-white cursor-pointer disabled:opacity-50 ${
+                  bulkModal.status === "Approved"
+                    ? "bg-emerald-600 hover:bg-emerald-700"
+                    : "bg-rose-600 hover:bg-rose-700"
+                }`}
+              >
+                {bulkSubmitting ? "Saving..." : `Confirm ${bulkModal.status}`}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {selectedItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
           <div className="bg-white rounded-[16px] shadow-2xl max-w-[460px] w-full overflow-hidden border border-slate-200">

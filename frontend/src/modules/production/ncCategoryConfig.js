@@ -1,0 +1,60 @@
+const CATEGORIES_KEY = "production_nc_categories";
+const FLOW_MAPPINGS_KEY = "production_nc_flow_mappings";
+
+export const DEFAULT_NC_CATEGORIES = ["Major", "Minor"];
+
+export const NC_TYPES = ["Internal", "External", "Field Return"];
+
+export const getNcCategories = () => {
+  try {
+    const raw = localStorage.getItem(CATEGORIES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return [...DEFAULT_NC_CATEGORIES];
+};
+
+export const saveNcCategories = (categories) => {
+  localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+  window.dispatchEvent(new Event("production-nc-config-updated"));
+};
+
+export const getNcFlowMappings = () => {
+  try {
+    const raw = localStorage.getItem(FLOW_MAPPINGS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return [
+    { id: "default-major-internal", ncType: "Internal", ncCategory: "Major", flow: "supervisor" },
+    { id: "default-major-external", ncType: "External", ncCategory: "Major", flow: "supervisor" },
+    { id: "default-major-field-return", ncType: "Field Return", ncCategory: "Major", flow: "supervisor" },
+  ];
+};
+
+export const saveNcFlowMappings = (mappings) => {
+  localStorage.setItem(FLOW_MAPPINGS_KEY, JSON.stringify(mappings));
+  window.dispatchEvent(new Event("production-nc-config-updated"));
+};
+
+export const isSupervisorFlow = (ncType, ncCategory) => {
+  const cat = (ncCategory || "").trim().toLowerCase();
+  const type = (ncType || "Internal").trim().toLowerCase();
+  const mappings = getNcFlowMappings();
+  const exact = mappings.find(
+    (m) =>
+      (m.ncType || "").trim().toLowerCase() === type &&
+      (m.ncCategory || "").trim().toLowerCase() === cat
+  );
+  if (exact) return exact.flow === "supervisor";
+  return cat === "major";
+};
+

@@ -4,13 +4,14 @@ import {
   Package, Clock, User, CheckCircle, AlertCircle, X, Eye, Send,
   FileText, Calendar, Hash, Tag, Wrench,
   AlertTriangle, Info, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Plus, Search, Check, Edit3, RotateCcw,
-  Save, Loader2
+  Save, Loader2, ListFilter, Filter
 } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { useNotification } from "../../components/NotificationContext";
 import CustomDropdown from "../../components/CustomDropdown";
+import { isSupervisorFlow } from "./ncCategoryConfig";
 import ProductionDetailsModal from "./ProductionDetailsModal";
 import { ProductionHelpButton } from "./ProductionHelpModal";
 
@@ -124,8 +125,34 @@ export default function ProductionMaterialResponse() {
     }
   }, [zoneScope]);
   const [searchTerm, setSearchTerm] = useState(navFilter);
+  const [filterEntryId, setFilterEntryId] = useState(location.state?.filterEntryId || "");
+  const [filterProductId, setFilterProductId] = useState(location.state?.filterProductId || "");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
+  const [activeSerials, setActiveSerials] = useState([]);
+  const [showSerialFilterModal, setShowSerialFilterModal] = useState(false);
+  const [tempSerialInput, setTempSerialInput] = useState("");
+  const [showFiltersPopover, setShowFiltersPopover] = useState(false);
+
+  const openSerialModal = () => {
+    setTempSerialInput(activeSerials.join("\n"));
+    setShowSerialFilterModal((prev) => !prev);
+    setShowFiltersPopover(false);
+  };
+  const applySerialModal = () => {
+    const parsed = tempSerialInput
+      .split(/[,\s\n]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    setActiveSerials(parsed);
+    setCurrentPage(1);
+    setShowSerialFilterModal(false);
+  };
+  const clearAllSerials = () => {
+    setActiveSerials([]);
+    setTempSerialInput("");
+    setCurrentPage(1);
+  };
   const fromDateRef = useRef(null);
   const toDateRef = useRef(null);
   const [loading, setLoading] = useState(true);
@@ -285,6 +312,12 @@ export default function ProductionMaterialResponse() {
     const scoped = myProducts.filter(({ entry, product }) => {
       if (dateFrom && (entry.date || "").slice(0, 10) < dateFrom) return false;
       if (dateTo && (entry.date || "").slice(0, 10) > dateTo) return false;
+      if (filterEntryId && String(entry.id || entry._id) !== String(filterEntryId)) return false;
+      if (filterProductId && String(product._pid) !== String(filterProductId)) return false;
+      if (activeSerials.length > 0) {
+        const sn = (product.serialNumber || "").trim().toLowerCase();
+        if (!activeSerials.some((s) => sn.includes(s.toLowerCase()))) return false;
+      }
       if (q) {
         const matches =
           (entry.customerName || "").toLowerCase().includes(q) ||
@@ -297,12 +330,13 @@ export default function ProductionMaterialResponse() {
           (product.ncType || "").toLowerCase().includes(q);
         if (!matches) return false;
       }
-      if (zoneScope === "same") return !product.targetZone;
       const isRowCreator = _uid && (String(entry.creatorUserId || "") === _uid || entry.creatorName === _u?.name);
+      const isSameZoneProd = !product.targetZone || (isRowCreator && product.targetZone.trim() === (entry.creatorZone || _myZone || "").trim());
+      if (zoneScope === "same") return isSameZoneProd;
       if (zoneScope === "sent") {
-        return Boolean(product.targetZone) && (isRowCreator || (product.targetZone !== _myZone && String(product.raisedTo || "") !== _uid));
+        return Boolean(product.targetZone) && product.targetZone.trim() !== (entry.creatorZone || _myZone || "").trim() && (isRowCreator || (product.targetZone !== _myZone && String(product.raisedTo || "") !== _uid));
       }
-      return Boolean(product.targetZone) && !isRowCreator && (product.targetZone === _myZone || String(product.raisedTo || "") === _uid);
+      return Boolean(product.targetZone) && !isRowCreator && (product.targetZone.trim() === _myZone || String(product.raisedTo || "") === _uid);
     });
 
     const c = { 
@@ -328,7 +362,7 @@ export default function ProductionMaterialResponse() {
       }
     });
     return c;
-  }, [myProducts, zoneScope, dateFrom, dateTo, searchTerm]);
+  }, [myProducts, zoneScope, dateFrom, dateTo, searchTerm, activeSerials, filterEntryId, filterProductId]);
 
   const allProducts = useMemo(() => {
     let _u = {};
@@ -337,12 +371,13 @@ export default function ProductionMaterialResponse() {
     const _myZone = (_u?.zone || "").trim();
 
     let filtered = myProducts.filter(({ entry, product }) => {
-      if (zoneScope === "same") return !product.targetZone;
       const isRowCreator = _uid && (String(entry.creatorUserId || "") === _uid || entry.creatorName === _u?.name);
+      const isSameZoneProd = !product.targetZone || (isRowCreator && product.targetZone.trim() === (entry.creatorZone || _myZone || "").trim());
+      if (zoneScope === "same") return isSameZoneProd;
       if (zoneScope === "sent") {
-        return Boolean(product.targetZone) && (isRowCreator || (product.targetZone !== _myZone && String(product.raisedTo || "") !== _uid));
+        return Boolean(product.targetZone) && product.targetZone.trim() !== (entry.creatorZone || _myZone || "").trim() && (isRowCreator || (product.targetZone !== _myZone && String(product.raisedTo || "") !== _uid));
       }
-      return Boolean(product.targetZone) && !isRowCreator && (product.targetZone === _myZone || String(product.raisedTo || "") === _uid);
+      return Boolean(product.targetZone) && !isRowCreator && (product.targetZone.trim() === _myZone || String(product.raisedTo || "") === _uid);
     });
     if (filterStatus !== "All") {
       if (filterStatus === "Admin Returned") {
@@ -374,6 +409,18 @@ export default function ProductionMaterialResponse() {
         });
       }
     }
+    if (filterEntryId) {
+      filtered = filtered.filter(({ entry }) => String(entry.id || entry._id) === String(filterEntryId));
+    }
+    if (filterProductId) {
+      filtered = filtered.filter(({ product }) => String(product._pid) === String(filterProductId));
+    }
+    if (activeSerials.length > 0) {
+      filtered = filtered.filter(({ product }) => {
+        const sn = (product.serialNumber || "").trim().toLowerCase();
+        return activeSerials.some((s) => sn.includes(s.toLowerCase()));
+      });
+    }
     if (dateFrom) {
       filtered = filtered.filter(p => (p.entry.date || "").slice(0, 10) >= dateFrom);
     }
@@ -398,7 +445,7 @@ export default function ProductionMaterialResponse() {
       );
     }
     return filtered.sort((a, b) => (a.entry.customerName || "").localeCompare(b.entry.customerName || ""));
-  }, [myProducts, zoneScope, filterStatus, dateFrom, dateTo, searchTerm]);
+  }, [myProducts, zoneScope, filterStatus, dateFrom, dateTo, searchTerm, activeSerials, filterEntryId, filterProductId]);
 
   const paginatedProducts = useMemo(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -414,7 +461,9 @@ export default function ProductionMaterialResponse() {
     return {
       workDoneBy: r.workDoneBy || product.assignedTo || "",
       workDoneByName: r.workDoneByName || product.assignedToName || "",
-      fourMCategory: r.fourMCategory || "",
+      fourMCategory: Array.isArray(r.fourMCategory)
+        ? r.fourMCategory
+        : (r.fourMCategory ? String(r.fourMCategory).split(",").map((s) => s.trim()).filter(Boolean) : []),
       rootCause: r.rootCause || "",
       correctiveActionDetails: r.correctiveActionDetails || r.correctiveAction || product.correction || "",
       materialChangeDetails: r.materialChangeDetails || r.partsReplacement || "",
@@ -460,10 +509,15 @@ export default function ProductionMaterialResponse() {
       (currentUser?.name && (product.raisedToName === currentUser.name || product.assignedToName === currentUser.name)) ||
       isTargetZoneLead
     ));
-    const isMajorNC = (product.ncCategory || "").trim().toLowerCase() === "major";
-    const isExternalOrFieldReturn = product.ncType === "External" || product.ncType === "Field Return" || product.ncType === "Field Visit";
-    const canValidate = isMajorNC ? false : (isExternalOrFieldReturn ? isFinder : (isFinder || isRaisedTo));
-    const canVerify = isMajorNC ? false : (isExternalOrFieldReturn ? isRaisedTo : (isFinder || isRaisedTo));
+    const isMajorNC = isSupervisorFlow(product.ncType, product.ncCategory);
+    const isFieldReturnOwnZone = product.ncType === "Field Return" && (
+      !product.targetZone ||
+      (entry.creatorZone && product.targetZone.trim() === entry.creatorZone.trim()) ||
+      product.externalRoute === "Same Person"
+    );
+    const isExternalOrFieldReturn = (product.ncType === "External" || product.ncType === "Field Return" || product.ncType === "Field Visit") && !isFieldReturnOwnZone;
+    const canValidate = isMajorNC ? false : (isExternalOrFieldReturn ? isRaisedTo : (isFinder || isRaisedTo));
+    const canVerify = isMajorNC ? false : (isExternalOrFieldReturn ? isFinder : (isFinder || isRaisedTo));
     const canEditGeneral = true;
 
     return { canValidate, canVerify, canEditGeneral };
@@ -602,7 +656,10 @@ export default function ProductionMaterialResponse() {
       toast(`Root Cause is mandatory for ${product.productDescription}`, "error");
       return false;
     }
-    if (!draft.fourMCategory?.trim()) {
+    const fourMCatList = Array.isArray(draft.fourMCategory)
+      ? draft.fourMCategory.filter(Boolean)
+      : (draft.fourMCategory ? String(draft.fourMCategory).split(",").map((s) => s.trim()).filter(Boolean) : []);
+    if (fourMCatList.length === 0) {
       toast(`4M Category is mandatory for ${product.productDescription}`, "error");
       return false;
     }
@@ -627,6 +684,7 @@ export default function ProductionMaterialResponse() {
 
     const finalReport = {
       ...draft,
+      fourMCategory: fourMCatList.join(", "),
       ...(reopenedFromCompleted ? { verificationStatus: "Pending", validationStatus: "Pending" } : {}),
       correctiveAction: draft.correctiveActionDetails,
       closedDate: draft.closingDate || draft.completedDate,
@@ -648,6 +706,12 @@ export default function ProductionMaterialResponse() {
         if (next[product._pid]) {
           next[product._pid] = { ...next[product._pid], hasChanges: false };
         }
+        return next;
+      });
+      setEditingRows(prev => {
+        if (!prev[product._pid]) return prev;
+        const next = { ...prev };
+        delete next[product._pid];
         return next;
       });
 
@@ -719,8 +783,8 @@ export default function ProductionMaterialResponse() {
     { key: "materialCost", label: "Material Cost", align: "text-right", minW: "min-w-[128px]" },
     { key: "status", label: "Status *", align: "text-center", minW: "min-w-[152px]" },
     { key: "completedDate", label: "Completed Date", align: "text-left", minW: "min-w-[144px]" },
-    { key: "verificationStatus", label: "Verification", align: "text-center", minW: "min-w-[152px]" },
     { key: "validationStatus", label: "Validation", align: "text-center", minW: "min-w-[152px]" },
+    { key: "verificationStatus", label: "Verification", align: "text-center", minW: "min-w-[152px]" },
     { key: "closingDate", label: "Closing Date", align: "text-left", minW: "min-w-[144px]" },
     { key: "info", label: "Info", align: "text-center", width: "w-[64px]" },
     { key: "action", label: "Action", align: "text-center", minW: "min-w-[120px]" },
@@ -753,55 +817,201 @@ export default function ProductionMaterialResponse() {
           </div>
 
           <div className="flex items-center gap-[10px] flex-shrink-0">
-            <div className="flex items-center gap-[6px] date-range-capsule border border-slate-300 rounded-full h-[35px] px-[14px] bg-white text-[13px] shadow-2xs hover:border-slate-300 transition-all">
-              <span className="text-slate-500 font-medium text-[13px]">From</span>
-              <input
-                ref={fromDateRef}
-                type="date"
-                value={dateFrom || ""}
-                onChange={(e) => setDateFrom(e.target.value)}
-                className="no-native-calendar text-[13px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
-              />
+            {/* Multi-Serial Number Filter Button (Anchored Popover) */}
+            <div className="relative flex-shrink-0">
               <button
                 type="button"
-                onClick={() => {
-                  if (fromDateRef.current) {
-                    try { fromDateRef.current.showPicker(); } catch { fromDateRef.current.focus(); }
-                  }
-                }}
-                className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center mr-[2px]"
-                title="Choose from date"
+                onClick={openSerialModal}
+                className={`flex items-center gap-[6px] px-[12px] h-[35px] rounded-[8px] border text-[12px] font-semibold cursor-pointer transition-all shadow-2xs ${
+                  activeSerials.length > 0 || showSerialFilterModal
+                    ? "bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-100"
+                    : "bg-white border-indigo-200 text-indigo-700 hover:bg-indigo-50/60 hover:border-indigo-300"
+                }`}
+                title="Filter by multiple serial numbers"
               >
-                <Calendar className="w-[14px] h-[14px] shrink-0" />
+                <ListFilter className="w-[14px] h-[14px]" />
+                <span>Filter Serials</span>
+                {activeSerials.length > 0 && (
+                  <span className="px-[6px] py-[1px] rounded-full text-[11px] font-bold bg-white text-indigo-700 shadow-xs">
+                    {activeSerials.length}
+                  </span>
+                )}
+                <ChevronDown
+                  className={`w-[11px] h-[11px] transition-transform duration-200 ${
+                    showSerialFilterModal ? "rotate-180" : ""
+                  }`}
+                />
               </button>
-              <span className="text-slate-400 mx-[2px] text-[14px]">→</span>
-              <span className="text-slate-500 font-medium text-[13px]">To</span>
-              <input
-                ref={toDateRef}
-                type="date"
-                value={dateTo || ""}
-                min={dateFrom || undefined}
-                onChange={(e) => setDateTo(e.target.value)}
-                className="no-native-calendar text-[13px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  if (toDateRef.current) {
-                    try { toDateRef.current.showPicker(); } catch { toDateRef.current.focus(); }
-                  }
-                }}
-                className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center ml-[2px]"
-                title="Choose to date"
-              >
-                <Calendar className="w-[14px] h-[14px] shrink-0" />
-              </button>
+
+              {showSerialFilterModal && (
+                <div className="absolute left-0 top-full mt-[6px] w-[304px] bg-white border border-slate-300 rounded-[9px] shadow-xl z-50 p-[14px] flex flex-col gap-[10px]">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-[5px]">
+                      <span className="text-[12px] font-bold text-slate-800">
+                        Filter Serial Numbers
+                      </span>
+                      {tempSerialInput.trim() && (
+                        <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-[6px] py-[1px] rounded">
+                          {
+                            tempSerialInput
+                              .split(/[,\s\n]+/)
+                              .map((s) => s.trim())
+                              .filter(Boolean).length
+                          }{" "}
+                          items
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowSerialFilterModal(false)}
+                      className="p-[2px] text-slate-400 hover:text-slate-600 cursor-pointer"
+                    >
+                      <X className="w-[12px] h-[12px]" />
+                    </button>
+                  </div>
+
+                  <textarea
+                    rows={5}
+                    value={tempSerialInput}
+                    onChange={(e) => setTempSerialInput(e.target.value)}
+                    placeholder="Paste serial numbers (one per line, comma or space separated)"
+                    className="w-full p-[10px] border border-slate-300 rounded-[6px] text-[12px] font-mono text-slate-800 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-100 resize-none shadow-2xs placeholder:font-sans placeholder:text-slate-400"
+                    autoFocus
+                  />
+
+                  <div className="flex items-center justify-between pt-[3px] text-[12px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clearAllSerials();
+                        setShowSerialFilterModal(false);
+                      }}
+                      className="text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
+                    >
+                      Clear All
+                    </button>
+                    <div className="flex items-center gap-[6px]">
+                      <button
+                        type="button"
+                        onClick={() => setShowSerialFilterModal(false)}
+                        className="px-[10px] py-[4px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-[5px] cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={applySerialModal}
+                        className="px-[13px] py-[4px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-[5px] cursor-pointer shadow-2xs"
+                      >
+                        Apply
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            {(dateFrom || dateTo) && (
+            {/* Filters Popover Button (Date Range) */}
+            <div className="relative flex-shrink-0">
               <button
                 type="button"
-                onClick={() => { setDateFrom(""); setDateTo(""); }}
+                onClick={() => {
+                  setShowFiltersPopover((prev) => !prev);
+                  setShowSerialFilterModal(false);
+                }}
+                className={`flex items-center gap-[6px] px-[12px] h-[35px] rounded-[8px] border text-[12px] font-semibold cursor-pointer transition-all shadow-2xs ${
+                  dateFrom || dateTo || showFiltersPopover
+                    ? "bg-blue-50 border-blue-400 text-blue-700"
+                    : "bg-white border-slate-300 text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <Filter className="w-[14px] h-[14px]" />
+                <span>Filters</span>
+                {(dateFrom || dateTo) && (
+                  <span className="w-[6px] h-[6px] rounded-full bg-blue-600" />
+                )}
+                <ChevronDown
+                  className={`w-[11px] h-[11px] transition-transform duration-200 ${
+                    showFiltersPopover ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {showFiltersPopover && (
+                <div className="absolute right-0 top-full mt-[6px] bg-white border border-slate-300 rounded-[10px] shadow-xl z-50 p-[14px] flex flex-col gap-[10px] min-w-[310px]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[12px] font-bold text-slate-800">Date Range</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowFiltersPopover(false)}
+                      className="p-[2px] text-slate-400 hover:text-slate-600 cursor-pointer"
+                    >
+                      <X className="w-[12px] h-[12px]" />
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-[6px] bg-white px-[10px] h-[35px] rounded-[8px] border border-slate-300 focus-within:border-blue-500 transition-colors">
+                    <input
+                      ref={fromDateRef}
+                      type="date"
+                      value={dateFrom || ""}
+                      max={dateTo || undefined}
+                      onChange={(e) => setDateFrom(e.target.value)}
+                      className="no-native-calendar text-[12px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (fromDateRef.current) {
+                          try { fromDateRef.current.showPicker(); } catch { fromDateRef.current.focus(); }
+                        }
+                      }}
+                      className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center"
+                      title="Choose from date"
+                    >
+                      <Calendar className="w-[13px] h-[13px] shrink-0" />
+                    </button>
+                    <span className="text-slate-400 mx-[2px] text-[13px]">—</span>
+                    <input
+                      ref={toDateRef}
+                      type="date"
+                      value={dateTo || ""}
+                      min={dateFrom || undefined}
+                      onChange={(e) => setDateTo(e.target.value)}
+                      className="no-native-calendar text-[12px] text-slate-700 bg-transparent outline-none font-semibold cursor-pointer flex-1"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (toDateRef.current) {
+                          try { toDateRef.current.showPicker(); } catch { toDateRef.current.focus(); }
+                        }
+                      }}
+                      className="p-0 border-0 bg-transparent cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex items-center"
+                      title="Choose to date"
+                    >
+                      <Calendar className="w-[13px] h-[13px] shrink-0" />
+                    </button>
+                  </div>
+                  {(dateFrom || dateTo) && (
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => { setDateFrom(""); setDateTo(""); }}
+                        className="text-[12px] font-semibold text-rose-600 hover:text-rose-700 cursor-pointer"
+                      >
+                        Clear Dates
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {(dateFrom || dateTo || activeSerials.length > 0 || filterEntryId || filterProductId) && (
+              <button
+                type="button"
+                onClick={() => { setDateFrom(""); setDateTo(""); clearAllSerials(); setFilterEntryId(""); setFilterProductId(""); setSearchTerm(""); }}
                 className="flex items-center gap-[5px] h-[35px] px-[13px] rounded-full text-[13px] font-semibold text-rose-600 bg-rose-50/80 hover:bg-rose-100 hover:text-rose-700 border-[1.5px] border-rose-400 transition-all cursor-pointer shadow-2xs"
               >
                 <RotateCcw className="w-[12px] h-[12px]" />
@@ -826,7 +1036,13 @@ export default function ProductionMaterialResponse() {
                 const filteredMyProducts = myProducts.filter(({ entry, product }) => {
                   if (dateFrom && (entry.date || "").slice(0, 10) < dateFrom) return false;
                   if (dateTo && (entry.date || "").slice(0, 10) > dateTo) return false;
-                  if (q) {
+                  if (filterEntryId && String(entry.id || entry._id) !== String(filterEntryId)) return false;
+      if (filterProductId && String(product._pid) !== String(filterProductId)) return false;
+      if (activeSerials.length > 0) {
+        const sn = (product.serialNumber || "").trim().toLowerCase();
+        if (!activeSerials.some((s) => sn.includes(s.toLowerCase()))) return false;
+      }
+      if (q) {
                     const matches =
                       (entry.customerName || "").toLowerCase().includes(q) ||
                       (entry.customerCode || "").toLowerCase().includes(q) ||
@@ -840,14 +1056,17 @@ export default function ProductionMaterialResponse() {
                   }
                   return true;
                 });
-                const sameCount = filteredMyProducts.filter(({ product }) => !product.targetZone && isPending(product)).length;
+                const sameCount = filteredMyProducts.filter(({ entry, product }) => {
+                  const isRowCreator = _uid && (String(entry.creatorUserId || "") === _uid || entry.creatorName === _u?.name);
+                  return (!product.targetZone || (isRowCreator && product.targetZone.trim() === (entry.creatorZone || _myZone || "").trim())) && isPending(product);
+                }).length;
                 const sentCount = filteredMyProducts.filter(({ entry, product }) => {
                   const isRowCreator = _uid && (String(entry.creatorUserId || "") === _uid || entry.creatorName === _u?.name);
-                  return Boolean(product.targetZone) && isPending(product) && (isRowCreator || (product.targetZone !== _myZone && String(product.raisedTo || "") !== _uid));
+                  return Boolean(product.targetZone) && product.targetZone.trim() !== (entry.creatorZone || _myZone || "").trim() && isPending(product) && (isRowCreator || (product.targetZone !== _myZone && String(product.raisedTo || "") !== _uid));
                 }).length;
                 const receivedCount = filteredMyProducts.filter(({ entry, product }) => {
                   const isRowCreator = _uid && (String(entry.creatorUserId || "") === _uid || entry.creatorName === _u?.name);
-                  return Boolean(product.targetZone) && isPending(product) && !isRowCreator && (product.targetZone === _myZone || String(product.raisedTo || "") === _uid);
+                  return Boolean(product.targetZone) && isPending(product) && !isRowCreator && (product.targetZone.trim() === _myZone || String(product.raisedTo || "") === _uid);
                 }).length;
                 return [
                   { id: "same", label: "Same Zone", count: sameCount },
@@ -1174,12 +1393,22 @@ export default function ProductionMaterialResponse() {
                                 <CustomDropdown
                                   size="sm"
                                   usePortal={true}
+                                  multiple={true}
                                   placeholder="Select"
                                   disabled={isRowLocked}
-                                  value={draft.fourMCategory}
+                                  value={Array.isArray(draft.fourMCategory) ? draft.fourMCategory : (draft.fourMCategory ? String(draft.fourMCategory).split(",").map((s) => s.trim()).filter(Boolean) : [])}
                                   onChange={(val) => hc("fourMCategory", val)}
                                   options={fourMOptions}
-                                  triggerClassName="!h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
+                                  renderValue={(selected) =>
+                                    Array.isArray(selected) && selected.length > 0 ? (
+                                      <span className="truncate font-medium text-slate-700" title={selected.map((s) => s.label).join(", ")}>
+                                        {selected.map((s) => s.label).join(", ")}
+                                      </span>
+                                    ) : (
+                                      <span className="text-gray-400 font-medium">Select</span>
+                                    )
+                                  }
+                                  triggerClassName="!min-h-[30px] !text-[13px] !py-[3px] !px-[8px] !rounded-[5px] !border !border-slate-300 focus:!border-blue-500 !bg-white shadow-2xs font-medium text-slate-800"
                                 />
                               </div>
                               {renderFillHandle(idx, "fourMCategory")}
@@ -1313,6 +1542,82 @@ export default function ProductionMaterialResponse() {
                               {renderFillHandle(idx, "completedDate")}
                             </td>
 
+                            <td className={getCellClass(idx, "validationStatus")}>
+                              {(product.status === "Completed" || draft.status === "Completed") ? (() => {
+                                const bothAccepted = draft.validationStatus === "Validated" && draft.verificationStatus === "Verified";
+                                const isDecided = draft.validationStatus === "Validated" || draft.validationStatus === "Rejected";
+                                if (!perms.canValidate || (isDecided && !editingRows[product._pid])) {
+                                  return (
+                                    <div className="inline-flex items-center justify-center gap-[5px]">
+                                      <span className={`text-[12px] font-semibold px-[8px] py-[2px] rounded border ${
+                                        draft.validationStatus === "Validated" || draft.validationStatus === "Approved"
+                                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                          : draft.validationStatus === "Rejected"
+                                          ? "bg-rose-50 text-rose-700 border-rose-200"
+                                          : "bg-slate-100 text-slate-600 border-slate-200"
+                                      }`}>
+                                        {draft.validationStatus === "Validated" ? "Accepted" : (draft.validationStatus || "Pending")}
+                                      </span>
+                                      {perms.canValidate && isDecided && !bothAccepted && (
+                                        <button
+                                          type="button"
+                                          onClick={() => setVvModal({
+                                            type: "validation",
+                                            action: draft.validationStatus === "Validated" ? "Accepted" : "Rejected",
+                                            entry,
+                                            product,
+                                            draft,
+                                            date: toInputDate(draft.closingDate) || new Date().toISOString().split("T")[0],
+                                            remarks: draft.finalStatusRemarks || ""
+                                          })}
+                                          className="p-[3px] text-slate-400 hover:text-blue-600 cursor-pointer"
+                                          title="Edit Validation"
+                                        >
+                                          <Icon icon="solar:pen-linear" className="w-[14px] h-[14px]" />
+                                        </button>
+                                      )}
+                                    </div>
+                                  );
+                                }
+                                return (
+                                  <div className="flex items-center justify-center gap-[5px]">
+                                    <button
+                                      type="button"
+                                      onClick={() => setVvModal({
+                                        type: "validation",
+                                        action: "Accepted",
+                                        entry,
+                                        product,
+                                        draft,
+                                        date: new Date().toISOString().split("T")[0],
+                                        remarks: ""
+                                      })}
+                                      className="px-[7px] py-[3px] rounded text-[12px] font-semibold border transition-all cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
+                                    >
+                                      Accept
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => setVvModal({
+                                        type: "validation",
+                                        action: "Rejected",
+                                        entry,
+                                        product,
+                                        draft,
+                                        date: new Date().toISOString().split("T")[0],
+                                        remarks: ""
+                                      })}
+                                      className="px-[7px] py-[3px] rounded text-[12px] font-semibold border transition-all cursor-pointer bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100"
+                                    >
+                                      Reject
+                                    </button>
+                                  </div>
+                                );
+                              })() : (
+                                <span className="text-[12px] text-slate-400">—</span>
+                              )}
+                            </td>
+
                             {/* 16. Verification Status */}
                             <td className={getCellClass(idx, "verificationStatus")}>
                               {(product.status === "Completed" || draft.status === "Completed") ? (() => {
@@ -1391,82 +1696,6 @@ export default function ProductionMaterialResponse() {
                             </td>
 
                             {/* 15. Validation Status */}
-                            <td className={getCellClass(idx, "validationStatus")}>
-                              {(product.status === "Completed" || draft.status === "Completed") ? (() => {
-                                const bothAccepted = draft.validationStatus === "Validated" && draft.verificationStatus === "Verified";
-                                const isDecided = draft.validationStatus === "Validated" || draft.validationStatus === "Rejected";
-                                if (!perms.canValidate || (isDecided && !editingRows[product._pid])) {
-                                  return (
-                                    <div className="inline-flex items-center justify-center gap-[5px]">
-                                      <span className={`text-[12px] font-semibold px-[8px] py-[2px] rounded border ${
-                                        draft.validationStatus === "Validated" || draft.validationStatus === "Approved"
-                                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                          : draft.validationStatus === "Rejected"
-                                          ? "bg-rose-50 text-rose-700 border-rose-200"
-                                          : "bg-slate-100 text-slate-600 border-slate-200"
-                                      }`}>
-                                        {draft.validationStatus === "Validated" ? "Accepted" : (draft.validationStatus || "Pending")}
-                                      </span>
-                                      {perms.canValidate && isDecided && !bothAccepted && (
-                                        <button
-                                          type="button"
-                                          onClick={() => setVvModal({
-                                            type: "validation",
-                                            action: draft.validationStatus === "Validated" ? "Accepted" : "Rejected",
-                                            entry,
-                                            product,
-                                            draft,
-                                            date: toInputDate(draft.closingDate) || new Date().toISOString().split("T")[0],
-                                            remarks: draft.finalStatusRemarks || ""
-                                          })}
-                                          className="p-[3px] text-slate-400 hover:text-blue-600 cursor-pointer"
-                                          title="Edit Validation"
-                                        >
-                                          <Icon icon="solar:pen-linear" className="w-[14px] h-[14px]" />
-                                        </button>
-                                      )}
-                                    </div>
-                                  );
-                                }
-                                return (
-                                  <div className="flex items-center justify-center gap-[5px]">
-                                    <button
-                                      type="button"
-                                      onClick={() => setVvModal({
-                                        type: "validation",
-                                        action: "Accepted",
-                                        entry,
-                                        product,
-                                        draft,
-                                        date: new Date().toISOString().split("T")[0],
-                                        remarks: ""
-                                      })}
-                                      className="px-[7px] py-[3px] rounded text-[12px] font-semibold border transition-all cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
-                                    >
-                                      Accept
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => setVvModal({
-                                        type: "validation",
-                                        action: "Rejected",
-                                        entry,
-                                        product,
-                                        draft,
-                                        date: new Date().toISOString().split("T")[0],
-                                        remarks: ""
-                                      })}
-                                      className="px-[7px] py-[3px] rounded text-[12px] font-semibold border transition-all cursor-pointer bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100"
-                                    >
-                                      Reject
-                                    </button>
-                                  </div>
-                                );
-                              })() : (
-                                <span className="text-[12px] text-slate-400">—</span>
-                              )}
-                            </td>
-
                             {/* 17. Closing Date */}
                             <td
                               className={getCellClass(idx, "closingDate")}
@@ -1757,12 +1986,6 @@ export default function ProductionMaterialResponse() {
                   className="w-full border border-slate-300 rounded-[6px] px-[10px] py-[6px] text-slate-800 outline-none focus:border-indigo-500 resize-none"
                 />
               </div>
-
-              {vvModal.type === "validation" && vvModal.action === "Accepted" && (
-                <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-[6px] px-[10px] py-[6px] text-[12px] font-medium">
-                  Once validation is accepted, you cannot edit these values further.
-                </div>
-              )}
             </div>
 
             <div className="bg-slate-50 border-t border-slate-200 px-[21px] py-[12px] flex items-center justify-end gap-[8px]">

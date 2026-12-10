@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import * as XLSX from "xlsx-js-style";
 import { ProductionHelpButton } from "./ProductionHelpModal";
@@ -28,6 +29,13 @@ import {
 } from "lucide-react";
 import { useNotification } from "../../components/NotificationContext";
 import CustomDropdown from "../../components/CustomDropdown";
+import {
+  getNcCategories,
+  saveNcCategories,
+  getNcFlowMappings,
+  saveNcFlowMappings,
+  NC_TYPES,
+} from "./ncCategoryConfig";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
@@ -43,8 +51,52 @@ const DEFAULT_STATION_ROLES = [
 const ProductionMaster = () => {
   const { toast } = useNotification();
 
-  // 4 Tabs: "zones" (Zones CRUD), "roles" (Per-Zone Roles Management), "assign" (Assign Staff to Zone & Role), "master" (Inside Master)
-  const [activeTab, setActiveTab] = useState("zones");
+  // 5 Tabs: "zones", "assign", "employees", "nc_categories", "master_data"
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState(() => {
+    const t = searchParams.get("tab");
+    return ["zones", "assign", "employees", "nc_categories", "master_data"].includes(t) ? t : "zones";
+  });
+
+  useEffect(() => {
+    setSearchParams({ tab: activeTab }, { replace: true });
+  }, [activeTab]);
+  const [ncCategories, setNcCategories] = useState(() => getNcCategories());
+  const [newNcCategory, setNewNcCategory] = useState("");
+  const [editingCatIdx, setEditingCatIdx] = useState(null);
+  const [editingCatVal, setEditingCatVal] = useState("");
+  const [ncFlowMappings, setNcFlowMappings] = useState(() => getNcFlowMappings());
+  const [flowNcType, setFlowNcType] = useState(NC_TYPES[0]);
+  const [flowNcCategory, setFlowNcCategory] = useState(() => getNcCategories()[0] || "Major");
+  const [flowTarget, setFlowTarget] = useState("register_response");
+  const [masterCat, setMasterCat] = useState("stages");
+  const [masterPage, setMasterPage] = useState(1);
+  const [masterData, setMasterData] = useState({
+    stages: [],
+    dispositions: [],
+    problemTypes: [],
+    productTypes: [],
+  });
+  const [newMasterItem, setNewMasterItem] = useState("");
+  const [editMasterIdx, setEditMasterIdx] = useState(null);
+  const [editMasterVal, setEditMasterVal] = useState("");
+
+  useEffect(() => {
+    axios
+      .get(`${API_URL}/master/settings/production_master_data`)
+      .then((res) => {
+        const val = res.data?.value || res.data?.data?.value || res.data;
+        if (val && typeof val === "object") {
+          setMasterData({
+            stages: Array.isArray(val.stages) ? val.stages : [],
+            dispositions: Array.isArray(val.dispositions) ? val.dispositions : [],
+            problemTypes: Array.isArray(val.problemTypes) ? val.problemTypes : [],
+            productTypes: Array.isArray(val.productTypes) ? val.productTypes : [],
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Core Data
   const [zones, setZones] = useState([]);
@@ -1007,6 +1059,30 @@ const ProductionMaster = () => {
               <Users className="w-[14px] h-[14px]" />
               Employee ({zoneMappings.length})
             </button>
+
+            <button
+              onClick={() => setActiveTab("master_data")}
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
+                activeTab === "master_data"
+                  ? "bg-blue-600 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+              }`}
+            >
+              <Settings className="w-[14px] h-[14px]" />
+              Master Data
+            </button>
+
+            <button
+              onClick={() => setActiveTab("nc_categories")}
+              className={`flex items-center gap-[6px] px-[14px] py-[6px] rounded-[6px] text-[13px] font-semibold cursor-pointer ${
+                activeTab === "nc_categories"
+                  ? "bg-blue-600 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+              }`}
+            >
+              <Layers className="w-[14px] h-[14px]" />
+              V&V Flow ({ncFlowMappings.length})
+            </button>
           </div>
 
           <div className="h-[29px] w-[1px] bg-slate-200" />
@@ -1885,6 +1961,390 @@ const ProductionMaster = () => {
       {/* ========================================================= */}
       {/* TAB: EMPLOYEE (ADD / UPLOAD & EMPLOYEE LIST)              */}
       {/* ========================================================= */}
+      {activeTab === "nc_categories" && (
+        <div className="bg-white rounded-[12px] border border-slate-200 shadow-xs p-[18px] flex-1 min-h-0 flex flex-col gap-[14px] overflow-hidden">
+          <div className="border-b border-slate-200 pb-[12px]">
+            <h2 className="text-[15px] font-bold text-slate-800">Verification & Validation Flow Mapping</h2>
+            <div className="mt-[8px] px-[12px] py-[8px] rounded-[8px] bg-amber-50 border border-amber-200 text-[12.5px] text-amber-900">
+              <span className="font-bold">Note:</span> For non-configured NC Categories, Verification &amp; Validation defaults to Supervisor handling (for Major NC, Verification and Validation must be performed by two different Supervisors).
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-[16px] flex-1 min-h-0 overflow-hidden">
+            {/* Left: NC Types */}
+            <div className="md:col-span-3 flex flex-col gap-[6px] border-r border-slate-200 pr-[12px]">
+              {NC_TYPES.map((type) => {
+                const configuredCount = ncCategories.filter((cat) =>
+                  ncFlowMappings.some((m) => m.ncType === type && m.ncCategory === cat)
+                ).length;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setFlowNcType(type)}
+                    className={`flex items-center justify-between px-[12px] py-[10px] rounded-[8px] text-[13px] font-semibold cursor-pointer transition-all ${
+                      flowNcType === type
+                        ? "bg-blue-50 text-blue-700 border border-blue-200"
+                        : "text-slate-600 hover:bg-slate-50 border border-transparent"
+                    }`}
+                  >
+                    <span>{type}</span>
+                    <span className="text-[11px] font-bold px-[7px] py-[1px] rounded-full bg-white border border-slate-200 text-slate-600">
+                      {configuredCount}/{ncCategories.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Categories for selected NC Type */}
+            <div className="md:col-span-9 border border-slate-200 rounded-[8px] overflow-y-auto min-h-0">
+              <table className="w-full text-left border-collapse text-[13px]">
+                <thead className="bg-[#E9EDF7] border-b border-slate-300 text-slate-700 font-bold text-[12px] uppercase tracking-wider sticky top-0 z-10">
+                  <tr>
+                    <th className="py-[10px] px-[14px]">NC Category</th>
+                    <th className="py-[10px] px-[14px]">Status</th>
+                    <th className="py-[10px] px-[14px]">Verification & Validation By</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ncCategories.map((cat) => {
+                    const rule = ncFlowMappings.find(
+                      (m) => m.ncType === flowNcType && m.ncCategory === cat
+                    );
+                    const setFlowForCat = (targetFlow) => {
+                      let next;
+                      if (rule) {
+                        next = ncFlowMappings.map((item) =>
+                          item.id === rule.id ? { ...item, flow: targetFlow } : item
+                        );
+                      } else {
+                        next = [
+                          ...ncFlowMappings,
+                          {
+                            id: `${flowNcType}-${cat}-${Date.now()}`,
+                            ncType: flowNcType,
+                            ncCategory: cat,
+                            flow: targetFlow,
+                          },
+                        ];
+                      }
+                      setNcFlowMappings(next);
+                      saveNcFlowMappings(next);
+                      toast(`Updated ${flowNcType} · ${cat}`, "success");
+                    };
+
+                    return (
+                      <tr key={cat} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/60">
+                        <td className="py-[12px] px-[14px] font-semibold text-slate-800">{cat}</td>
+                        <td className="py-[12px] px-[14px]">
+                          {rule ? (
+                            <span className="inline-flex items-center px-[8px] py-[2px] rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                              Configured
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-[8px] py-[2px] rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">
+                              Not Configured
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-[12px] px-[14px]">
+                          <div className="inline-flex bg-slate-100 p-[3px] rounded-[7px] border border-slate-200">
+                            <button
+                              type="button"
+                              onClick={() => setFlowForCat("register_response")}
+                              className={`px-[10px] py-[4px] rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
+                                rule?.flow === "register_response"
+                                  ? "bg-blue-600 text-white shadow-2xs"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              Register & Response
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setFlowForCat("supervisor")}
+                              className={`px-[10px] py-[4px] rounded-[5px] text-[11px] font-semibold transition-all cursor-pointer ${
+                                rule?.flow === "supervisor"
+                                  ? "bg-indigo-600 text-white shadow-2xs"
+                                  : "text-slate-600 hover:text-slate-900"
+                              }`}
+                            >
+                              Supervisor (V&V Page)
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTab === "master_data" && (
+        <div className="bg-white rounded-[12px] border border-slate-200 shadow-xs p-[18px] flex-1 min-h-0 flex flex-col gap-[14px] overflow-hidden">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-[12px]">
+            <div>
+              <h2 className="text-[15px] font-bold text-slate-800">Master Data Configuration</h2>
+              <p className="text-[12px] text-slate-500">Manage system-wide production material categories.</p>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await axios.post(`${API_URL}/master/settings`, {
+                    key: "production_master_data",
+                    value: masterData,
+                  });
+                  toast("Master Data Saved to Database", "success");
+                } catch {
+                  toast("Failed to save Master Data", "error");
+                }
+              }}
+              className="h-[36px] px-[16px] rounded-[8px] bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-semibold cursor-pointer shadow-2xs"
+            >
+              Save Master Data
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-[16px] flex-1 min-h-0 overflow-hidden">
+            <div className="md:col-span-3 flex flex-col gap-[6px] border-r border-slate-200 pr-[12px]">
+              {[
+                { id: "ncCategories", label: "NC Categories", count: ncCategories.length },
+                { id: "stages", label: "Work Stages", count: (masterData.stages || []).length },
+                { id: "dispositions", label: "Dispositions", count: (masterData.dispositions || []).length },
+                { id: "problemTypes", label: "Problem Types", count: (masterData.problemTypes || []).length },
+                { id: "productTypes", label: "Product Types", count: (masterData.productTypes || []).length },
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => {
+                    setMasterCat(cat.id);
+                    setMasterPage(1);
+                    setEditMasterIdx(null);
+                    setNewMasterItem("");
+                  }}
+                  className={`flex items-center justify-between px-[12px] py-[9px] rounded-[8px] text-[13px] font-semibold cursor-pointer transition-all ${
+                    masterCat === cat.id
+                      ? "bg-blue-50 text-blue-700 border border-blue-200"
+                      : "text-slate-600 hover:bg-slate-50 border border-transparent"
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <span className="text-[11px] font-bold px-[7px] py-[1px] rounded-full bg-white border border-slate-200 text-slate-600">
+                    {cat.count}
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className="md:col-span-9 flex flex-col gap-[12px] min-h-0 overflow-hidden">
+              <div className="flex items-center gap-[8px]">
+                <input
+                  type="text"
+                  value={newMasterItem}
+                  onChange={(e) => setNewMasterItem(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && newMasterItem.trim()) {
+                      const val = newMasterItem.trim();
+                      if (masterCat === "ncCategories") {
+                        if (!ncCategories.some((c) => c.toLowerCase() === val.toLowerCase())) {
+                          const next = [...ncCategories, val];
+                          setNcCategories(next);
+                          saveNcCategories(next);
+                        }
+                      } else {
+                        setMasterData((prev) => ({
+                          ...prev,
+                          [masterCat]: [...(prev[masterCat] || []), val],
+                        }));
+                      }
+                      setNewMasterItem("");
+                    }
+                  }}
+                  placeholder="Enter new item name..."
+                  className="flex-1 h-[36px] px-[12px] rounded-[8px] border border-slate-300 text-[13px] outline-none focus:border-blue-500"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const val = newMasterItem.trim();
+                    if (!val) return;
+                    if (masterCat === "ncCategories") {
+                      if (!ncCategories.some((c) => c.toLowerCase() === val.toLowerCase())) {
+                        const next = [...ncCategories, val];
+                        setNcCategories(next);
+                        saveNcCategories(next);
+                      }
+                    } else {
+                      setMasterData((prev) => ({
+                        ...prev,
+                        [masterCat]: [...(prev[masterCat] || []), val],
+                      }));
+                    }
+                    setNewMasterItem("");
+                  }}
+                  className="h-[36px] px-[14px] rounded-[8px] bg-indigo-600 hover:bg-indigo-700 text-white text-[13px] font-semibold cursor-pointer inline-flex items-center gap-[5px]"
+                >
+                  <Plus className="w-[14px] h-[14px]" />
+                  Add
+                </button>
+              </div>
+
+              <div className="border border-slate-200 rounded-[8px] overflow-y-auto flex-1 min-h-0">
+                <table className="w-full text-left border-collapse text-[14px]">
+                  <thead className="bg-[#E9EDF7] border-b border-slate-300 text-slate-700 font-bold text-[13px] uppercase tracking-wider sticky top-0 z-10">
+                    <tr>
+                      <th className="py-[12px] px-[16px] w-[60px]">#</th>
+                      <th className="py-[12px] px-[16px]">Name</th>
+                      <th className="py-[12px] px-[16px] text-right w-[140px]">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(() => {
+                      const masterItems = masterCat === "ncCategories" ? ncCategories : (masterData[masterCat] || []);
+                      const MASTER_PAGE_SIZE = 10;
+                      const masterTotalPages = Math.max(1, Math.ceil(masterItems.length / MASTER_PAGE_SIZE));
+                      const safeMasterPage = Math.min(masterPage, masterTotalPages);
+                      const masterStart = (safeMasterPage - 1) * MASTER_PAGE_SIZE;
+                      return masterItems.slice(masterStart, masterStart + MASTER_PAGE_SIZE).map((item, localIdx) => {
+                        const idx = masterStart + localIdx;
+                        return (
+                      <tr key={`${item}-${idx}`} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/60">
+                        <td className="py-[12px] px-[16px] text-slate-500">{idx + 1}</td>
+                        <td className="py-[12px] px-[16px] font-medium text-slate-800">
+                          {editMasterIdx === idx ? (
+                            <input
+                              type="text"
+                              value={editMasterVal}
+                              onChange={(e) => setEditMasterVal(e.target.value)}
+                              className="h-[30px] px-[8px] rounded border border-blue-400 text-[13px] outline-none w-full"
+                              autoFocus
+                            />
+                          ) : (
+                            item
+                          )}
+                        </td>
+                        <td className="py-[12px] px-[16px] text-right">
+                          <div className="inline-flex items-center gap-[6px]">
+                            {editMasterIdx === idx ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const trimmed = editMasterVal.trim();
+                                    if (!trimmed) return;
+                                    if (masterCat === "ncCategories") {
+                                      const next = ncCategories.map((v, i) => (i === idx ? trimmed : v));
+                                      setNcCategories(next);
+                                      saveNcCategories(next);
+                                    } else {
+                                      setMasterData((prev) => ({
+                                        ...prev,
+                                        [masterCat]: prev[masterCat].map((v, i) => (i === idx ? trimmed : v)),
+                                      }));
+                                    }
+                                    setEditMasterIdx(null);
+                                  }}
+                                  className="px-[8px] py-[3px] rounded bg-emerald-600 text-white text-[11px] font-semibold cursor-pointer"
+                                >
+                                  Save
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setEditMasterIdx(null)}
+                                  className="px-[8px] py-[3px] rounded bg-slate-200 text-slate-700 text-[11px] font-semibold cursor-pointer"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditMasterIdx(idx);
+                                    setEditMasterVal(item);
+                                  }}
+                                  className="p-[6px] text-slate-400 hover:text-blue-600 cursor-pointer"
+                                  title="Edit"
+                                >
+                                  <Edit3 className="w-[17px] h-[17px]" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (masterCat === "ncCategories") {
+                                      const next = ncCategories.filter((_, i) => i !== idx);
+                                      setNcCategories(next);
+                                      saveNcCategories(next);
+                                    } else {
+                                      setMasterData((prev) => ({
+                                        ...prev,
+                                        [masterCat]: prev[masterCat].filter((_, i) => i !== idx),
+                                      }));
+                                    }
+                                  }}
+                                  className="p-[6px] text-slate-400 hover:text-rose-600 cursor-pointer"
+                                  title="Delete"
+                                >
+                                  <Trash2 className="w-[17px] h-[17px]" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                        );
+                      });
+                    })()}
+                  </tbody>
+                </table>
+              </div>
+              {(() => {
+                const masterItems = masterCat === "ncCategories" ? ncCategories : (masterData[masterCat] || []);
+                const MASTER_PAGE_SIZE = 10;
+                const masterTotalPages = Math.max(1, Math.ceil(masterItems.length / MASTER_PAGE_SIZE));
+                const safeMasterPage = Math.min(masterPage, masterTotalPages);
+                if (masterItems.length === 0) return null;
+                return (
+                  <div className="flex items-center justify-between px-[4px] pt-[2px] text-[12px] text-slate-600 shrink-0">
+                    <span>
+                      Showing {((safeMasterPage - 1) * MASTER_PAGE_SIZE) + 1}–{Math.min(safeMasterPage * MASTER_PAGE_SIZE, masterItems.length)} of {masterItems.length}
+                    </span>
+                    <div className="flex items-center gap-[6px]">
+                      <button
+                        type="button"
+                        onClick={() => setMasterPage((p) => Math.max(1, p - 1))}
+                        disabled={safeMasterPage <= 1}
+                        className="px-[10px] py-[4px] rounded-[6px] border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      >
+                        Prev
+                      </button>
+                      <span className="px-[6px] font-semibold text-slate-700">
+                        Page {safeMasterPage} / {masterTotalPages}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setMasterPage((p) => Math.min(masterTotalPages, p + 1))}
+                        disabled={safeMasterPage >= masterTotalPages}
+                        className="px-[10px] py-[4px] rounded-[6px] border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                      >
+                        Next
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          </div>
+        </div>
+      )}
+
       {activeTab === "employees" && (
         <div className="flex-1 flex flex-col overflow-hidden bg-slate-50/40">
             <div className="flex-1 p-[24px] flex flex-col gap-[16px] overflow-hidden">

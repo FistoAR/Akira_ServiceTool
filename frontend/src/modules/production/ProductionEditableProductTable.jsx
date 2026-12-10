@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import CustomDropdown from "../../components/CustomDropdown";
+import { getNcCategories } from "./ncCategoryConfig";
 
 const COLUMN_FIELDS = [
   "productDescription",
@@ -416,11 +417,10 @@ const ProductionEditableProductTable = ({
     { value: "Field Return", label: "Field Return" }
   ], []);
 
-  const ncCategoryOptions = useMemo(() => [
-    { value: "Major", label: "Major" },
-    { value: "Minor", label: "Minor" },
-    { value: "Critical", label: "Critical" }
-  ], []);
+  const ncCategoryOptions = useMemo(
+    () => getNcCategories().map((c) => ({ value: c, label: c })),
+    []
+  );
 
   const repeatabilityOptions = useMemo(() => [
     { value: "No", label: "No" },
@@ -960,7 +960,7 @@ const ProductionEditableProductTable = ({
                                 disabled={isReadOnly}
                                 placeholder="Select Target Zone..."
                                 size="sm"
-                                options={zoneOptions.filter(z => z.value !== (prod.zone || prod.stage))}
+                                options={prod.ncType === "Field Return" ? zoneOptions : zoneOptions.filter(z => z.value !== (prod.zone || prod.stage))}
                                 usePortal={true}
                                 maxHeight="168px"
                                 triggerClassName={`!py-[4px] !h-[30px] !rounded-[5px] text-[12px] ${

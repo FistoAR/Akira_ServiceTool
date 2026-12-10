@@ -14,6 +14,7 @@ import { useNotification } from "../../components/NotificationContext";
 import ProductionEditableProductTable from "./ProductionEditableProductTable";
 import useModulePermissions from "../../components/useModulePermissions";
 import CustomDropdown from "../../components/CustomDropdown";
+import { isSupervisorFlow } from "./ncCategoryConfig";
 import AutocompleteInput from "../../components/AutocompleteInput";
 import ProductionDetailsModal from "./ProductionDetailsModal";
 import { ProductionHelpButton } from "./ProductionHelpModal";
@@ -109,13 +110,16 @@ const ReportsModal = ({ row, onClose }) => {
 };
 
 // --- Verification Remarks Modal ---
-const VerificationRemarksModal = ({ row, prod, onSave, onClose }) => {
+const VerificationRemarksModal = ({ row, prod, initialStatus, onSave, onClose }) => {
+  const [verStatus, setVerStatus] = useState(
+    initialStatus || prod.verificationStatus || prod.report?.verificationStatus || "Verified"
+  );
   const [remarks, setRemarks] = useState(
     prod.verificationRemarks || prod.report?.verificationRemarks || ""
   );
 
   const handleSave = () => {
-    onSave({ verificationRemarks: remarks });
+    onSave({ verificationStatus: verStatus, verificationRemarks: remarks });
   };
 
   return (
@@ -149,6 +153,37 @@ const VerificationRemarksModal = ({ row, prod, onSave, onClose }) => {
             </div>
           </div>
 
+          {/* Verification Decision */}
+          <div className="mb-[14px]">
+            <label className="text-[13px] font-semibold text-slate-700 block mb-[6px]">Verification Decision <span className="text-rose-500">*</span></label>
+            <div className="grid grid-cols-2 gap-[8px]">
+              <button
+                type="button"
+                onClick={() => setVerStatus("Verified")}
+                className={`py-[8px] px-[12px] rounded-[8px] text-[13px] font-semibold border transition-all cursor-pointer flex items-center justify-center gap-[6px] ${
+                  verStatus === "Verified"
+                    ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-emerald-50 hover:border-emerald-300"
+                }`}
+              >
+                <CheckCircle className="w-[14px] h-[14px]" />
+                Accept
+              </button>
+              <button
+                type="button"
+                onClick={() => setVerStatus("Rejected")}
+                className={`py-[8px] px-[12px] rounded-[8px] text-[13px] font-semibold border transition-all cursor-pointer flex items-center justify-center gap-[6px] ${
+                  verStatus === "Rejected"
+                    ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-rose-50 hover:border-rose-300"
+                }`}
+              >
+                <X className="w-[14px] h-[14px]" />
+                Reject
+              </button>
+            </div>
+          </div>
+
           <div className="flex flex-col gap-[6px]">
             <label className="text-[13px] font-semibold text-slate-700">Verification Remarks</label>
             <textarea
@@ -167,7 +202,7 @@ const VerificationRemarksModal = ({ row, prod, onSave, onClose }) => {
             Cancel
           </button>
           <button onClick={handleSave} className="px-[22px] h-[34px] bg-blue-600 text-white font-semibold rounded-full text-[12px] hover:bg-blue-700 active:scale-95 transition-all shadow-xs cursor-pointer">
-            Save Remarks
+            Save Verification
           </button>
         </div>
       </motion.div>
@@ -1699,6 +1734,17 @@ const InwardForm = ({ initialData, employees, onSave, onBack, stageOptions, disp
     );
   };
 
+  const custListRef = useRef(null);
+
+  useEffect(() => {
+    if (showCustDrop && custSelectedIndex >= 0 && custListRef.current) {
+      const el = custListRef.current.children[custSelectedIndex];
+      if (el) {
+        el.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }, [custSelectedIndex, showCustDrop]);
+
   const onCustKeyDown = (e) => {
     if (!showCustDrop || filteredCustomers.length === 0) return;
 
@@ -1909,7 +1955,7 @@ const InwardForm = ({ initialData, employees, onSave, onBack, stageOptions, disp
                 </div>
                 <AnimatePresence>
                   {showCustDrop && filteredCustomers.length > 0 && (
-                    <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="absolute z-[100] w-full max-w-[400px] left-0 top-full mt-[5px] bg-white border border-slate-200 rounded-[10px] shadow-2xl max-h-[240px] overflow-y-auto table-scrollbar py-[5px]">
+                    <motion.div ref={custListRef} initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="absolute z-[100] w-full max-w-[400px] left-0 top-full mt-[5px] bg-white border border-slate-200 rounded-[10px] shadow-2xl max-h-[240px] overflow-y-auto table-scrollbar py-[5px]">
                       {filteredCustomers.map((c, i) => (
                         <div 
                           key={c.code} 
@@ -2545,10 +2591,11 @@ export default function ProductionMaterial() {
     let filtered = data
       .map(row => {
         const isRowCreator = _uid && (String(row.creatorUserId || "") === _uid || row.creatorName === _u?.name);
+        const isSameZoneProd = (p) => !p.targetZone || (isRowCreator && p.targetZone.trim() === (row.creatorZone || _myZone || "").trim());
         const matchingProds = (row.products || []).filter(p => {
-          if (zoneScope === "same") return !p.targetZone;
-          if (zoneScope === "sent") return Boolean(p.targetZone) && isRowCreator;
-          return Boolean(p.targetZone) && !isRowCreator && (p.targetZone === _myZone || String(p.raisedTo || "") === _uid);
+          if (zoneScope === "same") return isSameZoneProd(p);
+          if (zoneScope === "sent") return Boolean(p.targetZone) && isRowCreator && p.targetZone.trim() !== (row.creatorZone || _myZone || "").trim();
+          return Boolean(p.targetZone) && !isRowCreator && (p.targetZone.trim() === _myZone || String(p.raisedTo || "") === _uid);
         });
         return { ...row, products: matchingProds };
       })
@@ -2721,12 +2768,13 @@ export default function ProductionMaterial() {
 
     const scoped = baseFiltered.filter(row => {
       const prods = row.products || [];
-      if (zoneScope === "same") return prods.some(p => !p.targetZone);
       const isRowCreator = _uid && (String(row.creatorUserId || "") === _uid || row.creatorName === _u?.name);
+      const isSameZoneProd = (p) => !p.targetZone || (isRowCreator && p.targetZone.trim() === (row.creatorZone || _myZone || "").trim());
+      if (zoneScope === "same") return prods.some(isSameZoneProd);
       if (zoneScope === "sent") {
-        return prods.some(p => Boolean(p.targetZone) && isRowCreator);
+        return prods.some(p => Boolean(p.targetZone) && isRowCreator && p.targetZone.trim() !== (row.creatorZone || _myZone || "").trim());
       }
-      return prods.some(p => Boolean(p.targetZone) && !isRowCreator && (p.targetZone === _myZone || String(p.raisedTo || "") === _uid));
+      return prods.some(p => Boolean(p.targetZone) && !isRowCreator && (p.targetZone.trim() === _myZone || String(p.raisedTo || "") === _uid));
     });
 
     const c = { All: scoped.length };
@@ -2779,17 +2827,19 @@ export default function ProductionMaterial() {
           <VerificationRemarksModal
             row={showVerify.row}
             prod={showVerify.prod}
+            initialStatus={showVerify.initialStatus}
             onSave={(verifyData) => {
               const currentReport = showVerify.prod.report || {};
               onUpdateProduct(showVerify.row.id, showVerify.prod._pid, {
+                verificationStatus: verifyData.verificationStatus,
                 verificationRemarks: verifyData.verificationRemarks,
                 report: {
                   ...currentReport,
+                  verificationStatus: verifyData.verificationStatus,
                   verificationRemarks: verifyData.verificationRemarks,
                 }
               });
               setShowVerify(null);
-      setShowValidation(null);
             }}
             onClose={() => setShowVerify(null)}
           />
@@ -2958,14 +3008,6 @@ export default function ProductionMaterial() {
                 <>
                   <button
                     type="button"
-                    onClick={() => setShowMasterData(true)}
-                    className="cursor-pointer flex items-center gap-[6px] bg-white hover:bg-slate-50 text-slate-700 hover:text-blue-600 border-[1.5px] border-slate-400 hover:border-blue-400 font-semibold px-[14px] h-[35px] rounded-full text-[13px] transition-all shadow-2xs"
-                  >
-                    <ClipboardList className="w-[13px] h-[13px] text-slate-500" />
-                    <span>Master Data</span>
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => setView("form")}
                     className="cursor-pointer flex items-center gap-[6px] bg-[#1a73e8] hover:bg-[#1557b0] text-white font-semibold px-[18px] h-[35px] rounded-full text-[13px] transition-all shadow-2xs active:scale-95"
                   >
@@ -3009,14 +3051,17 @@ export default function ProductionMaterial() {
                       }
                       return true;
                     });
-                    const sameCount = dateFiltered.filter(row => (row.products || []).some(p => !p.targetZone && isPending(p))).length;
+                    const sameCount = dateFiltered.filter(row => {
+                      const isRowCreator = _uid && (String(row.creatorUserId || "") === _uid || row.creatorName === _u?.name);
+                      return (row.products || []).some(p => (!p.targetZone || (isRowCreator && p.targetZone.trim() === (row.creatorZone || _myZone || "").trim())) && isPending(p));
+                    }).length;
                     const sentCount = dateFiltered.filter(row => {
                       const isRowCreator = _uid && (String(row.creatorUserId || "") === _uid || row.creatorName === _u?.name);
-                      return (row.products || []).some(p => Boolean(p.targetZone) && isPending(p) && isRowCreator);
+                      return (row.products || []).some(p => Boolean(p.targetZone) && isRowCreator && p.targetZone.trim() !== (row.creatorZone || _myZone || "").trim() && isPending(p));
                     }).length;
                     const receivedCount = dateFiltered.filter(row => {
                       const isRowCreator = _uid && (String(row.creatorUserId || "") === _uid || row.creatorName === _u?.name);
-                      return (row.products || []).some(p => Boolean(p.targetZone) && isPending(p) && !isRowCreator && (p.targetZone === _myZone || String(p.raisedTo || "") === _uid));
+                      return (row.products || []).some(p => Boolean(p.targetZone) && !isRowCreator && (p.targetZone.trim() === _myZone || String(p.raisedTo || "") === _uid) && isPending(p));
                     }).length;
                     return [
                       { id: "same", label: "Same Zone", count: sameCount },
@@ -3091,7 +3136,7 @@ export default function ProductionMaterial() {
             </div>
 
             <div className="overflow-x-auto overflow-y-auto flex-1 min-h-0 w-full">
-              <table className="w-full text-left border-collapse border-spacing-0">
+              <table className="w-full text-left border-collapse border-spacing-0 text-[13px]">
                 {/* ── THEAD (Sticky 0 & 29px) ── */}
                 <thead className="sticky top-0 z-40 bg-[#E9EDF7] border-b border-slate-300 text-slate-700 font-bold text-[13px] uppercase tracking-wider shadow-xs">
                   <tr className="bg-[#E9EDF7]">
@@ -3128,12 +3173,12 @@ export default function ProductionMaterial() {
                       S. No
                     </th>
                     <th
-                      colSpan={9}
+                      colSpan={zoneScope !== "same" ? 12 : 11}
                       className="px-[11px] py-[6px] h-[29px] font-bold text-slate-700 uppercase tracking-wider border-b border-r border-slate-300 text-center text-[13px] sticky top-0 z-40 bg-[#E9EDF7]"
                     >
                       Product Manifest Details
                     </th>
-                    {["Verification", "Validation", "History", "Actions"].map((h) => (
+                    {["Validation", "Verification", "History", "Actions"].map((h) => (
                       <th
                         key={h}
                         rowSpan={2}
@@ -3159,10 +3204,13 @@ export default function ProductionMaterial() {
                   </tr>
                   <tr className="bg-[#E9EDF7]">
                     {[
+                      { name: "Status", minW: "128px" },
                       { name: "Item Code", minW: "128px" },
                       { name: "Description", minW: "224px" },
                       { name: "Segment", minW: "104px" },
                       { name: "NC Type", minW: "104px" },
+                      { name: "NC Category", minW: "110px" },
+                      ...(zoneScope !== "same" ? [{ name: zoneScope === "sent" ? "Sent Zone" : "Received Zone", minW: "110px" }] : []),
                       { name: "Detection Stage", minW: "104px" },
                       { name: "Problem Description", minW: "192px" },
                       { name: "Qty", minW: "72px" },
@@ -3190,7 +3238,7 @@ export default function ProductionMaterial() {
                   ) : groups.length > 0 ? (
                     groups.flatMap(({ customerName, rows }) => {
                       const isCustomerCollapsed = collapsedCustomers[customerName];
-                      const totalCols = (canDelete && !isSupervisor ? 1 : 0) + 1 + 9 + 4;
+                      const totalCols = (canDelete && !isSupervisor ? 1 : 0) + 1 + (zoneScope !== "same" ? 12 : 11) + 4;
 
                       return [
                         // ── STICKY HEADER 1: CUSTOMER HEADER ROW (sticky top-[58px]) ──
@@ -3361,7 +3409,7 @@ export default function ProductionMaterial() {
 
                                   {/* Date + Job Order No + Summary Spanning remaining columns */}
                                   <td
-                                    colSpan={9 + 4}
+                                    colSpan={(zoneScope !== "same" ? 12 : 11) + 4}
                                     className={`px-[10px] py-[8px] h-[37px] align-middle border-b border-slate-300 sticky top-[96px] z-20 shadow-xs ${
                                       isSelected ? "bg-[#e0f2fe]" : "bg-[#F1F5F9]"
                                     }`}
@@ -3395,7 +3443,7 @@ export default function ProductionMaterial() {
                                             e.stopPropagation();
                                             setReportsRow(row);
                                           }}
-                                          className="text-[13px] font-mono font-semibold text-blue-600 hover:underline cursor-pointer bg-blue-50/80 px-[7px] py-[1px] rounded border border-blue-200"
+                                          className="text-[13px] font-mono font-semibold text-blue-600 hover:underline cursor-pointer"
                                         >
                                           {row.jobOrderNo || "—"}
                                         </span>
@@ -3455,7 +3503,7 @@ export default function ProductionMaterial() {
                                         })() && (
                                           <button
                                             type="button"
-                                            onClick={() => navigate("/productionNCResponse", { state: { filterTerm: row.refNoInternal || row.jobOrderNo || "", zoneScope } })}
+                                            onClick={() => navigate("/productionNCResponse", { state: { filterTerm: row.refNoInternal || row.jobOrderNo || "", filterEntryId: row.id, zoneScope } })}
                                             title="Open Production Response"
                                             className="w-[27px] h-[27px] flex items-center justify-center bg-indigo-50 hover:bg-indigo-100 text-indigo-700 hover:text-indigo-800 border border-indigo-200 hover:border-indigo-400 rounded-full shadow-2xs cursor-pointer transition-all"
                                           >
@@ -3528,6 +3576,12 @@ export default function ProductionMaterial() {
                                         : "bg-slate-50/30 hover:bg-slate-50/80";
 
                                       const isInternalNC = (prod.ncType || "Internal").trim() === "Internal";
+                                      const isFieldReturnOwnZone = (prod.ncType || "").trim() === "Field Return" && (
+                                        !prod.targetZone ||
+                                        (row.creatorZone && prod.targetZone.trim() === row.creatorZone.trim()) ||
+                                        prod.externalRoute === "Same Person"
+                                      );
+                                      const isSamePersonFlow = isInternalNC || isFieldReturnOwnZone;
                                       const isCreatorOrAdmin = isCurrentUserAdmin || isRowRegisteredByMe;
                                       const isRaisedToPerson = Boolean(
                                         currentUid && (
@@ -3540,14 +3594,14 @@ export default function ProductionMaterial() {
                                       // Role permissions based on NC Type:
                                       // Internal NC: Show both verify & validate enabled for the creator/assigned user (or Admin)
                                       // External / Field Visit / Field Return:
-                                      //   - Verification enabled for the Raised To person (or Admin)
-                                      //   - Validation enabled for the Creator / Registered person (or Admin)
-                                      const isMajorNC = (prod.ncCategory || "").trim().toLowerCase() === "major";
+                                      //   - Verification enabled for the Creator / Registered person (or Admin)
+                                      //   - Validation enabled for the Raised To person (or Admin)
+                                      const isMajorNC = isSupervisorFlow(prod.ncType, prod.ncCategory);
                                       const canPerformVerify = isMajorNC
                                         ? false
-                                        : isInternalNC
+                                        : isSamePersonFlow
                                         ? (isCreatorOrAdmin || isRaisedToPerson)
-                                        : (isRaisedToPerson || isCurrentUserAdmin);
+                                        : isCreatorOrAdmin;
 
                                       const isVerifiedAccepted = (prod.verificationStatus || prod.report?.verificationStatus) === "Verified";
                                       const isZoneLevel1Done = !prod.targetZone || prod.zoneValidationStatus === "Validated" || prod.zoneValidationStatus === "Rejected";
@@ -3564,9 +3618,9 @@ export default function ProductionMaterial() {
                                       const canPerformZoneLevel1 = zoneScope !== "received" && !isInternalNC && Boolean(prod.targetZone) && isVerifiedAccepted && !isZoneLevel1Done && (isZoneLeadForTarget || isCurrentUserAdmin);
                                       const canPerformValidate = isMajorNC
                                         ? false
-                                        : isInternalNC
+                                        : isSamePersonFlow
                                         ? (isCreatorOrAdmin || isRaisedToPerson)
-                                        : (isCreatorOrAdmin && isVerifiedAccepted);
+                                        : ((isRaisedToPerson || isCurrentUserAdmin) && isVerifiedAccepted);
 
                                       const hasVerifyRemarks = Boolean(prod.verificationRemarks || prod.report?.verificationRemarks);
                                       const verifyText = prod.verificationRemarks || prod.report?.verificationRemarks || "";
@@ -3590,33 +3644,55 @@ export default function ProductionMaterial() {
                                             </span>
                                           </td>
 
-                                          {/* Product Code */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 text-center align-middle font-medium">
-                                            {showReadyHighlight && (() => {
-                                              const verDone = (prod.verificationStatus || prod.report?.verificationStatus) === "Verified";
-                                              const valDone = (isZoneLeadForTarget && !isCreatorOrAdmin)
-                                                ? prod.zoneValidationStatus === "Validated"
-                                                : valStatus === "Validated";
-                                              if (verDone && valDone) {
+                                          {/* Status */}
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium">
+                                            {(() => {
+                                              const rawVerStatus = prod.verificationStatus || prod.report?.verificationStatus;
+                                              const verDone = rawVerStatus === "Verified" || rawVerStatus === "Approved";
+                                              const rawValStatus = (isZoneLeadForTarget && !isCreatorOrAdmin)
+                                                ? prod.zoneValidationStatus
+                                                : valStatus;
+                                              const valDone = rawValStatus === "Validated" || rawValStatus === "Approved";
+                                              if ((verDone && valDone) || prod.finalStatus === "Completed") {
+                                                return <span className="text-[12px] font-medium text-emerald-700 whitespace-nowrap">Completed</span>;
+                                              }
+                                              if ((prod.report?.status || "").trim() === "Hold") {
+                                                return <span className="text-[12px] font-medium text-orange-700 whitespace-nowrap">Hold</span>;
+                                              }
+                                              if (showReadyHighlight) {
+                                                const actorLabel = isMajorNC ? "Supervisor" : "Register Person";
+                                                if (!verDone && !valDone) {
+                                                  return (
+                                                    <div className="leading-tight">
+                                                      <span className="text-[12px] font-medium text-rose-700 whitespace-nowrap">Pending Verification &amp; Validation</span>
+                                                      <span className="block text-[10.5px] text-slate-500 font-normal">({actorLabel})</span>
+                                                    </div>
+                                                  );
+                                                }
+                                                if (!verDone) {
+                                                  return (
+                                                    <div className="leading-tight">
+                                                      <span className="text-[12px] font-medium text-indigo-700 whitespace-nowrap">Pending Verification</span>
+                                                      <span className="block text-[10.5px] text-slate-500 font-normal">({actorLabel})</span>
+                                                    </div>
+                                                  );
+                                                }
                                                 return (
-                                                  <div className="flex items-center justify-center gap-[5px] mb-[3px]">
-                                                    <div className="h-[6px] w-[6px] rounded-full bg-emerald-500 shadow-xs" />
-                                                    <span className="text-[11px] font-semibold text-emerald-700 whitespace-nowrap">Completed</span>
+                                                  <div className="leading-tight">
+                                                    <span className="text-[12px] font-medium text-purple-700 whitespace-nowrap">Pending Validation</span>
+                                                    <span className="block text-[10.5px] text-slate-500 font-normal">({actorLabel})</span>
                                                   </div>
                                                 );
                                               }
-                                              if (!isInternalNC) {
-                                                return (
-                                                  <div className="flex items-center justify-center gap-[5px] mb-[3px]">
-                                                    <div className="h-[6px] w-[6px] rounded-full bg-amber-500 shadow-xs" />
-                                                    <span className="text-[11px] font-semibold text-amber-700 whitespace-nowrap">
-                                                      {!verDone ? "Verification Pending" : "Validation Pending"}
-                                                    </span>
-                                                  </div>
-                                                );
+                                              if ((prod.report?.status || "").trim() === "In Progress") {
+                                                return <span className="text-[12px] font-medium text-blue-700 whitespace-nowrap">In Progress</span>;
                                               }
-                                              return null;
+                                              return <span className="text-[12px] font-medium text-amber-700 whitespace-nowrap">Pending</span>;
                                             })()}
+                                          </td>
+
+                                          {/* Product Code */}
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium">
                                             <div className="font-mono text-slate-800 text-[12px] font-medium">
                                               {prod.productCode || "—"}
                                             </div>
@@ -3624,19 +3700,19 @@ export default function ProductionMaterial() {
 
                                           {/* Product Description */}
                                           <td
-                                            className="px-[11px] py-[9px] border-r border-slate-300 align-middle text-left font-medium text-slate-900 text-[13px] truncate max-w-[224px]"
+                                            className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-left font-medium text-slate-900 text-[13px] truncate max-w-[224px]"
                                             title={prod.productDescription}
                                           >
                                             {prod.productDescription || "—"}
                                           </td>
 
                                           {/* Product Segment */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 text-[13px] text-slate-800 font-medium align-middle text-center">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-[13px] text-slate-800 font-medium align-middle text-center">
                                             {prod.productSegment || "—"}
                                           </td>
 
                                           {/* NC Type */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 text-center align-middle font-medium">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium">
                                             <span
                                               className={`inline-flex items-center justify-center text-[12px] font-medium px-[9px] py-[2px] rounded-full border shadow-2xs whitespace-nowrap ${
                                                 prod.ncType === "External"
@@ -3646,46 +3722,49 @@ export default function ProductionMaterial() {
                                             >
                                               {prod.ncType || "Internal"}
                                             </span>
-                                            {prod.ncCategory && (
-                                              <div className="mt-[4px]">
-                                                <span className={`inline-block px-[7px] py-[1px] rounded-full text-[11px] font-semibold border ${
-                                                  prod.ncCategory.trim().toLowerCase() === "major"
-                                                    ? "bg-rose-50 text-rose-700 border-rose-200"
-                                                    : "bg-slate-100 text-slate-600 border-slate-200"
-                                                }`}>
-                                                  {prod.ncCategory}
-                                                </span>
-                                              </div>
-                                            )}
-                                            {zoneScope === "sent" && prod.targetZone && (
-                                              <div className="mt-[4px]">
-                                                <span className="inline-block px-[7px] py-[1px] rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                                                  → {prod.targetZone}
-                                                </span>
-                                              </div>
+                                          </td>
+
+                                          {/* NC Category */}
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-semibold">
+                                            {prod.ncCategory ? (
+                                              <span className={`text-[12px] font-semibold ${
+                                                prod.ncCategory.trim().toLowerCase() === "major"
+                                                  ? "text-rose-700"
+                                                  : "text-slate-700"
+                                              }`}>
+                                                {prod.ncCategory}
+                                              </span>
+                                            ) : (
+                                              <span className="text-[12px] text-slate-400">—</span>
                                             )}
                                           </td>
 
+                                          {zoneScope !== "same" && (
+                                            <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium text-blue-700">
+                                              {zoneScope === "sent" ? (prod.targetZone || "—") : (row.creatorZone || prod.zone || "—")}
+                                            </td>
+                                          )}
+
                                           {/* Detection Stage */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 text-center align-middle font-medium text-slate-800 text-[13px]">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium text-slate-800 text-[13px]">
                                             {prod.stage || "Assembly"}
                                           </td>
 
                                           {/* Problem Description */}
                                           <td
-                                            className="px-[11px] py-[9px] border-r border-slate-300 align-middle text-left font-medium text-slate-700 text-[13px] truncate max-w-[192px]"
+                                            className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-left font-medium text-slate-700 text-[13px] truncate max-w-[192px]"
                                             title={prod.problemDescription || prod.problem || "—"}
                                           >
                                             {prod.problemDescription || prod.problem || "—"}
                                           </td>
 
                                           {/* Qty */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 text-center align-middle font-medium text-black text-[13px]">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium text-black text-[13px]">
                                             {prod.qty || "1"}
                                           </td>
 
                                           {/* Repeatability */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 text-center align-middle font-medium text-slate-800 text-[13px]">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 text-center align-middle font-medium text-slate-800 text-[13px]">
                                             <span className={`inline-block px-[8px] py-[1px] rounded-[4px] font-mono text-[12px] ${
                                               Number(prod.repeatability) > 0 
                                                 ? "bg-amber-50 text-amber-700 border border-amber-200 font-medium" 
@@ -3696,45 +3775,23 @@ export default function ProductionMaterial() {
                                           </td>
 
                                           {/* Serial Number */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 align-middle text-center font-mono text-black text-[12px] font-medium">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-center font-mono text-black text-[12px] font-medium">
                                             {prod.serialNumber || "—"}
                                           </td>
 
-                                          {/* Verification (Always view-only from Response) */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 align-middle text-center font-medium">
-                                            <div className="inline-flex items-center justify-center gap-[5px]">
-                                              <span className={`inline-block px-[9px] py-[2px] rounded-full text-[12px] font-semibold border ${
-                                                (prod.verificationStatus || prod.report?.verificationStatus) === "Verified" || (prod.verificationStatus || prod.report?.verificationStatus) === "Approved"
-                                                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                                                  : (prod.verificationStatus || prod.report?.verificationStatus) === "Rejected"
-                                                  ? "bg-rose-50 text-rose-700 border-rose-200"
-                                                  : "bg-slate-100 text-slate-600 border-slate-200"
-                                              }`}>
-                                                {prod.verificationStatus || prod.report?.verificationStatus || "Pending"}
-                                              </span>
-                                              <span className="relative group/vtip inline-flex items-center shrink-0">
-                                                <Info className="w-[14px] h-[14px] text-slate-400 hover:text-blue-600 transition-colors" />
-                                                <span className="pointer-events-none opacity-0 invisible group-hover/vtip:opacity-100 group-hover/vtip:visible transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-[6px] px-[10px] py-[6px] rounded-[6px] bg-slate-900 text-white text-[12px] whitespace-nowrap shadow-md z-50 text-left leading-snug">
-                                                  <div><span className="text-slate-400">Verification Date:</span> {(prod.closingDate || prod.closedDate || prod.report?.closingDate || prod.report?.closedDate) ? fmtDate(prod.closingDate || prod.closedDate || prod.report?.closingDate || prod.report?.closedDate) : "—"}</div>
-                                                  <div><span className="text-slate-400">Status:</span> {prod.verificationStatus || prod.report?.verificationStatus || "Pending"}</div>
-                                                  <div><span className="text-slate-400">Remarks:</span> {verifyText || prod.finalStatusRemarks || prod.report?.finalStatusRemarks || "—"}</div>
-                                                  <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
-                                                </span>
-                                              </span>
-                                            </div>
-                                          </td>
-
                                           {/* Validation */}
-                                          <td className="px-[11px] py-[9px] border-r border-slate-300 align-middle text-center font-medium">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-center font-medium">
                                             {isInternalNC ? (
                                               <div className="inline-flex items-center justify-center gap-[5px]">
-                                                <span className={`inline-block px-[9px] py-[2px] rounded-full text-[12px] font-semibold border ${
+                                                <span className={`inline-flex items-center gap-[5px] px-[11px] py-[4px] rounded-full text-[12px] font-semibold border shadow-2xs ${
                                                   valStatus === "Validated" || valStatus === "Approved"
-                                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                                    ? "bg-emerald-50 text-emerald-700 border-emerald-300"
                                                     : valStatus === "Rejected"
-                                                    ? "bg-rose-50 text-rose-700 border-rose-200"
-                                                    : "bg-slate-100 text-slate-600 border-slate-200"
+                                                    ? "bg-rose-50 text-rose-700 border-rose-300"
+                                                    : "bg-slate-50 text-slate-700 border-slate-300"
                                                 }`}>
+                                                  {(valStatus === "Validated" || valStatus === "Approved") && <CheckCircle className="w-[12px] h-[12px]" />}
+                                                  {valStatus === "Rejected" && <X className="w-[12px] h-[12px]" />}
                                                   {valStatus === "Validated" ? "Accepted" : valStatus || "Pending"}
                                                 </span>
                                                 <span className="relative group/valtip inline-flex items-center shrink-0">
@@ -3873,8 +3930,71 @@ export default function ProductionMaterial() {
                                             )}
                                           </td>
 
+                                          {/* Verification */}
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-center font-medium">
+                                            {(() => {
+                                              const verStatus = prod.verificationStatus || prod.report?.verificationStatus || "Pending";
+                                              const isVerDecided = verStatus === "Verified" || verStatus === "Approved" || verStatus === "Rejected";
+                                              const isReportCompleted = prod.status === "Completed" || prod.report?.status === "Completed";
+                                              if (canPerformVerify && !isVerDecided && isReportCompleted) {
+                                                return (
+                                                  <div className="flex items-center justify-center gap-[5px]">
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => setShowVerify({ row, prod, initialStatus: "Verified" })}
+                                                      className="px-[7px] py-[3px] rounded text-[12px] font-semibold border transition-all cursor-pointer bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
+                                                    >
+                                                      Accept
+                                                    </button>
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => setShowVerify({ row, prod, initialStatus: "Rejected" })}
+                                                      className="px-[7px] py-[3px] rounded text-[12px] font-semibold border transition-all cursor-pointer bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100"
+                                                    >
+                                                      Reject
+                                                    </button>
+                                                  </div>
+                                                );
+                                              }
+                                              return (
+                                                <div className="inline-flex items-center justify-center gap-[5px]">
+                                                  <span className={`inline-flex items-center gap-[5px] px-[11px] py-[4px] rounded-full text-[12px] font-semibold border shadow-2xs ${
+                                                    verStatus === "Verified" || verStatus === "Approved"
+                                                      ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                                                      : verStatus === "Rejected"
+                                                      ? "bg-rose-50 text-rose-700 border-rose-300"
+                                                      : "bg-slate-50 text-slate-700 border-slate-300"
+                                                  }`}>
+                                                    {(verStatus === "Verified" || verStatus === "Approved") && <CheckCircle className="w-[12px] h-[12px]" />}
+                                                    {verStatus === "Rejected" && <X className="w-[12px] h-[12px]" />}
+                                                    {verStatus}
+                                                  </span>
+                                                  <span className="relative group/vtip inline-flex items-center shrink-0">
+                                                    <Info className="w-[14px] h-[14px] text-slate-400 hover:text-blue-600 transition-colors" />
+                                                    <span className="pointer-events-none opacity-0 invisible group-hover/vtip:opacity-100 group-hover/vtip:visible transition-all duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-[6px] px-[10px] py-[6px] rounded-[6px] bg-slate-900 text-white text-[12px] whitespace-nowrap shadow-md z-50 text-left leading-snug">
+                                                      <div><span className="text-slate-400">Verification Date:</span> {(prod.closingDate || prod.closedDate || prod.report?.closingDate || prod.report?.closedDate) ? fmtDate(prod.closingDate || prod.closedDate || prod.report?.closingDate || prod.report?.closedDate) : "—"}</div>
+                                                      <div><span className="text-slate-400">Status:</span> {verStatus}</div>
+                                                      <div><span className="text-slate-400">Remarks:</span> {verifyText || prod.finalStatusRemarks || prod.report?.finalStatusRemarks || "—"}</div>
+                                                      <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
+                                                    </span>
+                                                  </span>
+                                                  {canPerformVerify && isVerDecided && (
+                                                    <button
+                                                      type="button"
+                                                      onClick={() => setShowVerify({ row, prod, initialStatus: verStatus })}
+                                                      className="p-[3px] text-slate-400 hover:text-blue-600 cursor-pointer"
+                                                      title="Edit Verification"
+                                                    >
+                                                      <Icon icon="solar:pen-linear" className="w-[14px] h-[14px]" />
+                                                    </button>
+                                                  )}
+                                                </div>
+                                              );
+                                            })()}
+                                          </td>
+
                                           {/* History */}
-                                          <td className="px-[10px] py-[9px] border-r border-slate-300 align-middle text-center">
+                                          <td className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-center">
                                             <HistoryCellButton prod={prod} row={row} />
                                           </td>
 
@@ -3889,7 +4009,7 @@ export default function ProductionMaterial() {
                                               {zoneScope !== "sent" && isProdReportPutable(prod) && (
                                                 <button
                                                   type="button"
-                                                  onClick={() => navigate("/productionNCResponse", { state: { filterTerm: prod.serialNumber || prod._pid || row.refNoInternal || "", zoneScope } })}
+                                                  onClick={() => navigate("/productionNCResponse", { state: { filterTerm: prod.serialNumber || prod._pid || row.refNoInternal || "", filterEntryId: row.id, filterProductId: prod._pid, zoneScope } })}
                                                   className="p-[6px] text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-full transition-all cursor-pointer"
                                                   title="Open Production Response"
                                                 >
