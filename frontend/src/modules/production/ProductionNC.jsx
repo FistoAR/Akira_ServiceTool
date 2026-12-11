@@ -2141,6 +2141,7 @@ const InwardForm = ({ initialData, employees, onSave, onBack, stageOptions, disp
                         Party Type
                       </label>
                       <CustomDropdown
+                        searchable={true}
                         options={(partyTypes.length > 0 ? partyTypes : [{ name: "OEM" }, { name: "End Customer" }]).map((t) => ({ value: t.name, label: t.name }))}
                         value={newCustomer.partyType}
                         onChange={(val) => setNewCustomer({ ...newCustomer, partyType: val })}

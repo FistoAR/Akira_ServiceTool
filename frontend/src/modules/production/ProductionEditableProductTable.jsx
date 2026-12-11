@@ -547,7 +547,7 @@ const ProductionEditableProductTable = ({
                               onKeyDown={(e) => handleDropdownKeyDown(e, prod._pid)}
                               placeholder={customerCode ? "Search or enter description..." : "Select customer first"}
                               disabled={!customerCode || isReadOnly}
-                              className="w-full bg-transparent border-none rounded-[5px] py-[6px] px-[10px] outline-none transition-all text-black font-medium disabled:bg-transparent cursor-text description-input text-[14px]"
+                              className="w-full bg-transparent border-none rounded-[5px] py-[6px] pl-[10px] pr-[30px] outline-none transition-all text-black font-medium disabled:bg-transparent cursor-text description-input text-[14px]"
                             />
                             {!isReadOnly && customerCode && (
                               <Search className="w-[13px] h-[13px] text-gray-700 absolute right-[10px] pointer-events-none group-focus-within:text-blue-500" />
@@ -608,6 +608,7 @@ const ProductionEditableProductTable = ({
                         {/* 3. Board Type */}
                         <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 3)}`} onMouseDown={(e) => handleCellMouseDown(index, 3, e)} onMouseEnter={() => handleCellMouseEnter(index, 3)}>
                           <CustomDropdown
+                            searchable={true}
                             value={prod.boardType || ""}
                             onChange={(val) => handleUpdate(prod._pid, "boardType", val)}
                             disabled={isReadOnly}
@@ -629,6 +630,7 @@ const ProductionEditableProductTable = ({
                         {/* 4. Problem Type */}
                         <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 4)}`} onMouseDown={(e) => handleCellMouseDown(index, 4, e)} onMouseEnter={() => handleCellMouseEnter(index, 4)}>
                           <CustomDropdown
+                            searchable={true}
                             value={prod.problemType || ""}
                             onChange={(val) => handleUpdate(prod._pid, "problemType", val)}
                             disabled={isReadOnly}
@@ -650,6 +652,7 @@ const ProductionEditableProductTable = ({
                         {/* 5. NC Type */}
                         <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 5)}`} onMouseDown={(e) => handleCellMouseDown(index, 5, e)} onMouseEnter={() => handleCellMouseEnter(index, 5)}>
                           <CustomDropdown
+                            searchable={true}
                             value={prod.ncType || "Internal"}
                             onChange={(val) => {
                               handleUpdate(prod._pid, "ncType", val);
@@ -691,6 +694,7 @@ const ProductionEditableProductTable = ({
                         {/* 5b. NC Category */}
                         <td className="py-[10px] px-[6px] relative transition-all border-r border-b border-slate-200">
                           <CustomDropdown
+                            searchable={true}
                             value={prod.ncCategory || ""}
                             onChange={(val) => handleUpdate(prod._pid, "ncCategory", val)}
                             disabled={isReadOnly}
@@ -817,6 +821,7 @@ const ProductionEditableProductTable = ({
                         {/* 11. Detection Stage */}
                         <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 11)}`} onMouseDown={(e) => handleCellMouseDown(index, 11, e)} onMouseEnter={() => handleCellMouseEnter(index, 11)}>
                           <CustomDropdown
+                            searchable={true}
                             value={prod.stage || ""}
                             onChange={(val) => handleUpdate(prod._pid, "stage", val)}
                             disabled={isReadOnly}
@@ -838,6 +843,7 @@ const ProductionEditableProductTable = ({
                         {/* 11b. Caused Stage (shares same master as Detection Stage) */}
                         <td className="py-[10px] px-[6px] relative transition-all border-r border-b border-slate-300">
                           <CustomDropdown
+                            searchable={true}
                             value={prod.causedStage || ""}
                             onChange={(val) => handleUpdate(prod._pid, "causedStage", val)}
                             disabled={isReadOnly}
@@ -923,6 +929,7 @@ const ProductionEditableProductTable = ({
                         {/* 15. Disposition */}
                         <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 15)}`} onMouseDown={(e) => handleCellMouseDown(index, 15, e)} onMouseEnter={() => handleCellMouseEnter(index, 15)}>
                           <CustomDropdown
+                            searchable={true}
                             value={prod.disposition || ""}
                             onChange={(val) => handleUpdate(prod._pid, "disposition", val)}
                             disabled={isReadOnly}
@@ -950,6 +957,7 @@ const ProductionEditableProductTable = ({
                           ) : (
                             <div className="flex flex-col gap-[4px]">
                               <CustomDropdown
+                                searchable={true}
                                 value={prod.targetZone || ""}
                                 onChange={(val) => {
                                   handleUpdate(prod._pid, "externalRoutingType", "Zone");
