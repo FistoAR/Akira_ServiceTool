@@ -3782,7 +3782,7 @@ export default function ProductionMaterial() {
 
                                           {/* Validation */}
                                           <td className="px-[12px] py-[12px] border-r border-slate-300 align-middle text-center font-medium">
-                                            {isInternalNC ? (
+                                            {(prod.report?.status || "").trim() !== "Completed" || (isInternalNC && !canPerformValidate && !canPerformZoneLevel1) ? (
                                               <div className="inline-flex items-center justify-center gap-[5px]">
                                                 <span className={`inline-flex items-center gap-[5px] px-[11px] py-[4px] rounded-full text-[12px] font-semibold border shadow-2xs ${
                                                   valStatus === "Validated" || valStatus === "Approved"
@@ -3858,6 +3858,14 @@ export default function ProductionMaterial() {
                                                       <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900" />
                                                     </span>
                                                   </span>
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => setShowValidation({ row, prod })}
+                                                    title="Edit Validation"
+                                                    className="text-slate-400 hover:text-blue-600 transition-colors cursor-pointer"
+                                                  >
+                                                    <Edit3 className="w-[12px] h-[12px]" />
+                                                  </button>
                                                 </div>
                                               ) : (
                                                 <button

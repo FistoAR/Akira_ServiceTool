@@ -33,7 +33,9 @@ const COLUMN_FIELDS = [
   "qty",
   "serialNumber",
   "disposition",
-  "raisedTo"
+  "raisedTo",
+  "causedStage",
+  "ncCategory"
 ];
 
 const DropdownPortal = ({ children, targetRect }) => {
@@ -230,12 +232,16 @@ const ProductionEditableProductTable = ({
 
   const handleCellMouseDown = (rowIndex, colIndex, e) => {
     if (isReadOnly) return;
-    if (e.target.closest('.dropdown-container')) return;
     if (e.target.closest('[data-custom-dropdown-menu]')) return;
 
     if (e.shiftKey && selection) {
+      e.preventDefault();
+      window.getSelection()?.removeAllRanges();
       setSelection(prev => ({ ...prev, endCol: colIndex, endRow: rowIndex }));
     } else {
+      if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+        window.getSelection()?.removeAllRanges();
+      }
       setSelection({
         startRow: rowIndex,
         startCol: colIndex,
@@ -368,8 +374,12 @@ const ProductionEditableProductTable = ({
         <div 
           data-fill-handle="true"
           onMouseDown={handleFillHandleMouseDown}
-          className="absolute bottom-[-5px] right-[-5px] w-[10px] h-[10px] bg-blue-600 border-2 border-white cursor-crosshair z-[60] shadow-sm rounded-sm"
-        />
+          className="absolute bottom-[-8px] right-[-8px] w-[16px] h-[16px] bg-blue-600 border-2 border-white cursor-crosshair z-[60] shadow-sm rounded-[3px] flex items-center justify-center text-white select-none"
+        >
+          <svg className="w-[10px] h-[10px]" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M6 2v8M2 6h8" />
+          </svg>
+        </div>
       );
     }
     return null;
@@ -692,7 +702,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 5b. NC Category */}
-                        <td className="py-[10px] px-[6px] relative transition-all border-r border-b border-slate-200">
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 19)}`} onMouseDown={(e) => handleCellMouseDown(index, 19, e)} onMouseEnter={() => handleCellMouseEnter(index, 19)}>
                           <CustomDropdown
                             searchable={true}
                             value={prod.ncCategory || ""}
@@ -710,9 +720,8 @@ const ProductionEditableProductTable = ({
                             }`}
                             className="w-full"
                           />
+                          {renderFillHandle(index, 19)}
                         </td>
-
-                        {/* 6. Problem Description */}
                         <td className={`py-[10px] px-[13px] relative transition-all ${getCellClass(index, 6)}`} onMouseDown={(e) => handleCellMouseDown(index, 6, e)} onMouseEnter={() => handleCellMouseEnter(index, 6)}>
                           <input 
                             type="text" 
@@ -841,7 +850,7 @@ const ProductionEditableProductTable = ({
                         </td>
 
                         {/* 11b. Caused Stage (shares same master as Detection Stage) */}
-                        <td className="py-[10px] px-[6px] relative transition-all border-r border-b border-slate-300">
+                        <td className={`py-[10px] px-[6px] relative transition-all ${getCellClass(index, 18)}`} onMouseDown={(e) => handleCellMouseDown(index, 18, e)} onMouseEnter={() => handleCellMouseEnter(index, 18)}>
                           <CustomDropdown
                             searchable={true}
                             value={prod.causedStage || ""}
@@ -859,6 +868,7 @@ const ProductionEditableProductTable = ({
                             }`}
                             className="w-full"
                           />
+                          {renderFillHandle(index, 18)}
                         </td>
 
                         {/* 12. Inspected By */}

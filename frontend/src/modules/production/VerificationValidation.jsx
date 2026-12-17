@@ -1,8 +1,14 @@
 import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import XLSX from "xlsx-js-style";
+import CustomDropdown from "../../components/CustomDropdown";
 import { useNotification } from "../../components/NotificationContext";
-import { isSupervisorFlow } from "./ncCategoryConfig";
+import {
+  getFlowRule,
+  isSupervisorFlow,
+  isUserTaggedForVerification,
+  isUserTaggedForValidation,
+} from "./ncCategoryConfig";
 import {
   CheckCircle,
   XCircle,
@@ -25,7 +31,6 @@ import {
   ChevronLeft,
 } from "lucide-react";
 import ProductionDetailsModal from "./ProductionDetailsModal";
-import CustomDropdown from "../../components/CustomDropdown";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
@@ -47,6 +52,8 @@ const VerificationValidation = () => {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [zoneFilter, setZoneFilter] = useState("All");
+  const [ncTypeFilter, setNcTypeFilter] = useState("All");
+  const [ncCategoryFilter, setNcCategoryFilter] = useState("All");
   const [showFiltersPanel, setShowFiltersPanel] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 10;
@@ -147,16 +154,76 @@ const VerificationValidation = () => {
     return items;
   }, [inwards]);
 
+  const availableZones = useMemo(() => {
+    const set = new Set();
+    completedMajorItems.forEach((item) => {
+      const z = (item.product?.targetZone || item.product?.zone || item.zone || "").trim();
+      if (z) set.add(z);
+    });
+    return Array.from(set).sort();
+  }, [completedMajorItems]);
+
+  const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  const isMissedPending = (item, tab) => {
+    const st = tab === "verification" ? item.verificationStatus : item.validationStatus;
+    if (st !== "Pending") return false;
+    const rawComp = item.product?.report?.completedDate;
+    if (!rawComp) return false;
+    const compStr = new Date(rawComp).toISOString().slice(0, 10);
+    return todayStr > compStr;
+  };
+
+  const tabCounts = useMemo(() => {
+    const counts = {
+      verification: { pending: 0, missed: 0 },
+      validation: { pending: 0, missed: 0 },
+    };
+    const currentUserId = loggedInUser?.userId || loggedInUser?._id || "";
+    completedMajorItems.forEach((item) => {
+      const ncType = item.product?.ncType || "Internal";
+      const ncCat = item.product?.ncCategory || "Major";
+      const canSeeVerif = isAdmin || !currentUserId || isUserTaggedForVerification(ncType, ncCat, currentUserId);
+      const canSeeValid = isAdmin || !currentUserId || isUserTaggedForValidation(ncType, ncCat, currentUserId);
+      if (canSeeVerif && item.verificationStatus === "Pending") {
+        counts.verification.pending += 1;
+        if (isMissedPending(item, "verification")) counts.verification.missed += 1;
+      }
+      if (canSeeValid && item.validationStatus === "Pending") {
+        counts.validation.pending += 1;
+        if (isMissedPending(item, "validation")) counts.validation.missed += 1;
+      }
+    });
+    return counts;
+  }, [completedMajorItems, todayStr, loggedInUser, isAdmin]);
+
   const filteredItems = useMemo(() => {
+    const currentUserId = loggedInUser?.userId || loggedInUser?._id || "";
     return completedMajorItems.filter((item) => {
+      if (viewMode !== "reports" && !isAdmin && currentUserId) {
+        const ncType = item.product?.ncType || "Internal";
+        const ncCat = item.product?.ncCategory || "Major";
+        const tagged =
+          activeTab === "verification"
+            ? isUserTaggedForVerification(ncType, ncCat, currentUserId)
+            : isUserTaggedForValidation(ncType, ncCat, currentUserId);
+        if (!tagged) return false;
+      }
       const currentStatus =
         activeTab === "verification"
           ? item.verificationStatus
           : item.validationStatus;
 
-      if (statusFilter !== "All" && currentStatus !== statusFilter) {
+      if (statusFilter === "Missed") {
+        if (!isMissedPending(item, activeTab)) return false;
+      } else if (statusFilter !== "All" && currentStatus !== statusFilter) {
         return false;
       }
+
+      const itemZone = (item.product?.targetZone || item.product?.zone || item.zone || "").trim();
+      if (zoneFilter !== "All" && itemZone !== zoneFilter) return false;
+      if (ncTypeFilter !== "All" && (item.product?.ncType || "Internal") !== ncTypeFilter) return false;
+      if (ncCategoryFilter !== "All" && (item.product?.ncCategory || "Major") !== ncCategoryFilter) return false;
 
       if (viewMode === "reports") {
         const compDate = item.product?.report?.completedDate
@@ -164,13 +231,13 @@ const VerificationValidation = () => {
           : "";
         if (dateFrom && (!compDate || compDate < dateFrom)) return false;
         if (dateTo && (!compDate || compDate > dateTo)) return false;
-        const itemZone = (item.product?.targetZone || item.product?.zone || item.zone || "").trim();
-        if (zoneFilter !== "All" && itemZone !== zoneFilter) return false;
       }
 
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchRef = (item.refNoInternal || "").toLowerCase().includes(q);
+        const matchCust = (item.customerName || "").toLowerCase().includes(q);
+        const matchZone = itemZone.toLowerCase().includes(q);
         const matchDesc = (item.product?.productDescription || "")
           .toLowerCase()
           .includes(q);
@@ -184,12 +251,12 @@ const VerificationValidation = () => {
         const matchWorker = (item.product?.report?.workDoneByName || "")
           .toLowerCase()
           .includes(q);
-        return matchRef || matchDesc || matchSerial || matchWorker;
+        return matchRef || matchCust || matchZone || matchDesc || matchSerial || matchWorker;
       }
 
       return true;
     });
-  }, [completedMajorItems, activeTab, statusFilter, searchQuery, viewMode, dateFrom, dateTo, zoneFilter]);
+  }, [completedMajorItems, activeTab, statusFilter, searchQuery, viewMode, dateFrom, dateTo, zoneFilter, ncTypeFilter, ncCategoryFilter, loggedInUser, isAdmin]);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -349,6 +416,16 @@ const VerificationValidation = () => {
             >
               <ShieldCheck className="w-4 h-4" />
               Verification
+              {tabCounts.verification.pending > 0 && (
+                <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800">
+                  {tabCounts.verification.pending} Pending
+                </span>
+              )}
+              {tabCounts.verification.missed > 0 && (
+                <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-rose-100 text-rose-700">
+                  {tabCounts.verification.missed} Missed
+                </span>
+              )}
             </button>
             <button
               type="button"
@@ -361,26 +438,133 @@ const VerificationValidation = () => {
             >
               <ClipboardCheck className="w-4 h-4" />
               Validation
+              {tabCounts.validation.pending > 0 && (
+                <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800">
+                  {tabCounts.validation.pending} Pending
+                </span>
+              )}
+              {tabCounts.validation.missed > 0 && (
+                <span className="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-rose-100 text-rose-700">
+                  {tabCounts.validation.missed} Missed
+                </span>
+              )}
             </button>
           </div>
         </div>
       )}
 
+      {(tabCounts[activeTab]?.pending > 0 || tabCounts[activeTab]?.missed > 0) && (
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {tabCounts[activeTab].pending > 0 && (
+            <button
+              type="button"
+              onClick={() => setStatusFilter((prev) => (prev === "Pending" ? "All" : "Pending"))}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold border transition-all cursor-pointer shadow-2xs ${
+                statusFilter === "Pending"
+                  ? "bg-amber-600 text-white border-amber-700"
+                  : "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100"
+              }`}
+            >
+              <span>You have {tabCounts[activeTab].pending} Pending {activeTab === "verification" ? "Verification" : "Validation"}</span>
+            </button>
+          )}
+          {tabCounts[activeTab].missed > 0 && (
+            <button
+              type="button"
+              onClick={() => setStatusFilter((prev) => (prev === "Missed" ? "All" : "Missed"))}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold border transition-all cursor-pointer shadow-2xs ${
+                statusFilter === "Missed"
+                  ? "bg-rose-600 text-white border-rose-700"
+                  : "bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100"
+              }`}
+            >
+              <span>You have {tabCounts[activeTab].missed} Missed {activeTab === "verification" ? "Verification" : "Validation"}</span>
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Search Toolbar + Centered Filter Pills + Right Mode Toggle */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white px-[11px] py-[6px] rounded-2xl lg:rounded-full shadow-[0_2px_12px_-3px_rgba(0,0,0,0.06)] border-[1.5px] border-slate-400 shrink-0">
-        <div className="relative w-full lg:w-[280px] shrink-0">
-          <Search className="w-[14px] h-[14px] text-slate-400 absolute left-[14px] top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by Ref No, Product, Serial, or Technician..."
-            className="w-full pl-[38px] pr-3 h-[35px] border-0 rounded-full text-[13px] font-medium text-slate-700 placeholder-slate-400 bg-slate-100/70 hover:bg-slate-100 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
-          />
+      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-white px-3.5 py-2.5 rounded-2xl shadow-xs border border-slate-300 shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative w-[230px] shrink-0">
+            <Search className="w-[14px] h-[14px] text-slate-500 absolute left-[12px] top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search Ref, Customer, Product..."
+              className="w-full pl-[34px] pr-3 h-[34px] border border-slate-400 rounded-full text-[12.5px] font-medium text-slate-800 placeholder-slate-500 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 transition-all"
+            />
+          </div>
+
+          <div className="w-[140px]">
+            <CustomDropdown
+              searchable={true}
+              usePortal={true}
+              maxHeight="200px"
+              value={zoneFilter}
+              onChange={(val) => setZoneFilter(val)}
+              options={[{ value: "All", label: "All Zones" }, ...availableZones.map((z) => ({ value: z, label: z }))]}
+              placeholder="All Zones"
+              size="sm"
+              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
+            />
+          </div>
+          <div className="w-[145px]">
+            <CustomDropdown
+              searchable={true}
+              usePortal={true}
+              maxHeight="200px"
+              value={ncTypeFilter}
+              onChange={(val) => setNcTypeFilter(val)}
+              options={[
+                { value: "All", label: "All NC Types" },
+                { value: "Internal", label: "Internal" },
+                { value: "External", label: "External" },
+                { value: "Field Return", label: "Field Return" },
+              ]}
+              placeholder="All NC Types"
+              size="sm"
+              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
+            />
+          </div>
+          <div className="w-[150px]">
+            <CustomDropdown
+              searchable={true}
+              usePortal={true}
+              maxHeight="200px"
+              value={ncCategoryFilter}
+              onChange={(val) => setNcCategoryFilter(val)}
+              options={[
+                { value: "All", label: "All Categories" },
+                { value: "Major", label: "Major" },
+                { value: "Minor", label: "Minor" },
+                { value: "Critical", label: "Critical" },
+              ]}
+              placeholder="All Categories"
+              size="sm"
+              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
+            />
+          </div>
+          {(zoneFilter !== "All" || ncTypeFilter !== "All" || ncCategoryFilter !== "All" || searchQuery.trim()) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setZoneFilter("All");
+                setNcTypeFilter("All");
+                setNcCategoryFilter("All");
+              }}
+              className="h-[32px] px-2.5 rounded-full text-[11.5px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer transition-colors"
+            >
+              Reset
+            </button>
+          )}
         </div>
 
         {/* Centered 4 Filter Buttons */}
-        <div className="inline-flex items-center justify-center bg-slate-100/80 p-[4px] rounded-full border border-slate-300 gap-1 mx-auto">
+        <div className="inline-flex items-center justify-center bg-slate-100 p-[3px] rounded-full border border-slate-300 gap-0.5">
           {["All", "Pending", "Approved", "Rejected"].map((st) => (
             <button
               key={st}
@@ -651,7 +835,7 @@ const VerificationValidation = () => {
                     />
                   </th>
                   <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300 w-[64px]">S. No</th>
-                  <th colSpan={10} className="py-1.5 px-3 text-center border-r border-b border-slate-300">Product Manifest Details</th>
+                  <th colSpan={11} className="py-1.5 px-3 text-center border-r border-b border-slate-300">Product Manifest Details</th>
                   <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Validation</th>
                   <th rowSpan={2} className="py-2 px-3 text-center border-r border-slate-300">Verification</th>
                   <th rowSpan={2} className="py-2 px-3 text-center">Actions</th>
@@ -660,6 +844,7 @@ const VerificationValidation = () => {
                   <th className="py-1.5 px-3 border-r border-slate-300">Item Code</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">Description</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">Segment</th>
+                  <th className="py-1.5 px-3 border-r border-slate-300">Zone</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">NC Type</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">NC Category</th>
                   <th className="py-1.5 px-3 border-r border-slate-300">Detection Stage</th>
@@ -787,8 +972,17 @@ const VerificationValidation = () => {
                             const p = item.product;
                             const vStatus = item.verificationStatus || "Pending";
                             const valStatus = item.validationStatus || "Pending";
+                            const activePending = (activeTab === "verification" ? vStatus : valStatus) === "Pending";
+                            const activeMissed = isMissedPending(item, activeTab);
+                            const verifMissed = isMissedPending(item, "verification");
+                            const validMissed = isMissedPending(item, "validation");
+                            const rowHighlight = activeMissed
+                              ? "bg-rose-50/70 hover:bg-rose-100/60"
+                              : activePending
+                                ? "bg-amber-50/50 hover:bg-amber-100/50"
+                                : "bg-white hover:bg-blue-50/30";
                             return (
-                              <tr key={`${item.inwardId}-${p._id}`} className="hover:bg-blue-50/30 transition-colors border-b border-slate-300 bg-white">
+                              <tr key={`${item.inwardId}-${p._id}`} className={`transition-colors border-b border-slate-300 ${rowHighlight}`}>
                                 <td className="py-2.5 px-2 text-center border-r border-slate-300">
                                   {(() => {
                                     const currentTabSt = activeTab === "verification" ? vStatus : valStatus;
@@ -823,6 +1017,11 @@ const VerificationValidation = () => {
                                   {p.segment || p.productSegment || "—"}
                                 </td>
                                 <td className="py-2.5 px-3 text-center border-r border-slate-300">
+                                  <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap">
+                                    {p.targetZone || p.zone || item.zone || "—"}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 text-center border-r border-slate-300">
                                   <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                                     {p.ncType || "Internal"}
                                   </span>
@@ -850,18 +1049,32 @@ const VerificationValidation = () => {
                                   {p.serialNumber || p.identification || "—"}
                                 </td>
                                 <td className="py-2.5 px-3 text-center border-r border-slate-300">
-                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[valStatus] || STATUS_BADGE.Pending}`}>
-                                    {["Approved", "Validated"].includes(valStatus) && <CheckCircle2 className="w-3 h-3" />}
-                                    {valStatus === "Rejected" && <X className="w-3 h-3" />}
-                                    {valStatus}
-                                  </span>
+                                  <div className="inline-flex flex-col items-center gap-1">
+                                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[valStatus] || STATUS_BADGE.Pending}`}>
+                                      {["Approved", "Validated"].includes(valStatus) && <CheckCircle2 className="w-3 h-3" />}
+                                      {valStatus === "Rejected" && <X className="w-3 h-3" />}
+                                      {valStatus}
+                                    </span>
+                                    {validMissed && (
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-300">
+                                        Missed
+                                      </span>
+                                    )}
+                                  </div>
                                 </td>
                                 <td className="py-2.5 px-3 text-center border-r border-slate-300">
-                                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[vStatus] || STATUS_BADGE.Pending}`}>
-                                    {["Approved", "Verified"].includes(vStatus) && <CheckCircle2 className="w-3 h-3" />}
-                                    {vStatus === "Rejected" && <X className="w-3 h-3" />}
-                                    {vStatus}
-                                  </span>
+                                  <div className="inline-flex flex-col items-center gap-1">
+                                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${STATUS_BADGE[vStatus] || STATUS_BADGE.Pending}`}>
+                                      {["Approved", "Verified"].includes(vStatus) && <CheckCircle2 className="w-3 h-3" />}
+                                      {vStatus === "Rejected" && <X className="w-3 h-3" />}
+                                      {vStatus}
+                                    </span>
+                                    {verifMissed && (
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-300">
+                                        Missed
+                                      </span>
+                                    )}
+                                  </div>
                                 </td>
                                 <td className="py-2.5 px-3 text-center">
                                   <div className="inline-flex items-center gap-1.5">

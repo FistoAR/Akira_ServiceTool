@@ -551,7 +551,7 @@ export default function ProductionMaterialReports() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search customer, JO, ref, product..."
-              className="pl-[32px] pr-[13px] h-[34px] w-[256px] rounded-full border-[1.5px] border-slate-400 text-[12px] outline-none focus:border-blue-500"
+              className="pl-[32px] pr-[13px] h-[34px] w-[256px] rounded-full border-[1.1px] border-slate-400 text-[12px] outline-none focus:border-blue-500"
             />
           </div>
 

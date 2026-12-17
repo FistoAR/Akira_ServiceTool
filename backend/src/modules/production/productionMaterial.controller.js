@@ -854,7 +854,6 @@ exports.updateVerificationValidation = async (req, res) => {
       product.verificationRemarks = remarks || '';
       product.report.verifiedBy = userId || '';
       product.report.verifiedByName = userName || '';
-      product.report.closingDate = new Date();
     } else if (type === 'validation') {
       product.validationStatus = status;
       product.validationRemarks = remarks || '';
@@ -867,6 +866,33 @@ exports.updateVerificationValidation = async (req, res) => {
       product.report.validatedBy = userId || '';
       product.report.validatedByName = userName || '';
       product.report.validatedDate = new Date();
+    }
+
+    const verifDone = Boolean(product.report.verificationStatus && product.report.verificationStatus !== 'Pending');
+    const validDone = Boolean(product.report.validationStatus && product.report.validationStatus !== 'Pending');
+    if (verifDone && validDone && !product.report.closingDate) {
+      const now = new Date();
+      product.report.closingDate = now;
+      product.report.closedDate = now;
+    }
+
+    // Instant notification to tagged Validation users when Verification is completed
+    const io = req.app.get('io');
+    if (type === 'verification' && Array.isArray(req.body.validationUsers)) {
+      for (const u of req.body.validationUsers) {
+        const uid = String(u.userId || u).trim();
+        if (uid) {
+          await notifyUser({
+            recipient: uid,
+            title: 'Validation Pending',
+            message: `${product.productDescription || 'Item'} (${inward.refNoInternal || ''}) verified — ready for Validation.`,
+            type: 'Production NC',
+            priority: 'High',
+            data: { inwardId: inward._id, productId: product._id },
+            io
+          });
+        }
+      }
     }
 
     inward.markModified('products');

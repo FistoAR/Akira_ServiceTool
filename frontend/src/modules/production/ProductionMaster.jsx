@@ -2005,6 +2005,8 @@ const ProductionMaster = () => {
                     <th className="py-[10px] px-[14px]">NC Category</th>
                     <th className="py-[10px] px-[14px]">Status</th>
                     <th className="py-[10px] px-[14px]">Verification & Validation By</th>
+                    <th className="py-[10px] px-[14px]">Verification Users</th>
+                    <th className="py-[10px] px-[14px]">Validation Users</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2012,11 +2014,11 @@ const ProductionMaster = () => {
                     const rule = ncFlowMappings.find(
                       (m) => m.ncType === flowNcType && m.ncCategory === cat
                     );
-                    const setFlowForCat = (targetFlow) => {
+                    const upsertRule = (patch, toastMsg) => {
                       let next;
                       if (rule) {
                         next = ncFlowMappings.map((item) =>
-                          item.id === rule.id ? { ...item, flow: targetFlow } : item
+                          item.id === rule.id ? { ...item, ...patch } : item
                         );
                       } else {
                         next = [
@@ -2025,14 +2027,51 @@ const ProductionMaster = () => {
                             id: `${flowNcType}-${cat}-${Date.now()}`,
                             ncType: flowNcType,
                             ncCategory: cat,
-                            flow: targetFlow,
+                            flow: "supervisor",
+                            verificationUsers: [],
+                            validationUsers: [],
+                            ...patch,
                           },
                         ];
                       }
                       setNcFlowMappings(next);
                       saveNcFlowMappings(next);
-                      toast(`Updated ${flowNcType} · ${cat}`, "success");
+                      if (toastMsg) toast(toastMsg, "success");
                     };
+                    const setFlowForCat = (targetFlow) => {
+                      upsertRule({ flow: targetFlow }, `Updated ${flowNcType} · ${cat}`);
+                    };
+                    const toggleTaggedUser = (field, userObj) => {
+                      const current = Array.isArray(rule?.[field]) ? rule[field] : [];
+                      const uid = String(userObj.userId || userObj._id);
+                      const exists = current.some((u) => String(u.userId || u) === uid);
+                      if (!exists) {
+                        const isAdm = userObj.role === "Admin" || userObj.department === "Admin";
+                        const vvPerm = userObj.permissions?.verificationValidation;
+                        const hasAccess =
+                          isAdm ||
+                          (field === "verificationUsers"
+                            ? !!(vvPerm?.enabled && vvPerm?.verification)
+                            : !!(vvPerm?.enabled && vvPerm?.validation));
+                        if (!hasAccess) {
+                          const actionName = field === "verificationUsers" ? "Verification" : "Validation";
+                          toast(
+                            `${actionName} is not enabled for ${userObj.name || uid}. Kindly enable it in Role Access.`,
+                            "warning"
+                          );
+                          return;
+                        }
+                      }
+                      const updated = exists
+                        ? current.filter((u) => String(u.userId || u) !== uid)
+                        : [...current, { userId: uid, name: userObj.name || uid }];
+                      upsertRule(
+                        { [field]: updated },
+                        `Updated ${field === "verificationUsers" ? "Verification" : "Validation"} users for ${flowNcType} · ${cat}`
+                      );
+                    };
+                    const verifUsers = Array.isArray(rule?.verificationUsers) ? rule.verificationUsers : [];
+                    const validUsers = Array.isArray(rule?.validationUsers) ? rule.validationUsers : [];
 
                     return (
                       <tr key={cat} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/60">
@@ -2074,6 +2113,76 @@ const ProductionMaster = () => {
                             </button>
                           </div>
                         </td>
+                        {[
+                          { field: "verificationUsers", list: verifUsers, label: "Verification", accent: "indigo" },
+                          { field: "validationUsers", list: validUsers, label: "Validation", accent: "blue" },
+                        ].map(({ field, list, label, accent }) => {
+                          const isSupervisor = !rule || rule.flow === "supervisor";
+                          return (
+                          <td key={field} className="py-[10px] px-[14px] align-middle min-w-[200px]">
+                            {!isSupervisor ? (
+                              <span className="text-[11px] text-slate-400 italic">N/A (Register &amp; Response)</span>
+                            ) : (
+                            <div className="flex flex-col gap-[6px]">
+                              <div className="w-[185px]">
+                                <CustomDropdown
+                                  searchable={true}
+                                  usePortal={true}
+                                  maxHeight="200px"
+                                  value=""
+                                  onChange={(uid) => {
+                                    if (!uid) return;
+                                    const emp = employees.find((x) => String(x.userId || x._id) === String(uid));
+                                    if (emp) toggleTaggedUser(field, emp);
+                                  }}
+                                  options={employees
+                                    .filter((emp) => !list.some((u) => String(u.userId || u) === String(emp.userId || emp._id)))
+                                    .map((emp) => {
+                                      const uid = String(emp.userId || emp._id);
+                                      return { value: uid, label: `${emp.name || uid} (${uid})` };
+                                    })}
+                                  placeholder={`+ Tag ${label} User`}
+                                  size="sm"
+                                  triggerClassName="!py-[4px] !h-[30px] !rounded-[7px] border-slate-300 bg-white hover:border-blue-400 text-[11.5px] font-semibold text-slate-700"
+                                />
+                              </div>
+                              <div className="flex flex-wrap items-center gap-[5px]">
+                              {list.length === 0 ? (
+                                <span className="inline-flex items-center px-[8px] py-[3px] rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 border border-slate-200">
+                                  All Users
+                                </span>
+                              ) : (
+                                list.map((u) => {
+                                  const uid = String(u.userId || u);
+                                  const uname = u.name || uid;
+                                  return (
+                                    <span
+                                      key={uid}
+                                      className={`inline-flex items-center gap-[4px] px-[8px] py-[3px] rounded-full text-[11px] font-semibold border ${
+                                        accent === "indigo"
+                                          ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                                          : "bg-blue-50 text-blue-700 border-blue-200"
+                                      }`}
+                                    >
+                                      <span>{uname}</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleTaggedUser(field, { userId: uid, name: uname })}
+                                        className="opacity-60 hover:opacity-100 hover:text-rose-600 font-bold cursor-pointer leading-none ml-[1px]"
+                                        title="Remove user"
+                                      >
+                                        ×
+                                      </button>
+                                    </span>
+                                  );
+                                })
+                              )}
+                              </div>
+                            </div>
+                            )}
+                          </td>
+                          );
+                        })}
                       </tr>
                     );
                   })}
@@ -2298,6 +2407,76 @@ const ProductionMaster = () => {
                             )}
                           </div>
                         </td>
+                        {[
+                          { field: "verificationUsers", list: verifUsers, label: "Verification", accent: "indigo" },
+                          { field: "validationUsers", list: validUsers, label: "Validation", accent: "blue" },
+                        ].map(({ field, list, label, accent }) => {
+                          const isSupervisor = !rule || rule.flow === "supervisor";
+                          return (
+                          <td key={field} className="py-[10px] px-[14px] align-middle min-w-[200px]">
+                            {!isSupervisor ? (
+                              <span className="text-[11px] text-slate-400 italic">N/A (Register &amp; Response)</span>
+                            ) : (
+                            <div className="flex flex-col gap-[6px]">
+                              <div className="w-[185px]">
+                                <CustomDropdown
+                                  searchable={true}
+                                  usePortal={true}
+                                  maxHeight="200px"
+                                  value=""
+                                  onChange={(uid) => {
+                                    if (!uid) return;
+                                    const emp = employees.find((x) => String(x.userId || x._id) === String(uid));
+                                    if (emp) toggleTaggedUser(field, emp);
+                                  }}
+                                  options={employees
+                                    .filter((emp) => !list.some((u) => String(u.userId || u) === String(emp.userId || emp._id)))
+                                    .map((emp) => {
+                                      const uid = String(emp.userId || emp._id);
+                                      return { value: uid, label: `${emp.name || uid} (${uid})` };
+                                    })}
+                                  placeholder={`+ Tag ${label} User`}
+                                  size="sm"
+                                  triggerClassName="!py-[4px] !h-[30px] !rounded-[7px] border-slate-300 bg-white hover:border-blue-400 text-[11.5px] font-semibold text-slate-700"
+                                />
+                              </div>
+                              <div className="flex flex-wrap items-center gap-[5px]">
+                              {list.length === 0 ? (
+                                <span className="inline-flex items-center px-[8px] py-[3px] rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 border border-slate-200">
+                                  All Users
+                                </span>
+                              ) : (
+                                list.map((u) => {
+                                  const uid = String(u.userId || u);
+                                  const uname = u.name || uid;
+                                  return (
+                                    <span
+                                      key={uid}
+                                      className={`inline-flex items-center gap-[4px] px-[8px] py-[3px] rounded-full text-[11px] font-semibold border ${
+                                        accent === "indigo"
+                                          ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                                          : "bg-blue-50 text-blue-700 border-blue-200"
+                                      }`}
+                                    >
+                                      <span>{uname}</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleTaggedUser(field, { userId: uid, name: uname })}
+                                        className="opacity-60 hover:opacity-100 hover:text-rose-600 font-bold cursor-pointer leading-none ml-[1px]"
+                                        title="Remove user"
+                                      >
+                                        ×
+                                      </button>
+                                    </span>
+                                  );
+                                })
+                              )}
+                              </div>
+                            </div>
+                            )}
+                          </td>
+                          );
+                        })}
                       </tr>
                         );
                       });

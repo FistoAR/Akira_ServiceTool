@@ -682,12 +682,17 @@ export default function ProductionMaterialResponse() {
       : draft.validationStatus === "Validated" ? "Completed" 
       : (draft.status || "Under Testing");
 
+    const isVerifDone = Boolean(draft.verificationStatus && draft.verificationStatus !== "Pending");
+    const isValidDone = Boolean(draft.validationStatus && draft.validationStatus !== "Pending");
+    const bothVVDone = isVerifDone && isValidDone;
+
     const finalReport = {
       ...draft,
       fourMCategory: fourMCatList.join(", "),
       ...(reopenedFromCompleted ? { verificationStatus: "Pending", validationStatus: "Pending" } : {}),
       correctiveAction: draft.correctiveActionDetails,
-      closedDate: draft.closingDate || draft.completedDate,
+      closedDate: draft.closingDate || (bothVVDone ? new Date().toISOString().slice(0, 10) : ""),
+      closingDate: draft.closingDate || (bothVVDone ? new Date().toISOString().slice(0, 10) : ""),
       partsReplacement: draft.materialChangeDetails,
       status: derivedStatus,
       lastUpdated: new Date()
@@ -696,7 +701,17 @@ export default function ProductionMaterialResponse() {
     setSavingStates(prev => ({ ...prev, [product._pid]: true }));
     try {
       const res = await axios.patch(`${API_URL}/production-material/${entry.id}/product/${product._pid}/report`, {
-        report: finalReport
+        report: finalReport,
+        vvNotifyUsers: (() => {
+          try {
+            const raw = localStorage.getItem("production_nc_flow_mappings");
+            const list = raw ? JSON.parse(raw) : [];
+            const t = (product.ncType || "Internal").trim().toLowerCase();
+            const c = (product.ncCategory || "Major").trim().toLowerCase();
+            const rule = Array.isArray(list) ? list.find(m => (m.ncType || "").trim().toLowerCase() === t && (m.ncCategory || "").trim().toLowerCase() === c) : null;
+            return { verificationUsers: rule?.verificationUsers || [], validationUsers: rule?.validationUsers || [] };
+          } catch { return { verificationUsers: [], validationUsers: [] }; }
+        })()
       });
       const updatedRow = { ...res.data, id: res.data._id };
       setEntries(prev => prev.map(e => e.id === entry.id ? updatedRow : e));
@@ -1173,9 +1188,11 @@ export default function ProductionMaterialResponse() {
                       lastCustomer = entry.customerName;
 
                       const rawStatus = product.report?.status || "Open";
+                      const latestHist = product.finalStatusHistory?.[product.finalStatusHistory.length - 1];
+                      const latestAction = (latestHist?.status || latestHist?.action || "").toLowerCase();
                       const isAdminReturned =
                         rawStatus === "Completed" &&
-                        (product.finalStatusHistory?.length ?? 0) > 0 &&
+                        (latestAction.includes("reject") || latestAction.includes("return")) &&
                         product.finalStatus !== "Completed";
                       
                       const status = isAdminReturned ? "Admin Returned" : rawStatus;
@@ -1705,16 +1722,15 @@ export default function ProductionMaterialResponse() {
                               {(product.status === "Completed" || draft.status === "Completed") ? (
                                 <input
                                   type="date"
-                                  disabled={isRowLocked}
-                                  max={new Date().toISOString().split("T")[0]}
+                                  disabled
+                                  readOnly
                                   value={toInputDate(draft.closingDate)}
-                                  onChange={(e) => hc("closingDate", e.target.value)}
-                                  className="w-full text-[13px] bg-white border border-slate-300 rounded-[5px] px-[8px] py-[4px] outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-400/20 text-slate-800 font-medium shadow-2xs min-w-[128px]"
+                                  title="Automatically set when both Verification and Validation are completed"
+                                  className="w-full text-[13px] bg-slate-50 border border-slate-200 rounded-[5px] px-[8px] py-[4px] outline-none text-slate-600 font-medium min-w-[128px] cursor-not-allowed"
                                 />
                               ) : (
                                 <span className="text-[12px] text-slate-400">—</span>
                               )}
-                              {renderFillHandle(idx, "closingDate")}
                             </td>
 
                             {/* 18. Info & History View Buttons */}
@@ -1744,10 +1760,27 @@ export default function ProductionMaterialResponse() {
                             <td className="py-[10px] px-[11px] text-center border-b border-slate-300 sticky right-0 bg-white z-20 shadow-[-4px_0_6px_-1px_rgba(0,0,0,0.05)]">
                               {(product.report?.status || "").trim() === "Completed" && !editingRows[product._pid] ? (
                                 <div className="inline-flex items-center gap-[6px]">
-                                  <span className="inline-flex items-center gap-[4px] text-[12px] font-semibold text-emerald-700 bg-emerald-50 px-[8px] py-[3px] rounded-full border border-emerald-200">
-                                    <CheckCircle className="w-[12px] h-[12px]" />
-                                    Completed
-                                  </span>
+                                  {(() => {
+                                    const verifDone = Boolean(product.report?.verificationStatus && product.report.verificationStatus !== "Pending");
+                                    const validDone = Boolean(product.report?.validationStatus && product.report.validationStatus !== "Pending");
+                                    if (verifDone && validDone) {
+                                      return (
+                                        <span className="inline-flex items-center gap-[4px] text-[12px] font-semibold text-emerald-700 bg-emerald-50 px-[8px] py-[3px] rounded-full border border-emerald-200">
+                                          <CheckCircle className="w-[12px] h-[12px]" />
+                                          Completed
+                                        </span>
+                                      );
+                                    }
+                                    return (
+                                      <span
+                                        title="Status Completed, Pending Verification & Validation"
+                                        className="inline-flex items-center gap-[4px] text-[11px] font-semibold text-amber-700 bg-amber-50 px-[8px] py-[3px] rounded-full border border-amber-200 whitespace-nowrap"
+                                      >
+                                        <CheckCircle className="w-[12px] h-[12px]" />
+                                        Completed · Pending V&V
+                                      </span>
+                                    );
+                                  })()}
                                   <button
                                     type="button"
                                     onClick={() => setEditingRows(prev => ({ ...prev, [product._pid]: true }))}
@@ -2003,11 +2036,16 @@ export default function ProductionMaterialResponse() {
                   const nextStatus = type === "verification"
                     ? (action === "Accepted" ? "Verified" : "Rejected")
                     : (action === "Accepted" ? "Validated" : "Rejected");
+                  const nextVerifStatus = type === "verification" ? nextStatus : draft.verificationStatus;
+                  const nextValidStatus = type === "validation" ? nextStatus : draft.validationStatus;
+                  const bothDone =
+                    Boolean(nextVerifStatus && nextVerifStatus !== "Pending") &&
+                    Boolean(nextValidStatus && nextValidStatus !== "Pending");
                   const updatedDraft = {
                     ...draft,
                     [type === "verification" ? "verificationStatus" : "validationStatus"]: nextStatus,
                     [type === "verification" ? "verificationRemarks" : "validationRemarks"]: remarks || "",
-                    closingDate: date || draft.closingDate,
+                    closingDate: bothDone ? (date || draft.closingDate || new Date().toISOString().slice(0, 10)) : draft.closingDate,
                     finalStatusRemarks: remarks || draft.finalStatusRemarks,
                     hasChanges: true
                   };

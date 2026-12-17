@@ -45,16 +45,35 @@ export const saveNcFlowMappings = (mappings) => {
   window.dispatchEvent(new Event("production-nc-config-updated"));
 };
 
-export const isSupervisorFlow = (ncType, ncCategory) => {
+export const getFlowRule = (ncType, ncCategory) => {
   const cat = (ncCategory || "").trim().toLowerCase();
   const type = (ncType || "Internal").trim().toLowerCase();
   const mappings = getNcFlowMappings();
-  const exact = mappings.find(
+  return mappings.find(
     (m) =>
       (m.ncType || "").trim().toLowerCase() === type &&
       (m.ncCategory || "").trim().toLowerCase() === cat
   );
+};
+
+export const isSupervisorFlow = (ncType, ncCategory) => {
+  const cat = (ncCategory || "").trim().toLowerCase();
+  const exact = getFlowRule(ncType, ncCategory);
   if (exact) return exact.flow === "supervisor";
   return cat === "major";
+};
+
+export const isUserTaggedForVerification = (ncType, ncCategory, userId) => {
+  const rule = getFlowRule(ncType, ncCategory);
+  const list = rule?.verificationUsers;
+  if (!Array.isArray(list) || list.length === 0) return true;
+  return list.some((u) => String(u.userId || u) === String(userId));
+};
+
+export const isUserTaggedForValidation = (ncType, ncCategory, userId) => {
+  const rule = getFlowRule(ncType, ncCategory);
+  const list = rule?.validationUsers;
+  if (!Array.isArray(list) || list.length === 0) return true;
+  return list.some((u) => String(u.userId || u) === String(userId));
 };
 
