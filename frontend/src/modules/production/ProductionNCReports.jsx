@@ -35,7 +35,7 @@ const PRODUCTION_CUSTOM_FILTER_FIELDS = [
   { key: "jobOrderNo", label: "Job Order No" },
   { key: "refNoInternal", label: "Ref No (Internal)" },
   { key: "productDescription", label: "Product Description" },
-  { key: "productCode", label: "Product Code" },
+  { key: "productCode", label: "Item Code" },
   { key: "productSegment", label: "Product Segment" },
   { key: "boardType", label: "Board Type" },
   { key: "serialNumber", label: "Serial / Batch No" },
@@ -137,8 +137,8 @@ const getEffectiveStatus = (p) => {
   }
   if (
     p.finalStatus === "Completed" ||
-    ((p.verificationStatus || p.report?.verificationStatus) === "Verified" &&
-      (p.validationStatus || p.report?.validationStatus) === "Validated")
+    (["Verified", "Approved"].includes(p.verificationStatus || p.report?.verificationStatus) &&
+      ["Validated", "Approved"].includes(p.validationStatus || p.report?.validationStatus))
   ) {
     return "Completed";
   }

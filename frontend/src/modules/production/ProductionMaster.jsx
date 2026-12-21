@@ -1146,8 +1146,6 @@ const ProductionMaster = () => {
                     <th className="py-[10px] px-[16px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[64px] text-center border-r border-slate-300">#</th>
                     <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[256px] border-r border-slate-300">Zone Name</th>
                     <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider border-r border-slate-300">Allocated Employees</th>
-                    <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[240px] border-r border-slate-300">Custom Stations / Roles</th>
-                    <th className="py-[10px] px-[19px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[224px] border-r border-slate-300">Default Intake Role</th>
                     <th className="py-[10px] px-[16px] text-[12px] font-bold text-slate-700 uppercase tracking-wider w-[160px] text-center">Actions</th>
                   </tr>
                 </thead>
@@ -1194,8 +1192,7 @@ const ProductionMaster = () => {
                                   type="button"
                                   onClick={() => {
                                     setAssignedZoneFilter(zone.name);
-                                    setAssignSubTab("view");
-                                    setActiveTab("assign");
+                                    setActiveTab("employees");
                                   }}
                                   className="inline-flex items-center gap-[6px] text-[12px] font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-[10px] py-[2px] rounded border border-indigo-200 transition-colors cursor-pointer"
                                 >
@@ -1204,24 +1201,6 @@ const ProductionMaster = () => {
                                 </button>
                               );
                             })()}
-                          </td>
-                          <td className="py-[10px] px-[19px] border-r border-slate-200">
-                            <button
-                              onClick={() => {
-                                setSelectedZoneForRoles(zone.name);
-                                setActiveTab("roles");
-                              }}
-                              className="inline-flex items-center gap-[6px] text-[12px] font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-[10px] py-[2px] rounded border border-blue-200 transition-colors cursor-pointer"
-                            >
-                              <span>{zoneRoleList.length} Station Roles</span>
-                              <ChevronRight className="w-[11px] h-[11px]" />
-                            </button>
-                          </td>
-                          <td className="py-[10px] px-[19px] border-r border-slate-200">
-                            <span className="inline-flex items-center gap-[5px] px-[10px] py-[2px] rounded-full text-[12px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <Star className="w-[11px] h-[11px] fill-emerald-600" />
-                              {zone.defaultReceiverRole || "Manual Testing"}
-                            </span>
                           </td>
                           <td className="py-[10px] px-[16px] text-center">
                             <div className="flex items-center justify-center gap-[6px]">
@@ -1251,7 +1230,6 @@ const ProductionMaster = () => {
 
             <div className="bg-slate-50 border-t border-slate-200 px-[19px] py-[9px] flex items-center justify-between text-[12px] text-slate-500 font-medium">
               <span>Showing {filteredZones.length} of {zones.length} zone(s)</span>
-              <span>Click "Station Roles" on any zone to customize roles specific to that zone</span>
             </div>
           </div>
         </div>
@@ -1553,43 +1531,29 @@ const ProductionMaster = () => {
                   </div>
 
                   {/* Selected Info Card */}
-                  <div className="bg-blue-50/70 border border-blue-200 rounded-[8px] p-[10px] flex items-center justify-between">
-                    <span className="text-[12px] font-semibold text-blue-900">Selected:</span>
-                    <span className="text-[14px] font-bold text-blue-700 bg-white px-[9px] py-[2px] rounded-full border border-blue-200">
-                      {selectedUserIds.length}
-                    </span>
-                  </div>
-
-                  {/* Selected Chips */}
-                  {selectedUserIds.length > 0 && (
-                    <div className="space-y-[5px]">
-                      <div className="flex items-center justify-between text-[12px]">
-                        <span className="font-semibold text-slate-600">Selected List Preview:</span>
-                        <button 
-                          type="button" 
-                          onClick={clearSelection}
-                          className="text-rose-600 hover:underline font-semibold"
-                        >
-                          Clear All
-                        </button>
-                      </div>
-                      <div className="max-h-[160px] overflow-y-auto border border-slate-200 rounded-[6px] p-[6px] flex flex-wrap gap-[5px] bg-slate-50/50">
-                        {selectedUserIds.map(uid => {
-                          const emp = employees.find(e => (e.userId || e._id) === uid);
-                          return (
-                            <span 
-                              key={uid}
-                              className="inline-flex items-center gap-[5px] bg-white border border-blue-200 text-blue-800 text-[12px] font-medium px-[7px] py-[2px] rounded shadow-2xs"
-                            >
-                              <span>{emp?.name || uid}</span>
-                              <X 
-                                className="w-[11px] h-[11px] hover:text-rose-600 cursor-pointer" 
-                                onClick={() => setSelectedUserIds(prev => (prev.includes(uid) ? [] : [uid]))}
-                              />
-                            </span>
-                          );
-                        })}
-                      </div>
+                  {selectedUserIds.length > 0 ? (
+                    (() => {
+                      const uid = selectedUserIds[0];
+                      const emp = employees.find(e => (e.userId || e._id) === uid);
+                      return (
+                        <div className="bg-blue-50/70 border border-blue-200 rounded-[8px] p-[10px] flex items-center justify-between gap-[8px]">
+                          <span className="text-[12.5px] font-semibold text-blue-900">
+                            Selected <span className="font-bold text-blue-700">{emp?.name || uid}</span> for <span className="font-bold text-blue-700">{targetZone || "—"}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={clearSelection}
+                            className="text-slate-400 hover:text-rose-600 cursor-pointer shrink-0"
+                            title="Clear selection"
+                          >
+                            <X className="w-[14px] h-[14px]" />
+                          </button>
+                        </div>
+                      );
+                    })()
+                  ) : (
+                    <div className="bg-slate-50 border border-slate-200 rounded-[8px] p-[10px] text-[12px] text-slate-500 font-medium">
+                      No employee selected
                     </div>
                   )}
                 </div>

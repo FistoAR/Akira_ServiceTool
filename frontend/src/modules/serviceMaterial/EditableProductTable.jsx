@@ -564,7 +564,7 @@ const EditableProductTable = ({
                               onClick={(e) => !isRowDisabled && openDropdown(prod._pid, e.currentTarget.parentElement.parentElement)}
                               placeholder={customerCode ? "Search or enter description..." : "Select customer first"}
                               disabled={!customerCode || isRowDisabled}
-                              className={`w-full bg-transparent border-none rounded-[5px] py-[6px] px-[10px] outline-none transition-all text-slate-900 font-medium disabled:bg-transparent ${isRowDisabled ? "cursor-not-allowed text-slate-500" : "cursor-text"} description-input`}
+                              className={`w-full bg-transparent border-none rounded-[5px] py-[6px] pl-[10px] ${!isReadOnly && customerCode && !isClaimed ? "pr-[32px]" : "pr-[10px]"} outline-none transition-all text-slate-900 font-medium disabled:bg-transparent ${isRowDisabled ? "cursor-not-allowed text-slate-500" : "cursor-text"} description-input`}
                             />
                             {!isReadOnly && customerCode && !isClaimed && (
                               <Search className="w-[13px] h-[13px] text-gray-700 absolute right-[10px] pointer-events-none group-focus-within:text-blue-500" />

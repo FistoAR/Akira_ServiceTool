@@ -54,6 +54,7 @@ const VerificationValidation = () => {
   const [zoneFilter, setZoneFilter] = useState("All");
   const [ncTypeFilter, setNcTypeFilter] = useState("All");
   const [ncCategoryFilter, setNcCategoryFilter] = useState("All");
+  const [showFilters, setShowFilters] = useState(false);
   const [showFiltersPanel, setShowFiltersPanel] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 10;
@@ -225,22 +226,32 @@ const VerificationValidation = () => {
       if (ncTypeFilter !== "All" && (item.product?.ncType || "Internal") !== ncTypeFilter) return false;
       if (ncCategoryFilter !== "All" && (item.product?.ncCategory || "Major") !== ncCategoryFilter) return false;
 
-      if (viewMode === "reports") {
-        const compDate = item.product?.report?.completedDate
-          ? new Date(item.product.report.completedDate).toISOString().slice(0, 10)
-          : "";
-        if (dateFrom && (!compDate || compDate < dateFrom)) return false;
-        if (dateTo && (!compDate || compDate > dateTo)) return false;
-      }
+      const itemDateRaw = item.product?.report?.completedDate || item.createdAt;
+      const itemDate = itemDateRaw ? new Date(itemDateRaw).toISOString().slice(0, 10) : "";
+      if (dateFrom && (!itemDate || itemDate < dateFrom)) return false;
+      if (dateTo && (!itemDate || itemDate > dateTo)) return false;
 
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchRef = (item.refNoInternal || "").toLowerCase().includes(q);
+        const matchJo = (
+          item.joNumber ||
+          item.jobOrderNo ||
+          item.joNo ||
+          item.inward?.joNumber ||
+          item.inward?.jobOrderNo ||
+          item.inward?.joNo ||
+          item.product?.joNumber ||
+          ""
+        )
+          .toLowerCase()
+          .includes(q);
         const matchCust = (item.customerName || "").toLowerCase().includes(q);
         const matchZone = itemZone.toLowerCase().includes(q);
         const matchDesc = (item.product?.productDescription || "")
           .toLowerCase()
           .includes(q);
+        const matchCode = (item.product?.productCode || "").toLowerCase().includes(q);
         const matchSerial = (
           item.product?.serialNumber ||
           item.product?.identification ||
@@ -251,7 +262,7 @@ const VerificationValidation = () => {
         const matchWorker = (item.product?.report?.workDoneByName || "")
           .toLowerCase()
           .includes(q);
-        return matchRef || matchCust || matchZone || matchDesc || matchSerial || matchWorker;
+        return matchRef || matchJo || matchCust || matchZone || matchDesc || matchCode || matchSerial || matchWorker;
       }
 
       return true;
@@ -485,69 +496,69 @@ const VerificationValidation = () => {
       )}
 
       {/* Search Toolbar + Centered Filter Pills + Right Mode Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-white px-3.5 py-2.5 rounded-2xl shadow-xs border border-slate-300 shrink-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-[230px] shrink-0">
+      <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-1.5 bg-white px-2.5 py-2 rounded-2xl xl:rounded-full shadow-xs border border-slate-300 shrink-0">
+        <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 shrink-0">
+          <div className="relative w-[150px] shrink-0">
             <Search className="w-[14px] h-[14px] text-slate-500 absolute left-[12px] top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Ref, Customer, Product..."
-              className="w-full pl-[34px] pr-3 h-[34px] border border-slate-400 rounded-full text-[12.5px] font-medium text-slate-800 placeholder-slate-500 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 transition-all"
+              placeholder="Search Ref, JO, Product..."
+              className="w-full pl-[32px] pr-[28px] h-[34px] border border-slate-400 rounded-full text-[12.5px] font-medium text-slate-800 placeholder-slate-500 bg-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 transition-all"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-[10px] top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                title="Clear search"
+              >
+                <X className="w-[14px] h-[14px]" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5 border border-slate-400 rounded-full px-2.5 h-[34px] bg-white shrink-0">
+            <span className="text-[11.5px] font-semibold text-slate-500">From</span>
+            <input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+              className="text-[12px] font-medium text-slate-700 outline-none bg-transparent w-[96px]"
+            />
+            <span className="text-slate-300 text-[11px]">→</span>
+            <span className="text-[11.5px] font-semibold text-slate-500">To</span>
+            <input
+              type="date"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+              className="text-[12px] font-medium text-slate-700 outline-none bg-transparent w-[96px]"
             />
           </div>
 
-          <div className="w-[140px]">
-            <CustomDropdown
-              searchable={true}
-              usePortal={true}
-              maxHeight="200px"
-              value={zoneFilter}
-              onChange={(val) => setZoneFilter(val)}
-              options={[{ value: "All", label: "All Zones" }, ...availableZones.map((z) => ({ value: z, label: z }))]}
-              placeholder="All Zones"
-              size="sm"
-              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
-            />
-          </div>
-          <div className="w-[145px]">
-            <CustomDropdown
-              searchable={true}
-              usePortal={true}
-              maxHeight="200px"
-              value={ncTypeFilter}
-              onChange={(val) => setNcTypeFilter(val)}
-              options={[
-                { value: "All", label: "All NC Types" },
-                { value: "Internal", label: "Internal" },
-                { value: "External", label: "External" },
-                { value: "Field Return", label: "Field Return" },
-              ]}
-              placeholder="All NC Types"
-              size="sm"
-              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
-            />
-          </div>
-          <div className="w-[150px]">
-            <CustomDropdown
-              searchable={true}
-              usePortal={true}
-              maxHeight="200px"
-              value={ncCategoryFilter}
-              onChange={(val) => setNcCategoryFilter(val)}
-              options={[
-                { value: "All", label: "All Categories" },
-                { value: "Major", label: "Major" },
-                { value: "Minor", label: "Minor" },
-                { value: "Critical", label: "Critical" },
-              ]}
-              placeholder="All Categories"
-              size="sm"
-              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
-            />
-          </div>
-          {(zoneFilter !== "All" || ncTypeFilter !== "All" || ncCategoryFilter !== "All" || searchQuery.trim()) && (
+          {(() => {
+            const activeCount =
+              (zoneFilter !== "All" ? 1 : 0) +
+              (ncTypeFilter !== "All" ? 1 : 0) +
+              (ncCategoryFilter !== "All" ? 1 : 0);
+            return (
+              <button
+                type="button"
+                onClick={() => setShowFilters((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-full border text-[12px] font-semibold transition-all cursor-pointer ${
+                  showFilters || activeCount > 0
+                    ? "bg-blue-50 text-blue-700 border-blue-300"
+                    : "bg-white text-slate-700 border-slate-400 hover:bg-slate-50"
+                }`}
+              >
+                <Filter className="w-[13px] h-[13px]" />
+                <span>Filters{activeCount > 0 ? ` (${activeCount})` : ""}</span>
+              </button>
+            );
+          })()}
+
+          {(zoneFilter !== "All" || ncTypeFilter !== "All" || ncCategoryFilter !== "All" || dateFrom || dateTo || searchQuery.trim()) && (
             <button
               type="button"
               onClick={() => {
@@ -555,8 +566,10 @@ const VerificationValidation = () => {
                 setZoneFilter("All");
                 setNcTypeFilter("All");
                 setNcCategoryFilter("All");
+                setDateFrom("");
+                setDateTo("");
               }}
-              className="h-[32px] px-2.5 rounded-full text-[11.5px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer transition-colors"
+              className="h-[34px] px-3 rounded-full text-[12px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer transition-colors"
             >
               Reset
             </button>
@@ -570,7 +583,7 @@ const VerificationValidation = () => {
               key={st}
               type="button"
               onClick={() => setStatusFilter(st)}
-              className={`px-[14px] py-[5px] text-[13px] font-semibold rounded-full transition-all cursor-pointer ${
+              className={`px-[10px] py-[4px] text-[12px] font-semibold rounded-full transition-all cursor-pointer ${
                 statusFilter === st
                   ? "bg-[#1a56db] text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900 hover:bg-white/70"
@@ -629,6 +642,61 @@ const VerificationValidation = () => {
           </div>
         </div>
       </div>
+
+      {showFilters && (
+        <div className="flex flex-wrap items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl border border-slate-300 shadow-xs shrink-0">
+          <span className="text-[12px] font-bold text-slate-600 uppercase tracking-wide mr-1">Filters:</span>
+          <div className="w-[155px]">
+            <CustomDropdown
+              searchable={true}
+              usePortal={true}
+              maxHeight="200px"
+              value={zoneFilter}
+              onChange={(val) => setZoneFilter(val)}
+              options={[{ value: "All", label: "All Zones" }, ...availableZones.map((z) => ({ value: z, label: z }))]}
+              placeholder="All Zones"
+              size="sm"
+              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
+            />
+          </div>
+          <div className="w-[160px]">
+            <CustomDropdown
+              searchable={true}
+              usePortal={true}
+              maxHeight="200px"
+              value={ncTypeFilter}
+              onChange={(val) => setNcTypeFilter(val)}
+              options={[
+                { value: "All", label: "All NC Types" },
+                { value: "Internal", label: "Internal" },
+                { value: "External", label: "External" },
+                { value: "Field Return", label: "Field Return" },
+              ]}
+              placeholder="All NC Types"
+              size="sm"
+              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
+            />
+          </div>
+          <div className="w-[165px]">
+            <CustomDropdown
+              searchable={true}
+              usePortal={true}
+              maxHeight="200px"
+              value={ncCategoryFilter}
+              onChange={(val) => setNcCategoryFilter(val)}
+              options={[
+                { value: "All", label: "All Categories" },
+                { value: "Major", label: "Major" },
+                { value: "Minor", label: "Minor" },
+                { value: "Critical", label: "Critical" },
+              ]}
+              placeholder="All Categories"
+              size="sm"
+              triggerClassName="!h-[34px] !rounded-full border-slate-400 bg-white text-[12px] font-semibold text-slate-700"
+            />
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
         {viewMode === "reports" ? (
