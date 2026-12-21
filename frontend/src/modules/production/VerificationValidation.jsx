@@ -5,6 +5,7 @@ import CustomDropdown from "../../components/CustomDropdown";
 import { useNotification } from "../../components/NotificationContext";
 import {
   getFlowRule,
+  getNcTypes,
   isSupervisorFlow,
   isUserTaggedForVerification,
   isUserTaggedForValidation,
@@ -668,9 +669,7 @@ const VerificationValidation = () => {
               onChange={(val) => setNcTypeFilter(val)}
               options={[
                 { value: "All", label: "All NC Types" },
-                { value: "Internal", label: "Internal" },
-                { value: "External", label: "External" },
-                { value: "Field Return", label: "Field Return" },
+                ...getNcTypes().map((t) => ({ value: t, label: t })),
               ]}
               placeholder="All NC Types"
               size="sm"

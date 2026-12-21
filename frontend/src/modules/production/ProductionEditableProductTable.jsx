@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import CustomDropdown from "../../components/CustomDropdown";
-import { getNcCategories } from "./ncCategoryConfig";
+import { getNcCategories, getNcTypes } from "./ncCategoryConfig";
 
 const COLUMN_FIELDS = [
   "productDescription",
@@ -421,11 +421,10 @@ const ProductionEditableProductTable = ({
     problemTypeOptions.map(pt => ({ value: pt, label: pt })), 
   [problemTypeOptions]);
 
-  const ncTypeOptions = useMemo(() => [
-    { value: "Internal", label: "Internal" },
-    { value: "External", label: "External" },
-    { value: "Field Return", label: "Field Return" }
-  ], []);
+  const ncTypeOptions = useMemo(
+    () => getNcTypes().map((t) => ({ value: t, label: t })),
+    []
+  );
 
   const ncCategoryOptions = useMemo(
     () => getNcCategories().map((c) => ({ value: c, label: c })),

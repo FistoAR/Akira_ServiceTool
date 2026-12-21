@@ -32,6 +32,7 @@ import CustomDropdown from "../../components/CustomDropdown";
 import {
   getNcCategories,
   saveNcCategories,
+  saveNcTypes,
   getNcFlowMappings,
   saveNcFlowMappings,
   NC_TYPES,
@@ -76,7 +77,14 @@ const ProductionMaster = () => {
     dispositions: [],
     problemTypes: [],
     productTypes: [],
+    ncTypes: ["Internal", "External", "Field Return"],
   });
+
+  useEffect(() => {
+    if (Array.isArray(masterData.ncTypes) && masterData.ncTypes.length > 0) {
+      saveNcTypes(masterData.ncTypes);
+    }
+  }, [masterData.ncTypes]);
   const [newMasterItem, setNewMasterItem] = useState("");
   const [editMasterIdx, setEditMasterIdx] = useState(null);
   const [editMasterVal, setEditMasterVal] = useState("");
@@ -92,6 +100,7 @@ const ProductionMaster = () => {
             dispositions: Array.isArray(val.dispositions) ? val.dispositions : [],
             problemTypes: Array.isArray(val.problemTypes) ? val.problemTypes : [],
             productTypes: Array.isArray(val.productTypes) ? val.productTypes : [],
+            ncTypes: Array.isArray(val.ncTypes) && val.ncTypes.length > 0 ? val.ncTypes : ["Internal", "External", "Field Return"],
           });
         }
       })
@@ -1937,7 +1946,7 @@ const ProductionMaster = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-[16px] flex-1 min-h-0 overflow-hidden">
             {/* Left: NC Types */}
             <div className="md:col-span-3 flex flex-col gap-[6px] border-r border-slate-200 pr-[12px]">
-              {NC_TYPES.map((type) => {
+              {(masterData.ncTypes && masterData.ncTypes.length > 0 ? masterData.ncTypes : NC_TYPES).map((type) => {
                 const configuredCount = ncCategories.filter((cat) =>
                   ncFlowMappings.some((m) => m.ncType === type && m.ncCategory === cat)
                 ).length;
@@ -2187,6 +2196,7 @@ const ProductionMaster = () => {
             <div className="md:col-span-3 flex flex-col gap-[6px] border-r border-slate-200 pr-[12px]">
               {[
                 { id: "ncCategories", label: "NC Categories", count: ncCategories.length },
+                { id: "ncTypes", label: "NC Types", count: (masterData.ncTypes || []).length },
                 { id: "stages", label: "Work Stages", count: (masterData.stages || []).length },
                 { id: "dispositions", label: "Dispositions", count: (masterData.dispositions || []).length },
                 { id: "problemTypes", label: "Problem Types", count: (masterData.problemTypes || []).length },
@@ -2337,36 +2347,44 @@ const ProductionMaster = () => {
                               </>
                             ) : (
                               <>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditMasterIdx(idx);
-                                    setEditMasterVal(item);
-                                  }}
-                                  className="p-[6px] text-slate-400 hover:text-blue-600 cursor-pointer"
-                                  title="Edit"
-                                >
-                                  <Edit3 className="w-[17px] h-[17px]" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    if (masterCat === "ncCategories") {
-                                      const next = ncCategories.filter((_, i) => i !== idx);
-                                      setNcCategories(next);
-                                      saveNcCategories(next);
-                                    } else {
-                                      setMasterData((prev) => ({
-                                        ...prev,
-                                        [masterCat]: prev[masterCat].filter((_, i) => i !== idx),
-                                      }));
-                                    }
-                                  }}
-                                  className="p-[6px] text-slate-400 hover:text-rose-600 cursor-pointer"
-                                  title="Delete"
-                                >
-                                  <Trash2 className="w-[17px] h-[17px]" />
-                                </button>
+                                {masterCat === "ncTypes" && String(item).trim().toLowerCase() === "internal" ? (
+                                  <span className="inline-flex items-center px-[8px] py-[2px] rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200">
+                                    Locked
+                                  </span>
+                                ) : (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        setEditMasterIdx(idx);
+                                        setEditMasterVal(item);
+                                      }}
+                                      className="p-[6px] text-slate-400 hover:text-blue-600 cursor-pointer"
+                                      title="Edit"
+                                    >
+                                      <Edit3 className="w-[17px] h-[17px]" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (masterCat === "ncCategories") {
+                                          const next = ncCategories.filter((_, i) => i !== idx);
+                                          setNcCategories(next);
+                                          saveNcCategories(next);
+                                        } else {
+                                          setMasterData((prev) => ({
+                                            ...prev,
+                                            [masterCat]: prev[masterCat].filter((_, i) => i !== idx),
+                                          }));
+                                        }
+                                      }}
+                                      className="p-[6px] text-slate-400 hover:text-rose-600 cursor-pointer"
+                                      title="Delete"
+                                    >
+                                      <Trash2 className="w-[17px] h-[17px]" />
+                                    </button>
+                                  </>
+                                )}
                               </>
                             )}
                           </div>

@@ -1,9 +1,31 @@
 const CATEGORIES_KEY = "production_nc_categories";
 const FLOW_MAPPINGS_KEY = "production_nc_flow_mappings";
+const NC_TYPES_KEY = "production_nc_types";
 
 export const DEFAULT_NC_CATEGORIES = ["Major", "Minor"];
 
 export const NC_TYPES = ["Internal", "External", "Field Return"];
+
+export const getNcTypes = () => {
+  try {
+    const raw = localStorage.getItem(NC_TYPES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const hasInternal = parsed.some((t) => String(t).trim().toLowerCase() === "internal");
+        return hasInternal ? parsed : ["Internal", ...parsed];
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return [...NC_TYPES];
+};
+
+export const saveNcTypes = (types) => {
+  localStorage.setItem(NC_TYPES_KEY, JSON.stringify(types));
+  window.dispatchEvent(new Event("production-nc-config-updated"));
+};
 
 export const getNcCategories = () => {
   try {
