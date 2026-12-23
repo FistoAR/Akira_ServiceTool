@@ -3343,13 +3343,10 @@ export default function ProductionMaterial() {
                                 if (nc === "Internal") {
                                   return isRowRegisteredByMe;
                                 }
-                                if (nc === "External" || nc === "Field Return" || nc === "Field Visit") {
-                                  let _uZone = "";
-                                  try { _uZone = (JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}")?.zone || "").trim(); } catch { _uZone = ""; }
-                                  const isTargetZoneLead = p.targetZone && _uZone && p.targetZone.trim() === _uZone && zoneMappings.some(m => String(m.userId) === currentUid && m.isDefaultReceiver);
-                                  return Boolean(currentUid && (p.raisedTo === currentUid || p.assignedTo === currentUid || isTargetZoneLead));
-                                }
-                                return false;
+                                let _uZone = "";
+                                try { _uZone = (JSON.parse(sessionStorage.getItem("loggedInUser") || localStorage.getItem("loggedInUser") || "{}")?.zone || "").trim(); } catch { _uZone = ""; }
+                                const isTargetZoneLead = p.targetZone && _uZone && p.targetZone.trim() === _uZone && zoneMappings.some(m => String(m.userId) === currentUid && m.isDefaultReceiver);
+                                return Boolean(currentUid && (p.raisedTo === currentUid || p.assignedTo === currentUid || isTargetZoneLead));
                               };
 
                               // The main right arrow on the entry/date header row should only show

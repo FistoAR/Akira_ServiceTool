@@ -289,8 +289,8 @@ export default function ProductionMaterialResponse() {
       .filter(({ product }) => {
         const targetId = String(product.raisedTo || product.assignedTo || "");
         if (myId && targetId === myId) return true;
-        const nc = (product.ncType || "").trim().toLowerCase();
-        if ((nc === "external" || nc === "field visit" || nc === "field return") && isMyZoneLead && (product.targetZone || "").trim() === myZone) {
+        const nc = (product.ncType || "internal").trim().toLowerCase();
+        if (nc !== "internal" && isMyZoneLead && (product.targetZone || "").trim() === myZone) {
           return true;
         }
         return false;
@@ -515,7 +515,7 @@ export default function ProductionMaterialResponse() {
       (entry.creatorZone && product.targetZone.trim() === entry.creatorZone.trim()) ||
       product.externalRoute === "Same Person"
     );
-    const isExternalOrFieldReturn = (product.ncType === "External" || product.ncType === "Field Return" || product.ncType === "Field Visit") && !isFieldReturnOwnZone;
+    const isExternalOrFieldReturn = (product.ncType || "Internal").trim().toLowerCase() !== "internal" && !isFieldReturnOwnZone;
     const canValidate = isMajorNC ? false : (isExternalOrFieldReturn ? isRaisedTo : (isFinder || isRaisedTo));
     const canVerify = isMajorNC ? false : (isExternalOrFieldReturn ? isFinder : (isFinder || isRaisedTo));
     const canEditGeneral = true;

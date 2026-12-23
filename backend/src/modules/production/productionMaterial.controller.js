@@ -461,7 +461,7 @@ exports.createInward = async (req, res) => {
               priority: "High",
               data: { inwardId: inward._id, productId: prod._pid, refNo: inward.refNoInternal }
             });
-          } else if (['External', 'Field Return', 'Field Visit'].includes((prod.ncType || '').trim()) && prod.targetZone) {
+          } else if ((prod.ncType || '').trim().toLowerCase() !== 'internal' && prod.targetZone) {
             // Find default receiver (Zone Lead) or members of targetZone
             const targetMembers = await ProductionZoneMapping.find({ zone: prod.targetZone }).lean();
             const receiver = targetMembers.find(m => m.isDefaultReceiver) || targetMembers[0];
