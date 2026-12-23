@@ -6,6 +6,7 @@ import { useNotification } from "../../components/NotificationContext";
 import {
   getFlowRule,
   getNcTypes,
+  saveNcTypes,
   isSupervisorFlow,
   isUserTaggedForVerification,
   isUserTaggedForValidation,
@@ -54,6 +55,23 @@ const VerificationValidation = () => {
   const [dateTo, setDateTo] = useState("");
   const [zoneFilter, setZoneFilter] = useState("All");
   const [ncTypeFilter, setNcTypeFilter] = useState("All");
+  const [ncTypes, setNcTypes] = useState(() => getNcTypes());
+
+  useEffect(() => {
+    axios
+      .get(`${API_URL}/master/settings/production_master_data`)
+      .then((res) => {
+        const val = res.data?.value || res.data?.data?.value || res.data;
+        if (val && Array.isArray(val.ncTypes) && val.ncTypes.length > 0) {
+          saveNcTypes(val.ncTypes);
+          setNcTypes(getNcTypes());
+        }
+      })
+      .catch(() => {});
+    const onConfigUpdate = () => setNcTypes(getNcTypes());
+    window.addEventListener("production-nc-config-updated", onConfigUpdate);
+    return () => window.removeEventListener("production-nc-config-updated", onConfigUpdate);
+  }, []);
   const [ncCategoryFilter, setNcCategoryFilter] = useState("All");
   const [showFilters, setShowFilters] = useState(false);
   const [showFiltersPanel, setShowFiltersPanel] = useState(false);
@@ -669,7 +687,7 @@ const VerificationValidation = () => {
               onChange={(val) => setNcTypeFilter(val)}
               options={[
                 { value: "All", label: "All NC Types" },
-                ...getNcTypes().map((t) => ({ value: t, label: t })),
+                ...ncTypes.map((t) => ({ value: t, label: t })),
               ]}
               placeholder="All NC Types"
               size="sm"

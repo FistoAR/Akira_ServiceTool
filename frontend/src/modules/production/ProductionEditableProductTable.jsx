@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import CustomDropdown from "../../components/CustomDropdown";
-import { getNcCategories, getNcTypes } from "./ncCategoryConfig";
+import { getNcCategories, getNcTypes, saveNcTypes } from "./ncCategoryConfig";
 
 const COLUMN_FIELDS = [
   "productDescription",
@@ -421,9 +421,26 @@ const ProductionEditableProductTable = ({
     problemTypeOptions.map(pt => ({ value: pt, label: pt })), 
   [problemTypeOptions]);
 
+  const [ncTypesList, setNcTypesList] = useState(() => getNcTypes());
+  useEffect(() => {
+    axios
+      .get(`${API_URL}/master/settings/production_master_data`)
+      .then((res) => {
+        const val = res.data?.value || res.data?.data?.value || res.data;
+        if (val && Array.isArray(val.ncTypes) && val.ncTypes.length > 0) {
+          saveNcTypes(val.ncTypes);
+          setNcTypesList(getNcTypes());
+        }
+      })
+      .catch(() => {});
+    const onConfigUpdate = () => setNcTypesList(getNcTypes());
+    window.addEventListener("production-nc-config-updated", onConfigUpdate);
+    return () => window.removeEventListener("production-nc-config-updated", onConfigUpdate);
+  }, []);
+
   const ncTypeOptions = useMemo(
-    () => getNcTypes().map((t) => ({ value: t, label: t })),
-    []
+    () => ncTypesList.map((t) => ({ value: t, label: t })),
+    [ncTypesList]
   );
 
   const ncCategoryOptions = useMemo(
