@@ -1547,7 +1547,7 @@ const ProductionMaster = () => {
                       return (
                         <div className="bg-blue-50/70 border border-blue-200 rounded-[8px] p-[10px] flex items-center justify-between gap-[8px]">
                           <span className="text-[12.5px] font-semibold text-blue-900">
-                            Selected <span className="font-bold text-blue-700">{emp?.name || uid}</span> for <span className="font-bold text-blue-700">{targetZone || "—"}</span>
+                            Selected <span className="font-bold text-blue-700">{emp?.name || uid}</span> for <span className="font-bold text-blue-700">{selectedZone || "—"}</span>
                           </span>
                           <button
                             type="button"

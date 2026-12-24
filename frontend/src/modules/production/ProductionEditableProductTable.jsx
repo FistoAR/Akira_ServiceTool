@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import ReactDOM from "react-dom";
+import axios from "axios";
 import { 
   GripVertical, 
   Trash2, 
@@ -14,6 +15,8 @@ import {
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import CustomDropdown from "../../components/CustomDropdown";
 import { getNcCategories, getNcTypes, saveNcTypes } from "./ncCategoryConfig";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const COLUMN_FIELDS = [
   "productDescription",
